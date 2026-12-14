@@ -162,7 +162,7 @@
     var tpanels = arc.querySelectorAll(".bk-arc__panel");
     var nowB = arc.querySelector(".bk-arc__now b"), nowS = arc.querySelector(".bk-arc__now small");
     var ph = { prev: arc.querySelector(".bk-arc__ph--prev"), now: arc.querySelector(".bk-arc__ph--now"), next: arc.querySelector(".bk-arc__ph--next") };
-    var arrows = arc.querySelectorAll(".bk-arc__arrow");
+    var arrows = arc.querySelectorAll(".bk-arc__arrow[data-dir]");
     var imgBase = ph.now.querySelector("img").getAttribute("src").replace(/tl-\d+\.jpg$/, "");
     var at = parseInt(getComputedStyle(arc).getPropertyValue("--i"), 10) || 0;
 
@@ -217,6 +217,43 @@
       if (Math.abs(dx) > 40) show(at + (dx < 0 ? 1 : -1));
     });
     show(at);
+
+    /* Autoplay: next year every few seconds, looping. Pauses on hover, keyboard focus,
+       when off screen or the tab is hidden, and when the visitor presses pause.
+       Off for visitors who ask for reduced motion. */
+    var delay = +arc.dataset.autoplay || 0;
+    var playBtn = arc.querySelector(".bk-arc__play");
+    var timer = null, userPaused = reduce, hovering = false, focused = false, visible = false;
+    var ringC = arc.querySelector(".bk-arc__ring-prog circle");
+    arc.style.setProperty("--bk-arc-delay", delay + "ms");
+    function restartRing() { /* restart the progress ring animation */
+      arc.classList.remove("is-running"); void ringC.getBoundingClientRect(); arc.classList.add("is-running");
+    }
+    function tick() { show(at + 1 < years.length ? at + 1 : 0); restartRing(); }
+    function sync() {
+      var run = delay && !userPaused && !hovering && !focused && visible && !document.hidden;
+      arc.classList.toggle("is-paused", !run);
+      if (run && !timer) {
+        restartRing();
+        timer = setInterval(tick, delay);
+      } else if (!run && timer) { clearInterval(timer); timer = null; }
+      playBtn.setAttribute("aria-label", userPaused ? "Play timeline" : "Pause timeline");
+      playBtn.setAttribute("aria-pressed", userPaused ? "true" : "false");
+    }
+    if (delay) {
+      arc.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") { hovering = true; sync(); } });
+      arc.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") { hovering = false; sync(); } });
+      arc.addEventListener("focusin", function (e) { if (e.target !== playBtn && e.target.matches(":focus-visible")) { focused = true; sync(); } });
+      arc.addEventListener("focusout", function () { setTimeout(function () { var a = document.activeElement; focused = arc.contains(a) && a !== playBtn && a.matches(":focus-visible"); sync(); }); });
+      playBtn.addEventListener("click", function () { userPaused = !userPaused; sync(); });
+      /* A manual choice restarts the wait, so the arc doesn't jump right after a click */
+      arc.addEventListener("click", function (e) { if (timer && !e.target.closest(".bk-arc__play")) { clearInterval(timer); timer = null; sync(); } });
+      document.addEventListener("visibilitychange", sync);
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver(function (en) { visible = en[0].isIntersecting; sync(); }, { threshold: 0.35 }).observe(arc);
+      } else { visible = true; }
+      sync();
+    } else if (playBtn) { playBtn.hidden = true; }
   }
 
   /* Contact form: client-side checks. Elementor Pro Form handles the real send. */

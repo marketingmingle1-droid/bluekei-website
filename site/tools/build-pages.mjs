@@ -706,7 +706,7 @@ function aboutBody(p) {
       <h2 class="bk-h2" id="journey-h">Since 2020, <b>one programme at a time.</b></h2>
       <p class="bk-lead">The milestones that have shaped BlueKei, from a Pune start-up to teams in Pune and Bengaluru working across five industries.</p>
     </div>
-    <div class="bk-arc" style="--i:${at}" data-years='${JSON.stringify(T.map((x) => x[0]))}' data-alts='${esc(JSON.stringify(T.map((x) => x[4])))}'>
+    <div class="bk-arc" style="--i:${at}" data-autoplay="5000" data-years='${JSON.stringify(T.map((x) => x[0]))}' data-alts='${esc(JSON.stringify(T.map((x) => x[4])))}'>
       <div class="bk-arc__stage">
         <p class="bk-arc__now" aria-live="polite"><b>${T[at][0]}</b><small>${t(T[at][1])}</small></p>
         <div class="bk-arc__ring" role="group" aria-label="Choose a year">
@@ -722,6 +722,7 @@ function aboutBody(p) {
       </div>
       <div class="bk-arc__ctrl">
         <button class="bk-indx__arrow bk-arc__arrow" type="button" data-dir="-1" aria-label="Earlier year"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+        <button class="bk-indx__arrow bk-arc__arrow bk-arc__play" type="button" aria-label="Pause timeline" aria-pressed="false"><svg class="bk-arc__ico-pause" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="2.2" fill="none"/></svg><svg class="bk-arc__ico-play" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg><svg class="bk-arc__ring-prog" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20.5"/></svg></button>
         <button class="bk-indx__arrow bk-arc__arrow" type="button" data-dir="1" aria-label="Later year"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
       </div>
     </div>
