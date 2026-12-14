@@ -252,7 +252,7 @@ a:hover .bk-photo img, .bk-photo:hover img { transform: scale(1.03); }
 .bk-service--featured { background: var(--bk-accent); border-color: var(--bk-accent); }
 .bk-service--featured::after { border-top-color: var(--bk-red); }
 .bk-service__num { font-size: 13px; font-weight: 600; color: var(--bk-sky); letter-spacing: .02em; }
-.bk-service--featured .bk-service__num { color: #DCE6FF; }
+.bk-service--featured .bk-service__num { color: #FFFFFF; }
 .bk-service__tag { font-size: 16px; font-weight: 600; color: var(--bk-sky); }
 .bk-service--featured .bk-service__tag { color: #FFFFFF; }
 .bk-service__text { font-size: 15px; line-height: 1.6; color: var(--bk-mist); }
