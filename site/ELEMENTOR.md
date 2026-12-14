@@ -1,4 +1,4 @@
-# BlueKei homepage: Elementor build notes
+# BlueKei site: Elementor build notes
 
 `index.html` is the reference build. Open it in a browser to see how every section should look and behave. Each top-level section has a `data-el` name. Build each one as one Elementor Flexbox Container and save it as a template with that name (Templates › Saved Templates), so the same sections can be reused on other pages.
 
@@ -81,5 +81,28 @@ These show as highlighted placeholders in the page (`.bk-todo`):
 - Office address, phone and email for the footer
 - HyperKube product screenshot or short video
 - Their own photos to replace every stand-in in `assets/img/stock/`
+
+## 5. Service pages
+
+Pages: `services/index.html` (overview), `services/systems-engineering-consulting/`, `services/implementation/`, `services/training/`. They are generated from one script so copy stays in one place: edit `tools/build-services.mjs`, then run `node tools/build-services.mjs` from `site/`. Do not hand-edit the generated HTML.
+
+All four pages reuse the homepage header, footer, buttons and FAQ. Save these as Elementor templates once and drop them into each page:
+
+| Template | Used on | Elementor build |
+|---|---|---|
+| Page hero | all 4 | Navy grid background. Breadcrumbs (Rank Math or Yoast breadcrumb widget), two-tone Heading, Text, Buttons. Right: "Where this service sits" box, an Icon List with the current service marked "You are here" (set per page) |
+| Who it's for | 3 service pages | Heading left, 2-column Icon List with chevron bullets |
+| What you get | 3 service pages | 2 columns 5:7. Right: numbered list (Icon List with numbers, or Text Editor with an ordered list) |
+| Areas of focus | Consulting, Implementation | 3-column grid of Icon Box widgets, white cards, 1 px Line border |
+| How it runs | 3 service pages | Navy. 4 steps in a row with a connecting line (HTML widget, or 4 Icon Boxes). Text below for typical duration |
+| Proof | 3 service pages | Two dashed placeholder cards (case study 7, testimonial 5). Replace with the real case study card and Testimonial widget when ready |
+| Related pages | all 4 | 3 columns of Button widgets styled as outline chips |
+| Closing CTA | all 4 | Navy, heading left, buttons right |
+| Overview: which service | overview | Table or 2-column rows: situation quote left, linked service right |
+| Training: courses | training | One block per track: heading + 2-column grid of cards. Each card: title, text, small table (Duration, For, Group size). Add the calendar link once it exists |
+
+Service schema and FAQ schema are in each page's `<head>` as JSON-LD. In WordPress, let Rank Math or Yoast output these instead, and confirm the domain (`https://bluekei.com/` is a guess).
+
+Service page placeholders still to fill: engagement lengths, reply time, the hands-on percentage and trainer credentials on Training, which courses are confirmed (anything marked `[To confirm]`), real case studies and testimonials for each service.
 
 Open decisions from the 12 Dec call that affect this page: five industries (this build uses five), which three case studies go live, and whether the testimonials section is added.
