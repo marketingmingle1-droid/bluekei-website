@@ -84,7 +84,7 @@ function header(p, current) {
 `;
 }
 
-function footer(p) {
+function footer(p, credits) {
   const ind = INDUSTRIES.map((i) => `<a href="${p}index.html#industries">${i}</a>`).join("");
   return `<footer class="bk-footer" data-el="Footer">
   <div class="bk-wrap">
@@ -104,6 +104,7 @@ function footer(p) {
       <span>© 2026 BlueKei Solutions</span>
       <nav aria-label="Legal"><a href="#">Privacy Policy</a><a href="#">Terms and Conditions</a><a href="#">Refund and Cancellation Policy</a></nav>
     </div>
+    ${credits ? `<p class="bk-credit">Stand-in photos from <a href="https://unsplash.com/?utm_source=bluekei&amp;utm_medium=referral">Unsplash</a> by ${credits.map(([u, n]) => `<a href="https://unsplash.com/@${u}?utm_source=bluekei&amp;utm_medium=referral">${esc(n)}</a>`).join(", ")}.</p>` : ""}
   </div>
 </footer>
 
@@ -595,15 +596,18 @@ const about = {
   lead: "BlueKei Solutions is a Systems Engineering and technology consulting company in Pune, India. We help engineering teams put Systems Engineering, MBSE and Digital Engineering into practice, through consulting, implementation and capability development.",
   cta: ["Book a discussion", "index.html#contact"],
   photo: ["assets/img/stock/about-hero.jpg", "Two engineers discussing system sketches at a whiteboard", 1600, 1067],
+  /* [year, short label on the arc, title, milestones, photo alt] */
   timeline: [
-    ["2020", ["Incorporated in Pune (May).", "First customer engagement (December)."]],
-    ["2021", ["Aerospace vertical launched (February).", "First international customer (May)."]],
-    ["2022", ["Moved to a larger office in Pune (January).", "Robotics and Automation vertical launched (October) [still active?]."]],
-    ["2023", ["Bengaluru office (January).", "Exhibited at Aero India (March).", "INCOSE International Symposium, Hawaii (July).", "MedTech vertical launched (September)."]],
-    ["2024", ["Chennai team (January) [still active?].", "Space vertical launched (May).", "INCOSE International Symposium, Dublin (July).", "Formal partnership with Obeo (September).", "Bronze Sponsor, INCOSE Singapore Systems Engineering Day (October)."]],
-    ["2025", ["[Milestones from BlueKei, including the Ansys MoU and the INCOSE MBSE 2025 paper, with month.]"]],
-    ["2026", ["[Milestones from BlueKei.]"]],
+    ["2020", "Founded", "Incorporated in Pune", ["Incorporated in Pune (May).", "First customer engagement (December)."], "Small team working together in an office"],
+    ["2021", "Aerospace", "Into aerospace, and abroad", ["Aerospace vertical launched (February).", "First international customer (May)."], "Aircraft wing above the clouds"],
+    ["2022", "New office", "Room to grow", ["Moved to a larger office in Pune (January).", "Robotics and Automation vertical launched (October) [still active?]."], "Robot arms on a factory line"],
+    ["2023", "Bengaluru", "Bengaluru, MedTech and the world stage", ["Bengaluru office (January).", "Exhibited at Aero India (March).", "INCOSE International Symposium, Hawaii (July).", "MedTech vertical launched (September)."], "Fighter jets flying in formation"],
+    ["2024", "Space", "Space, and a formal partnership", ["Chennai team (January) [still active?].", "Space vertical launched (May).", "INCOSE International Symposium, Dublin (July).", "Formal partnership with Obeo (September).", "Bronze Sponsor, INCOSE Singapore Systems Engineering Day (October)."], "Earth seen from orbit beside a satellite"],
+    ["2025", "[To confirm]", "[Title from BlueKei]", ["[Milestones from BlueKei, including the Ansys MoU and the INCOSE MBSE 2025 paper, with month.]"], "Two people shaking hands over a signed document"],
+    ["2026", "[To confirm]", "[Title from BlueKei]", ["[Milestones from BlueKei.]"], "Engineer sketching a plan on a whiteboard"],
   ],
+  timelineStart: 4,
+  credits: [["kaleidico", "Kaleidico"], ["austindistel", "Austin Distel"], ["johnygoerend", "Johny Goerend"], ["simonkadula", "Simon Kadula"], ["jeremystraub", "Jeremy Straub"], ["nasa", "NASA"], ["minaslens", "Amina Atar"], ["slidebean", "Slidebean"]],
   leaders: [
     ["Stueti Gupta", "Business Director", "17+ years across industry and academia. Systems Engineering and MBSE implementation, System Dynamics modelling."],
     ["Ajit Mutalik", "Business Director", "21+ years in industry and a technology startup. Product development, system design, software architecture, control systems."],
@@ -687,16 +691,40 @@ function aboutBody(p) {
       ${guide}
     </div>`);
 
-  const tl = P.timeline.map(([y, items]) => `<li class="bk-tl__year">
-        <h3>${y}</h3>
-        <ul>${items.map((x) => `<li>${t(x)}</li>`).join("")}</ul>
-      </li>`).join("\n      ");
-  const journey = `<section class="bk-section bk-section--tint" id="journey" data-el="About / Our journey" aria-labelledby="journey-h">
+  /* Arc timeline: the ring turns so the chosen year sits at the top (bluekei.js). */
+  const T = P.timeline, at = P.timelineStart;
+  const pts = T.map(([y, tag], k) => `<button class="bk-arc__pt${k === at ? " is-on" : ""}" type="button" style="--k:${k}" data-k="${k}" aria-label="${y}"${k === at ? ' aria-current="true"' : ""}><i aria-hidden="true"></i><span class="bk-arc__lbl"><b>${y}</b><small>${t(tag)}</small></span></button>`).join("\n          ");
+  const panels = T.map(([y, tag, title, items], k) => `<div class="bk-arc__panel" data-k="${k}"${k === at ? "" : " hidden"}>
+          <h3>${t(title)}</h3>
+          <ul>${items.map((x) => `<li>${t(x)}</li>`).join("")}</ul>
+        </div>`).join("\n        ");
+  const slot = (k, cls) => { const [y, , , , alt] = T[k]; return `<figure class="bk-arc__ph bk-arc__ph--${cls}"><img src="${p}assets/img/stock/tl-${y}.jpg" alt="${cls === "now" ? esc(alt) : ""}" loading="lazy" width="1400" height="933"></figure>`; };
+  const journey = `<section class="bk-section bk-section--arc" id="journey" data-el="About / Our journey" aria-labelledby="journey-h">
   <div class="bk-wrap">
-    ${headRow("Our journey", "Since 2020, <b>one programme at a time.</b>", "journey-h", "The milestones that have shaped BlueKei, from a Pune start-up to teams in Pune and Bengaluru working across five industries.")}
-    <ol class="bk-tl">
-      ${tl}
-    </ol>
+    <div class="bk-arc__head">
+      <p class="bk-kicker">Our journey</p>
+      <h2 class="bk-h2" id="journey-h">Since 2020, <b>one programme at a time.</b></h2>
+      <p class="bk-lead">The milestones that have shaped BlueKei, from a Pune start-up to teams in Pune and Bengaluru working across five industries.</p>
+    </div>
+    <div class="bk-arc" style="--i:${at}" data-years='${JSON.stringify(T.map((x) => x[0]))}' data-alts='${esc(JSON.stringify(T.map((x) => x[4])))}'>
+      <div class="bk-arc__stage">
+        <p class="bk-arc__now" aria-live="polite"><b>${T[at][0]}</b><small>${t(T[at][1])}</small></p>
+        <div class="bk-arc__ring" role="group" aria-label="Choose a year">
+          ${pts}
+        </div>
+        <span class="bk-arc__tick" aria-hidden="true"></span>
+        ${panels}
+      </div>
+      <div class="bk-arc__photos">
+        ${slot(at - 1, "prev")}
+        ${slot(at, "now")}
+        ${slot(at + 1, "next")}
+      </div>
+      <div class="bk-arc__ctrl">
+        <button class="bk-indx__arrow bk-arc__arrow" type="button" data-dir="-1" aria-label="Earlier year"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+        <button class="bk-indx__arrow bk-arc__arrow" type="button" data-dir="1" aria-label="Later year"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+      </div>
+    </div>
   </div>
 </section>
 `;
@@ -828,5 +856,5 @@ write("training", URL.training, servicePage(training, URL.training, coursesSecti
 {
   const p = "../";
   about.schema = aboutSchema();
-  write("about", URL.about, head(p, about) + hero(p, about) + `\n<main id="main">\n` + aboutBody(p) + closing(p, about) + `</main>\n\n` + footer(p));
+  write("about", URL.about, head(p, about) + hero(p, about) + `\n<main id="main">\n` + aboutBody(p) + closing(p, about) + `</main>\n\n` + footer(p, about.credits));
 }

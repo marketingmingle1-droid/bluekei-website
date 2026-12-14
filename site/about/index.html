@@ -119,45 +119,65 @@
     </div>
   </div>
 </section>
-<section class="bk-section bk-section--tint" id="journey" data-el="About / Our journey" aria-labelledby="journey-h">
+<section class="bk-section bk-section--arc" id="journey" data-el="About / Our journey" aria-labelledby="journey-h">
   <div class="bk-wrap">
-    <div class="bk-head">
-      <div class="bk-head__title">
-        <p class="bk-kicker">Our journey</p>
-        <h2 class="bk-h2" id="journey-h">Since 2020, <b>one programme at a time.</b></h2>
-      </div>
+    <div class="bk-arc__head">
+      <p class="bk-kicker">Our journey</p>
+      <h2 class="bk-h2" id="journey-h">Since 2020, <b>one programme at a time.</b></h2>
       <p class="bk-lead">The milestones that have shaped BlueKei, from a Pune start-up to teams in Pune and Bengaluru working across five industries.</p>
     </div>
-    <ol class="bk-tl">
-      <li class="bk-tl__year">
-        <h3>2020</h3>
-        <ul><li>Incorporated in Pune (May).</li><li>First customer engagement (December).</li></ul>
-      </li>
-      <li class="bk-tl__year">
-        <h3>2021</h3>
-        <ul><li>Aerospace vertical launched (February).</li><li>First international customer (May).</li></ul>
-      </li>
-      <li class="bk-tl__year">
-        <h3>2022</h3>
-        <ul><li>Moved to a larger office in Pune (January).</li><li>Robotics and Automation vertical launched (October) <span class="bk-todo">[still active?]</span>.</li></ul>
-      </li>
-      <li class="bk-tl__year">
-        <h3>2023</h3>
-        <ul><li>Bengaluru office (January).</li><li>Exhibited at Aero India (March).</li><li>INCOSE International Symposium, Hawaii (July).</li><li>MedTech vertical launched (September).</li></ul>
-      </li>
-      <li class="bk-tl__year">
-        <h3>2024</h3>
-        <ul><li>Chennai team (January) <span class="bk-todo">[still active?]</span>.</li><li>Space vertical launched (May).</li><li>INCOSE International Symposium, Dublin (July).</li><li>Formal partnership with Obeo (September).</li><li>Bronze Sponsor, INCOSE Singapore Systems Engineering Day (October).</li></ul>
-      </li>
-      <li class="bk-tl__year">
-        <h3>2025</h3>
-        <ul><li><span class="bk-todo">[Milestones from BlueKei, including the Ansys MoU and the INCOSE MBSE 2025 paper, with month.]</span></li></ul>
-      </li>
-      <li class="bk-tl__year">
-        <h3>2026</h3>
-        <ul><li><span class="bk-todo">[Milestones from BlueKei.]</span></li></ul>
-      </li>
-    </ol>
+    <div class="bk-arc" style="--i:4" data-years='["2020","2021","2022","2023","2024","2025","2026"]' data-alts='["Small team working together in an office","Aircraft wing above the clouds","Robot arms on a factory line","Fighter jets flying in formation","Earth seen from orbit beside a satellite","Two people shaking hands over a signed document","Engineer sketching a plan on a whiteboard"]'>
+      <div class="bk-arc__stage">
+        <p class="bk-arc__now" aria-live="polite"><b>2024</b><small>Space</small></p>
+        <div class="bk-arc__ring" role="group" aria-label="Choose a year">
+          <button class="bk-arc__pt" type="button" style="--k:0" data-k="0" aria-label="2020"><i aria-hidden="true"></i><span class="bk-arc__lbl"><b>2020</b><small>Founded</small></span></button>
+          <button class="bk-arc__pt" type="button" style="--k:1" data-k="1" aria-label="2021"><i aria-hidden="true"></i><span class="bk-arc__lbl"><b>2021</b><small>Aerospace</small></span></button>
+          <button class="bk-arc__pt" type="button" style="--k:2" data-k="2" aria-label="2022"><i aria-hidden="true"></i><span class="bk-arc__lbl"><b>2022</b><small>New office</small></span></button>
+          <button class="bk-arc__pt" type="button" style="--k:3" data-k="3" aria-label="2023"><i aria-hidden="true"></i><span class="bk-arc__lbl"><b>2023</b><small>Bengaluru</small></span></button>
+          <button class="bk-arc__pt is-on" type="button" style="--k:4" data-k="4" aria-label="2024" aria-current="true"><i aria-hidden="true"></i><span class="bk-arc__lbl"><b>2024</b><small>Space</small></span></button>
+          <button class="bk-arc__pt" type="button" style="--k:5" data-k="5" aria-label="2025"><i aria-hidden="true"></i><span class="bk-arc__lbl"><b>2025</b><small><span class="bk-todo">[To confirm]</span></small></span></button>
+          <button class="bk-arc__pt" type="button" style="--k:6" data-k="6" aria-label="2026"><i aria-hidden="true"></i><span class="bk-arc__lbl"><b>2026</b><small><span class="bk-todo">[To confirm]</span></small></span></button>
+        </div>
+        <span class="bk-arc__tick" aria-hidden="true"></span>
+        <div class="bk-arc__panel" data-k="0" hidden>
+          <h3>Incorporated in Pune</h3>
+          <ul><li>Incorporated in Pune (May).</li><li>First customer engagement (December).</li></ul>
+        </div>
+        <div class="bk-arc__panel" data-k="1" hidden>
+          <h3>Into aerospace, and abroad</h3>
+          <ul><li>Aerospace vertical launched (February).</li><li>First international customer (May).</li></ul>
+        </div>
+        <div class="bk-arc__panel" data-k="2" hidden>
+          <h3>Room to grow</h3>
+          <ul><li>Moved to a larger office in Pune (January).</li><li>Robotics and Automation vertical launched (October) <span class="bk-todo">[still active?]</span>.</li></ul>
+        </div>
+        <div class="bk-arc__panel" data-k="3" hidden>
+          <h3>Bengaluru, MedTech and the world stage</h3>
+          <ul><li>Bengaluru office (January).</li><li>Exhibited at Aero India (March).</li><li>INCOSE International Symposium, Hawaii (July).</li><li>MedTech vertical launched (September).</li></ul>
+        </div>
+        <div class="bk-arc__panel" data-k="4">
+          <h3>Space, and a formal partnership</h3>
+          <ul><li>Chennai team (January) <span class="bk-todo">[still active?]</span>.</li><li>Space vertical launched (May).</li><li>INCOSE International Symposium, Dublin (July).</li><li>Formal partnership with Obeo (September).</li><li>Bronze Sponsor, INCOSE Singapore Systems Engineering Day (October).</li></ul>
+        </div>
+        <div class="bk-arc__panel" data-k="5" hidden>
+          <h3><span class="bk-todo">[Title from BlueKei]</span></h3>
+          <ul><li><span class="bk-todo">[Milestones from BlueKei, including the Ansys MoU and the INCOSE MBSE 2025 paper, with month.]</span></li></ul>
+        </div>
+        <div class="bk-arc__panel" data-k="6" hidden>
+          <h3><span class="bk-todo">[Title from BlueKei]</span></h3>
+          <ul><li><span class="bk-todo">[Milestones from BlueKei.]</span></li></ul>
+        </div>
+      </div>
+      <div class="bk-arc__photos">
+        <figure class="bk-arc__ph bk-arc__ph--prev"><img src="../assets/img/stock/tl-2023.jpg" alt="" loading="lazy" width="1400" height="933"></figure>
+        <figure class="bk-arc__ph bk-arc__ph--now"><img src="../assets/img/stock/tl-2024.jpg" alt="Earth seen from orbit beside a satellite" loading="lazy" width="1400" height="933"></figure>
+        <figure class="bk-arc__ph bk-arc__ph--next"><img src="../assets/img/stock/tl-2025.jpg" alt="" loading="lazy" width="1400" height="933"></figure>
+      </div>
+      <div class="bk-arc__ctrl">
+        <button class="bk-indx__arrow bk-arc__arrow" type="button" data-dir="-1" aria-label="Earlier year"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+        <button class="bk-indx__arrow bk-arc__arrow" type="button" data-dir="1" aria-label="Later year"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+      </div>
+    </div>
   </div>
 </section>
 <section class="bk-section" id="team" data-el="About / Our team" aria-labelledby="team-h">
@@ -414,6 +434,7 @@
       <span>© 2026 BlueKei Solutions</span>
       <nav aria-label="Legal"><a href="#">Privacy Policy</a><a href="#">Terms and Conditions</a><a href="#">Refund and Cancellation Policy</a></nav>
     </div>
+    <p class="bk-credit">Stand-in photos from <a href="https://unsplash.com/?utm_source=bluekei&amp;utm_medium=referral">Unsplash</a> by <a href="https://unsplash.com/@kaleidico?utm_source=bluekei&amp;utm_medium=referral">Kaleidico</a>, <a href="https://unsplash.com/@austindistel?utm_source=bluekei&amp;utm_medium=referral">Austin Distel</a>, <a href="https://unsplash.com/@johnygoerend?utm_source=bluekei&amp;utm_medium=referral">Johny Goerend</a>, <a href="https://unsplash.com/@simonkadula?utm_source=bluekei&amp;utm_medium=referral">Simon Kadula</a>, <a href="https://unsplash.com/@jeremystraub?utm_source=bluekei&amp;utm_medium=referral">Jeremy Straub</a>, <a href="https://unsplash.com/@nasa?utm_source=bluekei&amp;utm_medium=referral">NASA</a>, <a href="https://unsplash.com/@minaslens?utm_source=bluekei&amp;utm_medium=referral">Amina Atar</a>, <a href="https://unsplash.com/@slidebean?utm_source=bluekei&amp;utm_medium=referral">Slidebean</a>.</p>
   </div>
 </footer>
 

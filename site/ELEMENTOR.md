@@ -114,7 +114,7 @@ Service schema and FAQ schema are in each page's `<head>` as JSON-LD. In WordPre
 | Who we are | 2 columns 4:7. Right: Text Editor + 3 Counter widgets (70+, 40+, 6.5K+) |
 | Why we exist | Navy. 2 columns: label + large text for Vision and Mission. Wording is proposed, needs BlueKei's approval |
 | What guides our work | 5 Icon Boxes, 3 + 2 centred |
-| Our journey | Tint background. One column per year with a line and diamond markers (HTML widget, or a Timeline add-on). Stacks into a vertical line on tablets and phones |
+| Our journey | Tint background, centred heading. **Arc timeline**: the years sit on a large dotted arc; clicking a year (or the arrows, arrow keys, or a swipe) turns the arc so that year moves to the top, with the big year, its milestones and three photos underneath (chosen year in colour, neighbours in grey). No Elementor widget does this: HTML widget + `bluekei.css` / `bluekei.js`. Photos are `assets/img/stock/tl-YEAR.jpg` stand-ins |
 | Our team | 3 groups of cards. Until headshots arrive the photo spot shows initials on navy. Swap in Image widgets later |
 | Recognition, Partners | 2 cards that open a pop-up. Elementor Pro: Popup Builder, triggered by the card's button. Free: the native `<dialog>` in the HTML widget plus `bluekei.js` |
 | What we do, Our expertise, Industries | Reuse the service cards, numbered list and chip links from the service pages |

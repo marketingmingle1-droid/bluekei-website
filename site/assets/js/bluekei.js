@@ -154,6 +154,71 @@
     dlg.addEventListener("close", function () { btn.focus(); });
   });
 
+  /* About: arc timeline. Setting --i turns the ring (CSS animates it). */
+  var arc = document.querySelector(".bk-arc");
+  if (arc) {
+    var years = JSON.parse(arc.dataset.years), alts = JSON.parse(arc.dataset.alts);
+    var pts = arc.querySelectorAll(".bk-arc__pt");
+    var tpanels = arc.querySelectorAll(".bk-arc__panel");
+    var nowB = arc.querySelector(".bk-arc__now b"), nowS = arc.querySelector(".bk-arc__now small");
+    var ph = { prev: arc.querySelector(".bk-arc__ph--prev"), now: arc.querySelector(".bk-arc__ph--now"), next: arc.querySelector(".bk-arc__ph--next") };
+    var arrows = arc.querySelectorAll(".bk-arc__arrow");
+    var imgBase = ph.now.querySelector("img").getAttribute("src").replace(/tl-\d+\.jpg$/, "");
+    var at = parseInt(getComputedStyle(arc).getPropertyValue("--i"), 10) || 0;
+
+    function setPhoto(fig, k, alt) {
+      var img = fig.querySelector("img");
+      fig.classList.toggle("is-empty", k < 0 || k >= years.length);
+      if (k < 0 || k >= years.length) return;
+      var src = imgBase + "tl-" + years[k] + ".jpg";
+      if (img.getAttribute("src") === src) return;
+      img.setAttribute("src", src);
+      img.alt = alt ? alts[k] : "";
+      if (!reduce && img.animate) img.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 360, easing: "ease-out" });
+    }
+    function show(k) {
+      k = Math.max(0, Math.min(years.length - 1, k));
+      at = k;
+      arc.style.setProperty("--i", k);
+      pts.forEach(function (p, j) {
+        p.classList.toggle("is-on", j === k);
+        p.classList.toggle("is-far", Math.abs(j - k) > 3);
+        if (j === k) p.setAttribute("aria-current", "true"); else p.removeAttribute("aria-current");
+        p.tabIndex = Math.abs(j - k) > 3 ? -1 : 0;
+      });
+      tpanels.forEach(function (p, j) {
+        var on = j === k;
+        if (on && p.hidden) {
+          p.hidden = false;
+          if (!reduce && p.animate) p.animate([{ opacity: 0, transform: "translate(-50%, 8px)" }, { opacity: 1, transform: "translate(-50%, 0)" }], { duration: 320, delay: 200, easing: EASE_OUT, fill: "backwards" });
+        } else if (!on) p.hidden = true;
+      });
+      var changed = nowB.textContent !== years[k];
+      nowB.textContent = years[k];
+      nowS.innerHTML = pts[k].querySelector("small").innerHTML;
+      if (changed && !reduce && nowB.animate) nowB.parentNode.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 360, delay: 280, easing: "ease-out", fill: "backwards" });
+      setPhoto(ph.prev, k - 1, false); setPhoto(ph.now, k, true); setPhoto(ph.next, k + 1, false);
+      arrows[0].disabled = k === 0; arrows[1].disabled = k === years.length - 1;
+    }
+    pts.forEach(function (p, j) { p.addEventListener("click", function () { show(j); }); });
+    arrows.forEach(function (a) { a.addEventListener("click", function () { show(at + +a.dataset.dir); }); });
+    arc.addEventListener("keydown", function (e) {
+      if (!e.target.closest(".bk-arc__pt")) return;
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+        e.preventDefault(); show(at + (e.key === "ArrowRight" ? 1 : -1)); pts[at].focus({ preventScroll: true });
+      }
+    });
+    /* Swipe on touch screens */
+    var sx = null, stage = arc.querySelector(".bk-arc__stage");
+    stage.addEventListener("pointerdown", function (e) { if (e.pointerType !== "mouse") sx = e.clientX; });
+    stage.addEventListener("pointerup", function (e) {
+      if (sx === null) return;
+      var dx = e.clientX - sx; sx = null;
+      if (Math.abs(dx) > 40) show(at + (dx < 0 ? 1 : -1));
+    });
+    show(at);
+  }
+
   /* Contact form: client-side checks. Elementor Pro Form handles the real send. */
   var form = document.querySelector(".bk-form");
   if (form) {
