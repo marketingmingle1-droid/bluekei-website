@@ -3,6 +3,9 @@
 (function () {
   "use strict";
 
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var EASE_OUT = "cubic-bezier(0.23, 1, 0.32, 1)";
+
   /* Mobile menu */
   var menu = document.getElementById("bk-menu");
   var openBtn = document.querySelector(".bk-header .bk-burger");
@@ -31,10 +34,17 @@
   var stepBtns = document.querySelectorAll(".bk-step");
   var layers = document.querySelectorAll(".bk-layer");
   var stepText = document.querySelector(".bk-step-text");
+  var current = 0;
   function pick(i) {
+    if (i === current) return;
+    current = i;
     stepBtns.forEach(function (b, n) { b.setAttribute("aria-pressed", n === i ? "true" : "false"); });
     layers.forEach(function (l) { l.classList.toggle("is-on", Number(l.dataset.step) === i); });
-    if (stepText) stepText.innerHTML = "<strong>How we work: " + steps[i][0] + ".</strong> " + steps[i][1];
+    if (stepText) {
+      stepText.innerHTML = "<strong>How we work: " + steps[i][0] + ".</strong> " + steps[i][1];
+      /* Short crossfade so the line doesn't jump when the step changes */
+      stepText.animate([{ opacity: 0.2 }, { opacity: 1 }], { duration: 200, easing: EASE_OUT });
+    }
   }
   stepBtns.forEach(function (b) {
     var i = Number(b.dataset.step);
@@ -55,7 +65,14 @@
     cards.forEach(function (c) {
       var ok = (kind === "all" || c.dataset.kind === kind) && shown < 3;
       c.hidden = !ok;
-      if (ok) shown++;
+      if (!ok) return;
+      /* Cards that come in after a filter click fade up, 50ms apart */
+      c.animate(
+        reduce ? [{ opacity: 0 }, { opacity: 1 }]
+               : [{ opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "none" }],
+        { duration: 220, delay: shown * 50, easing: EASE_OUT, fill: "backwards" }
+      );
+      shown++;
     });
   }
   filters.forEach(function (f) {
