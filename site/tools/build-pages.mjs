@@ -607,7 +607,7 @@ const about = {
     ["2026", "[To confirm]", "[Title from BlueKei]", [["clock", "", "[Milestones from BlueKei]"]], "Engineer sketching a plan on a whiteboard"],
   ],
   timelineStart: 4,
-  credits: [["kaleidico", "Kaleidico"], ["austindistel", "Austin Distel"], ["johnygoerend", "Johny Goerend"], ["simonkadula", "Simon Kadula"], ["jeremystraub", "Jeremy Straub"], ["nasa", "NASA"], ["minaslens", "Amina Atar"], ["slidebean", "Slidebean"]],
+  credits: [["kaleidico", "Kaleidico"], ["austindistel", "Austin Distel"], ["johnygoerend", "Johny Goerend"], ["simonkadula", "Simon Kadula"], ["jeremystraub", "Jeremy Straub"], ["nasa", "NASA"], ["minaslens", "Amina Atar"], ["slidebean", "Slidebean"], ["emrecob", "Emre ÇOBAN"], ["tonyluginsland", "Tony Luginsland"], ["itayverchik", "itay verchik"], ["dharma632", "Kamal Dharma Teja Dasari"], ["lovedisorder", "Andre Styles"], ["diegoesr", "Diego Suarez"], ["mdishakrahman", "Md Ishak Rahman"], ["realabhishekrai", "Abhishek Rai"], ["ernestflowerss", "Ernest Flowers"], ["studioclarity", "Studio Clarity"], ["miracletwentyone", "Joseph Gonzalez"]],
   leaders: [
     ["Stueti Gupta", "Business Director", "17+ years across industry and academia. Systems Engineering and MBSE implementation, System Dynamics modelling."],
     ["Ajit Mutalik", "Business Director", "21+ years in industry and a technology startup. Product development, system design, software architecture, control systems."],
@@ -644,16 +644,57 @@ const about = {
   closeButtons: [["Book a discussion", "index.html#contact"], ["Explore our services", URL.services]],
 };
 
-function person([name, role, line], big) {
-  return `<article class="bk-person${big ? " bk-person--lead" : ""}">
-        <div class="bk-person__face" aria-hidden="true">${esc(initials(name))}</div>
-        <div class="bk-person__body">
-          <h4>${esc(name)}</h4>
-          <p class="bk-person__role">${esc(role)}</p>
-          <p>${t(line)}</p>
-          ${big ? `<p class="bk-person__links"><span class="bk-todo">[Headshot]</span> <span class="bk-todo">[LinkedIn]</span></p>` : ""}
-        </div>
-      </article>`;
+/* Team: stand-in headshots, in order: 3 directors, 5 principal consultants, 3 advisors */
+const teamPhoto = (n) => `assets/img/stock/team-${String(n).padStart(2, "0")}.jpg`;
+const standin = '<span class="bk-standin">Stand-in photo</span>';
+
+/* Directors: one large profile at a time, avatar strip to switch (bluekei.js) */
+function spotlight(p, people) {
+  const n = people.length;
+  const slides = people.map(([name, role, line], k) => `<article class="bk-spot__slide" id="spot-${k}" role="tabpanel" aria-labelledby="spot-tab-${k}"${k ? " hidden" : ""}>
+          <div class="bk-spot__copy">
+            <p class="bk-spot__count">${String(k + 1).padStart(2, "0")} <span>/ ${String(n).padStart(2, "0")}</span></p>
+            <h4 class="bk-spot__name">${esc(name)}</h4>
+            <p class="bk-spot__role">${esc(role)}</p>
+            <p class="bk-spot__line">${t(line)}</p>
+            <p class="bk-spot__bio">${t("[Short bio from BlueKei, 60 to 80 words: background, notable programmes, what they lead at BlueKei.]")}</p>
+            <p class="bk-spot__links"><span class="bk-todo">[LinkedIn]</span></p>
+          </div>
+          <figure class="bk-spot__photo"><img src="${p}${teamPhoto(k + 1)}" alt="" width="900" height="1125"${k ? ' loading="lazy"' : ""}>${standin}</figure>
+        </article>`).join("\n        ");
+  const tabs = people.map(([name, role], k) => `<button class="bk-spot__tab" id="spot-tab-${k}" type="button" role="tab" aria-controls="spot-${k}" aria-selected="${k ? "false" : "true"}"${k ? ' tabindex="-1"' : ""}>
+          <img src="${p}${teamPhoto(k + 1)}" alt="" width="900" height="1125" loading="lazy">
+          <span><strong>${esc(name)}</strong><small>${esc(role)}</small></span>
+        </button>`).join("\n        ");
+  const arrowL = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
+  const arrowR = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
+  return `<div class="bk-spot">
+      <div class="bk-spot__stage">
+        ${slides}
+        <button class="bk-indx__arrow bk-arc__arrow bk-spot__arrow bk-spot__arrow--prev" type="button" data-dir="-1" aria-label="Previous director">${arrowL}</button>
+        <button class="bk-indx__arrow bk-arc__arrow bk-spot__arrow bk-spot__arrow--next" type="button" data-dir="1" aria-label="Next director">${arrowR}</button>
+      </div>
+      <div class="bk-spot__strip" role="tablist" aria-label="Leadership">
+        ${tabs}
+      </div>
+    </div>`;
+}
+
+/* Consultants and advisors: a row of tall cards, the chosen one opens wide (bluekei.js) */
+function expanders(p, people, first, label) {
+  const cards = people.map(([name, role, line], k) => `<button class="bk-xp__card${k ? "" : " is-on"}" type="button" aria-expanded="${k ? "false" : "true"}">
+          <img src="${p}${teamPhoto(first + k)}" alt="" width="900" height="1125" loading="lazy">
+          ${standin}
+          <span class="bk-xp__tab" aria-hidden="true">${esc(name.replace(/^Dr\.\s*/, "").replace(/\s*\(.*?\)/, ""))}</span>
+          <span class="bk-xp__info">
+            <strong>${esc(name)}</strong>
+            <small>${esc(role)}</small>
+            <span>${t(line)}</span>
+          </span>
+        </button>`).join("\n        ");
+  return `<div class="bk-xp" role="group" aria-label="${label}">
+        ${cards}
+      </div>`;
 }
 
 function aboutBody(p) {
@@ -734,17 +775,11 @@ function aboutBody(p) {
   <div class="bk-wrap">
     ${headRow("Our team", "The engineers <b>behind the work.</b>", "team-h", "Our consultants have built Systems Engineering practices inside OEMs and suppliers, not only taught them.")}
     <h3 class="bk-team__label">Leadership</h3>
-    <div class="bk-team bk-team--3">
-      ${P.leaders.map((x) => person(x, true)).join("\n      ")}
-    </div>
+    ${spotlight(p, P.leaders)}
     <h3 class="bk-team__label">Principal consultants</h3>
-    <div class="bk-team">
-      ${P.principals.map((x) => person(x)).join("\n      ")}
-    </div>
+    ${expanders(p, P.principals, 4, "Principal consultants")}
     <h3 class="bk-team__label">Advisors</h3>
-    <div class="bk-team">
-      ${P.advisors.map((x) => person(x)).join("\n      ")}
-    </div>
+    ${expanders(p, P.advisors, 9, "Advisors")}
     <div class="bk-team__wider">
       <p>${t("Wider team: engineers from mechanical, electrical and electronics, mechatronics, avionics and aerospace backgrounds. [Number of engineers.]")}</p>
       <a class="bk-btn bk-btn--line" href="${p}index.html#careers">See careers ${arrow}</a>

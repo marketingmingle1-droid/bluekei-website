@@ -256,6 +256,44 @@
     } else if (playBtn) { playBtn.hidden = true; }
   }
 
+  /* About: leadership spotlight. Tabs (avatar strip) and arrows switch the profile. */
+  var spot = document.querySelector(".bk-spot");
+  if (spot) {
+    var sTabs = spot.querySelectorAll(".bk-spot__tab"), sSlides = spot.querySelectorAll(".bk-spot__slide"), sAt = 0;
+    function spotShow(k, focusTab) {
+      k = (k + sTabs.length) % sTabs.length;
+      if (k === sAt) return;
+      var dir = k > sAt ? 1 : -1;
+      sAt = k;
+      sTabs.forEach(function (t, j) { t.setAttribute("aria-selected", j === k ? "true" : "false"); t.tabIndex = j === k ? 0 : -1; });
+      sSlides.forEach(function (sl, j) { sl.hidden = j !== k; });
+      if (focusTab) sTabs[k].focus();
+      if (!reduce && sSlides[k].animate) {
+        sSlides[k].querySelector(".bk-spot__copy").animate([{ opacity: 0, transform: "translateX(" + 16 * dir + "px)" }, { opacity: 1, transform: "none" }], { duration: 380, easing: EASE_OUT });
+        sSlides[k].querySelector(".bk-spot__photo").animate([{ opacity: 0, transform: "scale(1.03)" }, { opacity: 1, transform: "none" }], { duration: 520, easing: EASE_OUT });
+      }
+    }
+    sTabs.forEach(function (t, j) { t.addEventListener("click", function () { spotShow(j); }); });
+    spot.querySelectorAll(".bk-spot__arrow").forEach(function (a) { a.addEventListener("click", function () { spotShow(sAt + +a.dataset.dir); }); });
+    spot.querySelector(".bk-spot__strip").addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); spotShow(sAt + (e.key === "ArrowRight" ? 1 : -1), true); }
+    });
+  }
+
+  /* About: expanding cards. Hover (mouse), focus or tap opens a card; it stays open until another one opens. */
+  document.querySelectorAll(".bk-xp").forEach(function (row) {
+    var cards = row.querySelectorAll(".bk-xp__card");
+    function open(c) {
+      if (c.classList.contains("is-on")) return;
+      cards.forEach(function (x) { var on = x === c; x.classList.toggle("is-on", on); x.setAttribute("aria-expanded", on ? "true" : "false"); });
+    }
+    cards.forEach(function (c) {
+      c.addEventListener("click", function () { open(c); });
+      c.addEventListener("focus", function () { open(c); });
+      c.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") open(c); });
+    });
+  });
+
   /* Contact form: client-side checks. Elementor Pro Form handles the real send. */
   var form = document.querySelector(".bk-form");
   if (form) {
