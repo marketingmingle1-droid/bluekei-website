@@ -1,0 +1,85 @@
+# BlueKei homepage: Elementor build notes
+
+`index.html` is the reference build. Open it in a browser to see how every section should look and behave. Each top-level section has a `data-el` name. Build each one as one Elementor Flexbox Container and save it as a template with that name (Templates › Saved Templates), so the same sections can be reused on other pages.
+
+Stack: WordPress + Astra (free) + Elementor. The contact form needs Elementor Pro. Everything else works with free Elementor widgets plus one HTML widget.
+
+## 1. Site settings (do these first)
+
+**Elementor › Site Settings › Global Colors**
+
+| Name | Hex | Use |
+|---|---|---|
+| Primary (Navy) | `#0F2A4E` | Dark bands, service cards |
+| Secondary (Slate) | `#5B6676` | Captions, small text |
+| Text (Ink) | `#0B1B33` | Body text, HyperKube band |
+| Accent (Signal Blue) | `#2B67FF` | Buttons, links, chevron bullets |
+| Marker Red | `#FF1F44` | Tiny square marker before kickers only. Never text or buttons |
+| Sky | `#8FB0FF` | Kicker and link text on navy |
+| Paper | `#F4F7FC` | Page background |
+| Blue Tint | `#EAF0FF` | Tags |
+| Line | `#D5DDE9` | Borders, dividers |
+| Mist | `#C3D0E6` | Body text on navy |
+| Deep Navy | `#081B3A` | Hero top, mobile menu |
+| Night | `#071631` | Footer |
+
+**Global Fonts**: Archivo (Google Font) for everything.
+
+| Role | Weight | Width | Size desktop / mobile |
+|---|---|---|---|
+| H1 | 300, second line 750 | 112% (`font-stretch`) | 66 / 40 px, line height 1.04, letter spacing −2.5% |
+| H2 | 300, second line 750 | 112% | 46 / 30 px, line height 1.1, letter spacing −2% |
+| H3 | 700 | 112% | 21 px |
+| Body | 400 | 100% | 16 px, line height 1.6 |
+| Lead | 400 | 100% | 18 px, line height 1.65 |
+| Kicker | 600 | 100% | 15 px, Signal Blue, red 8 px square before it |
+
+Headings are two-tone: the first part light (300), the second part bold (750) on its own line. In Elementor, put the bold part in `<b>` inside the Heading widget and add this once in Site Settings › Custom CSS:
+
+```css
+.elementor-heading-title { font-stretch: 112%; }
+.elementor-heading-title b { font-weight: 750; display: block; }
+```
+
+Elementor's font picker can't set width. Copy the whole `:root` block and the `@font-face` rule from `assets/css/bluekei.css` into Site Settings › Custom CSS, and upload `assets/fonts/archivo-var.woff2` under Elementor › Custom Fonts. That gives the expanded headings that echo the BLUEKEI wordmark.
+
+**Layout**: content width 1240 px, Flexbox Containers on, breakpoints tablet 1024 and mobile 767. Section padding 112 px top and bottom (88 tablet, 64 mobile). Radius 4 px for buttons and tags, 8 px for cards. No shadows except the hero's main button glow.
+
+**Astra › Customizer**: page layout Full Width / Stretched, page title off on all pages.
+
+## 2. Sections
+
+| # | Template name | Container setup | Widgets |
+|---|---|---|---|
+| 01 | Home / Hero | Full width, background = the gradient plus blueprint grid (copy `.bk-hero` background from the CSS into the container's Custom CSS), padding 168 / 236 px. 2 columns 6:5 | Header: Astra header builder (transparent, logo white, 6 menu items, button "Book a discussion"). Left: Text (kicker), Heading H1, Text, 2 Buttons, Icon List or HTML for the 3 stats. Right: **HTML widget** with the stack SVG, the 4 step buttons and the line under them (copy from `index.html`, and load `assets/js/bluekei.js`) |
+| 02 | Home / Services | Boxed, margin-top −156 px so the cards overlap the hero, z-index 2. 3 columns | 3 × Icon Box or Call to Action, each linked. The middle card is Signal Blue, the others Navy. Then Text (capabilities line) and Text (client names, separated by spacing) |
+| 03 | Home / Challenges | Boxed. Heading row 6:5, then a 2×2 grid | Heading + Text. 4 × Icon Box (chevron icon, quote as title, line under it). Navy CTA band: inner container with Heading + Text + Button |
+| 04 | Home / Industries | Background `#0B2347`. Heading row 6:5, then grid 2 wide cards + 3 cards | 5 × Image Box, or a Loop Grid of the Industry pages. Card background `#13305C`, border `#24457A`, hover lifts 2 px |
+| 05 | Home / Readiness | Boxed, 2 columns | Image (blue block offset behind it: inner container with `#2B67FF` background), Heading, Text, Icon List (check icons), Button |
+| 06 | Home / Case studies | Boxed, top padding 0 | Heading + Button (outline). Featured: Call to Action (image left, Navy right). Two small cards: Image Box with the diagram SVG as the image (export from `index.html`) |
+| 07 | Home / News | Boxed, top padding 0 | Heading. **Loop Grid** (Elementor Pro) of posts with a Taxonomy Filter (All, Events, Blog, Training), 3 per row. Free Elementor: Posts widget, no filter. Then Text + Button "Follow BlueKei on LinkedIn" |
+| 08 | Home / HyperKube | Background Ink `#0B1B33`, 2 columns 5:7 | Heading, Text, Icon List (chevron bullets), Button. Right: Image widget with the real HyperKube screenshot. The HTML mock in `index.html` is only a stand-in |
+| 09 | Home / FAQs | Boxed, 2 columns 4:8, left column sticky | Heading. **Accordion** widget, first item open, + / − icons in Signal Blue. Also add FAQ schema (Rank Math or Yoast) |
+| 10 | Home / Contact | Navy, 2 columns 5:7 | Left: Heading, Text, Image. Right: **Form** widget (Pro) on white, radius 8: radio buttons styled as chips (Consulting, Implementation, Training, Readiness Assessment, Not sure yet), Name, Work email, Company, Industry (select), Message. Actions After Submit: Email + Collect Submissions |
+| 11 | Footer | Night `#071631` | Astra footer builder or an Elementor footer template: logo, line, address, 5 link columns, legal links |
+
+## 3. Motion (keep it subtle)
+
+- Hero text and the stack rise once on page load (Elementor: Entrance Animation "Fade In Up", fast, delays 0 / 80 / 160 ms). Nothing else animates on scroll.
+- Cards lift 2 px on hover, photos zoom to 1.03 inside their frame, buttons lift 1 px and press on click, link underlines retract on hover. All in the CSS, copy the hover rules into each widget's Custom CSS or Site Settings › Custom CSS.
+- Case study diagrams have a slow dashed "data flow" line (CSS only).
+- Everything stops for visitors who set "reduce motion" (the CSS handles this).
+
+## 4. Still to come from BlueKei
+
+These show as highlighted placeholders in the page (`.bk-todo`):
+
+- Readiness Assessment length: `[X weeks]`, pilot length `[X to Y months]`
+- One measurable result for the Tata Advanced Systems case study, and permission to name them
+- Latest event title and date, next training programme and dates
+- Countries served (`[India and Israel]` in the FAQ)
+- Office address, phone and email for the footer
+- HyperKube product screenshot or short video
+- Their own photos to replace every stand-in in `assets/img/stock/`
+
+Open decisions from the 12 Dec call that affect this page: five industries (this build uses five), which three case studies go live, and whether the testimonials section is added.
