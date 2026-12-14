@@ -85,7 +85,7 @@ These show as highlighted placeholders in the page (`.bk-todo`):
 
 ## 5. Service pages
 
-Pages: `services/index.html` (overview), `services/systems-engineering-consulting/`, `services/implementation/`, `services/training/`. They are generated from one script so copy stays in one place: edit `tools/build-services.mjs`, then run `node tools/build-services.mjs` from `site/`. Do not hand-edit the generated HTML.
+Pages: `services/index.html` (overview), `services/systems-engineering-consulting/`, `services/implementation/`, `services/training/`. They are generated from one script so copy stays in one place: edit `tools/build-pages.mjs`, then run `node tools/build-pages.mjs` from `site/`. Do not hand-edit the generated HTML.
 
 All four pages reuse the homepage header, footer, buttons and FAQ. Save these as Elementor templates once and drop them into each page:
 
@@ -103,6 +103,24 @@ All four pages reuse the homepage header, footer, buttons and FAQ. Save these as
 | Training: courses | training | One block per track: heading + 2-column grid of cards. Each card: title, text, small table (Duration, For, Group size). Add the calendar link once it exists |
 
 Service schema and FAQ schema are in each page's `<head>` as JSON-LD. In WordPress, let Rank Math or Yoast output these instead, and confirm the domain (`https://bluekei.com/` is a guess).
+
+## 6. About page
+
+`about/index.html`, built by the same script (`tools/build-pages.mjs`). Copy source: the "BlueKei - About Us Page Content" doc (11 Dec).
+
+| Section | Elementor build |
+|---|---|
+| Hero | Page hero template, with an Image widget on the right instead of the service path |
+| Who we are | 2 columns 4:7. Right: Text Editor + 3 Counter widgets (70+, 40+, 6.5K+) |
+| Why we exist | Navy. 2 columns: label + large text for Vision and Mission. Wording is proposed, needs BlueKei's approval |
+| What guides our work | 5 Icon Boxes, 3 + 2 centred |
+| Our journey | Tint background. One column per year with a line and diamond markers (HTML widget, or a Timeline add-on). Stacks into a vertical line on tablets and phones |
+| Our team | 3 groups of cards. Until headshots arrive the photo spot shows initials on navy. Swap in Image widgets later |
+| Recognition, Partners | 2 cards that open a pop-up. Elementor Pro: Popup Builder, triggered by the card's button. Free: the native `<dialog>` in the HTML widget plus `bluekei.js` |
+| What we do, Our expertise, Industries | Reuse the service cards, numbered list and chip links from the service pages |
+| Closing | Closing CTA template |
+
+Schema in the page: AboutPage, Organization (founded 2020-05), one Person per director, BreadcrumbList. Let Rank Math or Yoast output these in WordPress.
 
 Service page placeholders still to fill: engagement lengths, reply time, the hands-on percentage and trainer credentials on Training, which courses are confirmed (anything marked `[To confirm]`), real case studies and testimonials for each service.
 

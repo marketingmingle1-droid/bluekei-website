@@ -144,6 +144,16 @@
     render(0);
   }
 
+  /* About: cards that open a dialog (recognition, partners). Esc closes natively. */
+  document.querySelectorAll("[data-dialog]").forEach(function (btn) {
+    var dlg = document.getElementById(btn.dataset.dialog);
+    if (!dlg || !dlg.showModal) return;
+    btn.addEventListener("click", function () { dlg.showModal(); });
+    dlg.querySelector(".bk-dialog__close").addEventListener("click", function () { dlg.close(); });
+    dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); }); /* click on the backdrop */
+    dlg.addEventListener("close", function () { btn.focus(); });
+  });
+
   /* Contact form: client-side checks. Elementor Pro Form handles the real send. */
   var form = document.querySelector(".bk-form");
   if (form) {
