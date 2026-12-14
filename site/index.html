@@ -24,7 +24,7 @@
 <a class="bk-skip" href="#main">Skip to content</a>
 
 <!-- ============ 01 Header + Hero  (Elementor: Astra header + container "Home / Hero") ============ -->
-<section class="bk-hero" data-el="Home / Hero" aria-label="Introduction">
+<section class="bk-hero bk-hero--photo" data-el="Home / Hero" aria-label="Introduction">
   <header class="bk-header">
     <div class="bk-wrap bk-header__bar">
       <a class="bk-logo" href="#" aria-label="BlueKei home"><img src="assets/img/logo-white.svg" alt="BlueKei" width="127" height="26"></a>
@@ -59,39 +59,45 @@
     <a class="bk-btn" href="#contact">Book a discussion</a>
   </div>
 
-  <div class="bk-wrap bk-hero__grid">
-    <div class="bk-hero__copy bk-enter">
+  <!-- Full-bleed photo, one per step. Navy overlay and blueprint grid sit on top (CSS). -->
+  <div class="bk-hero__media" aria-hidden="true">
+    <div class="bk-hero__media-in">
+      <img class="bk-hero__img is-on" src="assets/img/stock/hero-assess.jpg" alt="" data-step="0" width="2400" height="1600" fetchpriority="high">
+      <img class="bk-hero__img" src="assets/img/stock/hero-pilot.jpg" alt="" data-step="1" width="2400" height="1600" loading="lazy">
+      <img class="bk-hero__img" src="assets/img/stock/hero-implement.jpg" alt="" data-step="2" width="2400" height="1600" loading="lazy">
+      <img class="bk-hero__img" src="assets/img/stock/hero-train.jpg" alt="" data-step="3" width="2400" height="1600" loading="lazy">
+    </div>
+  </div>
+
+  <div class="bk-wrap bk-hero__stage">
+    <div class="bk-hero__title bk-enter">
       <p class="bk-kicker">Independent Systems Engineering partner</p>
       <h1 class="bk-h1">Turning Engineering Complexity <b>into Connected Systems.</b></h1>
+    </div>
+
+    <div class="bk-hero__copy bk-enter">
       <p class="bk-hero__lead">We help aerospace, defence, automotive, rail and MedTech teams set up Systems Engineering and MBSE that works on live programmes. We resell no vendor tools, so our advice fits your programme.</p>
       <div class="bk-hero__actions">
         <a class="bk-btn" href="#contact">Book a discussion <span class="bk-arrow" aria-hidden="true">→</span></a>
         <a class="bk-btn bk-btn--ghost" href="#readiness">Explore the Readiness Assessment</a>
       </div>
-      <ul class="bk-stats" aria-label="BlueKei in numbers">
-        <li><strong>70<span>+</span></strong><small>clients served</small></li>
-        <li><strong>40<span>+</span></strong><small>implementations</small></li>
-        <li><strong>6.5K<span>+</span></strong><small>hours trained</small></li>
-      </ul>
     </div>
 
-    <div class="bk-stack bk-enter-visual">
-      <svg viewBox="0 0 600 600" role="img" aria-label="The BlueKei chevron with four stacked layers: Assess, Pilot, Implement, Train">
-        <polygon points="213,16 40,300 219,584 565,584" fill="#2B67FF"/>
-        <polygon points="365,259 564,15 213,15" fill="#FF1F44"/>
-        <g class="bk-layer-in"><g class="bk-layer is-on" data-step="0"><polygon class="l" points="170,405 300,470 300,481 170,416"/><polygon class="r" points="300,470 430,405 430,416 300,481"/><polygon class="t" points="300,340 430,405 300,470 170,405" stroke="#FFFFFF" stroke-width="2"/><polygon class="i" points="300,366 378,405 300,444 222,405"/></g></g>
-        <g class="bk-layer-in"><g class="bk-layer" data-step="1"><polygon class="l" points="170,333 300,398 300,409 170,344"/><polygon class="r" points="300,398 430,333 430,344 300,409"/><polygon class="t" points="300,268 430,333 300,398 170,333" stroke="#FFFFFF" stroke-width="2"/><polygon class="i" points="300,294 378,333 300,372 222,333"/></g></g>
-        <g class="bk-layer-in"><g class="bk-layer" data-step="2"><polygon class="l" points="170,261 300,326 300,337 170,272"/><polygon class="r" points="300,326 430,261 430,272 300,337"/><polygon class="t" points="300,196 430,261 300,326 170,261" stroke="#FFFFFF" stroke-width="2"/><polygon class="i" points="300,222 378,261 300,300 222,261"/></g></g>
-        <g class="bk-layer-in"><g class="bk-layer" data-step="3"><polygon class="l" points="170,189 300,254 300,265 170,200"/><polygon class="r" points="300,254 430,189 430,200 300,265"/><polygon class="t" points="300,124 430,189 300,254 170,189" stroke="#FFFFFF" stroke-width="2"/><polygon class="i" points="300,150 378,189 300,228 222,189"/></g></g>
-        </svg>
-      <div class="bk-steps" role="group" aria-label="How we work">
-        <button type="button" class="bk-step" data-step="0" aria-pressed="true">1. Assess</button>
-        <button type="button" class="bk-step" data-step="1" aria-pressed="false">2. Pilot</button>
-        <button type="button" class="bk-step" data-step="2" aria-pressed="false">3. Implement</button>
-        <button type="button" class="bk-step" data-step="3" aria-pressed="false">4. Train</button>
-      </div>
+    <div class="bk-hero__how bk-enter-visual">
       <p class="bk-step-text" aria-live="polite"><strong>How we work: Assess.</strong> We review your process, tools and team against what your programme needs. You get a gap list and a costed roadmap.</p>
+      <div class="bk-thumbs" role="group" aria-label="How we work">
+        <button type="button" class="bk-thumb" data-step="0" aria-pressed="true"><span class="bk-thumb__img"><img src="assets/img/stock/hero-assess-t.jpg" alt="" width="360" height="220"></span><span class="bk-thumb__label"><small>01</small>Assess</span><i class="bk-thumb__bar" aria-hidden="true"></i></button>
+        <button type="button" class="bk-thumb" data-step="1" aria-pressed="false"><span class="bk-thumb__img"><img src="assets/img/stock/hero-pilot-t.jpg" alt="" width="360" height="220"></span><span class="bk-thumb__label"><small>02</small>Pilot</span><i class="bk-thumb__bar" aria-hidden="true"></i></button>
+        <button type="button" class="bk-thumb" data-step="2" aria-pressed="false"><span class="bk-thumb__img"><img src="assets/img/stock/hero-implement-t.jpg" alt="" width="360" height="220"></span><span class="bk-thumb__label"><small>03</small>Implement</span><i class="bk-thumb__bar" aria-hidden="true"></i></button>
+        <button type="button" class="bk-thumb" data-step="3" aria-pressed="false"><span class="bk-thumb__img"><img src="assets/img/stock/hero-train-t.jpg" alt="" width="360" height="220"></span><span class="bk-thumb__label"><small>04</small>Train</span><i class="bk-thumb__bar" aria-hidden="true"></i></button>
+      </div>
     </div>
+
+    <ul class="bk-stats" aria-label="BlueKei in numbers">
+      <li><strong>70<span>+</span></strong><small>clients served</small></li>
+      <li><strong>40<span>+</span></strong><small>implementations</small></li>
+      <li><strong>6.5K<span>+</span></strong><small>hours trained</small></li>
+    </ul>
   </div>
 </section>
 
@@ -453,7 +459,7 @@
       <span>© 2026 BlueKei Solutions</span>
       <nav aria-label="Legal"><a href="#">Privacy Policy</a><a href="#">Terms and Conditions</a><a href="#">Refund and Cancellation Policy</a></nav>
     </div>
-    <p class="bk-credit">Stand-in photos from <a href="https://unsplash.com/?utm_source=bluekei&amp;utm_medium=referral">Unsplash</a> by <a href="https://unsplash.com/@lz233?utm_source=bluekei&amp;utm_medium=referral">鱼 鱼</a>, <a href="https://unsplash.com/@nailil?utm_source=bluekei&amp;utm_medium=referral">Lilian Do Khac</a>, <a href="https://unsplash.com/@nasa?utm_source=bluekei&amp;utm_medium=referral">NASA</a>, <a href="https://unsplash.com/@4000km?utm_source=bluekei&amp;utm_medium=referral">7</a>, <a href="https://unsplash.com/@testalizeme?utm_source=bluekei&amp;utm_medium=referral">Testalize.me</a>, <a href="https://unsplash.com/@alvarordesign?utm_source=bluekei&amp;utm_medium=referral">Alvaro Reyes</a>, <a href="https://unsplash.com/@albertstoynov?utm_source=bluekei&amp;utm_medium=referral">Albert Stoynov</a>, <a href="https://unsplash.com/@typegon?utm_source=bluekei&amp;utm_medium=referral">Kevin Gonzalez</a>, <a href="https://unsplash.com/@sxoxm?utm_source=bluekei&amp;utm_medium=referral">Sven Mieke</a>, <a href="https://unsplash.com/@thisisengineering?utm_source=bluekei&amp;utm_medium=referral">ThisisEngineering</a>, <a href="https://unsplash.com/@silverkblack?utm_source=bluekei&amp;utm_medium=referral">Vitaly Gariev</a>, <a href="https://unsplash.com/@wocintechchat?utm_source=bluekei&amp;utm_medium=referral">Christina @ wocintechchat.com M</a>.</p>
+    <p class="bk-credit">Stand-in photos from <a href="https://unsplash.com/?utm_source=bluekei&amp;utm_medium=referral">Unsplash</a> by <a href="https://unsplash.com/@lz233?utm_source=bluekei&amp;utm_medium=referral">鱼 鱼</a>, <a href="https://unsplash.com/@nailil?utm_source=bluekei&amp;utm_medium=referral">Lilian Do Khac</a>, <a href="https://unsplash.com/@nasa?utm_source=bluekei&amp;utm_medium=referral">NASA</a>, <a href="https://unsplash.com/@4000km?utm_source=bluekei&amp;utm_medium=referral">7</a>, <a href="https://unsplash.com/@testalizeme?utm_source=bluekei&amp;utm_medium=referral">Testalize.me</a>, <a href="https://unsplash.com/@alvarordesign?utm_source=bluekei&amp;utm_medium=referral">Alvaro Reyes</a>, <a href="https://unsplash.com/@albertstoynov?utm_source=bluekei&amp;utm_medium=referral">Albert Stoynov</a>, <a href="https://unsplash.com/@typegon?utm_source=bluekei&amp;utm_medium=referral">Kevin Gonzalez</a>, <a href="https://unsplash.com/@sxoxm?utm_source=bluekei&amp;utm_medium=referral">Sven Mieke</a>, <a href="https://unsplash.com/@thisisengineering?utm_source=bluekei&amp;utm_medium=referral">ThisisEngineering</a>, <a href="https://unsplash.com/@silverkblack?utm_source=bluekei&amp;utm_medium=referral">Vitaly Gariev</a>, <a href="https://unsplash.com/@wocintechchat?utm_source=bluekei&amp;utm_medium=referral">Christina @ wocintechchat.com M</a>, <a href="https://unsplash.com/@d_mccullough?utm_source=bluekei&amp;utm_medium=referral">Daniel McCullough</a>, <a href="https://unsplash.com/@ymoran?utm_source=bluekei&amp;utm_medium=referral">Yucel Moran</a>.</p>
   </div>
 </footer>
 

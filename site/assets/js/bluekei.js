@@ -24,38 +24,53 @@
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && menu.classList.contains("is-open")) setMenu(false); });
   }
 
-  /* Hero: How we work stack */
+  /* Hero: full-bleed photo per "How we work" step, thumbnails swap it.
+     Autoplay advances when the active thumb's progress line finishes (CSS),
+     pauses on hover / keyboard focus / off screen / hidden tab. */
   var steps = [
     ["Assess", "We review your process, tools and team against what your programme needs. You get a gap list and a costed roadmap."],
     ["Pilot", "We prove the approach on one live subsystem, so you see results before you scale."],
     ["Implement", "We roll the practice out across teams and programmes, with the models, templates and tool links in place."],
     ["Train", "Your engineers learn on their own work, so the practice keeps running after we step back."]
   ];
-  var stepBtns = document.querySelectorAll(".bk-step");
-  var layers = document.querySelectorAll(".bk-layer");
-  var stepText = document.querySelector(".bk-step-text");
-  var current = 0;
-  function pick(i) {
-    if (i === current) return;
-    current = i;
-    stepBtns.forEach(function (b, n) { b.setAttribute("aria-pressed", n === i ? "true" : "false"); });
-    layers.forEach(function (l) { l.classList.toggle("is-on", Number(l.dataset.step) === i); });
-    if (stepText) {
-      stepText.innerHTML = "<strong>How we work: " + steps[i][0] + ".</strong> " + steps[i][1];
-      /* Short crossfade so the line doesn't jump when the step changes */
-      stepText.animate([{ opacity: 0.2 }, { opacity: 1 }], { duration: 200, easing: EASE_OUT });
+  var hero = document.querySelector(".bk-hero--photo");
+  if (hero) {
+    var thumbs = hero.querySelectorAll(".bk-thumb");
+    var photos = hero.querySelectorAll(".bk-hero__img");
+    var stepText = hero.querySelector(".bk-step-text");
+    var how = hero.querySelector(".bk-hero__how");
+    var current = 0;
+    var pick = function (i) {
+      if (i === current) return;
+      current = i;
+      thumbs.forEach(function (b, n) { b.setAttribute("aria-pressed", n === i ? "true" : "false"); });
+      photos.forEach(function (im) { im.classList.toggle("is-on", Number(im.dataset.step) === i); });
+      if (stepText) {
+        stepText.innerHTML = "<strong>How we work: " + steps[i][0] + ".</strong> " + steps[i][1];
+        stepText.animate([{ opacity: 0.2 }, { opacity: 1 }], { duration: 200, easing: EASE_OUT });
+      }
+    };
+    thumbs.forEach(function (b) {
+      b.addEventListener("click", function () { pick(Number(b.dataset.step)); });
+      /* The progress line ending is the autoplay tick */
+      b.querySelector(".bk-thumb__bar").addEventListener("animationend", function () {
+        if (b.getAttribute("aria-pressed") === "true") pick((current + 1) % steps.length);
+      });
+    });
+    if (!reduce) {
+      hero.classList.add("is-auto");
+      var hover = false, focus = false, seen = true;
+      var sync = function () { hero.classList.toggle("is-paused", hover || focus || !seen || document.hidden); };
+      how.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") { hover = true; sync(); } });
+      how.addEventListener("pointerleave", function () { hover = false; sync(); });
+      how.addEventListener("focusin", function () { focus = !!how.querySelector(":focus-visible"); sync(); });
+      how.addEventListener("focusout", function () { focus = false; sync(); });
+      document.addEventListener("visibilitychange", sync);
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver(function (en) { seen = en[0].isIntersecting; sync(); }, { threshold: 0.35 }).observe(hero);
+      }
     }
   }
-  stepBtns.forEach(function (b) {
-    var i = Number(b.dataset.step);
-    b.addEventListener("click", function () { pick(i); });
-    b.addEventListener("mouseenter", function () { pick(i); });
-  });
-  layers.forEach(function (l) {
-    var i = Number(l.dataset.step);
-    l.addEventListener("mouseenter", function () { pick(i); });
-    l.addEventListener("click", function () { pick(i); });
-  });
 
   /* What's new filter */
   var filters = document.querySelectorAll(".bk-filter");
