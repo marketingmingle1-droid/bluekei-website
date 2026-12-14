@@ -596,15 +596,15 @@ const about = {
   lead: "BlueKei Solutions is a Systems Engineering and technology consulting company in Pune, India. We help engineering teams put Systems Engineering, MBSE and Digital Engineering into practice, through consulting, implementation and capability development.",
   cta: ["Book a discussion", "index.html#contact"],
   photo: ["assets/img/stock/about-hero.jpg", "Two engineers discussing system sketches at a whiteboard", 1600, 1067],
-  /* [year, short label on the arc, title, milestones, photo alt] */
+  /* [year, short label on the arc, title, milestones as [icon, month, text], photo alt]. Icons: see ICONS. */
   timeline: [
-    ["2020", "Founded", "Incorporated in Pune", ["Incorporated in Pune (May).", "First customer engagement (December)."], "Small team working together in an office"],
-    ["2021", "Aerospace", "Into aerospace, and abroad", ["Aerospace vertical launched (February).", "First international customer (May)."], "Aircraft wing above the clouds"],
-    ["2022", "New office", "Room to grow", ["Moved to a larger office in Pune (January).", "Robotics and Automation vertical launched (October) [still active?]."], "Robot arms on a factory line"],
-    ["2023", "Bengaluru", "Bengaluru, MedTech and the world stage", ["Bengaluru office (January).", "Exhibited at Aero India (March).", "INCOSE International Symposium, Hawaii (July).", "MedTech vertical launched (September)."], "Fighter jets flying in formation"],
-    ["2024", "Space", "Space, and a formal partnership", ["Chennai team (January) [still active?].", "Space vertical launched (May).", "INCOSE International Symposium, Dublin (July).", "Formal partnership with Obeo (September).", "Bronze Sponsor, INCOSE Singapore Systems Engineering Day (October)."], "Earth seen from orbit beside a satellite"],
-    ["2025", "[To confirm]", "[Title from BlueKei]", ["[Milestones from BlueKei, including the Ansys MoU and the INCOSE MBSE 2025 paper, with month.]"], "Two people shaking hands over a signed document"],
-    ["2026", "[To confirm]", "[Title from BlueKei]", ["[Milestones from BlueKei.]"], "Engineer sketching a plan on a whiteboard"],
+    ["2020", "Founded", "Incorporated in Pune", [["office", "May", "Incorporated in Pune"], ["customer", "December", "First customer engagement"]], "Small team working together in an office"],
+    ["2021", "Aerospace", "Into aerospace, and abroad", [["plane", "February", "Aerospace vertical launched"], ["globe", "May", "First international customer"]], "Aircraft wing above the clouds"],
+    ["2022", "New office", "Room to grow", [["pin", "January", "Moved to a larger office in Pune"], ["robot", "October", "Robotics and Automation vertical launched [still active?]"]], "Robot arms on a factory line"],
+    ["2023", "Bengaluru", "Bengaluru, MedTech and the world stage", [["pin", "January", "Bengaluru office"], ["flag", "March", "Exhibited at Aero India"], ["mic", "July", "INCOSE International Symposium, Hawaii"], ["pulse", "September", "MedTech vertical launched"]], "Fighter jets flying in formation"],
+    ["2024", "Space", "Space, and a formal partnership", [["team", "January", "Chennai team [still active?]"], ["rocket", "May", "Space vertical launched"], ["mic", "July", "INCOSE International Symposium, Dublin"], ["link", "September", "Formal partnership with Obeo"], ["award", "October", "Bronze Sponsor, INCOSE Singapore Systems Engineering Day"]], "Earth seen from orbit beside a satellite"],
+    ["2025", "[To confirm]", "[Title from BlueKei]", [["link", "[Month]", "Ansys MoU"], ["paper", "[Month]", "Paper at INCOSE MBSE 2025"], ["clock", "", "[Other milestones from BlueKei]"]], "Two people shaking hands over a signed document"],
+    ["2026", "[To confirm]", "[Title from BlueKei]", [["clock", "", "[Milestones from BlueKei]"]], "Engineer sketching a plan on a whiteboard"],
   ],
   timelineStart: 4,
   credits: [["kaleidico", "Kaleidico"], ["austindistel", "Austin Distel"], ["johnygoerend", "Johny Goerend"], ["simonkadula", "Simon Kadula"], ["jeremystraub", "Jeremy Straub"], ["nasa", "NASA"], ["minaslens", "Amina Atar"], ["slidebean", "Slidebean"]],
@@ -696,7 +696,7 @@ function aboutBody(p) {
   const pts = T.map(([y, tag], k) => `<button class="bk-arc__pt${k === at ? " is-on" : ""}" type="button" style="--k:${k}" data-k="${k}" aria-label="${y}"${k === at ? ' aria-current="true"' : ""}><i aria-hidden="true"></i><span class="bk-arc__lbl"><b>${y}</b><small>${t(tag)}</small></span></button>`).join("\n          ");
   const panels = T.map(([y, tag, title, items], k) => `<div class="bk-arc__panel" data-k="${k}"${k === at ? "" : " hidden"}>
           <h3>${t(title)}</h3>
-          <ul>${items.map((x) => `<li>${t(x)}</li>`).join("")}</ul>
+          <ul class="bk-arc__ms${items.length > 2 ? " bk-arc__ms--2" : ""}">${items.map(([ic, m, x]) => `<li><span class="bk-arc__ic">${icon(ic)}</span><span class="bk-arc__mt">${m ? `<small>${t(m)}</small>` : ""}${t(x)}</span></li>`).join("")}</ul>
         </div>`).join("\n        ");
   const slot = (k, cls) => { const [y, , , , alt] = T[k]; return `<figure class="bk-arc__ph bk-arc__ph--${cls}"><img src="${p}assets/img/stock/tl-${y}.jpg" alt="${cls === "now" ? esc(alt) : ""}" loading="lazy" width="1400" height="933"></figure>`; };
   const journey = `<section class="bk-section bk-section--arc" id="journey" data-el="About / Our journey" aria-labelledby="journey-h">
@@ -835,6 +835,25 @@ function aboutSchema() {
     { "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: base }, { "@type": "ListItem", position: 2, name: "About", item: base + "about/" }] },
   ] };
 }
+/* Milestone icons: 24 px line icons, drawn with currentColor */
+const ICONS = {
+  office: '<path d="M4 21V5l8-3 8 3v16M9 21v-4h6v4M8 8h2M14 8h2M8 12h2M14 12h2M2 21h20"/>',
+  customer: '<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16 9.8"/>',
+  plane: '<path d="M10.5 3.5L12 2l1.5 1.5v6l7 4v2l-7-2v4l2 1.5V21L12 20l-3.5 1v-1.5l2-1.5v-4l-7 2v-2l7-4z"/>',
+  globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+  pin: '<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+  robot: '<rect x="5" y="8" width="14" height="11" rx="2"/><path d="M12 4v4M9 13h.01M15 13h.01M9.5 16h5M3 12v3M21 12v3"/>',
+  flag: '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
+  mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/>',
+  pulse: '<path d="M3 12h4l2-5 4 10 2-5h6"/>',
+  team: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/>',
+  rocket: '<path d="M12 2c3 2.5 4.5 6 4.5 10L14 15h-4l-2.5-3C7.5 8 9 4.5 12 2zM10 15l-2 5 4-2 4 2-2-5"/><circle cx="12" cy="9" r="1.5"/>',
+  link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+  award: '<circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/>',
+  paper: '<path d="M6 2h9l4 4v16H6zM14 2v5h5M9 13h7M9 17h7"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+};
+const icon = (k) => `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${ICONS[k]}</svg>`;
 const closeIcon = '<svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="2" fill="none"/></svg>';
 
 /* ---------------- write pages ---------------- */
