@@ -43,7 +43,7 @@ Headings are two-tone: the first part light (300), the second part bold (750) on
 
 Elementor's font picker can't set width. Copy the whole `:root` block and the `@font-face` rule from `assets/css/bluekei.css` into Site Settings › Custom CSS, and upload `assets/fonts/archivo-var.woff2` under Elementor › Custom Fonts. That gives the expanded headings that echo the BLUEKEI wordmark.
 
-**Layout**: content width 1240 px, Flexbox Containers on, breakpoints tablet 1024 and mobile 767. Section padding 112 px top and bottom (88 tablet, 64 mobile). Radius 4 px for buttons and tags, 8 px for cards. No shadows except the hero's main button glow.
+**Layout**: content width 1240 px, Flexbox Containers on, breakpoints tablet 1024 and mobile 767. Section padding 112 px top and bottom (88 tablet, 64 mobile). Radius 4 px for buttons and tags, 8 px for cards. No shadows.
 
 **Astra › Customizer**: page layout Full Width / Stretched, page title off on all pages.
 

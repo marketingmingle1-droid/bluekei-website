@@ -189,7 +189,6 @@ a:hover .bk-photo img, .bk-photo:hover img { transform: scale(1.03); }
 .bk-hero__copy { display: flex; flex-direction: column; gap: 28px; }
 .bk-hero__lead { margin: 0; font-size: 18px; line-height: 1.65; color: var(--bk-mist); max-width: 560px; }
 .bk-hero__actions { display: flex; flex-wrap: wrap; gap: 16px; }
-.bk-hero__actions .bk-btn:first-child { box-shadow: 0 12px 36px rgba(43,103,255,.45); }
 .bk-stats { display: flex; flex-wrap: wrap; margin: 8px 0 0; padding: 0; list-style: none; }
 .bk-stats li { padding: 4px 28px; border-left: 1px solid rgba(143,176,255,.3); }
 .bk-stats li:first-child { padding-left: 0; border-left: 0; }
@@ -401,7 +400,7 @@ a:hover .bk-photo img, .bk-photo:hover img { transform: scale(1.03); }
 .bk-flag--gap { background: rgba(255,184,77,.14); color: #FFC874; }
 .bk-flag--conflict { background: rgba(255,31,68,.16); color: #FF7A90; }
 .bk-req.is-live { border-color: var(--bk-accent); animation: bk-glow 3s ease-in-out infinite; }
-@keyframes bk-glow { 50% { box-shadow: 0 0 0 3px rgba(43,103,255,.25); } }
+@keyframes bk-glow { 50% { border-color: #8FB0FF; background: #16305A; } }
 .bk-trace { display: flex; align-items: center; gap: 8px; margin-top: 4px; padding-top: 12px; border-top: 1px dashed #24457A; font-size: 12px; color: #9FB2D2; flex-wrap: wrap; }
 .bk-trace span { padding: 4px 8px; border: 1px solid #2A4A7C; border-radius: 3px; }
 .bk-trace i { width: 18px; height: 2px; background: var(--bk-accent); }
