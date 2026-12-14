@@ -155,7 +155,7 @@
 </section>
 
 <!-- ============ 04 Industries  (container "Home / Industries") ============ -->
-<section class="bk-section bk-section--deep" id="industries" data-el="Home / Industries" aria-labelledby="industries-h">
+<section class="bk-section bk-section--deep bk-section--indx" id="industries" data-el="Home / Industries" aria-labelledby="industries-h">
   <div class="bk-wrap">
     <div class="bk-head">
       <div class="bk-head__title">
@@ -164,29 +164,83 @@
       </div>
       <p class="bk-lead">The industries differ. The problem is the same: complex systems that must work safely, on time and on budget. BlueKei brings Systems Engineering proven on India's toughest programmes and complex teams.</p>
     </div>
-    <div class="bk-industries">
-      <a class="bk-ind bk-ind--wide" href="#">
-        <div class="bk-photo"><img src="assets/img/stock/ind-aero.jpg" alt="Jet engine on a stand in an aircraft hangar" loading="lazy" width="1600" height="898"></div>
-        <div class="bk-ind__body"><strong class="bk-h3">Aerospace and Defence</strong><span>Keep requirements, interfaces and suppliers aligned across long programmes, with traceability that holds up in design reviews and certification.</span><span class="bk-link">Explore Aerospace and Defence</span></div>
-      </a>
-      <a class="bk-ind bk-ind--wide" href="#">
-        <div class="bk-photo"><img src="assets/img/stock/ind-auto.jpg" alt="Car body on an automotive assembly line" loading="lazy" width="1600" height="900"></div>
-        <div class="bk-ind__body"><strong class="bk-h3">Automotive</strong><span>Meet OEM demands for MBSE, ASPICE and functional safety across product variants, without audits driving rework.</span><span class="bk-link">Explore Automotive</span></div>
-      </a>
-      <a class="bk-ind" href="#">
-        <div class="bk-photo"><img src="assets/img/stock/ind-space.jpg" alt="Rocket lifting off from the launch pad" loading="lazy" width="1600" height="921"></div>
-        <div class="bk-ind__body"><strong class="bk-h3">Space</strong><span>Keep mission requirements, interfaces and verification aligned across partners, on tight schedules with small teams.</span><span class="bk-link">Explore Space</span></div>
-      </a>
-      <a class="bk-ind" href="#">
-        <div class="bk-photo"><img src="assets/img/stock/ind-rail.jpg" alt="High-speed train in motion" loading="lazy" width="1600" height="1067"></div>
-        <div class="bk-ind__body"><strong class="bk-h3">Rail and Metro</strong><span>Build the system architecture and safety traceability that RAMS and EN 50126 assessments expect, across many subsystem suppliers.</span><span class="bk-link">Explore Rail and Metro</span></div>
-      </a>
-      <a class="bk-ind" href="#">
-        <div class="bk-photo"><img src="assets/img/stock/ind-medtech.jpg" alt="Laboratory equipment under blue light" loading="lazy" width="1600" height="1067"></div>
-        <div class="bk-ind__body"><strong class="bk-h3">MedTech</strong><span>Build the requirements and risk traceability that regulatory submissions depend on, from first design to final verification.</span><span class="bk-link">Explore MedTech</span></div>
-      </a>
-    </div>
   </div>
+    <div class="bk-indx" data-active="0">
+      <div class="bk-indx__bgs">
+        <div class="bk-indx__bg is-on" data-i="0"><img src="assets/img/stock/ind-aero.jpg" alt="" width="1600" height="898"></div>
+        <div class="bk-indx__bg" data-i="1"><img src="assets/img/stock/ind-auto.jpg" alt="" loading="lazy" width="1600" height="900"></div>
+        <div class="bk-indx__bg" data-i="2"><img src="assets/img/stock/ind-space.jpg" alt="" loading="lazy" width="1600" height="921"></div>
+        <div class="bk-indx__bg" data-i="3"><img src="assets/img/stock/ind-rail.jpg" alt="" loading="lazy" width="1600" height="1067"></div>
+        <div class="bk-indx__bg" data-i="4"><img src="assets/img/stock/ind-medtech.jpg" alt="" loading="lazy" width="1600" height="1067"></div>
+      </div>
+      <div class="bk-wrap bk-indx__inner">
+        <div class="bk-indx__text">
+          <article class="bk-indx__panel" data-i="0">
+            <p class="bk-indx__num">01 <span>/ 05</span></p>
+            <h3 class="bk-indx__title">Aerospace and Defence</h3>
+            <p class="bk-indx__desc">Keep requirements, interfaces and suppliers aligned across long programmes, with traceability that holds up in design reviews and certification.</p>
+            <a class="bk-btn bk-btn--ghost" href="#">Explore Aerospace and Defence</a>
+          </article>
+          <article class="bk-indx__panel" data-i="1" hidden>
+            <p class="bk-indx__num">02 <span>/ 05</span></p>
+            <h3 class="bk-indx__title">Automotive</h3>
+            <p class="bk-indx__desc">Meet OEM demands for MBSE, ASPICE and functional safety across product variants, without audits driving rework.</p>
+            <a class="bk-btn bk-btn--ghost" href="#">Explore Automotive</a>
+          </article>
+          <article class="bk-indx__panel" data-i="2" hidden>
+            <p class="bk-indx__num">03 <span>/ 05</span></p>
+            <h3 class="bk-indx__title">Space</h3>
+            <p class="bk-indx__desc">Keep mission requirements, interfaces and verification aligned across partners, on tight schedules with small teams.</p>
+            <a class="bk-btn bk-btn--ghost" href="#">Explore Space</a>
+          </article>
+          <article class="bk-indx__panel" data-i="3" hidden>
+            <p class="bk-indx__num">04 <span>/ 05</span></p>
+            <h3 class="bk-indx__title">Rail and Metro</h3>
+            <p class="bk-indx__desc">Build the system architecture and safety traceability that RAMS and EN 50126 assessments expect, across many subsystem suppliers.</p>
+            <a class="bk-btn bk-btn--ghost" href="#">Explore Rail and Metro</a>
+          </article>
+          <article class="bk-indx__panel" data-i="4" hidden>
+            <p class="bk-indx__num">05 <span>/ 05</span></p>
+            <h3 class="bk-indx__title">MedTech</h3>
+            <p class="bk-indx__desc">Build the requirements and risk traceability that regulatory submissions depend on, from first design to final verification.</p>
+            <a class="bk-btn bk-btn--ghost" href="#">Explore MedTech</a>
+          </article>
+        </div>
+        <div class="bk-indx__cards" aria-label="Choose an industry">
+          <button class="bk-indx__card" type="button" data-i="0" aria-label="Show Aerospace and Defence" hidden>
+            <img src="assets/img/stock/ind-aero.jpg" alt="Jet engine on a stand in an aircraft hangar" loading="lazy" width="1600" height="898">
+            <span class="bk-indx__cardnum">01</span>
+            <span class="bk-indx__cardname">Aerospace and Defence</span>
+          </button>
+          <button class="bk-indx__card" type="button" data-i="1" aria-label="Show Automotive">
+            <img src="assets/img/stock/ind-auto.jpg" alt="Car body on an automotive assembly line" loading="lazy" width="1600" height="900">
+            <span class="bk-indx__cardnum">02</span>
+            <span class="bk-indx__cardname">Automotive</span>
+          </button>
+          <button class="bk-indx__card" type="button" data-i="2" aria-label="Show Space">
+            <img src="assets/img/stock/ind-space.jpg" alt="Rocket lifting off from the launch pad" loading="lazy" width="1600" height="921">
+            <span class="bk-indx__cardnum">03</span>
+            <span class="bk-indx__cardname">Space</span>
+          </button>
+          <button class="bk-indx__card" type="button" data-i="3" aria-label="Show Rail and Metro">
+            <img src="assets/img/stock/ind-rail.jpg" alt="High-speed train in motion" loading="lazy" width="1600" height="1067">
+            <span class="bk-indx__cardnum">04</span>
+            <span class="bk-indx__cardname">Rail and Metro</span>
+          </button>
+          <button class="bk-indx__card" type="button" data-i="4" aria-label="Show MedTech">
+            <img src="assets/img/stock/ind-medtech.jpg" alt="Laboratory equipment under blue light" loading="lazy" width="1600" height="1067">
+            <span class="bk-indx__cardnum">05</span>
+            <span class="bk-indx__cardname">MedTech</span>
+          </button>
+        </div>
+        <div class="bk-indx__ctrl">
+          <button class="bk-indx__arrow" type="button" data-dir="-1" aria-label="Previous industry"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+          <button class="bk-indx__arrow" type="button" data-dir="1" aria-label="Next industry"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+          <div class="bk-indx__bar" aria-hidden="true"><span></span></div>
+          <p class="bk-indx__big" aria-hidden="true">01</p>
+        </div>
+      </div>
+    </div>
 </section>
 
 <!-- ============ 05 Readiness Assessment  (container "Home / Readiness") ============ -->
