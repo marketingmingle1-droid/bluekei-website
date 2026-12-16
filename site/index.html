@@ -78,30 +78,33 @@
 <main id="main">
 
 <!-- ============ Glass cards over the hero edge (container "Home / Highlights") ============ -->
-<section class="hs-wn" id="news" data-el="Home / What's new" aria-labelledby="wn-h">
-  <div class="hs-wrap hs-wn__grid">
-    <div class="hs-wn__head">
-      <h2 class="hs-h2" id="wn-h">What's new <b>at BlueKei.</b></h2>
-      <p>Events, training dates and articles from the team.</p>
-      <div class="hs-wn__links">
-        <a class="hs-btn hs-btn--ghost" href="#">View all news</a>
-        <a class="hs-link" href="#">Follow BlueKei on LinkedIn</a>
-      </div>
+<section class="hs-glass" data-el="Home / Highlights" aria-label="Highlights">
+  <div class="hs-wrap hs-glass__grid">
+    <a class="hs-gcard hs-gcard--case" href="#cases">
+      <span class="hs-gcard__img"><img src="assets/img/stock/case-featured.jpg" alt="Fighter jet on a runway" width="1600" height="1200"><span class="hs-gcard__tag">Featured case study</span></span>
+      <span class="hs-gcard__body">
+        <span class="hs-gcard__text"><strong>MBSE adoption on a land combat vehicle programme</strong><small>Aerospace and Defence · Tata Advanced Systems</small><span class="hs-gcard__note"><span class="hs-todo">[One measurable result, from BlueKei]</span></span></span>
+        <span class="hs-gcard__go" aria-hidden="true">→</span>
+      </span>
+    </a>
+    <div class="hs-gcard hs-gcard--numbers">
+      <ul class="hs-gstats" aria-label="BlueKei in numbers">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V9l9-6 9 6v12"/><path d="M9 21v-6h6v6"/></svg><strong>70+</strong><small>Clients served</small></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><path d="M10 6.5h7.5V14"/></svg><strong>40+</strong><small>Implementations</small></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v6c3.5 2.5 8.5 2.5 12 0v-6"/></svg><strong>6.5K+</strong><small>Hours of training</small></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg><strong>5</strong><small>Industries</small></li>
+      </ul>
+      <figure class="hs-gquote">
+        <span class="hs-gquote__mark" aria-hidden="true">“</span>
+        <blockquote><p><span class="hs-todo">[Short client quote about the result BlueKei delivered]</span></p></blockquote>
+        <figcaption><span class="hs-todo">[Name, Role, Company]</span></figcaption>
+      </figure>
     </div>
-    <div class="hs-wn__cards">
-      <a class="hs-wn__card" href="#">
-        <span class="hs-wn__img"><img src="assets/img/stock/news-blog-2.jpg" alt="Engineer working on a laptop beside a test rig" width="1600" height="1067"></span>
-        <span class="hs-wn__body"><small>Blog · 6 min read</small><strong>Realizing the Benefits of Agile Systems Engineering</strong><span class="hs-wn__go" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 10h11M11 5l5 5-5 5"/></svg></span></span>
-      </a>
-      <a class="hs-wn__card hs-wn__card--hi" href="#">
-        <span class="hs-wn__img"><img src="assets/img/stock/news-event.jpg" alt="Speaker presenting on stage to an audience" width="1600" height="1068"></span>
-        <span class="hs-wn__body"><small>Event · <span class="hs-todo">[Date]</span></small><strong><span class="hs-todo">[Latest event title]</span></strong><span class="hs-wn__go" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 10h11M11 5l5 5-5 5"/></svg></span></span>
-      </a>
-      <a class="hs-wn__card" href="#">
-        <span class="hs-wn__img"><img src="assets/img/stock/news-training.jpg" alt="Trainer and participants in a training room" width="1600" height="900"></span>
-        <span class="hs-wn__body"><small>Training · <span class="hs-todo">[Date]</span></small><strong><span class="hs-todo">[Training programme and dates]</span></strong><span class="hs-wn__go" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 10h11M11 5l5 5-5 5"/></svg></span></span>
-      </a>
-    </div>
+    <a class="hs-gcard hs-gcard--photo" href="#cases">
+      <img src="assets/img/stock/hero-pilot.jpg" alt="" width="2400" height="1600">
+      <span class="hs-gcard__photo-text"><strong>Real programmes. <br>Real outcomes.</strong><small>See how teams put Systems Engineering to work.</small></span>
+      <span class="hs-gcard__go hs-gcard__go--light" aria-hidden="true">→</span>
+    </a>
   </div>
 </section>
 
@@ -112,12 +115,6 @@
       <div class="hs-intro__copy">
         <p class="hs-lead">We help aerospace, defence, automotive, rail and MedTech teams set up Systems Engineering and MBSE that works on live programmes. We resell no vendor tools, so our advice fits your programme.</p>
       </div>
-      <ul class="hs-gstats" aria-label="BlueKei in numbers">
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V9l9-6 9 6v12"/><path d="M9 21v-6h6v6"/></svg><strong>70+</strong><small>Clients served</small></li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><path d="M10 6.5h7.5V14"/></svg><strong>40+</strong><small>Implementations</small></li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v6c3.5 2.5 8.5 2.5 12 0v-6"/></svg><strong>6.5K+</strong><small>Hours of training</small></li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg><strong>5</strong><small>Industries</small></li>
-      </ul>
     </div>
   </div>
 </section>
@@ -349,6 +346,29 @@
 </section>
 
 <!-- ============ What's new ============ -->
+<section class="hs-section hs-news" id="news" data-el="Home / News" aria-labelledby="nw-h">
+  <div class="hs-wrap">
+    <div class="hs-head hs-head--row">
+      <div>
+        <span class="hs-num" aria-hidden="true">06</span>
+        <p class="hs-eyebrow">News, events and training dates</p>
+        <h2 class="hs-h2" id="nw-h">What's new <b>at BlueKei.</b></h2>
+      </div>
+      <a class="hs-btn hs-btn--ghost" href="#">View all</a>
+    </div>
+    <div class="hs-cards4">
+      <a class="hs-card" href="#"><span class="hs-card__img"><img src="assets/img/stock/news-event.jpg" alt="Speaker presenting on stage to an audience" width="1600" height="1068" loading="lazy"></span><span class="hs-card__meta"><span>Event</span><span class="hs-todo">[Date]</span></span><strong><span class="hs-todo">[Latest event title]</span></strong></a>
+      <a class="hs-card" href="#"><span class="hs-card__img"><img src="assets/img/stock/news-blog-2.jpg" alt="Engineer working on a laptop beside a test rig" width="1600" height="1067" loading="lazy"></span><span class="hs-card__meta"><span>Blog</span><span>6 min read</span></span><strong>Realizing the Benefits of Agile Systems Engineering</strong></a>
+      <a class="hs-card" href="#"><span class="hs-card__img"><img src="assets/img/stock/news-training.jpg" alt="Trainer and participants in a training room" width="1600" height="900" loading="lazy"></span><span class="hs-card__meta"><span>Training</span><span class="hs-todo">[Date]</span></span><strong><span class="hs-todo">[Training programme and dates]</span></strong></a>
+      <a class="hs-card" href="#"><span class="hs-card__img"><img src="assets/img/stock/news-blog-3.jpg" alt="Engineering team talking in a lab" width="1600" height="1067" loading="lazy"></span><span class="hs-card__meta"><span>Blog</span><span>7 min read</span></span><strong>Systems Engineering and AI: opportunities and challenges</strong></a>
+    </div>
+    <div class="hs-linkedin">
+      <div><strong>From our LinkedIn</strong><p>Latest posts, programme updates and announcements from the BlueKei team.</p></div>
+      <a class="hs-btn" href="#">Follow BlueKei on LinkedIn</a>
+    </div>
+  </div>
+</section>
+
 <!-- ============ Case studies ============ -->
 <section class="hs-section hs-cases" id="cases" data-el="Home / Case studies" aria-labelledby="cs-h">
   <div class="hs-wrap">

@@ -51,31 +51,32 @@ Elementor's font picker can't set width. Copy the whole `:root` block and the `@
 
 | # | Template name | Container setup | Widgets |
 |---|---|---|---|
-| 01 | Home / Hero | Full width, min height 100vh (fills the first screen), content centred vertically, padding 120 px top, 200 px bottom (room for the What's new cards that overlap the video). Background type **Video**: `assets/video/hero-loop.mp4` (12 s seamless loop, no sound), Play once off, Play on mobile on, fallback image `hero-loop-poster.jpg`. Section background charcoal `#111316`. Background overlay: charcoal gradient (`rgba(17,19,22,…)`), darker at the top, bottom and left, so the video keeps its own steel grey (see `.bk-home .hs-hero__media::after`). Add the light sweep with an HTML widget holding `<span class="hs-hero__sweep"></span>` and the sweep CSS. Load `assets/css/home.css` and `assets/js/home.js` on the home page | Header: Astra header builder, sticky, transparent with a charcoal glass bar (`rgba(17,19,22,.38)`, backdrop blur 18 px, 1 px white line at the bottom; darker `.82` once scrolled). Logo white, "Book a discussion" button in Signal Blue. No eyebrow. H1 at 36 to 66 px in two lines: "Turning engineering complexity" / "into **Connected Systems.**" (bold). Text, then 2 Buttons (solid blue, outline white) |
-| 02 | Home / What's new | White background, padding 0 top, 96 px bottom, anchor id `news`. 2 columns 4:8. The cards column has a negative top margin (-152 px desktop, -152 px tablet, -116 px phone) and a higher z-index, so about 40% of each card sits over the bottom of the hero video. Left column: 56 px top padding. On tablet and phone the cards come first, the heading after | Left: Heading "What's new **at BlueKei.**", Text, Button (outline navy) "View all news", link "Follow BlueKei on LinkedIn". Right: **Loop Grid** (Pro) of the 3 latest posts (event, blog, training), or 3 × Call to Action: photo on top (190 px), tag and date in small caps, navy title, round arrow. Cards: Paper `#F4F7FC`, 1 px Line border, radius 8. Middle card: white, 1.5 px Signal Blue border, taller (photo 210 px), filled blue arrow. One column on phones |
-| 03 | Home / Intro | Boxed, 1 column | Text widget, 20 to 26 px, Navy, max width 920 px. Then 4 × Counter widgets in a row under a thin line (70+ Clients served, 40+ Implementations, 6.5K+ Hours of training, 5 Industries), numbers 36 to 56 px, line icons in deep blue `#1F55E0`, thin dividers between. 2 × 2 on phones |
+| 01 | Home / Hero | Full width, padding 148 px top, 248 px bottom (the glass cards overlap this space). Background type **Video**: `assets/video/hero-loop.mp4` (12 s seamless loop, no sound), Play once off, Play on mobile on, fallback image `hero-loop-poster.jpg`. Background overlay: navy gradient, darker at the top, bottom and left (see `.bk-home .hs-hero__media::after`). Add the light sweep with an HTML widget holding `<span class="hs-hero__sweep"></span>` and the sweep CSS. Load `assets/css/home.css` and `assets/js/home.js` on the home page | Header: Astra header builder, sticky, transparent with a navy glass bar (`rgba(8,27,58,.42)`, backdrop blur 18 px, 1 px white line at the bottom; darker `.84` once scrolled). Logo white, "Book a discussion" button in Signal Blue. No eyebrow. H1 at 36 to 66 px in two lines: "Turning engineering complexity" / "into **Connected Systems.**" (bold). Text, then 2 Buttons (solid blue, outline white) |
+| 02 | Home / Highlights | Boxed, negative top margin so it sits over the bottom edge of the hero (desktop about -200 px). 3 columns 5:6:5, gap 16 | 3 "glass" cards: background `rgba(244,247,252,.88)`, backdrop blur 18 px, radius 8, 1 px white line. Card 1: Call to Action linking to Case studies (photo, "Featured case study" tag, title, client line, result, round arrow). Card 2: 4 × Counter widgets with small line icons (70+, 40+, 6.5K+, 5) and a Testimonial widget below a thin line. Card 3: Image box with dark photo, white title, text and round arrow, links to Case studies. On tablets the cards stack: 2 columns, then 1 on phones |
+| 03 | Home / Intro | Boxed, 1 column | One Text widget, 20 to 26 px, Navy, max width 920 px |
 | 04 | Home / Challenges | Boxed. Heading, then 2 columns | Eyebrow + Heading (bold second half). Left: large pull quote. Right: Text and an Icon List of 4 challenges |
 | 05 | Home / Services | Boxed. Split heading row (heading left, lead text right), then 3 columns, no gap | 3 × Call to Action cards (photo on top, tag, title, text, link). Middle card on Signal Blue |
 | 06 | Home / Industries | Background `#0B2347`, bottom padding 0. Heading row, then a full-width 720 px stage. Kept from the previous homepage | "Cards opening" stage: the selected industry's photo fills the stage with a dark left-to-right overlay, big title + text + button on the left, the other 4 industries as photo cards on the right (176 × 240, bleeding off the right edge), arrows, progress bar and a big number below. Clicking a card grows it into the background. No Elementor widget does this: paste the section's HTML into an HTML widget and load `home.css` + `home.js`. Closest no-code fallback: Elementor Pro Loop Carousel with one slide per industry. On phones the cards become a sideways-scrolling row under the text |
 | 07 | Home / Approach | White, boxed. Heading, then 4 columns | 4 steps (Assess, Pilot, Implement, Train): big number, title, short text. Icon Box or Text widgets |
 | 08 | Home / Photo band | Full width, about 60 vh, background photo with dark overlay | One short caption line in white, bottom left |
 | 09 | Home / Readiness | Boxed, 2 columns | Image (blue block offset behind it), Eyebrow, Heading, Text, Icon List (check icons), Button |
-| 10 | Home / Case studies | Boxed. Split heading row, then grid: 1 big card + 2 small | Call to Action cards with photo, industry and client line, title. Anchor id `cases` |
-| 11 | Home / Testimonials | Boxed, 2 columns | 2 × Testimonial widgets (quote, name, role, company) |
-| 12 | Home / Perspectives | White, boxed. Heading row with button, then 2 columns | Left: featured post (big image, tag, title). Right: list of 4 posts with small image, tag and title. Loop Grid with 2 templates, or Posts widget |
-| 13 | Home / HyperKube | Navy to Deep gradient, 2 columns | Heading, Text, Icon List, Button. Right: Image widget with the real HyperKube screenshot |
-| 14 | Home / FAQs | Boxed, 2 columns 4:8 | Heading. **Accordion** widget, + / − icons in Signal Blue. Also add FAQ schema (Rank Math or Yoast) |
-| 15 | Home / Contact | Navy, 2 columns | Left: Heading, Text, Image. Right: **Form** widget (Pro) on white, radius 8: service chips, Name, Work email, Company, Industry (select), Message. Actions After Submit: Email + Collect Submissions |
-| 16 | Footer | Night `#071631` | Astra footer builder or an Elementor footer template: logo, line, address, link columns, legal links, photo credits |
+| 10 | Home / News | White, boxed. Heading row with an outline button on the right, then 4 columns | **Loop Grid** (Elementor Pro) of posts, 4 per row: image, meta line, title. Free Elementor: Posts widget |
+| 11 | Home / Case studies | Boxed. Split heading row, then grid: 1 big card + 2 small | Call to Action cards with photo, industry and client line, title. This is the target of the hero glass cards (anchor id `cases`) |
+| 12 | Home / Testimonials | Boxed, 2 columns | 2 × Testimonial widgets (quote, name, role, company) |
+| 13 | Home / Perspectives | White, boxed. Heading row with button, then 2 columns | Left: featured post (big image, tag, title). Right: list of 4 posts with small image, tag and title. Loop Grid with 2 templates, or Posts widget |
+| 14 | Home / HyperKube | Navy to Deep gradient, 2 columns | Heading, Text, Icon List, Button. Right: Image widget with the real HyperKube screenshot |
+| 15 | Home / FAQs | Boxed, 2 columns 4:8 | Heading. **Accordion** widget, + / − icons in Signal Blue. Also add FAQ schema (Rank Math or Yoast) |
+| 16 | Home / Contact | Navy, 2 columns | Left: Heading, Text, Image. Right: **Form** widget (Pro) on white, radius 8: service chips, Name, Work email, Company, Industry (select), Message. Actions After Submit: Email + Collect Submissions |
+| 17 | Footer | Night `#071631` | Astra footer builder or an Elementor footer template: logo, line, address, link columns, legal links, photo credits |
 
 Section numbers (`.hs-num`) are in the HTML but hidden. Leave them out in Elementor.
 
 ## 3. Motion (keep it subtle)
 
 - Home hero video: a 12 s loop fades in over its poster once playing. It pauses when the hero is off screen, and is not loaded for visitors who reduce motion or have data saver on. Elementor's own background video does not do this; use the HTML in `index.html` and `home.js` if you want the same behaviour.
-- Home hero light sweep: a soft white light band crosses the hero every 9 s (CSS only, off for reduced motion).
+- Home hero light sweep: a soft blue band crosses the hero every 9 s (CSS only, off for reduced motion).
 - Home hero: text rises once on load (Elementor Entrance Animation "Fade In Up", delays 0 / 80 / 160 ms). No autoplay, no thumbnails.
-- What's new cards: rise in one after another on load (delays 250 / 340 / 430 ms). On hover a card lifts 4 px, its border darkens, the photo zooms to 1.04 and the round arrow fills navy and moves 2 px.
+- Glass cards: rise in one after another on load (delays 0 / 90 / 180 ms). On hover the linked cards lift 3 px, the photo zooms to 1.04 and the round arrow fills and moves 2 px.
 - Other cards: photos zoom to 1.04 on hover, link arrows move 3 px. All in `home.css`, copy the hover rules into Site Settings › Custom CSS.
 - Industries: clicking a card grows it to fill the stage (600 ms, View Transitions API). Browsers without it, and visitors who reduce motion, get a simple fade.
 - Everything stops for visitors who set "reduce motion" (the CSS handles this).
@@ -90,7 +91,7 @@ These show as highlighted placeholders in the page (`.hs-todo` on the homepage, 
 - Latest event title and date, next training programme and dates
 - Countries served (`[India and Israel]` in the FAQ)
 - Office address, phone and email for the footer
-- Client quotes with name, role and company (Testimonials)
+- Client quotes with name, role and company (hero glass card and Testimonials)
 - Confirm the "5 Industries" figure in the hero stats
 - HyperKube product screenshot or short video
 - Their own photos to replace every stand-in in `assets/img/stock/`
