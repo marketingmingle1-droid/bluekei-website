@@ -144,4 +144,26 @@
       es.forEach(function (e) { gs.classList.toggle('is-in', e.isIntersecting); });
     }, { threshold: 0.2 }).observe(gs);
   }
+
+  /* Challenges: one active card at a time; the central model shows its topic */
+  var chx = document.querySelector('.hs-chx');
+  if (chx) {
+    var cards = [].slice.call(chx.querySelectorAll('.hs-chc'));
+    var dots = [].slice.call(document.querySelectorAll('.hs-chx__dots button'));
+    var core = document.getElementById('ch-core');
+    var label = core.querySelector('.hs-core__label b');
+    var cur = 0;
+    var pick = function (i) {
+      if (i === cur) return;
+      cur = i;
+      cards.forEach(function (c, k) { c.classList.toggle('is-active', k === i); c.setAttribute('aria-pressed', k === i ? 'true' : 'false'); });
+      dots.forEach(function (d, k) { d.classList.toggle('is-active', k === i); d.setAttribute('aria-pressed', k === i ? 'true' : 'false'); });
+      var topic = cards[i].getAttribute('data-topic');
+      if (reduce) { label.textContent = topic; return; }
+      core.classList.add('is-swapping');
+      setTimeout(function () { label.textContent = topic; core.classList.remove('is-swapping'); }, 260);
+    };
+    cards.forEach(function (c, k) { c.addEventListener('click', function () { pick(k); }); });
+    dots.forEach(function (d, k) { d.addEventListener('click', function () { pick(k); }); });
+  }
 })();
