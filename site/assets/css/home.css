@@ -336,18 +336,20 @@ html.bk-home { scroll-padding-top: 88px; }
 .hs-gstats li { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 0 24px; border-left: 1px solid rgba(255,255,255,.18); }
 .hs-gstats li:first-child { border-left: 0; }
 .hs-gstats svg { width: 56px; height: 56px; fill: none; stroke: var(--sky); stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; margin-bottom: 20px; overflow: visible; }
-/* Icons draw themselves in when the numbers scroll into view, one after another, and redraw on hover */
-.hs-gstats.is-armed svg > * { stroke-dasharray: 1; stroke-dashoffset: 1; }
-.hs-gstats.is-in svg > * { animation: hs-draw 1400ms var(--ease-out) forwards; animation-delay: calc(var(--i, 0) * 160ms + 100ms); }
-.hs-gstats.is-in svg > *:nth-child(2) { animation-delay: calc(var(--i, 0) * 160ms + 400ms); }
-.hs-gstats.is-in svg > *:nth-child(3) { animation-delay: calc(var(--i, 0) * 160ms + 700ms); }
-.hs-gstats.is-in svg > *:nth-child(4) { animation-delay: calc(var(--i, 0) * 160ms + 900ms); }
+/* Icons draw their lines in, hold, then clear, on a loop. Each icon starts a little after the one before.
+   The loop only runs while the numbers panel is on screen. */
+.hs-gstats.is-armed svg > * { stroke-dasharray: 1; stroke-dashoffset: 1; animation: hs-draw-loop 5200ms var(--ease-out) infinite both paused; animation-delay: calc(var(--i, 0) * 240ms); }
+.hs-gstats.is-armed svg > *:nth-child(2) { animation-delay: calc(var(--i, 0) * 240ms + 220ms); }
+.hs-gstats.is-armed svg > *:nth-child(3) { animation-delay: calc(var(--i, 0) * 240ms + 440ms); }
+.hs-gstats.is-armed svg > *:nth-child(4) { animation-delay: calc(var(--i, 0) * 240ms + 600ms); }
+.hs-gstats.is-in svg > * { animation-play-state: running; }
 .hs-gstats li:nth-child(2) { --i: 1; } .hs-gstats li:nth-child(3) { --i: 2; } .hs-gstats li:nth-child(4) { --i: 3; }
-.hs-gstats.is-done svg > * { animation: none; stroke-dashoffset: 0; }
-@keyframes hs-draw { to { stroke-dashoffset: 0; } }
-@keyframes hs-redraw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-@media (hover: hover) and (pointer: fine) {
-  .hs-gstats.is-done li:hover svg > * { animation: hs-redraw 900ms var(--ease-out) both; }
+@keyframes hs-draw-loop {
+  0% { stroke-dashoffset: 1; }
+  30% { stroke-dashoffset: 0; }
+  78% { stroke-dashoffset: 0; opacity: 1; }
+  94% { stroke-dashoffset: 0; opacity: 0; }
+  100% { stroke-dashoffset: 1; opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   .hs-gstats.is-armed svg > * { stroke-dasharray: none; stroke-dashoffset: 0; animation: none !important; }

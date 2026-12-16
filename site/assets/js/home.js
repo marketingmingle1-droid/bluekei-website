@@ -111,17 +111,12 @@
     } else { tryPlay(); }
   }
 
-  /* Numbers: icons draw in once the panel is on screen */
+  /* Numbers: icon line loop runs only while the panel is on screen */
   var gs = document.querySelector('.hs-gstats');
   if (gs && !reduce && 'IntersectionObserver' in window) {
     gs.classList.add('is-armed');
-    var gio = new IntersectionObserver(function (es) {
-      es.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        gs.classList.add('is-in'); gio.disconnect();
-        setTimeout(function () { gs.classList.add('is-done'); }, 2600);
-      });
-    }, { threshold: 0.35 });
-    gio.observe(gs);
+    new IntersectionObserver(function (es) {
+      es.forEach(function (e) { gs.classList.toggle('is-in', e.isIntersecting); });
+    }, { threshold: 0.2 }).observe(gs);
   }
 })();
