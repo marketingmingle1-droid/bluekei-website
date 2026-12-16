@@ -298,6 +298,9 @@ html .hs-hk .hs-hk__copy .hs-btn { background: #FFF; color: var(--navy); border-
 .bk-home .hs-hero .hs-header { transition: background-color 300ms var(--ease-out); }
 .bk-home .hs-hero .hs-header.is-stuck { background: rgba(8,27,58,.84); }
 html.bk-home { scroll-padding-top: 88px; }
+/* Hero video: fades in over the poster photo once it is playing */
+.bk-home .hs-hero__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 900ms var(--ease-out); }
+.bk-home .hs-hero__video.is-playing { opacity: 1; }
 /* Hero light sweep: a soft blue band crosses the photo, once on load, then every 9 s */
 .bk-home .hs-hero__sweep { position: absolute; inset: -20% 0; z-index: 1; pointer-events: none; overflow: hidden; mix-blend-mode: screen; }
 .bk-home .hs-hero__sweep::before { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 55%;

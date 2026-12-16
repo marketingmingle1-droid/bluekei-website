@@ -91,4 +91,23 @@
     var stick = function () { hdr.classList.toggle('is-stuck', window.scrollY > 40); };
     stick(); window.addEventListener('scroll', stick, { passive: true });
   }
+
+  /* Hero video: load only when motion is welcome and data is not limited; pause off screen */
+  var vid = document.querySelector('.hs-hero__video');
+  var saveData = navigator.connection && navigator.connection.saveData;
+  if (vid && !reduce && !saveData) {
+    [['webm', 'video/webm'], ['mp4', 'video/mp4']].forEach(function (s) {
+      var src = document.createElement('source');
+      src.src = vid.getAttribute('data-src-' + s[0]); src.type = s[1];
+      vid.appendChild(src);
+    });
+    vid.addEventListener('playing', function () { vid.classList.add('is-playing'); });
+    vid.load();
+    var tryPlay = function () { var p = vid.play(); if (p && p.catch) p.catch(function () {}); };
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) tryPlay(); else vid.pause(); });
+      }).observe(vid);
+    } else { tryPlay(); }
+  }
 })();
