@@ -301,10 +301,10 @@ html.bk-home { scroll-padding-top: 88px; }
 .bk-home .hs-menu { top: 72px; }
 .bk-home .hs-hero .hs-logo--white { display: block; }
 .bk-home .hs-hero .hs-logo--navy { display: none; }
-.bk-home .hs-hero__body { position: static; min-height: 0; align-items: flex-start; }
+.bk-home .hs-hero__body { position: static; min-height: 100vh; min-height: 100svh; align-items: center; background: transparent; }
 .bk-home .hs-hero { background: #111316; }
 .bk-home .hs-hero__media::after { background: linear-gradient(180deg, rgba(17,19,22,.88) 0%, rgba(17,19,22,.5) 45%, rgba(17,19,22,.9) 100%), linear-gradient(90deg, rgba(17,19,22,.65), transparent 70%); }
-.bk-home .hs-hero__inner { grid-template-columns: 1fr; padding-top: 176px; padding-bottom: 136px; }
+.bk-home .hs-hero__inner { grid-template-columns: 1fr; padding-top: 120px; padding-bottom: 200px; }
 .bk-home .hs-hero__title { font-size: clamp(36px, 4.6vw, 66px); line-height: 1.06; letter-spacing: -.03em; font-weight: 400; max-width: none; text-wrap: balance; }
 .bk-home .hs-hero__title b { font-weight: 700; }
 @media (min-width: 1024px) { .bk-home .hs-hero__line { display: block; white-space: nowrap; } }
@@ -418,7 +418,7 @@ html.bk-home { scroll-padding-top: 88px; }
   .hs-footer__cols { grid-template-columns: 1fr 1fr; }
   .hs-footer__base { flex-direction: column; }
   .hs-actions .hs-btn { width: 100%; white-space: normal; }
-  .bk-home .hs-hero__inner { padding-top: 128px; padding-bottom: 88px; }
+  .bk-home .hs-hero__inner { padding-top: 112px; padding-bottom: 136px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -526,13 +526,14 @@ html.bk-home { scroll-padding-top: 88px; }
    What's new: navy band under the hero, heading left, three cards right.
    The middle card is lifted on Signal Blue glass.
    ========================================================================== */
-.hs-wn { background: #FFF; color: var(--navy); padding: 96px 0; position: relative; z-index: 3; }
-.hs-wn__grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 56px; align-items: center; }
-.hs-wn__head { display: flex; flex-direction: column; gap: 18px; }
+.hs-wn { background: #FFF; color: var(--navy); padding: 0 0 96px; position: relative; z-index: 3; }
+.hs-wn__grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 56px; align-items: end; }
+.hs-wn__head { display: flex; flex-direction: column; gap: 18px; padding-top: 56px; }
 .hs-wn__head .hs-h2 { color: var(--navy); }
 .hs-wn__head p { color: var(--body); font-size: 16px; line-height: 1.6; max-width: 32ch; }
 .hs-wn__links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 8px; }
-.hs-wn__cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: center; }
+/* Cards rise about 40% of their height over the bottom of the hero video */
+.hs-wn__cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: center; margin-top: -152px; align-self: start; }
 .hs-wn__card {
   position: relative; display: flex; flex-direction: column; min-height: 340px; border-radius: 8px; overflow: hidden;
   text-decoration: none; color: var(--navy); background: var(--paper); border: 1px solid var(--line);
@@ -576,7 +577,9 @@ html.bk-home { scroll-padding-top: 88px; }
   .bk-indx__text { grid-row: 1; }
   .bk-indx__cards { grid-column: 1; grid-row: 2; overflow-x: auto; scrollbar-width: none; padding-bottom: 0; padding-right: var(--gutter); }
   .bk-indx__ctrl { grid-column: 1; grid-row: 3; }
-  .hs-wn__grid { grid-template-columns: 1fr; gap: 40px; }
+  .hs-wn__grid { grid-template-columns: 1fr; gap: 48px; }
+  .hs-wn__cards { order: -1; margin-top: -152px; }
+  .hs-wn__head { padding-top: 0; }
 }
 @media (max-width: 767px) {
   .bk-indx { min-height: 0; }
@@ -584,7 +587,7 @@ html.bk-home { scroll-padding-top: 88px; }
   .bk-indx__card { flex-basis: 140px; height: 190px; }
   .bk-indx__big { font-size: 32px; }
   .hs-wn { padding-bottom: 72px; }
-  .hs-wn__cards { grid-template-columns: 1fr; }
+  .hs-wn__cards { grid-template-columns: 1fr; margin-top: -116px; }
   .hs-wn__card, .hs-wn__card--hi { min-height: 0; }
   .hs-wn__img, .hs-wn__card--hi .hs-wn__img { height: 180px; }
   .bk-home .hs-intro .hs-gstats { grid-template-columns: 1fr 1fr; row-gap: 32px; }
