@@ -283,10 +283,11 @@ html .hs-hk .hs-hk__copy .hs-btn { background: #FFF; color: var(--navy); border-
 .bk-home .hs-btn { background: var(--blue); border-color: var(--blue); }
 .bk-home .hs-btn--ghost { background: transparent; color: var(--text); border-color: currentColor; }
 .bk-home .hs-hero { overflow: hidden; }
-.bk-home .hs-hero .hs-header { position: fixed; inset: 0 0 auto; color: #FFF; background: rgba(8,27,58,.42); -webkit-backdrop-filter: blur(18px) saturate(140%); backdrop-filter: blur(18px) saturate(140%); border-bottom: 1px solid rgba(255,255,255,.12); }
+.bk-home .hs-hero .hs-header { position: fixed; inset: 0 0 auto; color: #FFF; background: rgba(17,19,22,.38); -webkit-backdrop-filter: blur(18px) saturate(140%); backdrop-filter: blur(18px) saturate(140%); border-bottom: 1px solid rgba(255,255,255,.12); }
 .bk-home .hs-hero .hs-header__bar { height: 72px; }
 .bk-home .hs-hero .hs-header { transition: background-color 300ms var(--ease-out); }
-.bk-home .hs-hero .hs-header.is-stuck { background: rgba(8,27,58,.84); }
+.bk-home .hs-hero .hs-header.is-stuck { background: rgba(17,19,22,.82); }
+.bk-home .hs-menu { background: #15171A; }
 html.bk-home { scroll-padding-top: 88px; }
 /* Hero video: fades in over the poster photo once it is playing */
 .bk-home .hs-hero__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 900ms var(--ease-out); }
@@ -294,14 +295,15 @@ html.bk-home { scroll-padding-top: 88px; }
 /* Hero light sweep: a soft blue band crosses the photo, once on load, then every 9 s */
 .bk-home .hs-hero__sweep { position: absolute; inset: -20% 0; z-index: 1; pointer-events: none; overflow: hidden; mix-blend-mode: screen; }
 .bk-home .hs-hero__sweep::before { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 55%;
-  background: linear-gradient(100deg, rgba(43,103,255,0) 0%, rgba(43,103,255,.30) 35%, rgba(143,176,255,.42) 50%, rgba(43,103,255,.30) 65%, rgba(43,103,255,0) 100%);
+  background: linear-gradient(100deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.07) 35%, rgba(255,255,255,.13) 50%, rgba(255,255,255,.07) 65%, rgba(255,255,255,0) 100%);
   transform: translateX(-110%) skewX(-12deg); animation: hs-sweep 9s cubic-bezier(.65,0,.35,1) 400ms infinite; }
 @keyframes hs-sweep { 0% { transform: translateX(-110%) skewX(-12deg); } 32%, 100% { transform: translateX(260%) skewX(-12deg); } }
 .bk-home .hs-menu { top: 72px; }
 .bk-home .hs-hero .hs-logo--white { display: block; }
 .bk-home .hs-hero .hs-logo--navy { display: none; }
 .bk-home .hs-hero__body { position: static; min-height: 0; align-items: flex-start; }
-.bk-home .hs-hero__media::after { background: linear-gradient(180deg, rgba(8,27,58,.92) 0%, rgba(8,27,58,.55) 45%, rgba(8,27,58,1) 100%), linear-gradient(90deg, rgba(8,27,58,.6), transparent 70%); }
+.bk-home .hs-hero { background: #111316; }
+.bk-home .hs-hero__media::after { background: linear-gradient(180deg, rgba(17,19,22,.88) 0%, rgba(17,19,22,.5) 45%, rgba(17,19,22,.9) 100%), linear-gradient(90deg, rgba(17,19,22,.65), transparent 70%); }
 .bk-home .hs-hero__inner { grid-template-columns: 1fr; padding-top: 176px; padding-bottom: 136px; }
 .bk-home .hs-hero__title { font-size: clamp(36px, 4.6vw, 66px); line-height: 1.06; letter-spacing: -.03em; font-weight: 400; max-width: none; text-wrap: balance; }
 .bk-home .hs-hero__title b { font-weight: 700; }
@@ -524,42 +526,37 @@ html.bk-home { scroll-padding-top: 88px; }
    What's new: navy band under the hero, heading left, three cards right.
    The middle card is lifted on Signal Blue glass.
    ========================================================================== */
-.hs-wn { background: #081B3A; color: #FFF; padding: 24px 0 96px; position: relative; z-index: 3; }
+.hs-wn { background: #FFF; color: var(--navy); padding: 96px 0; position: relative; z-index: 3; }
 .hs-wn__grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 56px; align-items: center; }
 .hs-wn__head { display: flex; flex-direction: column; gap: 18px; }
-.hs-wn__head .hs-h2 { color: #FFF; }
-.hs-wn__head p { color: var(--mist); font-size: 16px; line-height: 1.6; max-width: 32ch; }
+.hs-wn__head .hs-h2 { color: var(--navy); }
+.hs-wn__head p { color: var(--body); font-size: 16px; line-height: 1.6; max-width: 32ch; }
 .hs-wn__links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 8px; }
-.bk-home .hs-btn--light { color: #FFF; border-color: rgba(255,255,255,.6); }
-.hs-link--light { color: #FFF; }
 .hs-wn__cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: center; }
 .hs-wn__card {
   position: relative; display: flex; flex-direction: column; min-height: 340px; border-radius: 8px; overflow: hidden;
-  text-decoration: none; color: #FFF; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14);
-  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  text-decoration: none; color: var(--navy); background: var(--paper); border: 1px solid var(--line);
   transition: transform 300ms var(--ease-out), border-color 300ms var(--ease-out), background-color 300ms var(--ease-out);
 }
 .hs-wn__img { display: block; height: 190px; overflow: hidden; flex: none; }
 .hs-wn__img img { width: 100%; height: 100%; object-fit: cover; transition: transform 500ms var(--ease-out); }
 .hs-wn__body { position: relative; display: flex; flex-direction: column; gap: 8px; padding: 18px 64px 20px 20px; flex: 1; }
-.hs-wn__body small { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--sky); }
+.hs-wn__body small { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--body); }
 .hs-wn__body strong { font-size: 17px; line-height: 1.3; font-weight: 600; letter-spacing: -.015em; }
-.hs-wn__go { position: absolute; right: 18px; bottom: 18px; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.55); transition: background-color 200ms var(--ease-out), color 200ms var(--ease-out), transform 200ms var(--ease-out); }
+.hs-wn__go { position: absolute; right: 18px; bottom: 18px; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--line); color: var(--navy); background: #FFF; transition: background-color 200ms var(--ease-out), color 200ms var(--ease-out), transform 200ms var(--ease-out); }
 .hs-wn__go svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; }
-.hs-wn__card--hi { min-height: 372px; background: rgba(43,103,255,.42); border-color: rgba(143,176,255,.7); }
+.hs-wn__card--hi { min-height: 372px; background: #FFF; border: 1.5px solid var(--blue); }
 .hs-wn__card--hi .hs-wn__img { height: 210px; }
-.hs-wn__card--hi .hs-wn__body small { color: #FFF; }
-.hs-wn__card--hi .hs-wn__go { background: #FFF; color: var(--navy); border-color: #FFF; }
-.hs-wn .hs-todo { color: #FFF; }
-@supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
-  .hs-wn__card { background: #0F2A4E; } .hs-wn__card--hi { background: #1F55E0; }
-}
+.hs-wn__card--hi .hs-wn__body small { color: var(--blue-ink); }
+.hs-wn__card--hi .hs-wn__go { background: var(--blue); color: #FFF; border-color: var(--blue); }
 @media (hover: hover) and (pointer: fine) {
-  .hs-wn__card:hover { transform: translateY(-4px); border-color: rgba(255,255,255,.5); }
+  .hs-wn__card:hover { transform: translateY(-4px); border-color: var(--navy); }
+  .hs-wn__card--hi:hover { border-color: var(--blue); }
   .hs-wn__card:hover img { transform: scale(1.04); }
-  .hs-wn__card:hover .hs-wn__go { background: #FFF; color: var(--navy); transform: translateX(2px); }
+  .hs-wn__card:hover .hs-wn__go { background: var(--navy); color: #FFF; border-color: var(--navy); transform: translateX(2px); }
+  .hs-wn__card--hi:hover .hs-wn__go { background: var(--blue-ink); border-color: var(--blue-ink); }
 }
-.hs-wn__card:focus-visible { outline: 2px solid #FFF; outline-offset: 3px; }
+.hs-wn__card:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
 /* Entrance: the band's cards rise in one after another */
 @keyframes hs-wn-in { from { opacity: 0; transform: translateY(28px); } }
 .hs-wn__card { animation: hs-wn-in 800ms var(--ease-out) both; animation-delay: 250ms; }
