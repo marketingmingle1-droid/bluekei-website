@@ -176,6 +176,15 @@
     }, { threshold: 0.2 }).observe(gs);
   }
 
+  /* Approach flow: draw in once on view, then loop only while on screen */
+  var flow = document.querySelector('.hs-flow');
+  if (flow && !reduce && 'IntersectionObserver' in window) {
+    flow.classList.add('is-armed');
+    new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) flow.classList.add('is-in'); flow.classList.toggle('is-live', e.isIntersecting); });
+    }, { threshold: 0.25 }).observe(flow);
+  }
+
   /* Services flip cards: hover flips on mouse; tap flips on touch screens */
   var canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   document.querySelectorAll('.hs-flip').forEach(function (f) {
