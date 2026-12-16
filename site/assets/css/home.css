@@ -328,14 +328,18 @@ html.bk-home { scroll-padding-top: 88px; }
 /* Intro: centred paragraph, About link, then the numbers */
 .bk-home .hs-intro__copy { align-items: center; text-align: center; gap: 32px; }
 .bk-home .hs-intro .hs-lead { margin-inline: auto; text-wrap: pretty; }
-.bk-home .hs-intro .hs-gstats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 32px; padding-top: 40px; border-top: 1px solid var(--line); text-align: center; }
-.hs-gstats li { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 0 24px; border-left: 1px solid var(--line); }
+.bk-home .hs-intro .hs-gstats {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 56px; padding: 64px 32px; text-align: center;
+  border-radius: 8px; overflow: hidden; color: #FFF;
+  background: linear-gradient(120deg, rgba(7,22,49,.94) 0%, rgba(11,35,71,.86) 50%, rgba(7,22,49,.78) 100%), url("../img/stock/hero-implement.jpg") center / cover no-repeat, #071631;
+}
+.hs-gstats li { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 0 24px; border-left: 1px solid rgba(255,255,255,.18); }
 .hs-gstats li:first-child { border-left: 0; }
-.hs-gstats svg { width: 26px; height: 26px; fill: none; stroke: var(--blue-ink); stroke-width: 1.5; margin-bottom: 14px; }
-.hs-gstats strong { font-size: clamp(36px, 4vw, 56px); line-height: 1; font-weight: 600; letter-spacing: -.035em; color: var(--navy); font-variant-numeric: tabular-nums; }
-.hs-gstats small { font-size: 15px; color: var(--body); line-height: 1.4; }
+.hs-gstats svg { width: 26px; height: 26px; fill: none; stroke: var(--sky); stroke-width: 1.5; margin-bottom: 14px; }
+.hs-gstats strong { font-size: clamp(36px, 4vw, 56px); line-height: 1; font-weight: 600; letter-spacing: -.035em; color: #FFF; font-variant-numeric: tabular-nums; }
+.hs-gstats small { font-size: 15px; color: var(--mist); line-height: 1.4; }
 @media (max-width: 767px) {
-  .bk-home .hs-intro .hs-gstats { grid-template-columns: 1fr 1fr; row-gap: 32px; margin-top: 48px; }
+  .bk-home .hs-intro .hs-gstats { grid-template-columns: 1fr 1fr; row-gap: 40px; margin-top: 40px; padding: 44px 12px; }
   .hs-gstats li:nth-child(3) { border-left: 0; }
 }
 /* Challenges */
