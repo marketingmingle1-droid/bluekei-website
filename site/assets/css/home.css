@@ -298,6 +298,12 @@ html .hs-hk .hs-hk__copy .hs-btn { background: #FFF; color: var(--navy); border-
 .bk-home .hs-hero .hs-header { transition: background-color 300ms var(--ease-out); }
 .bk-home .hs-hero .hs-header.is-stuck { background: rgba(8,27,58,.84); }
 html.bk-home { scroll-padding-top: 88px; }
+/* Hero light sweep: a soft blue band crosses the photo, once on load, then every 9 s */
+.bk-home .hs-hero__sweep { position: absolute; inset: -20% 0; z-index: 1; pointer-events: none; overflow: hidden; mix-blend-mode: screen; }
+.bk-home .hs-hero__sweep::before { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 55%;
+  background: linear-gradient(100deg, rgba(43,103,255,0) 0%, rgba(43,103,255,.30) 35%, rgba(143,176,255,.42) 50%, rgba(43,103,255,.30) 65%, rgba(43,103,255,0) 100%);
+  transform: translateX(-110%) skewX(-12deg); animation: hs-sweep 9s cubic-bezier(.65,0,.35,1) 400ms infinite; }
+@keyframes hs-sweep { 0% { transform: translateX(-110%) skewX(-12deg); } 32%, 100% { transform: translateX(260%) skewX(-12deg); } }
 .bk-home .hs-menu { top: 72px; }
 .bk-home .hs-hero .hs-logo--white { display: block; }
 .bk-home .hs-hero .hs-logo--navy { display: none; }
@@ -425,6 +431,7 @@ html.bk-home { scroll-padding-top: 88px; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .hs-hero__text > * { animation: none; }
+  .bk-home .hs-hero__sweep { display: none; }
   .hs-hero__img, .hs-hero__img.is-on { transform: none; transition: opacity 300ms ease; }
   .hs-btn:active { transform: none; }
   .hs-card__img img, .hs-case__img img, .hs-blog__img img { transition: none; transform: none !important; }
