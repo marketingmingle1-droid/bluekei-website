@@ -1124,3 +1124,16 @@ html.bk-home { scroll-padding-top: 88px; }
   .bk-home .hs-tq__fig { height: auto; gap: 24px; }
   .bk-home .hs-tq__bar { left: 20px; right: 20px; }
 }
+/* LinkedIn feed slot: 3 post cards; the feed widget's embed replaces them in WordPress */
+.bk-home .hs-li__feed { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 24px; }
+.bk-home .hs-li__post { display: flex; flex-direction: column; gap: 14px; padding: 20px; border: 1px solid var(--line); border-radius: 14px; background: #FFF; transition: border-color 300ms ease, box-shadow 300ms ease, transform 300ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .bk-home .hs-li__post:hover { border-color: var(--sky); box-shadow: 0 20px 40px -24px rgba(15,42,78,.35); transform: translateY(-3px); } }
+.bk-home .hs-li__who { display: flex; align-items: center; gap: 12px; }
+.bk-home .hs-li__who b { display: block; font-size: 14px; color: var(--navy, #0F2A4E); }
+.bk-home .hs-li__who small { font-size: 12px; color: var(--muted); }
+.bk-home .hs-li__av { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 700; color: #FFF; background: linear-gradient(135deg, var(--blue), #1F55E0); }
+.bk-home .hs-li__post > p { margin: 0; font-size: 14px; line-height: 1.5; color: #4A5568; }
+.bk-home .hs-li__img { display: block; aspect-ratio: 16 / 9; border-radius: 10px; background: linear-gradient(110deg, #EEF2F9 30%, #F7F9FD 50%, #EEF2F9 70%) 0 0 / 200% 100%; }
+@media (prefers-reduced-motion: no-preference) { .bk-home .hs-li__img { animation: hs-li-shimmer 2.4s linear infinite; } }
+@keyframes hs-li-shimmer { to { background-position: -200% 0; } }
+@media (max-width: 900px) { .bk-home .hs-li__feed { grid-template-columns: 1fr; } .bk-home .hs-li__post:nth-child(n+2) { display: none; } }
