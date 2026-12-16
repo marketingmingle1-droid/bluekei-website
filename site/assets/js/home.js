@@ -300,17 +300,6 @@
     } else { oSeen = true; run(); }
   }
 
-  /* Photo band collage: arm, then reveal the 5 tiles once on scroll */
-  (function () {
-    var col = document.querySelector('.hs-collage');
-    if (!col || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    col.classList.add('is-armed');
-    var io = new IntersectionObserver(function (es) {
-      if (es[0].isIntersecting) { col.classList.add('is-in'); io.disconnect(); }
-    }, { threshold: 0.25 });
-    io.observe(col);
-  })();
-
   /* Readiness self-check: 5 answers (0, 1, 2) drive the radar, the score and a tailored line */
   (function () {
   var rk = document.querySelector('.hs-rk');
