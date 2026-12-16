@@ -51,35 +51,46 @@ Elementor's font picker can't set width. Copy the whole `:root` block and the `@
 
 | # | Template name | Container setup | Widgets |
 |---|---|---|---|
-| 01 | Home / Hero | Full width, min-height 100vh (cap 1000 px), content aligned to the bottom, padding 0. Background is an **HTML widget** layer: 4 full-bleed photos (one per step), a navy gradient overlay (dark on the left and bottom) and the blueprint grid. Copy `.bk-hero--photo`, `.bk-hero__media`, `.bk-hero__img` and `.bk-thumb*` rules from the CSS | Header: Astra header builder (transparent, logo white). Row 1, full width: kicker (uppercase, tracked, red square) and H1 at 44 to 84 px. Row 2 left: Text and 2 Buttons. Row 2 right: **HTML widget** with the step caption and the 4 photo thumbnails (Assess, Pilot, Implement, Train). Row 3: the 3 stats under a thin line. Load `assets/js/bluekei.js` |
-| 02 | Home / Services | Boxed, normal top padding (no overlap with the hero). 3 columns | 3 × Icon Box or Call to Action, each linked. The middle card is Signal Blue, the others Navy. Then Text (capabilities line) and Text (client names, separated by spacing) |
-| 03 | Home / Challenges | Boxed. Heading row 6:5, then a 2×2 grid | Heading + Text. 4 × Icon Box (chevron icon, quote as title, line under it). Navy CTA band: inner container with Heading + Text + Button |
-| 04 | Home / Industries | Background `#0B2347`, bottom padding 0. Heading row 6:5, then a full-width 720 px stage | "Cards opening" stage: the selected industry's photo fills the stage with a dark left-to-right overlay, big title + text + button on the left, the other 4 industries as photo cards on the right (176 × 240, bleeding off the right edge), arrows, progress bar and a big number below. Clicking a card grows it into the background. No Elementor widget does this: paste the section's HTML into an HTML widget and load `bluekei.css` + `bluekei.js` site-wide. Closest no-code fallback: Elementor Pro Loop Carousel with one slide per industry. On phones the cards become a sideways-scrolling row under the text |
-| 05 | Home / Readiness | Boxed, 2 columns | Image (blue block offset behind it: inner container with `#2B67FF` background), Heading, Text, Icon List (check icons), Button |
-| 06 | Home / Case studies | Boxed, top padding 0 | Heading + Button (outline). Featured: Call to Action (image left, Navy right). Two small cards: Image Box with the diagram SVG as the image (export from `index.html`) |
-| 07 | Home / News | Boxed, top padding 0 | Heading. **Loop Grid** (Elementor Pro) of posts with a Taxonomy Filter (All, Events, Blog, Training), 3 per row. Free Elementor: Posts widget, no filter. Then Text + Button "Follow BlueKei on LinkedIn" |
-| 08 | Home / HyperKube | Background Ink `#0B1B33`, 2 columns 5:7 | Heading, Text, Icon List (chevron bullets), Button. Right: Image widget with the real HyperKube screenshot. The HTML mock in `index.html` is only a stand-in |
-| 09 | Home / FAQs | Boxed, 2 columns 4:8, left column sticky | Heading. **Accordion** widget, first item open, + / − icons in Signal Blue. Also add FAQ schema (Rank Math or Yoast) |
-| 10 | Home / Contact | Navy, 2 columns 5:7 | Left: Heading, Text, Image. Right: **Form** widget (Pro) on white, radius 8: radio buttons styled as chips (Consulting, Implementation, Training, Readiness Assessment, Not sure yet), Name, Work email, Company, Industry (select), Message. Actions After Submit: Email + Collect Submissions |
-| 11 | Footer | Night `#071631` | Astra footer builder or an Elementor footer template: logo, line, address, 5 link columns, legal links |
+| 01 | Home / Hero | Full width, padding 148 px top, 248 px bottom (the glass cards overlap this space). Background image `hero-assess.jpg` (cover, centre) with a navy overlay, darker on the left. Load `assets/css/home.css` on the home page | Header: Astra header builder (transparent, logo white, "Book a discussion" button in Signal Blue). Kicker (uppercase, tracked, red square), H1 at 40 to 70 px, max width 17 characters, "Connected Systems." in bold. Text, then 2 Buttons (solid blue, outline white) |
+| 02 | Home / Highlights | Boxed, negative top margin so it sits over the bottom edge of the hero (desktop about -200 px). 3 columns 5:6:5, gap 16 | 3 "glass" cards: background `rgba(244,247,252,.88)`, backdrop blur 18 px, radius 8, 1 px white line. Card 1: Call to Action linking to Case studies (photo, "Featured case study" tag, title, client line, result, round arrow). Card 2: 4 × Counter widgets with small line icons (70+, 40+, 6.5K+, 5) and a Testimonial widget below a thin line. Card 3: Image box with dark photo, white title, text and round arrow, links to Case studies. On tablets the cards stack: 2 columns, then 1 on phones |
+| 03 | Home / Intro | Boxed, 1 column | One Text widget, 20 to 26 px, Navy, max width 920 px |
+| 04 | Home / Challenges | Boxed. Heading, then 2 columns | Eyebrow + Heading (bold second half). Left: large pull quote. Right: Text and an Icon List of 4 challenges |
+| 05 | Home / Services | Boxed. Split heading row (heading left, lead text right), then 3 columns, no gap | 3 × Call to Action cards (photo on top, tag, title, text, link). Middle card on Signal Blue |
+| 06 | Home / Industries | Background `#0B2347`, bottom padding 0. Heading row, then a full-width 720 px stage. Kept from the previous homepage | "Cards opening" stage: the selected industry's photo fills the stage with a dark left-to-right overlay, big title + text + button on the left, the other 4 industries as photo cards on the right (176 × 240, bleeding off the right edge), arrows, progress bar and a big number below. Clicking a card grows it into the background. No Elementor widget does this: paste the section's HTML into an HTML widget and load `home.css` + `home.js`. Closest no-code fallback: Elementor Pro Loop Carousel with one slide per industry. On phones the cards become a sideways-scrolling row under the text |
+| 07 | Home / Approach | White, boxed. Heading, then 4 columns | 4 steps (Assess, Pilot, Implement, Train): big number, title, short text. Icon Box or Text widgets |
+| 08 | Home / Photo band | Full width, about 60 vh, background photo with dark overlay | One short caption line in white, bottom left |
+| 09 | Home / Readiness | Boxed, 2 columns | Image (blue block offset behind it), Eyebrow, Heading, Text, Icon List (check icons), Button |
+| 10 | Home / News | White, boxed. Heading row with an outline button on the right, then 4 columns | **Loop Grid** (Elementor Pro) of posts, 4 per row: image, meta line, title. Free Elementor: Posts widget |
+| 11 | Home / Case studies | Boxed. Split heading row, then grid: 1 big card + 2 small | Call to Action cards with photo, industry and client line, title. This is the target of the hero glass cards (anchor id `cases`) |
+| 12 | Home / Testimonials | Boxed, 2 columns | 2 × Testimonial widgets (quote, name, role, company) |
+| 13 | Home / Perspectives | White, boxed. Heading row with button, then 2 columns | Left: featured post (big image, tag, title). Right: list of 4 posts with small image, tag and title. Loop Grid with 2 templates, or Posts widget |
+| 14 | Home / HyperKube | Navy to Deep gradient, 2 columns | Heading, Text, Icon List, Button. Right: Image widget with the real HyperKube screenshot |
+| 15 | Home / FAQs | Boxed, 2 columns 4:8 | Heading. **Accordion** widget, + / − icons in Signal Blue. Also add FAQ schema (Rank Math or Yoast) |
+| 16 | Home / Contact | Navy, 2 columns | Left: Heading, Text, Image. Right: **Form** widget (Pro) on white, radius 8: service chips, Name, Work email, Company, Industry (select), Message. Actions After Submit: Email + Collect Submissions |
+| 17 | Footer | Night `#071631` | Astra footer builder or an Elementor footer template: logo, line, address, link columns, legal links, photo credits |
+
+Section numbers (`.hs-num`) are in the HTML but hidden. Leave them out in Elementor.
 
 ## 3. Motion (keep it subtle)
 
-- Hero: text rises once on load (Elementor Entrance Animation "Fade In Up", delays 0 / 80 / 160 ms). The photo fades in, then crossfades with a slow 7 s zoom-out each time the step changes. Steps advance every 6.5 s with a Signal Blue progress line under the active thumbnail; it pauses on hover, keyboard focus, when the hero is off screen or the tab is hidden. The photo drifts slightly slower than the page on scroll (CSS scroll timeline, browsers without it simply skip it). Reduced motion: no autoplay, no zoom, no drift, quick fades only.
-- Cards lift 2 px on hover, photos zoom to 1.03 inside their frame, buttons lift 1 px and press on click, link underlines retract on hover. All in the CSS, copy the hover rules into each widget's Custom CSS or Site Settings › Custom CSS.
+- Home hero: text rises once on load (Elementor Entrance Animation "Fade In Up", delays 0 / 80 / 160 ms). No autoplay, no thumbnails.
+- Glass cards: rise in one after another on load (delays 0 / 90 / 180 ms). On hover the linked cards lift 3 px, the photo zooms to 1.04 and the round arrow fills and moves 2 px.
+- Other cards: photos zoom to 1.04 on hover, link arrows move 3 px. All in `home.css`, copy the hover rules into Site Settings › Custom CSS.
 - Industries: clicking a card grows it to fill the stage (600 ms, View Transitions API). Browsers without it, and visitors who reduce motion, get a simple fade.
-- Case study diagrams have a slow dashed "data flow" line (CSS only).
 - Everything stops for visitors who set "reduce motion" (the CSS handles this).
+- Inner pages (services, about) still use `bluekei.css` and `bluekei.js`.
 
 ## 4. Still to come from BlueKei
 
-These show as highlighted placeholders in the page (`.bk-todo`):
+These show as highlighted placeholders in the page (`.hs-todo` on the homepage, `.bk-todo` on inner pages):
 
 - Readiness Assessment length: `[X weeks]`, pilot length `[X to Y months]`
 - One measurable result for the Tata Advanced Systems case study, and permission to name them
 - Latest event title and date, next training programme and dates
 - Countries served (`[India and Israel]` in the FAQ)
 - Office address, phone and email for the footer
+- Client quotes with name, role and company (hero glass card and Testimonials)
+- Confirm the "5 Industries" figure in the hero stats
 - HyperKube product screenshot or short video
 - Their own photos to replace every stand-in in `assets/img/stock/`
 

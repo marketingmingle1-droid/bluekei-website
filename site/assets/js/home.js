@@ -1,0 +1,87 @@
+/* BlueKei homepage (Skyline layout): menu, industries stage, contact form */
+(function () {
+  "use strict";
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* Industries: cards opening. The clicked card grows into the background
+     (View Transitions where supported, a plain fade elsewhere). */
+  var indx = document.querySelector(".bk-indx");
+  if (indx) {
+    var bgs = indx.querySelectorAll(".bk-indx__bg");
+    var panels = indx.querySelectorAll(".bk-indx__panel");
+    var cards = indx.querySelectorAll(".bk-indx__card");
+    var bar = indx.querySelector(".bk-indx__bar span");
+    var big = indx.querySelector(".bk-indx__big");
+    var total = cards.length, active = 0, vt = null;
+    cards.forEach(function (c, i) { c.style.viewTransitionName = "bk-indx-card-" + i; c.style.viewTransitionClass = "bk-indx-card"; });
+
+    function render(i) {
+      active = i;
+      indx.dataset.active = i;
+      bgs.forEach(function (b, k) { b.classList.toggle("is-on", k === i); });
+      panels.forEach(function (p, k) { p.hidden = k !== i; });
+      cards.forEach(function (c, k) {
+        c.hidden = k === i;
+        c.style.order = (k - i + total) % total; /* the next industry sits first */
+      });
+      bar.style.width = ((i + 1) / total * 100) + "%";
+      big.textContent = (i + 1 < 10 ? "0" : "") + (i + 1);
+    }
+    function go(i, fromCard) {
+      if (i === active) return;
+      if (vt) vt.skipTransition();
+      if (!document.startViewTransition || reduce) { render(i); return; }
+      var card = cards[i], img = card.querySelector("img");
+      /* Opening a card: its photo carries the shared name in the old state,
+         the background carries it in the new state, so the card grows to fill.
+         Going back: no shared name, the backgrounds simply crossfade. */
+      var oldBg = bgs[active];
+      if (fromCard) {
+        img.style.viewTransitionName = "bk-indx-open";
+        card.style.viewTransitionName = "none";
+        oldBg.style.viewTransitionName = "bk-indx-prev"; /* stays put under the growing card */
+      }
+      indx.classList.add("is-vt");
+      vt = document.startViewTransition(function () {
+        img.style.viewTransitionName = "";
+        oldBg.style.viewTransitionName = "";
+        card.style.viewTransitionName = "bk-indx-card-" + i;
+        render(i);
+        if (fromCard) bgs[i].style.viewTransitionName = "bk-indx-open";
+      });
+      vt.finished.finally(function () {
+        bgs[i].style.viewTransitionName = "";
+        indx.classList.remove("is-vt");
+        vt = null;
+      });
+    }
+    cards.forEach(function (c, i) { c.addEventListener("click", function () { go(i, true); }); });
+    indx.querySelectorAll(".bk-indx__arrow").forEach(function (a) {
+      a.addEventListener("click", function () {
+        var dir = +a.dataset.dir, next = (active + dir + total) % total;
+        go(next, dir > 0);
+      });
+    });
+    render(0);
+  }
+
+  /* Mobile menu */
+  var burger = document.querySelector(".hs-burger");
+  var menu = document.getElementById("hs-menu");
+  burger.addEventListener("click", function () {
+    var open = burger.getAttribute("aria-expanded") !== "true";
+    burger.setAttribute("aria-expanded", open ? "true" : "false");
+    burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    menu.hidden = !open;
+  });
+  menu.addEventListener("click", function (e) {
+    if (e.target.closest("a")) { menu.hidden = true; burger.setAttribute("aria-expanded", "false"); }
+  });
+
+  /* Form: in WordPress the Elementor Pro Form widget sends it. Here it shows the thank-you line. */
+  var form = document.querySelector(".hs-form");
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    form.querySelector(".hs-form__done").hidden = false;
+  });
+})();

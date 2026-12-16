@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-IN">
+<html lang="en-IN" class="bk-home">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,168 +10,205 @@
 <meta property="og:description" content="Systems Engineering and MBSE consulting, implementation and training for complex programmes.">
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/img/chevron.svg" type="image/svg+xml">
+<link rel="preload" href="assets/img/stock/hero-assess.jpg" as="image" fetchpriority="high">
 <link rel="preload" href="assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/bluekei.css">
+<link rel="stylesheet" href="assets/css/home.css">
 </head>
 <body>
 <!--
-  BlueKei homepage, Elementor-ready build.
-  Each <section class="bk-section" data-el="..."> is one Elementor Flexbox Container.
-  The data-el name matches the saved template name in ELEMENTOR.md.
-  Text in <span class="bk-todo"> still needs BlueKei's confirmation.
+  BlueKei homepage, Elementor-ready build (Skyline layout).
+  Each <section data-el="..."> is one Elementor Flexbox Container; the name matches ELEMENTOR.md.
+  Styles: assets/css/home.css. Scripts: assets/js/home.js.
+  Text in <span class="hs-todo"> still needs BlueKei's confirmation.
   Photos in assets/img/stock/ are stand-ins until BlueKei sends its own.
 -->
-<a class="bk-skip" href="#main">Skip to content</a>
+<a class="hs-skip" href="#main">Skip to content</a>
 
-<!-- ============ 01 Header + Hero  (Elementor: Astra header + container "Home / Hero") ============ -->
-<section class="bk-hero bk-hero--photo" data-el="Home / Hero" aria-label="Introduction">
-  <header class="bk-header">
-    <div class="bk-wrap bk-header__bar">
-      <a class="bk-logo" href="#" aria-label="BlueKei home"><img src="assets/img/logo-white.svg" alt="BlueKei" width="127" height="26"></a>
-      <nav class="bk-nav" aria-label="Main">
+<!-- ============ Header + Hero ============ -->
+<section class="hs-hero" data-el="Home / Hero" aria-label="Introduction">
+  <header class="hs-header">
+    <div class="hs-wrap hs-header__bar">
+      <a class="hs-logo" href="#main" aria-label="BlueKei home">
+        <img class="hs-logo--white" src="assets/img/logo-white.svg" alt="" width="127" height="26">
+        <img class="hs-logo--navy" src="assets/img/logo-navy.svg" alt="" width="127" height="26">
+      </a>
+      <nav class="hs-nav" aria-label="Main">
         <a href="services/index.html">Services</a>
         <a href="#industries">Industries</a>
         <a href="#hyperkube">HyperKube</a>
         <a href="#news">Resources</a>
         <a href="about/index.html">About</a>
-        <a href="#careers">Careers</a>
+        <a href="#contact">Careers</a>
       </nav>
-      <a class="bk-btn" href="#contact">Book a discussion</a>
-      <button type="button" class="bk-burger" aria-label="Open menu" aria-expanded="false" aria-controls="bk-menu">
-        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h16" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+      <a class="hs-btn hs-btn--sm hs-header__cta" href="#contact">Book a discussion</a>
+      <button class="hs-burger" type="button" aria-expanded="false" aria-controls="hs-menu" aria-label="Open menu">
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h16" stroke="currentColor" stroke-width="1.8"/></svg>
       </button>
+    </div>
+    <div class="hs-menu" id="hs-menu" hidden>
+      <a href="services/index.html">Services</a>
+      <a href="#industries">Industries</a>
+      <a href="#hyperkube">HyperKube</a>
+      <a href="#news">Resources</a>
+      <a href="about/index.html">About</a>
+      <a class="hs-btn" href="#contact">Book a discussion</a>
     </div>
   </header>
 
-  <div id="bk-menu" class="bk-menu" role="dialog" aria-modal="true" aria-label="Menu">
-    <div class="bk-menu__top">
-      <img src="assets/img/logo-white.svg" alt="BlueKei" width="117" height="24" style="height:24px;width:auto">
-      <button type="button" class="bk-burger bk-menu__close" aria-label="Close menu" style="display:inline-flex">
-        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="2" fill="none"/></svg>
-      </button>
-    </div>
-    <a class="bk-menu__link" href="services/index.html">Services</a>
-    <a class="bk-menu__link" href="#industries">Industries</a>
-    <a class="bk-menu__link" href="#hyperkube">HyperKube</a>
-    <a class="bk-menu__link" href="#news">Resources</a>
-    <a class="bk-menu__link" href="about/index.html">About</a>
-    <a class="bk-menu__link" href="#careers">Careers</a>
-    <a class="bk-btn" href="#contact">Book a discussion</a>
-  </div>
-
-  <!-- Full-bleed photo, one per step. Navy overlay and blueprint grid sit on top (CSS). -->
-  <div class="bk-hero__media" aria-hidden="true">
-    <div class="bk-hero__media-in">
-      <img class="bk-hero__img is-on" src="assets/img/stock/hero-assess.jpg" alt="" data-step="0" width="2400" height="1600" fetchpriority="high">
-      <img class="bk-hero__img" src="assets/img/stock/hero-pilot.jpg" alt="" data-step="1" width="2400" height="1600" loading="lazy">
-      <img class="bk-hero__img" src="assets/img/stock/hero-implement.jpg" alt="" data-step="2" width="2400" height="1600" loading="lazy">
-      <img class="bk-hero__img" src="assets/img/stock/hero-train.jpg" alt="" data-step="3" width="2400" height="1600" loading="lazy">
-    </div>
-  </div>
-
-  <div class="bk-wrap bk-hero__stage">
-    <div class="bk-hero__title bk-enter">
-      <p class="bk-kicker">Independent Systems Engineering partner</p>
-      <h1 class="bk-h1">Turning Engineering Complexity <b>into Connected Systems.</b></h1>
+  <div class="hs-hero__body">
+    <div class="hs-hero__media" aria-hidden="true">
+      <img class="hs-hero__img is-on" src="assets/img/stock/hero-assess.jpg" alt="" width="2400" height="1350" fetchpriority="high">
     </div>
 
-    <div class="bk-hero__copy bk-enter">
-      <p class="bk-hero__lead">We help aerospace, defence, automotive, rail and MedTech teams set up Systems Engineering and MBSE that works on live programmes. We resell no vendor tools, so our advice fits your programme.</p>
-      <div class="bk-hero__actions">
-        <a class="bk-btn" href="#contact">Book a discussion <span class="bk-arrow" aria-hidden="true">→</span></a>
-        <a class="bk-btn bk-btn--ghost" href="#readiness">Explore the Readiness Assessment</a>
+    <div class="hs-wrap hs-hero__inner">
+      <div class="hs-hero__text">
+        <p class="hs-eyebrow">Independent Systems Engineering partner</p>
+        <h1 class="hs-hero__title"><span class="hs-hero__pre">Turning engineering complexity into</span> <span class="hs-hero__big">Connected Systems.</span></h1>
+        <p class="hs-hero__sub">Systems Engineering and MBSE for aerospace, defence, automotive, space, rail and MedTech.</p>
+        <div class="hs-actions hs-hero__actions">
+          <a class="hs-btn" href="#contact">Book a discussion <span aria-hidden="true">→</span></a>
+          <a class="hs-btn hs-btn--ghost" href="#readiness">Explore the Readiness Assessment</a>
+        </div>
       </div>
     </div>
-
-    <div class="bk-hero__how bk-enter-visual">
-      <p class="bk-step-text" aria-live="polite"><strong>How we work: Assess.</strong> We review your process, tools and team against what your programme needs. You get a gap list and a costed roadmap.</p>
-      <div class="bk-thumbs" role="group" aria-label="How we work">
-        <button type="button" class="bk-thumb" data-step="0" aria-pressed="true"><span class="bk-thumb__img"><img src="assets/img/stock/hero-assess-t.jpg" alt="" width="360" height="220"></span><span class="bk-thumb__label"><small>01</small>Assess</span><i class="bk-thumb__bar" aria-hidden="true"></i></button>
-        <button type="button" class="bk-thumb" data-step="1" aria-pressed="false"><span class="bk-thumb__img"><img src="assets/img/stock/hero-pilot-t.jpg" alt="" width="360" height="220"></span><span class="bk-thumb__label"><small>02</small>Pilot</span><i class="bk-thumb__bar" aria-hidden="true"></i></button>
-        <button type="button" class="bk-thumb" data-step="2" aria-pressed="false"><span class="bk-thumb__img"><img src="assets/img/stock/hero-implement-t.jpg" alt="" width="360" height="220"></span><span class="bk-thumb__label"><small>03</small>Implement</span><i class="bk-thumb__bar" aria-hidden="true"></i></button>
-        <button type="button" class="bk-thumb" data-step="3" aria-pressed="false"><span class="bk-thumb__img"><img src="assets/img/stock/hero-train-t.jpg" alt="" width="360" height="220"></span><span class="bk-thumb__label"><small>04</small>Train</span><i class="bk-thumb__bar" aria-hidden="true"></i></button>
-      </div>
-    </div>
-
-    <ul class="bk-stats" aria-label="BlueKei in numbers">
-      <li><strong>70<span>+</span></strong><small>clients served</small></li>
-      <li><strong>40<span>+</span></strong><small>implementations</small></li>
-      <li><strong>6.5K<span>+</span></strong><small>hours trained</small></li>
-    </ul>
   </div>
 </section>
 
 <main id="main">
 
-<!-- ============ 02 Services  (container "Home / Services") ============ -->
-<section class="bk-section bk-services" id="services" data-el="Home / Services" aria-label="Services">
-  <div class="bk-wrap">
-    <div class="bk-cards3">
-      <a class="bk-service" href="services/systems-engineering-consulting/index.html">
-        <span class="bk-service__num">01</span>
-        <strong class="bk-h3">Systems Engineering Consulting</strong>
-        <span class="bk-service__tag">Get the direction right.</span>
-        <span class="bk-service__text">Understand your current engineering practices, identify capability gaps and establish a structured roadmap for adopting or improving Systems Engineering.</span>
-        <span class="bk-link">Explore Consulting</span>
-      </a>
-      <a class="bk-service bk-service--featured" href="services/implementation/index.html">
-        <span class="bk-service__num">02</span>
-        <strong class="bk-h3">Implementation</strong>
-        <span class="bk-service__tag">Put engineering practices into action.</span>
-        <span class="bk-service__text">Translate engineering strategies and methodologies into practical implementation across live programmes, alongside your engineering teams.</span>
-        <span class="bk-link">Explore Implementation</span>
-      </a>
-      <a class="bk-service" href="services/training/index.html">
-        <span class="bk-service__num">03</span>
-        <strong class="bk-h3">Training and Capability Development</strong>
-        <span class="bk-service__tag">Build capabilities that last.</span>
-        <span class="bk-service__text">Develop the knowledge and practical skills required to apply Systems Engineering methodologies effectively, with coaching on live engineering work.</span>
-        <span class="bk-link">Explore Training</span>
-      </a>
+<!-- ============ Glass cards over the hero edge (container "Home / Highlights") ============ -->
+<section class="hs-glass" data-el="Home / Highlights" aria-label="Highlights">
+  <div class="hs-wrap hs-glass__grid">
+    <a class="hs-gcard hs-gcard--case" href="#cases">
+      <span class="hs-gcard__img"><img src="assets/img/stock/case-featured.jpg" alt="Fighter jet on a runway" width="1600" height="1200"><span class="hs-gcard__tag">Featured case study</span></span>
+      <span class="hs-gcard__body">
+        <span class="hs-gcard__text"><strong>MBSE adoption on a land combat vehicle programme</strong><small>Aerospace and Defence · Tata Advanced Systems</small><span class="hs-gcard__note"><span class="hs-todo">[One measurable result, from BlueKei]</span></span></span>
+        <span class="hs-gcard__go" aria-hidden="true">→</span>
+      </span>
+    </a>
+    <div class="hs-gcard hs-gcard--numbers">
+      <ul class="hs-gstats" aria-label="BlueKei in numbers">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V9l9-6 9 6v12"/><path d="M9 21v-6h6v6"/></svg><strong>70+</strong><small>Clients served</small></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><path d="M10 6.5h7.5V14"/></svg><strong>40+</strong><small>Implementations</small></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v6c3.5 2.5 8.5 2.5 12 0v-6"/></svg><strong>6.5K+</strong><small>Hours of training</small></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg><strong>5</strong><small>Industries</small></li>
+      </ul>
+      <figure class="hs-gquote">
+        <span class="hs-gquote__mark" aria-hidden="true">“</span>
+        <blockquote><p><span class="hs-todo">[Short client quote about the result BlueKei delivered]</span></p></blockquote>
+        <figcaption><span class="hs-todo">[Name, Role, Company]</span></figcaption>
+      </figure>
     </div>
-    <p class="bk-capabilities">Built on deep practice in <strong>Digital Engineering</strong>, <strong>Model-Based Systems Engineering (MBSE)</strong> and <strong>Digital Thread and Interoperability</strong>.</p>
-    <div class="bk-clients" aria-label="Clients">
+    <a class="hs-gcard hs-gcard--photo" href="#cases">
+      <img src="assets/img/stock/hero-pilot.jpg" alt="" width="2400" height="1600">
+      <span class="hs-gcard__photo-text"><strong>Real programmes. <br>Real outcomes.</strong><small>See how teams put Systems Engineering to work.</small></span>
+      <span class="hs-gcard__go hs-gcard__go--light" aria-hidden="true">→</span>
+    </a>
+  </div>
+</section>
+
+<!-- ============ Intro + numbers ============ -->
+<section class="hs-section hs-intro" data-el="Home / Intro" aria-label="What BlueKei does">
+  <div class="hs-wrap">
+    <div class="hs-intro__grid">
+      <div class="hs-intro__copy">
+        <p class="hs-lead">We help aerospace, defence, automotive, rail and MedTech teams set up Systems Engineering and MBSE that works on live programmes. We resell no vendor tools, so our advice fits your programme.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Challenges ============ -->
+<section class="hs-section hs-challenges" data-el="Home / Challenges" aria-labelledby="ch-h">
+  <div class="hs-wrap">
+    <div class="hs-head">
+      <span class="hs-num" aria-hidden="true">01</span>
+      <p class="hs-eyebrow">The challenge</p>
+      <h2 class="hs-h2" id="ch-h">Your engineering challenges are evolving. <b>Are your engineering practices keeping up?</b></h2>
+    </div>
+    <div class="hs-ch__intro">
+      <p class="hs-ch__pull">When engineering gets complex, disconnected thinking becomes a risk.</p>
+      <div class="hs-ch__text">
+        <p>Having the right tools is only part of the equation. Organisations also need the right methodologies, processes and engineering expertise to make them work in practice.</p>
+        <p>We hear the same four things from engineering heads, whatever the industry.</p>
+      </div>
+    </div>
+    <ol class="hs-ch__list">
+      <li><span class="hs-ch__n">01</span><strong>“Our customer is asking for MBSE. Where do we start?”</strong><p>The mandate comes with a deadline, not a plan. Getting it wrong puts the contract at risk.</p></li>
+      <li><span class="hs-ch__n">02</span><strong>“We have the tools. But are we using them effectively?”</strong><p>Licences without a method turn into shelfware and a hard budget conversation.</p></li>
+      <li><span class="hs-ch__n">03</span><strong>“We discover requirement changes when it's already too late.”</strong><p>Disconnected requirements, design and testing mean late changes, rework and slipped milestones.</p></li>
+      <li><span class="hs-ch__n">04</span><strong>“We'll hire one expert and do it ourselves.”</strong><p>One hire rarely builds a practice. When that person leaves, the capability leaves too.</p></li>
+    </ol>
+    <div class="hs-band">
+      <div><strong>Find out where your engineering practices stand.</strong><p>Start with a BlueKei Systems Engineering Readiness Assessment.</p></div>
+      <a class="hs-btn" href="#readiness">Explore the Readiness Assessment</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Services ============ -->
+<section class="hs-section hs-services" id="services" data-el="Home / Services" aria-labelledby="sv-h">
+  <div class="hs-wrap">
+    <div class="hs-head hs-head--split">
+      <div>
+        <span class="hs-num" aria-hidden="true">02</span>
+        <p class="hs-eyebrow">Services</p>
+        <h2 class="hs-h2" id="sv-h">From engineering strategy <b>to practical implementation.</b></h2>
+      </div>
+      <p class="hs-head__lead">Start with the one you need now. Most clients begin with consulting and move to implementation and training as the practice grows.</p>
+    </div>
+    <div class="hs-svc">
+      <article class="hs-svc__card">
+        <div class="hs-svc__img"><img src="assets/img/stock/ready.jpg" alt="Hands arranging notes on a planning board" width="1600" height="1067" loading="lazy"></div>
+        <div class="hs-svc__body">
+          <p class="hs-svc__tag"><span>01</span> Systems Engineering Consulting</p>
+          <h3 class="hs-h3">Get the direction right.</h3>
+          <p>Understand your current engineering practices, find the capability gaps and set a roadmap for adopting or improving Systems Engineering.</p>
+          <ul class="hs-ticks"><li>Gap analysis and process assessment</li><li>Strategy and roadmap</li><li>MBSE advisory</li><li>Systems architecture and design</li><li>Process and workflow design</li></ul>
+          <a class="hs-link" href="services/systems-engineering-consulting/index.html">Explore Consulting</a>
+        </div>
+      </article>
+      <article class="hs-svc__card hs-svc__card--hi">
+        <div class="hs-svc__img"><img src="assets/img/stock/hero-implement.jpg" alt="System model of a rack structure on an engineer's monitor" width="2400" height="1601" loading="lazy"></div>
+        <div class="hs-svc__body">
+          <p class="hs-svc__tag"><span>02</span> Implementation</p>
+          <h3 class="hs-h3">Put engineering practices into action.</h3>
+          <p>Turn strategy and methods into working practice on live programmes, alongside your engineering teams.</p>
+          <ul class="hs-ticks"><li>Systems Engineering implementation</li><li>MBSE implementation</li><li>Requirements engineering and management</li><li>Integration and interface management</li><li>Digital Thread and tool integration</li></ul>
+          <a class="hs-link" href="services/implementation/index.html">Explore Implementation</a>
+        </div>
+      </article>
+      <article class="hs-svc__card">
+        <div class="hs-svc__img"><img src="assets/img/stock/hero-train.jpg" alt="Engineering presentation on a large screen" width="2400" height="1600" loading="lazy"></div>
+        <div class="hs-svc__body">
+          <p class="hs-svc__tag"><span>03</span> Training and Capability Development</p>
+          <h3 class="hs-h3">Build capabilities that last.</h3>
+          <p>Give your engineers the knowledge and practical skills to apply Systems Engineering, with coaching on their own work.</p>
+          <ul class="hs-ticks"><li>Systems Engineering Fundamentals</li><li>Requirements Engineering Masterclass</li><li>SysML and MBSE courses</li><li>INCOSE SEP exam preparation</li><li>In-house programmes</li></ul>
+          <a class="hs-link" href="services/training/index.html">Explore Training</a>
+        </div>
+      </article>
+    </div>
+    <p class="hs-capab"><span>Built on deep practice in</span> <b>Digital Engineering</b> <b>Model-Based Systems Engineering (MBSE)</b> <b>Digital Thread and Interoperability</b></p>
+    <div class="hs-clients" aria-label="Clients">
       <span>Trusted on programmes at</span>
       <b>Aeronautical Development Agency</b><b>CABS, DRDO</b><b>Tata Advanced Systems</b><b>Tata Motors</b><b>Bosch</b><b>Garrett Motion</b><b>SyberJet</b><b>Radiometer</b>
     </div>
   </div>
 </section>
 
-<!-- ============ 03 Challenges  (container "Home / Challenges") ============ -->
-<section class="bk-section" data-el="Home / Challenges" aria-labelledby="challenges-h">
-  <div class="bk-wrap">
-    <div class="bk-head">
-      <div class="bk-head__title">
-        <p class="bk-kicker">Your engineering challenges are evolving</p>
-        <h2 class="bk-h2" id="challenges-h">When engineering gets complex, <b>disconnected thinking becomes a risk.</b></h2>
+<!-- ============ Industries (container "Home / Industries"; cards-opening stage, kept from the earlier build) ============ -->
+<section class="hs-section hs-industries" id="industries" data-el="Home / Industries" aria-labelledby="in-h">
+  <div class="hs-wrap">
+    <div class="hs-head hs-head--split">
+      <div>
+        <p class="hs-eyebrow">Industries</p>
+        <h2 class="hs-h2" id="in-h">Systems Engineering across <b>industries where complexity matters.</b></h2>
       </div>
-      <p class="bk-lead">Having the right tools is only part of the equation. Organisations also need the right methodologies, processes and engineering expertise to make them work in practice.</p>
-    </div>
-    <div class="bk-quotes">
-      <div class="bk-quote"><span class="bk-chev"></span><div><strong>“Our customer is asking for MBSE. Where do we start?”</strong><p class="bk-p">The mandate comes with a deadline, not a plan. Getting it wrong puts the contract at risk.</p></div></div>
-      <div class="bk-quote"><span class="bk-chev"></span><div><strong>“We have the tools. But are we using them effectively?”</strong><p class="bk-p">Licences without a method turn into shelfware and a hard budget conversation.</p></div></div>
-      <div class="bk-quote"><span class="bk-chev"></span><div><strong>“We discover requirement changes when it's already too late.”</strong><p class="bk-p">Disconnected requirements, design and testing mean late changes, rework and slipped milestones.</p></div></div>
-      <div class="bk-quote"><span class="bk-chev"></span><div><strong>“We'll hire one expert and do it ourselves.”</strong><p class="bk-p">One hire rarely builds a practice. When that person leaves, the capability leaves too.</p></div></div>
-    </div>
-    <div class="bk-band">
-      <div><strong>Find out where your engineering practices stand.</strong><p>Start with a BlueKei Systems Engineering Readiness Assessment.</p></div>
-      <a class="bk-btn" href="#readiness">Explore the Readiness Assessment</a>
+      <p class="hs-head__lead">The industries differ. The problem is the same: complex systems that must work safely, on time and on budget.</p>
     </div>
   </div>
-</section>
-
-<!-- ============ 04 Industries  (container "Home / Industries") ============ -->
-<section class="bk-section bk-section--deep bk-section--indx" id="industries" data-el="Home / Industries" aria-labelledby="industries-h">
-  <div class="bk-wrap">
-    <div class="bk-head">
-      <div class="bk-head__title">
-        <p class="bk-kicker">Industries</p>
-        <h2 class="bk-h2" id="industries-h">Systems Engineering across <b>industries where complexity matters.</b></h2>
-      </div>
-      <p class="bk-lead">The industries differ. The problem is the same: complex systems that must work safely, on time and on budget. BlueKei brings Systems Engineering proven on India's toughest programmes and complex teams.</p>
-    </div>
-  </div>
-    <div class="bk-indx" data-active="0">
+  <div class="bk-indx" data-active="0">
       <div class="bk-indx__bgs">
         <div class="bk-indx__bg is-on" data-i="0"><img src="assets/img/stock/ind-aero.jpg" alt="" width="1600" height="898"></div>
         <div class="bk-indx__bg" data-i="1"><img src="assets/img/stock/ind-auto.jpg" alt="" loading="lazy" width="1600" height="900"></div>
@@ -179,37 +216,37 @@
         <div class="bk-indx__bg" data-i="3"><img src="assets/img/stock/ind-rail.jpg" alt="" loading="lazy" width="1600" height="1067"></div>
         <div class="bk-indx__bg" data-i="4"><img src="assets/img/stock/ind-medtech.jpg" alt="" loading="lazy" width="1600" height="1067"></div>
       </div>
-      <div class="bk-wrap bk-indx__inner">
+      <div class="hs-wrap bk-indx__inner">
         <div class="bk-indx__text">
           <article class="bk-indx__panel" data-i="0">
             <p class="bk-indx__num">01 <span>/ 05</span></p>
             <h3 class="bk-indx__title">Aerospace and Defence</h3>
             <p class="bk-indx__desc">Keep requirements, interfaces and suppliers aligned across long programmes, with traceability that holds up in design reviews and certification.</p>
-            <a class="bk-btn bk-btn--ghost" href="#">Explore Aerospace and Defence</a>
+            <a class="hs-btn hs-btn--ghost" href="#">Explore Aerospace and Defence</a>
           </article>
           <article class="bk-indx__panel" data-i="1" hidden>
             <p class="bk-indx__num">02 <span>/ 05</span></p>
             <h3 class="bk-indx__title">Automotive</h3>
             <p class="bk-indx__desc">Meet OEM demands for MBSE, ASPICE and functional safety across product variants, without audits driving rework.</p>
-            <a class="bk-btn bk-btn--ghost" href="#">Explore Automotive</a>
+            <a class="hs-btn hs-btn--ghost" href="#">Explore Automotive</a>
           </article>
           <article class="bk-indx__panel" data-i="2" hidden>
             <p class="bk-indx__num">03 <span>/ 05</span></p>
             <h3 class="bk-indx__title">Space</h3>
             <p class="bk-indx__desc">Keep mission requirements, interfaces and verification aligned across partners, on tight schedules with small teams.</p>
-            <a class="bk-btn bk-btn--ghost" href="#">Explore Space</a>
+            <a class="hs-btn hs-btn--ghost" href="#">Explore Space</a>
           </article>
           <article class="bk-indx__panel" data-i="3" hidden>
             <p class="bk-indx__num">04 <span>/ 05</span></p>
             <h3 class="bk-indx__title">Rail and Metro</h3>
             <p class="bk-indx__desc">Build the system architecture and safety traceability that RAMS and EN 50126 assessments expect, across many subsystem suppliers.</p>
-            <a class="bk-btn bk-btn--ghost" href="#">Explore Rail and Metro</a>
+            <a class="hs-btn hs-btn--ghost" href="#">Explore Rail and Metro</a>
           </article>
           <article class="bk-indx__panel" data-i="4" hidden>
             <p class="bk-indx__num">05 <span>/ 05</span></p>
             <h3 class="bk-indx__title">MedTech</h3>
             <p class="bk-indx__desc">Build the requirements and risk traceability that regulatory submissions depend on, from first design to final verification.</p>
-            <a class="bk-btn bk-btn--ghost" href="#">Explore MedTech</a>
+            <a class="hs-btn hs-btn--ghost" href="#">Explore MedTech</a>
           </article>
         </div>
         <div class="bk-indx__cards" aria-label="Choose an industry">
@@ -249,220 +286,267 @@
     </div>
 </section>
 
-<!-- ============ 05 Readiness Assessment  (container "Home / Readiness") ============ -->
-<section class="bk-section" id="readiness" data-el="Home / Readiness" aria-labelledby="ready-h">
-  <div class="bk-wrap bk-split">
-    <div class="bk-ready__media">
-      <div class="bk-photo"><img src="assets/img/stock/ready.jpg" alt="Hands arranging notes on a planning board" loading="lazy" width="1600" height="1067"></div>
+<!-- ============ Approach ============ -->
+<section class="hs-section hs-approach" data-el="Home / Approach" aria-labelledby="ap-h">
+  <div class="hs-wrap">
+    <div class="hs-head">
+      <span class="hs-num" aria-hidden="true">04</span>
+      <p class="hs-eyebrow">How we work</p>
+      <h2 class="hs-h2" id="ap-h">A structured approach. <b>From understanding to implementation.</b></h2>
     </div>
-    <div class="bk-ready__copy">
-      <p class="bk-kicker">The first step</p>
-      <h2 class="bk-h2" id="ready-h">Know where you stand <b>before you invest.</b></h2>
-      <p class="bk-p" style="font-size:17px">BlueKei's Systems Engineering Readiness Assessment helps identify gaps across engineering processes, methodologies, tools and organisational capabilities. It takes <span class="bk-todo">[X weeks]</span> and gives a clearer picture of where you are today and what needs to change to move forward.</p>
-      <strong style="font-size:17px;margin-top:4px">What the assessment helps you understand:</strong>
-      <ul class="bk-checks">
-        <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8.5l4 4 8-9" stroke="#2B67FF" stroke-width="2.2" fill="none"/></svg>Current Systems Engineering maturity and practices</li>
-        <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8.5l4 4 8-9" stroke="#2B67FF" stroke-width="2.2" fill="none"/></svg>Gaps in processes, tools and methodologies</li>
-        <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8.5l4 4 8-9" stroke="#2B67FF" stroke-width="2.2" fill="none"/></svg>Readiness for MBSE and Digital Engineering adoption</li>
-        <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8.5l4 4 8-9" stroke="#2B67FF" stroke-width="2.2" fill="none"/></svg>Organisational and capability development requirements</li>
-        <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8.5l4 4 8-9" stroke="#2B67FF" stroke-width="2.2" fill="none"/></svg>Priority areas for improvement</li>
+    <div class="hs-ch__intro">
+      <p class="hs-ch__pull">Assess. Pilot. Implement. Train.</p>
+      <div class="hs-ch__text">
+        <p>Good Systems Engineering needs more than a tool rollout. It needs the right method, the right people and proof that it works on your programme.</p>
+        <p>So we work in four steps. You see results on one live subsystem before you scale.</p>
+      </div>
+    </div>
+    <ol class="hs-steps">
+      <li><span class="hs-steps__n">01</span><strong>Assess</strong><p>We review your process, tools and team against what your programme needs. You get a gap list and a costed roadmap.</p></li>
+      <li><span class="hs-steps__n">02</span><strong>Pilot</strong><p>We prove the approach on one live subsystem, so you see results before you scale.</p></li>
+      <li><span class="hs-steps__n">03</span><strong>Implement</strong><p>We roll the practice out across teams and programmes, with models, templates and tool links in place.</p></li>
+      <li><span class="hs-steps__n">04</span><strong>Train</strong><p>Your engineers learn on their own work, so the practice keeps running after we step back.</p></li>
+    </ol>
+    <a class="hs-btn hs-btn--ghost hs-approach__cta" href="services/index.html">See all services</a>
+  </div>
+</section>
+
+<!-- ============ Photo band ============ -->
+<section class="hs-photoband" data-el="Home / Photo band" aria-label="Rail programme at night">
+  <img src="assets/img/stock/ind-rail.jpg" alt="" width="1600" height="1067" loading="lazy">
+  <div class="hs-wrap hs-photoband__cap"><p>Systems that must work safely, <b>on time and on budget.</b></p></div>
+</section>
+
+<!-- ============ Readiness ============ -->
+<section class="hs-section hs-ready" id="readiness" data-el="Home / Readiness" aria-labelledby="rd-h">
+  <div class="hs-wrap">
+    <div class="hs-head">
+      <span class="hs-num" aria-hidden="true">05</span>
+      <p class="hs-eyebrow">Readiness Assessment</p>
+      <h2 class="hs-h2" id="rd-h">Start with understanding <b>where you stand.</b></h2>
+    </div>
+    <div class="hs-ready__grid">
+      <div class="hs-ready__copy">
+        <p>Before you invest in tools, training or hires, find out where your engineering practice is today.</p>
+        <p>BlueKei's Systems Engineering Readiness Assessment looks at your processes, methods, tools and team. It takes <span class="hs-todo">[X weeks]</span> and ends with a clear picture of what needs to change.</p>
+        <div class="hs-ready__img"><img src="assets/img/stock/news-blog-1.jpg" alt="Technical drawing with pencil and ruler" width="1600" height="1067" loading="lazy"></div>
+        <a class="hs-btn" href="#contact">Book a Readiness Assessment <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="hs-ready__list">
+        <p class="hs-ready__label">What the assessment helps you understand</p>
+        <details open><summary>Current Systems Engineering maturity and practices<i aria-hidden="true"></i></summary><p>How your process, roles and reviews work today, measured against the standard or customer requirement you choose.</p></details>
+        <details><summary>Gaps in processes, tools and methodologies<i aria-hidden="true"></i></summary><p>Where work is duplicated, where traceability breaks, and which tools are used without an agreed method.</p></details>
+        <details><summary>Readiness for MBSE and Digital Engineering adoption<i aria-hidden="true"></i></summary><p>Whether your teams, data and tools are ready for model-based work, and what to fix first.</p></details>
+        <details><summary>Organisational and capability development requirements<i aria-hidden="true"></i></summary><p>The skills and roles you need, and how to build them without stalling delivery.</p></details>
+        <details><summary>Priority areas for improvement<i aria-hidden="true"></i></summary><p>A short, ranked list with effort and cost, written for leadership sign-off.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ What's new ============ -->
+<section class="hs-section hs-news" id="news" data-el="Home / News" aria-labelledby="nw-h">
+  <div class="hs-wrap">
+    <div class="hs-head hs-head--row">
+      <div>
+        <span class="hs-num" aria-hidden="true">06</span>
+        <p class="hs-eyebrow">News, events and training dates</p>
+        <h2 class="hs-h2" id="nw-h">What's new <b>at BlueKei.</b></h2>
+      </div>
+      <a class="hs-btn hs-btn--ghost" href="#">View all</a>
+    </div>
+    <div class="hs-cards4">
+      <a class="hs-card" href="#"><span class="hs-card__img"><img src="assets/img/stock/news-event.jpg" alt="Speaker presenting on stage to an audience" width="1600" height="1068" loading="lazy"></span><span class="hs-card__meta"><span>Event</span><span class="hs-todo">[Date]</span></span><strong><span class="hs-todo">[Latest event title]</span></strong></a>
+      <a class="hs-card" href="#"><span class="hs-card__img"><img src="assets/img/stock/news-blog-2.jpg" alt="Engineer working on a laptop beside a test rig" width="1600" height="1067" loading="lazy"></span><span class="hs-card__meta"><span>Blog</span><span>6 min read</span></span><strong>Realizing the Benefits of Agile Systems Engineering</strong></a>
+      <a class="hs-card" href="#"><span class="hs-card__img"><img src="assets/img/stock/news-training.jpg" alt="Trainer and participants in a training room" width="1600" height="900" loading="lazy"></span><span class="hs-card__meta"><span>Training</span><span class="hs-todo">[Date]</span></span><strong><span class="hs-todo">[Training programme and dates]</span></strong></a>
+      <a class="hs-card" href="#"><span class="hs-card__img"><img src="assets/img/stock/news-blog-3.jpg" alt="Engineering team talking in a lab" width="1600" height="1067" loading="lazy"></span><span class="hs-card__meta"><span>Blog</span><span>7 min read</span></span><strong>Systems Engineering and AI: opportunities and challenges</strong></a>
+    </div>
+    <div class="hs-linkedin">
+      <div><strong>From our LinkedIn</strong><p>Latest posts, programme updates and announcements from the BlueKei team.</p></div>
+      <a class="hs-btn" href="#">Follow BlueKei on LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Case studies ============ -->
+<section class="hs-section hs-cases" id="cases" data-el="Home / Case studies" aria-labelledby="cs-h">
+  <div class="hs-wrap">
+    <div class="hs-head hs-head--split">
+      <div>
+        <span class="hs-num" aria-hidden="true">07</span>
+        <p class="hs-eyebrow">Featured case studies</p>
+        <h2 class="hs-h2" id="cs-h">Engineering challenges. <b>Practical outcomes.</b></h2>
+      </div>
+      <p class="hs-head__lead">Every programme starts with its own set of challenges. See how BlueKei has applied Systems Engineering on real programmes.</p>
+    </div>
+    <div class="hs-cases__grid">
+      <a class="hs-case hs-case--big" href="#">
+        <span class="hs-case__img"><img src="assets/img/stock/case-featured.jpg" alt="Fighter jet on a runway" width="1600" height="1200" loading="lazy"></span>
+        <span class="hs-case__body"><small>Aerospace and Defence · Tata Advanced Systems</small><strong>MBSE adoption on a land combat vehicle programme</strong><span class="hs-todo">[One measurable result, from BlueKei]</span></span>
+      </a>
+      <a class="hs-case" href="#">
+        <span class="hs-case__img"><img src="assets/img/stock/ind-auto.jpg" alt="Car body on an automotive assembly line" width="1600" height="900" loading="lazy"></span>
+        <span class="hs-case__body"><small>Automotive</small><strong>MBSE for E/E product development</strong><span>Traceability across 15 ALM, PLM, architecture, design and V&amp;V tools.</span></span>
+      </a>
+      <a class="hs-case" href="#">
+        <span class="hs-case__img"><img src="assets/img/stock/ind-rail.jpg" alt="High-speed train in motion" width="1600" height="1067" loading="lazy"></span>
+        <span class="hs-case__body"><small>Aerospace</small><strong>Systems Engineering process improvement</strong><span>SE process tailored to ARP guidelines for a client facing certification problems.</span></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Testimonials ============ -->
+<section class="hs-section hs-quotes" data-el="Home / Testimonials" aria-labelledby="qt-h">
+  <div class="hs-wrap">
+    <div class="hs-head">
+      <span class="hs-num" aria-hidden="true">08</span>
+      <p class="hs-eyebrow">Testimonials</p>
+      <h2 class="hs-h2" id="qt-h">What our <b>partners say.</b></h2>
+    </div>
+    <div class="hs-quotes__grid">
+      <figure class="hs-quote"><blockquote><p><span class="hs-todo">[Client quote, one or two sentences, about the result BlueKei delivered]</span></p></blockquote><figcaption><b><span class="hs-todo">[Name]</span></b><span><span class="hs-todo">[Role, Company]</span></span></figcaption></figure>
+      <figure class="hs-quote"><blockquote><p><span class="hs-todo">[Client quote, one or two sentences, about working with the BlueKei team]</span></p></blockquote><figcaption><b><span class="hs-todo">[Name]</span></b><span><span class="hs-todo">[Role, Company]</span></span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Perspectives ============ -->
+<section class="hs-section hs-blog" data-el="Home / Perspectives" aria-labelledby="bl-h">
+  <div class="hs-wrap">
+    <div class="hs-head hs-head--row">
+      <div>
+        <span class="hs-num" aria-hidden="true">09</span>
+        <p class="hs-eyebrow">Insights</p>
+        <h2 class="hs-h2" id="bl-h">Perspectives on the evolving world <b>of Systems Engineering.</b></h2>
+      </div>
+      <a class="hs-btn hs-btn--ghost" href="#">Read the blog</a>
+    </div>
+    <div class="hs-blog__grid">
+      <a class="hs-blog__feat" href="#"><span class="hs-blog__img"><img src="assets/img/stock/ind-medtech.jpg" alt="Laboratory equipment under blue light" width="1600" height="1067" loading="lazy"></span><small>Featured article</small><strong><span class="hs-todo">[Featured blog title, to be supplied]</span></strong></a>
+      <ul class="hs-blog__list">
+        <li><a href="#"><img src="assets/img/stock/ind-aero.jpg" alt="" width="1600" height="898" loading="lazy"><span><small>MBSE</small><strong><span class="hs-todo">[Blog title]</span></strong></span><em>5 min</em></a></li>
+        <li><a href="#"><img src="assets/img/stock/ind-rail.jpg" alt="" width="1600" height="1067" loading="lazy"><span><small>Requirements</small><strong><span class="hs-todo">[Blog title]</span></strong></span><em>6 min</em></a></li>
+        <li><a href="#"><img src="assets/img/stock/news-blog-1.jpg" alt="" width="1600" height="1067" loading="lazy"><span><small>Digital Thread</small><strong><span class="hs-todo">[Blog title]</span></strong></span><em>4 min</em></a></li>
+        <li><a href="#"><img src="assets/img/stock/ind-space.jpg" alt="" width="1600" height="921" loading="lazy"><span><small>Space</small><strong><span class="hs-todo">[Blog title]</span></strong></span><em>7 min</em></a></li>
       </ul>
-      <a class="bk-btn" href="#contact" style="align-self:flex-start;margin-top:8px">Book a Readiness Assessment <span class="bk-arrow" aria-hidden="true">→</span></a>
     </div>
   </div>
 </section>
 
-<!-- ============ 06 Case studies  (container "Home / Case studies") ============ -->
-<section class="bk-section" data-el="Home / Case studies" aria-labelledby="cases-h" style="padding-top:0">
-  <div class="bk-wrap">
-    <div class="bk-head bk-head--row" style="margin-bottom:40px">
-      <div class="bk-head__title"><p class="bk-kicker">Featured case studies</p><h2 class="bk-h2" id="cases-h">Engineering challenges. <b>Practical outcomes.</b></h2></div>
-      <a class="bk-btn bk-btn--outline" href="#">View all case studies</a>
+<!-- ============ HyperKube ============ -->
+<section class="hs-section hs-hk" id="hyperkube" data-el="Home / HyperKube" aria-labelledby="hk-h">
+  <div class="hs-wrap">
+    <div class="hs-head">
+      <span class="hs-num" aria-hidden="true">10</span>
+      <p class="hs-eyebrow">Product</p>
+      <h2 class="hs-h2 hs-hk__title" id="hk-h">Introducing HyperKube™ <b>Systems Engineering for all.</b></h2>
     </div>
-    <a class="bk-feature" href="#">
-      <div class="bk-photo"><img src="assets/img/stock/case-featured.jpg" alt="Fighter jet on a runway" loading="lazy" width="1600" height="1200"></div>
-      <div class="bk-feature__body">
-        <span class="bk-tag bk-tag--solid">Aerospace and Defence</span>
-        <strong>MBSE adoption on a land combat vehicle programme</strong>
-        <span class="bk-feature__client">Tata Advanced Systems</span>
-        <span class="bk-result"><span class="bk-todo">[One measurable result, from BlueKei]</span></span>
-        <span class="bk-link">Read the case study</span>
+    <div class="hs-hk__grid">
+      <div class="hs-hk__copy">
+        <p class="hs-hk__intro">An AI-first platform that makes Systems Engineering more accessible, connected and efficient.</p>
+        <p>Engineering teams work with complex requirements, scattered documents and disconnected tools. HyperKube brings them together, and uses AI to speed up requirement analysis, improve quality and keep traceability across the product lifecycle.</p>
+        <ul class="hs-hk__list">
+          <li>Analyse customer documents and generate structured requirements.</li>
+          <li>Identify gaps, conflicts and compliance issues.</li>
+          <li>Maintain end-to-end requirement traceability.</li>
+          <li>Connect engineering data across tools and lifecycle stages.</li>
+        </ul>
+        <a class="hs-btn" href="#">Explore HyperKube <span aria-hidden="true">→</span></a>
       </div>
-    </a>
-    <div class="bk-cards2">
-      <a class="bk-card bk-card--row" href="#">
-        <div class="bk-diagram"><svg width="170" height="110" viewBox="0 0 300 180" aria-hidden="true"><g class="ln"><rect x="20" y="30" width="56" height="30" rx="3"/><rect x="20" y="120" width="56" height="30" rx="3"/><rect x="224" y="30" width="56" height="30" rx="3"/><rect x="224" y="120" width="56" height="30" rx="3"/><rect x="120" y="66" width="60" height="48" rx="4"/></g><path class="pulse" d="M76 45 C100 45 100 80 120 80 M76 135 C100 135 100 100 120 100 M180 80 C200 80 200 45 224 45 M180 100 C200 100 200 135 224 135"/></svg></div>
-        <div class="bk-card__body"><span class="bk-tag">Automotive</span><strong>MBSE for E/E Product Development</strong><span class="bk-p" style="font-size:15px">Traceability across 15 ALM, PLM, architecture, design and V&amp;V tools. 25+ MBSE artefacts and 70+ new requirements written to INCOSE guidelines.</span></div>
-      </a>
-      <a class="bk-card bk-card--row" href="#">
-        <div class="bk-diagram"><svg width="170" height="110" viewBox="0 0 300 180" aria-hidden="true"><g class="ln"><rect x="24" y="74" width="60" height="32" rx="3"/><rect x="120" y="74" width="60" height="32" rx="3"/><rect x="216" y="20" width="60" height="32" rx="3"/><rect x="216" y="74" width="60" height="32" rx="3"/><rect x="216" y="128" width="60" height="32" rx="3"/></g><path class="pulse" d="M84 90 H120 M180 90 C198 90 198 36 216 36 M180 90 H216 M180 90 C198 90 198 144 216 144"/></svg></div>
-        <div class="bk-card__body"><span class="bk-tag">Aerospace</span><strong>Systems Engineering Process Improvement</strong><span class="bk-p" style="font-size:15px">Process and management guidelines for a client facing certification conformity problems, with the SE process tailored to ARP guidelines.</span></div>
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- ============ 07 What's new  (container "Home / News"; use Elementor Loop Grid with a taxonomy filter) ============ -->
-<section class="bk-section" id="news" data-el="Home / News" aria-labelledby="news-h" style="padding-top:0">
-  <div class="bk-wrap">
-    <div class="bk-head bk-head--row" style="margin-bottom:36px">
-      <div class="bk-head__title"><p class="bk-kicker">News, articles, events and training dates</p><h2 class="bk-h2" id="news-h">What's new <b>at BlueKei</b></h2></div>
-      <div class="bk-filters" role="tablist" aria-label="Filter news">
-        <button type="button" class="bk-filter" role="tab" aria-selected="true" data-filter="all">All</button>
-        <button type="button" class="bk-filter" role="tab" aria-selected="false" data-filter="event">Events</button>
-        <button type="button" class="bk-filter" role="tab" aria-selected="false" data-filter="blog">Blog</button>
-        <button type="button" class="bk-filter" role="tab" aria-selected="false" data-filter="training">Training</button>
-      </div>
-    </div>
-    <div class="bk-news">
-      <a class="bk-card" href="#" data-kind="event">
-        <div class="bk-photo"><img src="assets/img/stock/news-event.jpg" alt="Speaker presenting on stage to an audience" loading="lazy" width="1600" height="1068"></div>
-        <div class="bk-card__body"><div class="bk-news__meta"><span class="bk-tag">Event</span><span class="bk-todo">[Date]</span></div><strong><span class="bk-todo">[Latest event title]</span></strong></div>
-      </a>
-      <a class="bk-card" href="#" data-kind="blog">
-        <div class="bk-photo"><img src="assets/img/stock/news-blog-1.jpg" alt="Technical drawing with pencil and ruler" loading="lazy" width="1600" height="1067"></div>
-        <div class="bk-card__body"><div class="bk-news__meta"><span class="bk-tag">Blog</span><span>6 min read</span></div><strong>Realizing the Benefits of Agile Systems Engineering: Principles and Implementation Strategies</strong></div>
-      </a>
-      <a class="bk-card" href="#" data-kind="training">
-        <div class="bk-photo"><img src="assets/img/stock/news-training.jpg" alt="Trainer and participants in a training room" loading="lazy" width="1600" height="900"></div>
-        <div class="bk-card__body"><div class="bk-news__meta"><span class="bk-tag">Training</span><span class="bk-todo">[Date]</span></div><strong><span class="bk-todo">[Training programme and dates]</span></strong></div>
-      </a>
-      <a class="bk-card" href="#" data-kind="blog" hidden>
-        <div class="bk-photo"><img src="assets/img/stock/news-blog-2.jpg" alt="Engineer working on a laptop beside a test rig" loading="lazy" width="1600" height="1067"></div>
-        <div class="bk-card__body"><div class="bk-news__meta"><span class="bk-tag">Blog</span><span>5 min read</span></div><strong>Integrating Human Factors Engineering into System Design for Enhanced User Experience</strong></div>
-      </a>
-      <a class="bk-card" href="#" data-kind="blog" hidden>
-        <div class="bk-photo"><img src="assets/img/stock/news-blog-3.jpg" alt="Engineering team talking in a lab" loading="lazy" width="1600" height="1067"></div>
-        <div class="bk-card__body"><div class="bk-news__meta"><span class="bk-tag">Blog</span><span>7 min read</span></div><strong>Exploring the Intersection of Systems Engineering and Artificial Intelligence: Opportunities and Challenges</strong></div>
-      </a>
-    </div>
-    <div class="bk-linkedin"><span>More from us on LinkedIn.</span><a class="bk-btn bk-btn--outline" href="#">Follow BlueKei on LinkedIn</a></div>
-  </div>
-</section>
-
-<!-- ============ 08 HyperKube  (container "Home / HyperKube") ============ -->
-<section class="bk-section bk-section--ink" id="hyperkube" data-el="Home / HyperKube" aria-labelledby="hk-h">
-  <div class="bk-wrap bk-hk">
-    <div class="bk-hk__copy">
-      <p class="bk-kicker">Introducing HyperKube™</p>
-      <h2 class="bk-h2" id="hk-h">Systems Engineering <b>for all.</b></h2>
-      <p class="bk-hk__intro">An AI-first platform that makes Systems Engineering more accessible, connected and efficient.</p>
-      <p class="bk-lead" style="font-size:16px">Engineering teams work with complex requirements, fragmented documents and disconnected tools. HyperKube brings these elements together, using AI to accelerate requirement analysis, improve quality, maintain traceability and support engineering decisions across the product lifecycle.</p>
-      <ul class="bk-list">
-        <li><span class="bk-chev"></span>Analyse customer documents and generate structured requirements.</li>
-        <li><span class="bk-chev"></span>Identify gaps, conflicts and compliance issues.</li>
-        <li><span class="bk-chev"></span>Maintain end-to-end requirement traceability.</li>
-        <li><span class="bk-chev"></span>Connect engineering data across tools and lifecycle stages.</li>
-      </ul>
-      <a class="bk-btn" href="#" style="align-self:flex-start;margin-top:8px">Explore HyperKube <span class="bk-arrow" aria-hidden="true">→</span></a>
-    </div>
-    <!-- Stand-in for the HyperKube product screenshot. Replace with BlueKei's real screen (Elementor: Image widget). -->
-    <div class="bk-app" role="img" aria-label="HyperKube analysing a customer specification and flagging gaps and conflicts">
-      <div class="bk-app__bar"><i></i><i></i><i></i><span>HyperKube</span></div>
-      <div class="bk-app__body">
-        <div class="bk-app__side" aria-hidden="true">
-          <b>Project</b>
-          <span>Documents</span>
-          <span class="on">Requirements</span>
-          <span>Traceability</span>
-          <span>Compliance</span>
-          <b>Sources</b>
-          <span>Customer spec v3.pdf</span>
-          <span>Interface control doc</span>
-        </div>
-        <div class="bk-app__main" aria-hidden="true">
-          <div class="bk-app__head">Requirements from Customer spec v3 <em>48 extracted · 3 to review</em></div>
-          <div class="bk-req"><code>SYS-012</code><p>The vehicle shall maintain power to mission systems for 30 minutes after main bus loss.</p><span class="bk-flag bk-flag--ok">Traced</span></div>
-          <div class="bk-req is-live"><code>SYS-019</code><p>Operating temperature range shall be −40 °C to +55 °C.</p><span class="bk-flag bk-flag--conflict">Conflict with ICD 4.2</span></div>
-          <div class="bk-req"><code>SYS-023</code><p>The system shall log all fault events.</p><span class="bk-flag bk-flag--gap">Not verifiable</span></div>
-          <div class="bk-req"><code>SYS-031</code><p>Crew display shall refresh at 30 Hz or faster.</p><span class="bk-flag bk-flag--ok">Traced</span></div>
-          <div class="bk-trace"><span>SYS-012</span><i></i><span>Power architecture</span><i></i><span>Test case TC-114</span></div>
-        </div>
+      <div class="hs-hk__table" role="img" aria-label="HyperKube requirement list with traced, conflicting and unverifiable items">
+        <div class="hs-hk__row hs-hk__row--head"><span>ID</span><span>Requirement from Customer spec v3</span><span>Status</span></div>
+        <div class="hs-hk__row"><span>SYS-012</span><span>Keep power to mission systems for 30 minutes after main bus loss.</span><span class="ok">Traced</span></div>
+        <div class="hs-hk__row"><span>SYS-019</span><span>Operating temperature range −40 °C to +55 °C.</span><span class="bad">Conflict, ICD 4.2</span></div>
+        <div class="hs-hk__row"><span>SYS-023</span><span>The system shall log all fault events.</span><span class="warn">Not verifiable</span></div>
+        <div class="hs-hk__row"><span>SYS-031</span><span>Crew display shall refresh at 30 Hz or faster.</span><span class="ok">Traced</span></div>
+        <div class="hs-hk__row"><span>SYS-044</span><span>Interfaces shall follow the agreed ICD revision.</span><span class="ok">Traced</span></div>
+        <p class="hs-hk__note">48 requirements extracted · 3 to review · Stand-in for the HyperKube screen</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ============ 09 FAQs  (container "Home / FAQs"; Elementor Accordion widget) ============ -->
-<section class="bk-section" data-el="Home / FAQs" aria-labelledby="faq-h">
-  <div class="bk-wrap bk-faq">
-    <div class="bk-faq__head"><p class="bk-kicker">FAQs</p><h2 class="bk-h2" id="faq-h">Questions engineering heads <b>ask us.</b></h2></div>
-    <div class="bk-faq__list">
+<!-- ============ FAQ ============ -->
+<section class="hs-section hs-faq" data-el="Home / FAQs" aria-labelledby="fq-h">
+  <div class="hs-wrap hs-faq__grid">
+    <div class="hs-head">
+      <span class="hs-num" aria-hidden="true">11</span>
+      <p class="hs-eyebrow">FAQs</p>
+      <h2 class="hs-h2" id="fq-h">Questions we hear <b>most often.</b></h2>
+    </div>
+    <div class="hs-faq__list">
       <details open><summary>What does BlueKei do?<i aria-hidden="true"></i></summary><p>BlueKei is an independent Systems Engineering and MBSE consultancy based in Pune, India. We help aerospace, defence, automotive, rail and MedTech teams set up a working SE practice through consulting, hands-on implementation and training.</p></details>
-      <details><summary>What is MBSE, and why are OEMs asking for it?<i aria-hidden="true"></i></summary><p>Model-based systems engineering (MBSE) replaces scattered documents with one connected system model. OEMs and programme owners ask for it because it catches requirement and interface problems early, when they are far cheaper to fix, and gives clear traceability for reviews and audits.</p></details>
-      <details><summary>Do you sell or resell MBSE tools?<i aria-hidden="true"></i></summary><p>No. BlueKei sells no third-party software licences. We work with the tools you already have, or help you choose the right ones, so our advice is not shaped by a sales target.</p></details>
-      <details><summary>How is this different from Six Sigma or process training?<i aria-hidden="true"></i></summary><p>Six Sigma improves an existing process. Systems Engineering changes how you define, design and verify a product from the start. Our work runs on your live programme and leaves behind models, templates and trained people, not only a certificate.</p></details>
-      <details><summary>Can't we just hire one MBSE expert and do it ourselves?<i aria-hidden="true"></i></summary><p>You can, but one hire rarely builds a lasting practice. The method, templates, tool setup and team training all need building at once, and the capability is at risk if that person leaves. We set it up with your team and hand it over, so it does not depend on one person.</p></details>
-      <details><summary>How long does MBSE adoption take?<i aria-hidden="true"></i></summary><p>A Readiness Assessment takes <span class="bk-todo">[X weeks]</span>. A pilot on one subsystem usually takes <span class="bk-todo">[X to Y months]</span>. Full rollout depends on the size of the programme and team, and the assessment gives you a costed timeline before you commit.</p></details>
-      <details><summary>Which industries do you work in?<i aria-hidden="true"></i></summary><p>Aerospace and defence, automotive, space, rail and metro, and MedTech. Our strongest track record is on Indian defence and aerospace programmes, and we have delivered work for clients in <span class="bk-todo">[India and Israel]</span>.</p></details>
-      <details><summary>Where is the best place to start?<i aria-hidden="true"></i></summary><p>The Readiness Assessment. In <span class="bk-todo">[X weeks]</span> you get a clear view of your gaps and a costed roadmap, before you spend on tools, training or hires.</p></details>
+      <details><summary>What is MBSE, and why are OEMs asking for it?<i aria-hidden="true"></i></summary><p>Model-based systems engineering (MBSE) replaces scattered documents with one connected system model. OEMs ask for it because it catches requirement and interface problems early, when they are far cheaper to fix.</p></details>
+      <details><summary>Do you sell or resell MBSE tools?<i aria-hidden="true"></i></summary><p>No. BlueKei sells no third-party software licences. We work with the tools you already have, or help you choose the right ones.</p></details>
+      <details><summary>How is this different from Six Sigma or process training?<i aria-hidden="true"></i></summary><p>Six Sigma improves an existing process. Systems Engineering changes how you define, design and verify a product from the start. Our work runs on your live programme.</p></details>
+      <details><summary>Can't we just hire one MBSE expert and do it ourselves?<i aria-hidden="true"></i></summary><p>You can, but one hire rarely builds a lasting practice. We set it up with your team and hand it over, so it does not depend on one person.</p></details>
+      <details><summary>How long does MBSE adoption take?<i aria-hidden="true"></i></summary><p>A Readiness Assessment takes <span class="hs-todo">[X weeks]</span>. A pilot on one subsystem usually takes <span class="hs-todo">[X to Y months]</span>. Full rollout depends on programme and team size.</p></details>
+      <details><summary>Where is the best place to start?<i aria-hidden="true"></i></summary><p>The Readiness Assessment. You get a clear view of your gaps and a costed roadmap before you spend on tools, training or hires.</p></details>
     </div>
   </div>
 </section>
 
-<!-- ============ 10 Contact  (container "Home / Contact"; Elementor Pro Form widget) ============ -->
-<section class="bk-section bk-section--navy" id="contact" data-el="Home / Contact" aria-labelledby="contact-h">
-  <div class="bk-wrap bk-contact">
-    <div class="bk-contact__copy">
-      <p class="bk-kicker">Talk to us</p>
-      <h2 class="bk-h2" id="contact-h">Let's solve your <b>engineering challenges.</b></h2>
-      <p class="bk-lead">Whether you are evaluating your current engineering practices, implementing MBSE or strengthening your team's capabilities, BlueKei can help you identify the right way forward.</p>
-      <div class="bk-photo"><img src="assets/img/stock/contact.jpg" alt="Team meeting around a long table in an office" loading="lazy" width="1600" height="1068"></div>
+<!-- ============ Contact ============ -->
+<section class="hs-section hs-contact" id="contact" data-el="Home / Contact" aria-labelledby="ct-h">
+  <div class="hs-wrap">
+    <div class="hs-head">
+      <span class="hs-num" aria-hidden="true">12</span>
+      <p class="hs-eyebrow">Talk to us</p>
+      <h2 class="hs-h2" id="ct-h">Let's solve your <b>engineering challenges.</b></h2>
     </div>
-    <form class="bk-form" novalidate>
-      <fieldset class="full">
-        <legend>What do you need?</legend>
-        <div class="bk-chips">
-          <label><input type="radio" name="need" value="Consulting"><span>Consulting</span></label>
-          <label><input type="radio" name="need" value="Implementation"><span>Implementation</span></label>
-          <label><input type="radio" name="need" value="Training"><span>Training</span></label>
-          <label><input type="radio" name="need" value="Readiness Assessment"><span>Readiness Assessment</span></label>
-          <label><input type="radio" name="need" value="Not sure yet" checked><span>Not sure yet</span></label>
-        </div>
-      </fieldset>
-      <label class="bk-field">Name<input name="name" autocomplete="name" required><span class="bk-err">Please enter your name.</span></label>
-      <label class="bk-field">Work email<input name="email" type="email" autocomplete="email" required><span class="bk-err">Please enter a valid work email.</span></label>
-      <label class="bk-field">Company<input name="company" autocomplete="organization" required><span class="bk-err">Please enter your company.</span></label>
-      <label class="bk-field">Industry
-        <select name="industry" required>
-          <option value="">Select an industry</option>
-          <option>Aerospace and Defence</option><option>Automotive</option><option>Space</option><option>Rail and Metro</option><option>MedTech</option><option>Other</option>
-        </select><span class="bk-err">Please choose an industry.</span></label>
-      <label class="bk-field full">Message (optional)<textarea name="message" placeholder="Tell us about your programme"></textarea></label>
-      <div class="bk-form__foot full">
-        <button type="submit" class="bk-btn">Book a discussion <span class="bk-arrow" aria-hidden="true">→</span></button>
-        <small>We reply to every genuine enquiry. Your details stay with BlueKei and are never shared.</small>
+    <div class="hs-contact__grid">
+      <div class="hs-contact__copy">
+        <p>Whether you are reviewing your current engineering practice, implementing MBSE or building your team's skills, BlueKei can help you find the right way forward.</p>
+        <div class="hs-contact__img"><img src="assets/img/stock/ind-space.jpg" alt="Rocket lifting off from the launch pad" width="1600" height="921" loading="lazy"></div>
       </div>
-      <p class="bk-form__done" role="status">Thanks. Your request reached BlueKei, and the team will reply soon.</p>
-    </form>
+      <form class="hs-form" novalidate>
+        <label>Name<input name="name" autocomplete="name" placeholder="Your full name"></label>
+        <label>Work email<input name="email" type="email" autocomplete="email" placeholder="name@company.com"></label>
+        <label class="full">Company<input name="company" autocomplete="organization" placeholder="Company name"></label>
+        <label>Service
+          <select name="service"><option value="">Select a service</option><option>Consulting</option><option>Implementation</option><option>Training</option><option>Readiness Assessment</option><option>Not sure yet</option></select>
+        </label>
+        <label>Industry
+          <select name="industry"><option value="">Select an industry</option><option>Aerospace and Defence</option><option>Automotive</option><option>Space</option><option>Rail and Metro</option><option>MedTech</option><option>Other</option></select>
+        </label>
+        <label class="full">Message (optional)<textarea name="message" placeholder="Tell us briefly about your programme"></textarea></label>
+        <div class="full hs-form__foot">
+          <button type="submit" class="hs-btn">Book a discussion <span aria-hidden="true">→</span></button>
+          <small>We reply to every genuine enquiry. Your details stay with BlueKei.</small>
+        </div>
+        <p class="hs-form__done full" role="status" hidden>Thanks. Your request reached BlueKei, and the team will reply soon.</p>
+      </form>
+    </div>
   </div>
 </section>
 
 </main>
 
-<!-- ============ 11 Footer  (Astra footer builder or Elementor footer template) ============ -->
-<footer class="bk-footer" data-el="Footer">
-  <div class="bk-wrap">
-    <div class="bk-footer__cols">
-      <div class="bk-footer__brand">
-        <img src="assets/img/logo-white.svg" alt="BlueKei" width="127" height="26">
+<footer class="hs-footer" data-el="Footer">
+  <div class="hs-wrap">
+    <div class="hs-footer__cols">
+      <div class="hs-footer__brand">
+        <img class="hs-logo--white" src="assets/img/logo-white.svg" alt="BlueKei" width="127" height="26">
+        <img class="hs-logo--navy" src="assets/img/logo-navy.svg" alt="BlueKei" width="127" height="26">
         <p>Independent Systems Engineering for complex programmes.</p>
-        <address><span class="bk-todo">[Office address]</span>, Kharadi, Pune<br><span class="bk-todo">[Phone]</span> · <span class="bk-todo">[Email]</span></address>
+        <a class="hs-link" href="#">LinkedIn</a>
       </div>
-      <nav class="bk-footer__col" aria-label="Services"><strong>Services</strong><a href="services/systems-engineering-consulting/index.html">Consulting</a><a href="services/implementation/index.html">Implementation</a><a href="services/training/index.html">Training</a></nav>
-      <nav class="bk-footer__col" aria-label="Industries"><strong>Industries</strong><a href="#">Aerospace and Defence</a><a href="#">Automotive</a><a href="#">Space</a><a href="#">Rail and Metro</a><a href="#">MedTech</a></nav>
-      <nav class="bk-footer__col" aria-label="Resources"><strong>Resources</strong><a href="#">Case studies</a><a href="#">Articles</a><a href="#">Blog</a></nav>
-      <nav class="bk-footer__col" aria-label="Company" id="about"><strong>Company</strong><a href="about/index.html">About us</a><a href="about/index.html#recognition">BlueKei in Action</a><a href="#" id="careers">Careers</a><a href="#contact">Contact</a></nav>
-      <nav class="bk-footer__col" aria-label="Product"><strong>Product</strong><a href="#hyperkube">HyperKube™</a><strong style="margin-top:12px">Follow</strong><a href="#">LinkedIn</a></nav>
+      <nav aria-label="Services"><strong>Services</strong><a href="services/systems-engineering-consulting/index.html">Consulting</a><a href="services/implementation/index.html">Implementation</a><a href="services/training/index.html">Training</a></nav>
+      <nav aria-label="Industries"><strong>Industries</strong><a href="#">Aerospace and Defence</a><a href="#">Automotive</a><a href="#">Space</a><a href="#">Rail and Metro</a><a href="#">MedTech</a></nav>
+      <nav aria-label="Product"><strong>Product</strong><a href="#hyperkube">HyperKube™</a></nav>
+      <nav aria-label="Resources"><strong>Resources</strong><a href="#">Blog</a><a href="#">Case studies</a><a href="#">Events</a></nav>
+      <nav aria-label="Company"><strong>Company</strong><a href="about/index.html">About us</a><a href="#">Careers</a><a href="#contact">Contact</a></nav>
+      <div class="hs-footer__contact"><strong>Contact</strong><span><span class="hs-todo">[Office address]</span>, Pune</span><span class="hs-todo">[Phone]</span><span class="hs-todo">[Email]</span></div>
     </div>
-    <div class="bk-footer__base">
+    <div class="hs-footer__base">
       <span>© 2026 BlueKei Solutions</span>
-      <nav aria-label="Legal"><a href="#">Privacy Policy</a><a href="#">Terms and Conditions</a><a href="#">Refund and Cancellation Policy</a></nav>
+      <span><a href="#">Privacy Policy</a> <a href="#">Terms and Conditions</a></span>
     </div>
-    <p class="bk-credit">Stand-in photos from <a href="https://unsplash.com/?utm_source=bluekei&amp;utm_medium=referral">Unsplash</a> by <a href="https://unsplash.com/@lz233?utm_source=bluekei&amp;utm_medium=referral">鱼 鱼</a>, <a href="https://unsplash.com/@nailil?utm_source=bluekei&amp;utm_medium=referral">Lilian Do Khac</a>, <a href="https://unsplash.com/@nasa?utm_source=bluekei&amp;utm_medium=referral">NASA</a>, <a href="https://unsplash.com/@4000km?utm_source=bluekei&amp;utm_medium=referral">7</a>, <a href="https://unsplash.com/@testalizeme?utm_source=bluekei&amp;utm_medium=referral">Testalize.me</a>, <a href="https://unsplash.com/@alvarordesign?utm_source=bluekei&amp;utm_medium=referral">Alvaro Reyes</a>, <a href="https://unsplash.com/@albertstoynov?utm_source=bluekei&amp;utm_medium=referral">Albert Stoynov</a>, <a href="https://unsplash.com/@typegon?utm_source=bluekei&amp;utm_medium=referral">Kevin Gonzalez</a>, <a href="https://unsplash.com/@sxoxm?utm_source=bluekei&amp;utm_medium=referral">Sven Mieke</a>, <a href="https://unsplash.com/@thisisengineering?utm_source=bluekei&amp;utm_medium=referral">ThisisEngineering</a>, <a href="https://unsplash.com/@silverkblack?utm_source=bluekei&amp;utm_medium=referral">Vitaly Gariev</a>, <a href="https://unsplash.com/@wocintechchat?utm_source=bluekei&amp;utm_medium=referral">Christina @ wocintechchat.com M</a>, <a href="https://unsplash.com/@d_mccullough?utm_source=bluekei&amp;utm_medium=referral">Daniel McCullough</a>, <a href="https://unsplash.com/@ymoran?utm_source=bluekei&amp;utm_medium=referral">Yucel Moran</a>.</p>
+    <p class="hs-credit">Stand-in photos from <a href="https://unsplash.com/?utm_source=bluekei&amp;utm_medium=referral">Unsplash</a> by <a href="https://unsplash.com/@lz233?utm_source=bluekei&amp;utm_medium=referral">鱼 鱼</a>, <a href="https://unsplash.com/@nailil?utm_source=bluekei&amp;utm_medium=referral">Lilian Do Khac</a>, <a href="https://unsplash.com/@nasa?utm_source=bluekei&amp;utm_medium=referral">NASA</a>, <a href="https://unsplash.com/@4000km?utm_source=bluekei&amp;utm_medium=referral">7</a>, <a href="https://unsplash.com/@testalizeme?utm_source=bluekei&amp;utm_medium=referral">Testalize.me</a>, <a href="https://unsplash.com/@alvarordesign?utm_source=bluekei&amp;utm_medium=referral">Alvaro Reyes</a>, <a href="https://unsplash.com/@albertstoynov?utm_source=bluekei&amp;utm_medium=referral">Albert Stoynov</a>, <a href="https://unsplash.com/@typegon?utm_source=bluekei&amp;utm_medium=referral">Kevin Gonzalez</a>, <a href="https://unsplash.com/@sxoxm?utm_source=bluekei&amp;utm_medium=referral">Sven Mieke</a>, <a href="https://unsplash.com/@thisisengineering?utm_source=bluekei&amp;utm_medium=referral">ThisisEngineering</a>, <a href="https://unsplash.com/@silverkblack?utm_source=bluekei&amp;utm_medium=referral">Vitaly Gariev</a>, <a href="https://unsplash.com/@wocintechchat?utm_source=bluekei&amp;utm_medium=referral">Christina @ wocintechchat.com M</a>, <a href="https://unsplash.com/@d_mccullough?utm_source=bluekei&amp;utm_medium=referral">Daniel McCullough</a>, <a href="https://unsplash.com/@ymoran?utm_source=bluekei&amp;utm_medium=referral">Yucel Moran</a>.</p>
   </div>
 </footer>
 
-<script src="assets/js/bluekei.js" defer></script>
+<script src="assets/js/home.js" defer></script>
 </body>
 </html>
