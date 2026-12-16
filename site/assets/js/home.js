@@ -185,6 +185,34 @@
     }, { threshold: 0.25 }).observe(flow);
   }
 
+  /* News: one card open, the others narrow. The open card's bar fills over 5 s, then the next opens.
+     Hover or focus opens a card and pauses; off screen pauses too. No autoplay with reduced motion. */
+  var acc = document.querySelector('.hs-acc');
+  if (acc) {
+    var accItems = [].slice.call(acc.querySelectorAll('.hs-acc__item'));
+    var openAcc = function (i) { accItems.forEach(function (el, k) { el.classList.toggle('is-open', k === i); }); };
+    var accHover = false, accFocus = false, accSeen = false;
+    var accState = function () { acc.classList.toggle('is-paused', accHover || accFocus || !accSeen); };
+    accItems.forEach(function (el, k) {
+      el.addEventListener('mouseenter', function () { openAcc(k); accHover = true; accState(); });
+      el.addEventListener('focus', function () { openAcc(k); });
+      el.addEventListener('click', function (e) { if (!el.classList.contains('is-open')) { e.preventDefault(); openAcc(k); } });
+    });
+    acc.addEventListener('mouseleave', function () { accHover = false; accState(); });
+    acc.addEventListener('focusin', function () { accFocus = true; accState(); });
+    acc.addEventListener('focusout', function (e) { if (!acc.contains(e.relatedTarget)) { accFocus = false; accState(); } });
+    if (!reduce && 'IntersectionObserver' in window) {
+      acc.classList.add('is-auto');
+      acc.addEventListener('animationend', function (e) {
+        if (e.animationName !== 'hs-acc-bar') return;
+        var cur = accItems.findIndex(function (el) { return el.classList.contains('is-open'); });
+        openAcc((cur + 1) % accItems.length);
+      });
+      new IntersectionObserver(function (es) { accSeen = es[0].isIntersecting; accState(); }, { threshold: 0.3 }).observe(acc);
+    }
+    accState();
+  }
+
   /* Services flip cards: hover flips on mouse; tap flips on touch screens */
   var canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   document.querySelectorAll('.hs-flip').forEach(function (f) {
