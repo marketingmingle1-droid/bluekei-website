@@ -232,6 +232,74 @@
     accState();
   }
 
+  /* Clients: badges orbit the centre message for 6 s, break out into a two-column list for 5 s,
+     then go back. Runs only on screen, pauses on hover. Reduced motion: plain list (no .is-live). */
+  var orb = document.querySelector('.hs-orb');
+  if (orb && !reduce) {
+    var orbItems = [].slice.call(orb.querySelectorAll('.hs-orb__item'));
+    var oW = 0, oH = 0, cy = 0, cw = 0, ch = 0, r1 = 0, r2 = 0, ang = 0, mode = 'orbit', oRaf = 0, oLast = 0, oTimer = 0, oSeen = false, oHover = false;
+    var measure = function () {
+      oW = orb.clientWidth; oH = orb.clientHeight;
+      var phone = oW < 600;
+      cw = phone ? Math.floor((oW - 12) / 2) : Math.min(370, Math.floor((oW - 24) / 2));
+      ch = phone ? 60 : 72;
+      orb.style.setProperty('--cw', cw + 'px');
+      r1 = Math.min(oW, oH) * (phone ? 0.25 : 0.29);
+      r2 = Math.min(oW * (phone ? 0.44 : 0.4), oH * 0.45);
+      cy = phone ? oH * 0.6 : oH / 2;
+      orb.style.setProperty('--r1', r1 + 'px'); orb.style.setProperty('--r2', r2 + 'px'); orb.style.setProperty('--cy', cy + 'px');
+    };
+    var place = function (el, x, y) { el.style.setProperty('--x', (x - ch / 2) + 'px'); el.style.setProperty('--y', (y - ch / 2) + 'px'); };
+    var orbitPos = function () {
+      orbItems.forEach(function (el, k) {
+        var inner = k % 2 === 0, j = Math.floor(k / 2);
+        var a = inner ? ang + j * Math.PI / 2 + 0.3 : -ang * 0.7 + j * Math.PI / 2 + Math.PI / 4;
+        var r = inner ? r1 : r2;
+        place(el, oW / 2 + Math.cos(a) * r, cy + Math.sin(a) * r);
+      });
+    };
+    var gridPos = function () {
+      var phone = oW < 600, gap = phone ? 12 : 24, rowGap = phone ? 10 : 14;
+      var x0 = oW / 2 - (cw * 2 + gap) / 2, y0 = phone ? 130 : 160;
+      orbItems.forEach(function (el, k) {
+        var col = k < 4 ? 0 : 1, row = k % 4;
+        place(el, x0 + col * (cw + gap) + ch / 2, y0 + row * (ch + rowGap) + ch / 2);
+      });
+    };
+    var spin = function (now) {
+      if (oLast) ang += (now - oLast) / 1000 * 0.18;
+      oLast = now; orbitPos(); oRaf = requestAnimationFrame(spin);
+    };
+    var stopSpin = function () { cancelAnimationFrame(oRaf); oRaf = 0; oLast = 0; };
+    var next = function () {
+      clearTimeout(oTimer);
+      if (!oSeen || oHover) return;
+      oTimer = setTimeout(function () {
+        if (mode === 'orbit') {
+          stopSpin(); mode = 'grid';
+          orb.classList.add('is-moving', 'is-grid'); gridPos();
+        } else {
+          mode = 'orbit'; orb.classList.remove('is-grid'); orbitPos();
+          setTimeout(function () { orb.classList.remove('is-moving'); if (oSeen && mode === 'orbit') oRaf = requestAnimationFrame(spin); }, 1600);
+        }
+        next();
+      }, mode === 'orbit' ? 6000 : 5000);
+    };
+    var run = function () {
+      if (oSeen && mode === 'orbit' && !oRaf && !orb.classList.contains('is-moving')) oRaf = requestAnimationFrame(spin);
+      if (!oSeen) stopSpin();
+      next();
+    };
+    orb.classList.add('is-live');
+    measure(); orbitPos();
+    window.addEventListener('resize', function () { measure(); if (mode === 'grid') gridPos(); else orbitPos(); });
+    orb.addEventListener('mouseenter', function () { oHover = true; clearTimeout(oTimer); });
+    orb.addEventListener('mouseleave', function () { oHover = false; next(); });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { oSeen = es[0].isIntersecting; run(); }, { threshold: 0.3 }).observe(orb);
+    } else { oSeen = true; run(); }
+  }
+
   /* Services flip cards: hover flips on mouse; tap flips on touch screens */
   var canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   document.querySelectorAll('.hs-flip').forEach(function (f) {
