@@ -1137,3 +1137,4 @@ html.bk-home { scroll-padding-top: 88px; }
 @media (prefers-reduced-motion: no-preference) { .bk-home .hs-li__img { animation: hs-li-shimmer 2.4s linear infinite; } }
 @keyframes hs-li-shimmer { to { background-position: -200% 0; } }
 @media (max-width: 900px) { .bk-home .hs-li__feed { grid-template-columns: 1fr; } .bk-home .hs-li__post:nth-child(n+2) { display: none; } }
+.bk-home .hs-li__cta { display: flex; justify-content: center; margin-top: 28px; }
