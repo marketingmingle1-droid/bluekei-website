@@ -111,6 +111,31 @@
     } else { tryPlay(); }
   }
 
+  /* Numbers: count up from 0 the first time the panel is on screen */
+  var nums = document.querySelectorAll('.hs-gstats strong');
+  if (nums.length && !reduce && 'IntersectionObserver' in window) {
+    var parts = [].map.call(nums, function (el) {
+      var m = el.textContent.trim().match(/^([\d.]+)(.*)$/);
+      if (!m) return null;
+      var dec = (m[1].split('.')[1] || '').length;
+      el.textContent = (0).toFixed(dec) + m[2];
+      return { el: el, to: parseFloat(m[1]), dec: dec, suf: m[2] };
+    });
+    var cio = new IntersectionObserver(function (es) {
+      if (!es[0].isIntersecting) return;
+      cio.disconnect();
+      var t0 = null, dur = 1800;
+      var step = function (t) {
+        if (t0 === null) t0 = t;
+        var k = Math.min((t - t0) / dur, 1), e = 1 - Math.pow(1 - k, 4);
+        parts.forEach(function (p) { if (p) p.el.textContent = (p.to * e).toFixed(p.dec) + p.suf; });
+        if (k < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }, { threshold: 0.35 });
+    cio.observe(document.querySelector('.hs-gstats'));
+  }
+
   /* Numbers: icon line loop runs only while the panel is on screen */
   var gs = document.querySelector('.hs-gstats');
   if (gs && !reduce && 'IntersectionObserver' in window) {

@@ -79,6 +79,7 @@ Section numbers (`.hs-num`) are in the HTML but hidden. Leave them out in Elemen
 - What's new strip: rises in once on load (200 ms delay), then the items scroll sideways continuously and pause on hover or focus. Hovering an item lightens it and underlines its title.
 - Other cards: photos zoom to 1.04 on hover, link arrows move 3 px. All in `home.css`, copy the hover rules into Site Settings › Custom CSS.
 - Industries: clicking a card grows it to fill the stage (600 ms, View Transitions API). Browsers without it, and visitors who reduce motion, get a simple fade.
+- Numbers panel: the numbers count up from 0 to their value (1.8 s, easing out) the first time the panel is on screen (`home.js`; Elementor's Counter widget does the same natively: set Starting Number 0, Duration 1800, and a suffix "+" or "K+"). Reduced motion: numbers show at their final value.
 - Numbers panel: the 4 icons draw their lines in, hold, then fade out, on a 5.2 s loop, each starting a little after the one before (SVG paths use `pathLength="1"` and a stroke-dash animation). The loop runs only while the panel is on screen (`home.js`). No hover effect. Elementor fallback: Lottie widget with a looping line icon, or a plain Icon widget.
 - Everything stops for visitors who set "reduce motion" (the CSS handles this).
 - Inner pages (services, about) still use `bluekei.css` and `bluekei.js`.
