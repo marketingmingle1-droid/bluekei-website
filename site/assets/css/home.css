@@ -691,7 +691,6 @@ html.bk-home { scroll-padding-top: 88px; }
    ========================================================================== */
 .bk-home .hs-challenges {
   background:
-    radial-gradient(60% 50% at 50% 55%, rgba(143,176,255,.28), transparent 70%),
     radial-gradient(40% 30% at 0% 100%, rgba(143,176,255,.25), transparent 70%),
     radial-gradient(40% 30% at 100% 100%, rgba(143,176,255,.25), transparent 70%),
     linear-gradient(180deg, #F4F7FC 0%, #EEF3FC 100%);
@@ -761,11 +760,8 @@ html.bk-home { scroll-padding-top: 88px; }
 /* Central layered model */
 .hs-core { position: relative; aspect-ratio: 1; width: 100%; display: grid; place-items: center; }
 .hs-core__ring { position: absolute; inset: 2%; border-radius: 50%; border: 1.5px dashed rgba(43,103,255,.55); animation: hs-spin 40s linear infinite; }
-.hs-core__ring::before, .hs-core__ring::after { content: ""; position: absolute; width: 8px; height: 8px; border-radius: 50%; background: var(--blue); box-shadow: 0 0 10px var(--blue); }
-.hs-core__ring::before { top: -4px; left: calc(50% - 4px); }
-.hs-core__ring::after { bottom: -4px; left: calc(50% - 4px); opacity: .5; }
 @keyframes hs-spin { to { transform: rotate(360deg); } }
-.hs-core__photo { position: absolute; inset: 7%; border-radius: 50%; overflow: hidden; background: var(--night); box-shadow: 0 24px 50px rgba(8,27,58,.28); }
+.hs-core__photo { position: absolute; inset: 7%; border-radius: 50%; overflow: hidden; background: var(--night); }
 .hs-core__photo img { width: 100%; height: 100%; object-fit: cover; display: block; animation: hs-spin 90s linear infinite; transition: filter 600ms var(--ease-out); }
 .hs-core__photo::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 50% 50%, rgba(7,22,49,.82) 0, rgba(7,22,49,.6) 38%, rgba(15,42,78,.25) 70%, rgba(15,42,78,.2) 100%); }
 .hs-core__label { position: absolute; left: 50%; top: 50%; z-index: 2; transform: translate(-50%, -50%); width: 46%; display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; color: #FFF; transition: opacity 250ms var(--ease-out), transform 400ms var(--ease-out); }
