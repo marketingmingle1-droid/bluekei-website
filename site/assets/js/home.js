@@ -300,6 +300,35 @@
     } else { oSeen = true; run(); }
   }
 
+  /* Testimonials: text accordion that opens the next quote every 7 s; hover or focus pauses it */
+  (function () {
+    var tq = document.querySelector('.hs-tq');
+    if (!tq) return;
+    var items = [].slice.call(tq.querySelectorAll('.hs-tq__item'));
+    var open = function (k) {
+      items.forEach(function (it, j) {
+        var on = j === k;
+        it.classList.toggle('is-open', on);
+        it.querySelector('.hs-tq__tab').setAttribute('aria-expanded', on ? 'true' : 'false');
+      });
+    };
+    items.forEach(function (it, j) {
+      it.querySelector('.hs-tq__tab').addEventListener('click', function () { open(j); });
+      it.querySelector('.hs-tq__bar').addEventListener('animationend', function () {
+        if (it.classList.contains('is-open')) open((j + 1) % items.length);
+      });
+    });
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var hover = false, focus = false, seen = true;
+    var sync = function () { tq.classList.toggle('is-paused', hover || focus || !seen); };
+    tq.addEventListener('mouseenter', function () { hover = true; sync(); });
+    tq.addEventListener('mouseleave', function () { hover = false; sync(); });
+    tq.addEventListener('focusin', function (e) { focus = e.target.matches(':focus-visible'); sync(); });
+    tq.addEventListener('focusout', function () { focus = false; sync(); });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { seen = es[0].isIntersecting; sync(); }, { threshold: 0.3 }).observe(tq);
+    tq.classList.add('is-auto');
+  })();
+
   /* Readiness self-check: 5 answers (0, 1, 2) drive the radar, the score and a tailored line */
   (function () {
   var rk = document.querySelector('.hs-rk');

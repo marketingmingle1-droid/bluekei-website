@@ -1085,3 +1085,42 @@ html.bk-home { scroll-padding-top: 88px; }
   .bk-home .hs-rk__radar { max-width: 280px; justify-self: center; }
   .bk-home .hs-rk__form { padding: 16px 18px; }
 }
+/* Testimonials: text accordion. One quote open, the others folded to a narrow tab; auto-advances every 7 s, pauses on hover */
+.bk-home .hs-tq { display: flex; gap: 12px; height: 380px; margin-top: 8px; }
+.bk-home .hs-tq__item { position: relative; display: flex; flex: 0 0 84px; min-width: 0; overflow: hidden; border-radius: 16px; background: #FFF; border: 1px solid var(--line); transition: flex-basis 700ms var(--ease-out), flex-grow 700ms var(--ease-out), background-color 400ms ease, border-color 400ms ease, box-shadow 400ms ease; }
+.bk-home .hs-tq__item.is-open { flex: 1 1 0; background: radial-gradient(70% 90% at 100% 0%, rgba(43,103,255,.35), transparent 60%), linear-gradient(135deg, #0B2347, #0F2A4E 60%, #17407A); border-color: transparent; box-shadow: 0 30px 60px -30px rgba(8,27,58,.6); }
+.bk-home .hs-tq__tab { flex: 0 0 84px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 24px 0; border: 0; background: none; color: var(--navy, #0F2A4E); cursor: pointer; font: inherit; }
+.bk-home .hs-tq__item:not(.is-open):hover { border-color: var(--sky); background: var(--paper); }
+.bk-home .hs-tq__n { font-size: 13px; font-weight: 700; letter-spacing: .08em; color: var(--blue); }
+.bk-home .hs-tq__who { writing-mode: vertical-rl; transform: rotate(180deg); font-size: 15px; font-weight: 600; letter-spacing: .02em; white-space: nowrap; }
+.bk-home .hs-tq__item.is-open .hs-tq__tab { color: #FFF; }
+.bk-home .hs-tq__item.is-open .hs-tq__n { color: #FF3D5E; }
+.bk-home .hs-tq__body { position: relative; flex: 1 0 auto; width: min(760px, calc(100vw - 2 * var(--gutter) - 84px * 4 - 48px)); min-width: 420px; padding: 40px 48px 40px 12px; color: #FFF; opacity: 0; visibility: hidden; transition: opacity 300ms ease, visibility 0s 300ms; }
+.bk-home .hs-tq__item.is-open .hs-tq__body { opacity: 1; visibility: visible; transition: opacity 500ms ease 250ms, visibility 0s; }
+.bk-home .hs-tq__fig { display: flex; flex-direction: column; justify-content: space-between; height: 100%; margin: 0; }
+.bk-home .hs-tq__fig blockquote { margin: 0; font-size: clamp(20px, 2vw, 28px); line-height: 1.35; letter-spacing: -.02em; font-weight: 400; }
+.bk-home .hs-tq__fig blockquote::before { content: "\201C"; display: block; font-size: 80px; line-height: .6; font-weight: 700; color: #FF3D5E; margin-bottom: 20px; }
+.bk-home .hs-tq__fig figcaption { display: flex; flex-direction: column; gap: 4px; padding-top: 18px; border-top: 1px solid rgba(143,176,255,.3); font-size: 14px; color: var(--mist); }
+.bk-home .hs-tq__fig figcaption b { font-size: 16px; color: #FFF; }
+.bk-home .hs-tq__bar { position: absolute; left: 12px; right: 48px; bottom: 0; height: 3px; background: rgba(255,255,255,.12); overflow: hidden; }
+.bk-home .hs-tq__bar::after { content: ""; position: absolute; inset: 0; background: #FF3D5E; transform: scaleX(0); transform-origin: left; }
+.bk-home .hs-tq.is-auto .hs-tq__item.is-open .hs-tq__bar::after { animation: hs-acc-bar 7s linear forwards; }
+.bk-home .hs-tq.is-paused .hs-tq__bar::after { animation-play-state: paused !important; }
+@media (prefers-reduced-motion: no-preference) {
+  .bk-home .hs-tq__item.is-open blockquote::before { animation: hs-tq-in 600ms var(--ease-out) 250ms both; }
+  .bk-home .hs-tq__item.is-open blockquote p { animation: hs-tq-in 700ms var(--ease-out) 380ms both; }
+  .bk-home .hs-tq__item.is-open figcaption { animation: hs-tq-in 700ms var(--ease-out) 560ms both; }
+  .bk-home .hs-tq__item.is-open .hs-tq__who { animation: hs-tq-fade 500ms ease 200ms both; }
+}
+@keyframes hs-tq-in { from { opacity: 0; transform: translateY(18px); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes hs-tq-fade { from { opacity: 0; } to { opacity: 1; } }
+@media (max-width: 900px) {
+  .bk-home .hs-tq { flex-direction: column; height: auto; gap: 10px; }
+  .bk-home .hs-tq__item, .bk-home .hs-tq__item.is-open { flex: none; flex-direction: column; }
+  .bk-home .hs-tq__tab { flex: none; flex-direction: row; justify-content: flex-start; gap: 16px; padding: 18px 20px; text-align: left; }
+  .bk-home .hs-tq__who { writing-mode: horizontal-tb; transform: none; white-space: normal; }
+  .bk-home .hs-tq__body { width: auto; min-width: 0; padding: 0 20px; max-height: 0; transition: max-height 500ms var(--ease-out), opacity 300ms ease, visibility 0s 500ms; }
+  .bk-home .hs-tq__item.is-open .hs-tq__body { max-height: 420px; padding-bottom: 28px; transition: max-height 600ms var(--ease-out), opacity 500ms ease 200ms, visibility 0s; }
+  .bk-home .hs-tq__fig { height: auto; gap: 24px; }
+  .bk-home .hs-tq__bar { left: 20px; right: 20px; }
+}
