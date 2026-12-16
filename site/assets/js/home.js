@@ -64,7 +64,7 @@
     });
     render(0);
 
-    /* Autoplay: slide to the next industry every 6 s. Pauses on hover, keyboard focus,
+    /* Autoplay: slide to the next industry every 6 s. Pauses while hovering the cards, on keyboard focus,
        when off screen or the tab is hidden, and with the pause button. Off with reduced motion. */
     var play = indx.querySelector(".bk-indx__play");
     var STEP = 6000, timer = null, hovered = false, focused = false, onscreen = false, stopped = false;
@@ -76,8 +76,11 @@
         if (!run) return;
         timer = setTimeout(function () { go((active + 1) % total, true); schedule(); }, STEP);
       };
-      indx.addEventListener("mouseenter", function () { hovered = true; schedule(); });
-      indx.addEventListener("mouseleave", function () { hovered = false; schedule(); });
+      /* Pause only while the pointer is over the cards or the controls, not the whole stage */
+      indx.querySelectorAll(".bk-indx__cards, .bk-indx__ctrl").forEach(function (el) {
+        el.addEventListener("mouseenter", function () { hovered = true; schedule(); });
+        el.addEventListener("mouseleave", function () { hovered = false; schedule(); });
+      });
       indx.addEventListener("focusin", function (e) { focused = e.target.matches(":focus-visible"); schedule(); }); /* keyboard focus only */
       indx.addEventListener("focusout", function (e) { if (!indx.contains(e.relatedTarget)) { focused = false; schedule(); } });
       document.addEventListener("visibilitychange", schedule);
