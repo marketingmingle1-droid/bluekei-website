@@ -163,7 +163,12 @@
       core.classList.add('is-swapping');
       setTimeout(function () { label.textContent = topic; core.classList.remove('is-swapping'); }, 260);
     };
-    cards.forEach(function (c, k) { c.addEventListener('click', function () { pick(k); }); });
+    var hoverable = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    cards.forEach(function (c, k) {
+      c.addEventListener('click', function () { pick(k); });
+      c.addEventListener('focus', function () { pick(k); });
+      if (hoverable) c.addEventListener('mouseenter', function () { pick(k); });
+    });
     dots.forEach(function (d, k) { d.addEventListener('click', function () { pick(k); }); });
   }
 })();

@@ -677,15 +677,12 @@ html.bk-home { scroll-padding-top: 88px; }
 
 /* Hover: card lifts, its wire lights up */
 @media (hover: hover) and (pointer: fine) {
-  .hs-chc:hover { transform: translateY(-3px); box-shadow: 0 16px 36px rgba(15,42,78,.14); }
-  .hs-chc:hover .hs-chc__wire { background: var(--blue); box-shadow: 0 0 10px rgba(43,103,255,.7); }
-  .hs-chc:hover .hs-chc__wire i { border-color: var(--blue); }
-  .hs-chc:not(.is-active):hover .hs-chc__go { background: var(--navy); color: #FFF; transform: translateX(2px); }
+  .hs-chc.is-active:hover .hs-chc__go { transform: translateX(2px); }
 }
 
 /* Active: navy with a blue glow */
 .hs-chc.is-active {
-  color: #FFF; border-color: rgba(143,176,255,.55);
+  transform: scale(1.04); z-index: 2; color: #FFF; border-color: rgba(143,176,255,.55);
   background: linear-gradient(145deg, #17407A 0%, #0F2A4E 55%, #0B2347 100%);
   box-shadow: 0 18px 44px rgba(43,103,255,.38), 0 0 0 1px rgba(43,103,255,.35), inset 0 1px 0 rgba(255,255,255,.12);
 }
@@ -758,5 +755,5 @@ html.bk-home { scroll-padding-top: 88px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .hs-core__ring, .hs-core__stack, .hs-chc.is-active .hs-chc__wire::after { animation: none; }
-  .hs-chc, .hs-chc:hover { transform: none; }
+  .hs-chc, .hs-chc.is-active { transform: none; }
 }
