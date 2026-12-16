@@ -180,8 +180,27 @@
   var flow = document.querySelector('.hs-flow');
   if (flow && !reduce && 'IntersectionObserver' in window) {
     flow.classList.add('is-armed');
+    /* Loop timing matches the CSS: 2 s after going live, the dot runs 8 s a lap,
+       reaching the 4 steps at 0, 26.7, 53.3 and 80 % of the lap, then rests. */
+    var fSteps = [].slice.call(flow.querySelectorAll('.hs-flow__step'));
+    var LAP = 8000, WAIT = 2000, MARKS = [0, 0.2667, 0.5333, 0.8], HIT = 0.16;
+    var fStart = 0, fRaf = 0;
+    var fTick = function (now) {
+      var e = now - fStart - WAIT, p = e < 0 ? -1 : (e % LAP) / LAP;
+      fSteps.forEach(function (st, k) {
+        var m = MARKS[k], reached = p >= m;
+        st.classList.toggle('is-reached', reached);
+        st.classList.toggle('is-hit', reached && p < m + HIT);
+      });
+      fRaf = requestAnimationFrame(fTick);
+    };
     new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) flow.classList.add('is-in'); flow.classList.toggle('is-live', e.isIntersecting); });
+      es.forEach(function (e) {
+        if (e.isIntersecting) flow.classList.add('is-in');
+        flow.classList.toggle('is-live', e.isIntersecting);
+        cancelAnimationFrame(fRaf);
+        if (e.isIntersecting) { fStart = performance.now(); fRaf = requestAnimationFrame(fTick); }
+      });
     }, { threshold: 0.25 }).observe(flow);
   }
 
