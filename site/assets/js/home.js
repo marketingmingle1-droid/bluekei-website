@@ -84,4 +84,11 @@
     e.preventDefault();
     form.querySelector(".hs-form__done").hidden = false;
   });
+
+  /* Header: darker glass once the page scrolls past the top */
+  var hdr = document.querySelector('.bk-home .hs-header');
+  if (hdr) {
+    var stick = function () { hdr.classList.toggle('is-stuck', window.scrollY > 40); };
+    stick(); window.addEventListener('scroll', stick, { passive: true });
+  }
 })();

@@ -293,13 +293,20 @@ html .hs-hk .hs-hk__copy .hs-btn { background: #FFF; color: var(--navy); border-
 .bk-home .hs-btn { background: var(--blue); border-color: var(--blue); }
 .bk-home .hs-btn--ghost { background: transparent; color: var(--text); border-color: currentColor; }
 .bk-home .hs-hero { overflow: hidden; }
-.bk-home .hs-hero .hs-header { position: absolute; inset: 0 0 auto; background: transparent; color: #FFF; }
+.bk-home .hs-hero .hs-header { position: fixed; inset: 0 0 auto; color: #FFF; background: rgba(8,27,58,.42); -webkit-backdrop-filter: blur(18px) saturate(140%); backdrop-filter: blur(18px) saturate(140%); border-bottom: 1px solid rgba(255,255,255,.12); }
+.bk-home .hs-hero .hs-header__bar { height: 72px; }
+.bk-home .hs-hero .hs-header { transition: background-color 300ms var(--ease-out); }
+.bk-home .hs-hero .hs-header.is-stuck { background: rgba(8,27,58,.84); }
+html.bk-home { scroll-padding-top: 88px; }
+.bk-home .hs-menu { top: 72px; }
 .bk-home .hs-hero .hs-logo--white { display: block; }
 .bk-home .hs-hero .hs-logo--navy { display: none; }
 .bk-home .hs-hero__body { position: static; min-height: 0; align-items: flex-start; }
 .bk-home .hs-hero__media::after { background: linear-gradient(180deg, rgba(8,27,58,.92) 0%, rgba(8,27,58,.55) 45%, rgba(8,27,58,.85) 100%), linear-gradient(90deg, rgba(8,27,58,.6), transparent 70%); }
 .bk-home .hs-hero__inner { grid-template-columns: 1fr; padding-top: 148px; padding-bottom: 248px; }
-.bk-home .hs-hero__title { font-size: clamp(40px, 4.9vw, 70px); line-height: 1.04; letter-spacing: -.03em; font-weight: 600; max-width: 17ch; }
+.bk-home .hs-hero__title { font-size: clamp(36px, 4.6vw, 66px); line-height: 1.06; letter-spacing: -.03em; font-weight: 400; max-width: none; text-wrap: balance; }
+.bk-home .hs-hero__title b { font-weight: 700; }
+@media (min-width: 1024px) { .bk-home .hs-hero__line { display: block; white-space: nowrap; } }
 .bk-home .hs-hero__pre { position: static; width: auto; height: auto; clip: auto; white-space: normal; display: inline; font-weight: 300; }
 .bk-home .hs-hero__big { display: inline; font-size: inherit; line-height: inherit; letter-spacing: inherit; }
 .bk-home .hs-hero__sub { display: block; font-size: 18px; color: #DCE6F7; max-width: 560px; }
