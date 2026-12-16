@@ -51,8 +51,8 @@ Elementor's font picker can't set width. Copy the whole `:root` block and the `@
 
 | # | Template name | Container setup | Widgets |
 |---|---|---|---|
-| 01 | Home / Hero | Full width, padding 148 px top, 248 px bottom (the glass cards overlap this space). Background type **Video**: `assets/video/hero-loop.mp4` (12 s seamless loop, no sound), Play once off, Play on mobile on, fallback image `hero-loop-poster.jpg`. Background overlay: navy gradient, darker at the top, bottom and left (see `.bk-home .hs-hero__media::after`). Add the light sweep with an HTML widget holding `<span class="hs-hero__sweep"></span>` and the sweep CSS. Load `assets/css/home.css` and `assets/js/home.js` on the home page | Header: Astra header builder, sticky, transparent with a navy glass bar (`rgba(8,27,58,.42)`, backdrop blur 18 px, 1 px white line at the bottom; darker `.84` once scrolled). Logo white, "Book a discussion" button in Signal Blue. No eyebrow. H1 at 36 to 66 px in two lines: "Turning engineering complexity" / "into **Connected Systems.**" (bold). Text, then 2 Buttons (solid blue, outline white) |
-| 02 | Home / Highlights | Boxed, negative top margin so it sits over the bottom edge of the hero (desktop about -200 px). 3 columns 5:6:5, gap 16 | 3 "glass" cards: background `rgba(244,247,252,.88)`, backdrop blur 18 px, radius 8, 1 px white line. Card 1: Call to Action linking to Case studies (photo, "Featured case study" tag, title, client line, result, round arrow). Card 2: 4 × Counter widgets with small line icons (70+, 40+, 6.5K+, 5) and a Testimonial widget below a thin line. Card 3: Image box with dark photo, white title, text and round arrow, links to Case studies. On tablets the cards stack: 2 columns, then 1 on phones |
+| 01 | Home / Hero | Full width, padding 148 px top, 160 px bottom (the What's new strip overlaps this space). Background type **Video**: `assets/video/hero-loop.mp4` (12 s seamless loop, no sound), Play once off, Play on mobile on, fallback image `hero-loop-poster.jpg`. Background overlay: navy gradient, darker at the top, bottom and left (see `.bk-home .hs-hero__media::after`). Add the light sweep with an HTML widget holding `<span class="hs-hero__sweep"></span>` and the sweep CSS. Load `assets/css/home.css` and `assets/js/home.js` on the home page | Header: Astra header builder, sticky, transparent with a navy glass bar (`rgba(8,27,58,.42)`, backdrop blur 18 px, 1 px white line at the bottom; darker `.84` once scrolled). Logo white, "Book a discussion" button in Signal Blue. No eyebrow. H1 at 36 to 66 px in two lines: "Turning engineering complexity" / "into **Connected Systems.**" (bold). Text, then 2 Buttons (solid blue, outline white) |
+| 02 | Home / What's new strip | Boxed, negative top margin (-80 px desktop, -64 px phone) so the strip sits half over the bottom of the hero. One glass panel: `rgba(244,247,252,.88)`, backdrop blur 18 px, radius 8, 1 px white line. 2 columns: 180 px label, then the scrolling track | Left: small Heading "What's new" and a "View all" link to the News section. Right: the 4 latest items (event, blog, training, blog) in a row, each a thumbnail (104 × 76), tag and date, and a 2-line title. The row scrolls sideways on its own (42 s per loop) and pauses on hover or keyboard focus; edges fade out. No Elementor widget does this exactly: paste the section HTML into an HTML widget (it is CSS only, no JS). Closest no-code option: Elementor Pro **Loop Carousel** with autoplay, continuous speed and "pause on hover". Reduced motion: no scrolling, the row can be swiped instead. On phones the label sits above the row |
 | 03 | Home / Intro | Boxed, 1 column | One Text widget, 20 to 26 px, Navy, max width 920 px |
 | 04 | Home / Challenges | Boxed. Heading, then 2 columns | Eyebrow + Heading (bold second half). Left: large pull quote. Right: Text and an Icon List of 4 challenges |
 | 05 | Home / Services | Boxed. Split heading row (heading left, lead text right), then 3 columns, no gap | 3 × Call to Action cards (photo on top, tag, title, text, link). Middle card on Signal Blue |
@@ -61,7 +61,7 @@ Elementor's font picker can't set width. Copy the whole `:root` block and the `@
 | 08 | Home / Photo band | Full width, about 60 vh, background photo with dark overlay | One short caption line in white, bottom left |
 | 09 | Home / Readiness | Boxed, 2 columns | Image (blue block offset behind it), Eyebrow, Heading, Text, Icon List (check icons), Button |
 | 10 | Home / News | White, boxed. Heading row with an outline button on the right, then 4 columns | **Loop Grid** (Elementor Pro) of posts, 4 per row: image, meta line, title. Free Elementor: Posts widget |
-| 11 | Home / Case studies | Boxed. Split heading row, then grid: 1 big card + 2 small | Call to Action cards with photo, industry and client line, title. This is the target of the hero glass cards (anchor id `cases`) |
+| 11 | Home / Case studies | Boxed. Split heading row, then grid: 1 big card + 2 small | Call to Action cards with photo, industry and client line, title. Anchor id `cases` |
 | 12 | Home / Testimonials | Boxed, 2 columns | 2 × Testimonial widgets (quote, name, role, company) |
 | 13 | Home / Perspectives | White, boxed. Heading row with button, then 2 columns | Left: featured post (big image, tag, title). Right: list of 4 posts with small image, tag and title. Loop Grid with 2 templates, or Posts widget |
 | 14 | Home / HyperKube | Navy to Deep gradient, 2 columns | Heading, Text, Icon List, Button. Right: Image widget with the real HyperKube screenshot |
@@ -76,7 +76,7 @@ Section numbers (`.hs-num`) are in the HTML but hidden. Leave them out in Elemen
 - Home hero video: a 12 s loop fades in over its poster once playing. It pauses when the hero is off screen, and is not loaded for visitors who reduce motion or have data saver on. Elementor's own background video does not do this; use the HTML in `index.html` and `home.js` if you want the same behaviour.
 - Home hero light sweep: a soft blue band crosses the hero every 9 s (CSS only, off for reduced motion).
 - Home hero: text rises once on load (Elementor Entrance Animation "Fade In Up", delays 0 / 80 / 160 ms). No autoplay, no thumbnails.
-- Glass cards: rise in one after another on load (delays 0 / 90 / 180 ms). On hover the linked cards lift 3 px, the photo zooms to 1.04 and the round arrow fills and moves 2 px.
+- What's new strip: rises in once on load (200 ms delay), then the items scroll sideways continuously and pause on hover or focus. Hovering an item lightens it and underlines its title.
 - Other cards: photos zoom to 1.04 on hover, link arrows move 3 px. All in `home.css`, copy the hover rules into Site Settings › Custom CSS.
 - Industries: clicking a card grows it to fill the stage (600 ms, View Transitions API). Browsers without it, and visitors who reduce motion, get a simple fade.
 - Everything stops for visitors who set "reduce motion" (the CSS handles this).
@@ -91,7 +91,7 @@ These show as highlighted placeholders in the page (`.hs-todo` on the homepage, 
 - Latest event title and date, next training programme and dates
 - Countries served (`[India and Israel]` in the FAQ)
 - Office address, phone and email for the footer
-- Client quotes with name, role and company (hero glass card and Testimonials)
+- Client quotes with name, role and company (Testimonials)
 - Confirm the "5 Industries" figure in the hero stats
 - HyperKube product screenshot or short video
 - Their own photos to replace every stand-in in `assets/img/stock/`
