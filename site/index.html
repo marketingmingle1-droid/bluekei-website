@@ -297,11 +297,8 @@
 <section class="hs-section hs-industries" id="industries" data-el="Home / Industries" aria-labelledby="in-h">
   <div class="hs-ind__panel">
   <div class="hs-wrap">
-    <div class="hs-head hs-head--split">
-      <div>
-        <p class="hs-eyebrow">Industries</p>
-        <h2 class="hs-h2" id="in-h">Systems Engineering across <b>industries where complexity matters.</b></h2>
-      </div>
+    <div class="hs-head hs-head--center">
+      <h2 class="hs-h2" id="in-h">Systems Engineering across <b>industries where complexity matters.</b></h2>
       <p class="hs-head__lead">The industries differ. The problem is the same: complex systems that must work safely, on time and on budget.</p>
     </div>
   </div>
@@ -432,10 +429,18 @@
   </div>
 </section>
 
-<!-- ============ Photo band ============ -->
-<section class="hs-photoband" data-el="Home / Photo band" aria-label="Rail programme at night">
-  <img src="assets/img/stock/ind-rail.jpg" alt="" width="1600" height="1067" loading="lazy">
-  <div class="hs-wrap hs-photoband__cap"><p>Systems that must work safely, <b>on time and on budget.</b></p></div>
+<!-- ============ Photo band (5-industry collage) ============ -->
+<section class="hs-collage" data-el="Home / Photo band" aria-label="Industries we work in">
+  <div class="hs-wrap">
+    <p class="hs-collage__cap">Systems that must work safely, <b>on time and on budget.</b></p>
+    <ul class="hs-collage__grid">
+      <li class="hs-collage__tile hs-collage__tile--aero" style="--i:0"><img src="assets/img/stock/ind-aero.jpg" alt="Jet engine on a stand in an aircraft hangar" width="1600" height="898" loading="lazy"><span>Aerospace</span></li>
+      <li class="hs-collage__tile hs-collage__tile--rail" style="--i:1"><img src="assets/img/stock/ind-rail.jpg" alt="High-speed train in motion" width="1600" height="1067" loading="lazy"><span>Rail</span></li>
+      <li class="hs-collage__tile hs-collage__tile--space" style="--i:2"><img src="assets/img/stock/ind-space.jpg" alt="Rocket lifting off from the launch pad" width="1600" height="921" loading="lazy"><span>Space</span></li>
+      <li class="hs-collage__tile hs-collage__tile--auto" style="--i:3"><img src="assets/img/stock/ind-auto.jpg" alt="Car body on an automotive assembly line" width="1600" height="900" loading="lazy"><span>Automotive</span></li>
+      <li class="hs-collage__tile hs-collage__tile--medtech" style="--i:4"><img src="assets/img/stock/ind-medtech.jpg" alt="Laboratory equipment under blue light" width="1600" height="1067" loading="lazy"><span>MedTech</span></li>
+    </ul>
+  </div>
 </section>
 
 <!-- ============ Readiness ============ -->
@@ -446,21 +451,50 @@
       <p class="hs-eyebrow">Readiness Assessment</p>
       <h2 class="hs-h2" id="rd-h">Start with understanding <b>where you stand.</b></h2>
     </div>
-    <div class="hs-ready__grid">
+    <div class="hs-ready__grid hs-rk">
       <div class="hs-ready__copy">
-        <p>Before you invest in tools, training or hires, find out where your engineering practice is today.</p>
-        <p>BlueKei's Systems Engineering Readiness Assessment looks at your processes, methods, tools and team. It takes <span class="hs-todo">[X weeks]</span> and ends with a clear picture of what needs to change.</p>
-        <div class="hs-ready__img"><img src="assets/img/stock/news-blog-1.jpg" alt="Technical drawing with pencil and ruler" width="1600" height="1067" loading="lazy"></div>
+        <p>Before you invest in tools, training or hires, find out where your engineering practice is today. Answer five quick questions for a first read.</p>
+        <div class="hs-rk__card" aria-live="polite">
+          <svg class="hs-rk__radar" viewBox="-130 -130 260 260" aria-hidden="true">
+            <g class="hs-rk__grid"><polygon points=""/><polygon points=""/><polygon points=""/></g>
+            <g class="hs-rk__axes"></g>
+            <polygon class="hs-rk__shape" points="0,0 0,0 0,0 0,0 0,0"/>
+            <g class="hs-rk__dots"></g>
+            <g class="hs-rk__labels"></g>
+          </svg>
+          <div class="hs-rk__result">
+            <p class="hs-rk__score"><b data-rk-score>0</b><span>/ 10</span></p>
+            <p class="hs-rk__level" data-rk-level>Answer the questions to see your result</p>
+            <p class="hs-rk__tip" data-rk-tip>Your first priority will show here.</p>
+          </div>
+        </div>
+        <p class="hs-rk__note">A quick self-check, not the full assessment. BlueKei's Readiness Assessment looks at your processes, methods, tools and team in depth. It takes <span class="hs-todo">[X weeks]</span> and ends with a ranked, costed list for leadership sign-off.</p>
         <a class="hs-btn" href="#contact">Book a Readiness Assessment <span aria-hidden="true">→</span></a>
       </div>
-      <div class="hs-ready__list">
-        <p class="hs-ready__label">What the assessment helps you understand</p>
-        <details open><summary>Current Systems Engineering maturity and practices<i aria-hidden="true"></i></summary><p>How your process, roles and reviews work today, measured against the standard or customer requirement you choose.</p></details>
-        <details><summary>Gaps in processes, tools and methodologies<i aria-hidden="true"></i></summary><p>Where work is duplicated, where traceability breaks, and which tools are used without an agreed method.</p></details>
-        <details><summary>Readiness for MBSE and Digital Engineering adoption<i aria-hidden="true"></i></summary><p>Whether your teams, data and tools are ready for model-based work, and what to fix first.</p></details>
-        <details><summary>Organisational and capability development requirements<i aria-hidden="true"></i></summary><p>The skills and roles you need, and how to build them without stalling delivery.</p></details>
-        <details><summary>Priority areas for improvement<i aria-hidden="true"></i></summary><p>A short, ranked list with effort and cost, written for leadership sign-off.</p></details>
-      </div>
+      <form class="hs-ready__list hs-rk__form" aria-label="Readiness self-check">
+        <p class="hs-ready__label">Quick self-check <span data-rk-count>0 of 5 answered</span></p>
+          <fieldset class="hs-rq" data-k="0">
+            <legend><span class="hs-rq__n">01</span><span class="hs-rq__lab">Process</span>Do your teams follow a defined Systems Engineering process?</legend>
+            <div class="hs-rq__opts"><label><input type="radio" name="rq-process" value="0"><span>Not yet</span></label><label><input type="radio" name="rq-process" value="1"><span>Partly</span></label><label><input type="radio" name="rq-process" value="2"><span>In place</span></label></div>
+          </fieldset>
+          <fieldset class="hs-rq" data-k="1">
+            <legend><span class="hs-rq__n">02</span><span class="hs-rq__lab">Traceability</span>Can you trace requirements through design to test?</legend>
+            <div class="hs-rq__opts"><label><input type="radio" name="rq-trace" value="0"><span>Not yet</span></label><label><input type="radio" name="rq-trace" value="1"><span>Partly</span></label><label><input type="radio" name="rq-trace" value="2"><span>In place</span></label></div>
+          </fieldset>
+          <fieldset class="hs-rq" data-k="2">
+            <legend><span class="hs-rq__n">03</span><span class="hs-rq__lab">Tools and method</span>Are your engineering tools used with an agreed method?</legend>
+            <div class="hs-rq__opts"><label><input type="radio" name="rq-tools" value="0"><span>Not yet</span></label><label><input type="radio" name="rq-tools" value="1"><span>Partly</span></label><label><input type="radio" name="rq-tools" value="2"><span>In place</span></label></div>
+          </fieldset>
+          <fieldset class="hs-rq" data-k="3">
+            <legend><span class="hs-rq__n">04</span><span class="hs-rq__lab">Models (MBSE)</span>Do your teams already work with system models?</legend>
+            <div class="hs-rq__opts"><label><input type="radio" name="rq-mbse" value="0"><span>Not yet</span></label><label><input type="radio" name="rq-mbse" value="1"><span>Partly</span></label><label><input type="radio" name="rq-mbse" value="2"><span>In place</span></label></div>
+          </fieldset>
+          <fieldset class="hs-rq" data-k="4">
+            <legend><span class="hs-rq__n">05</span><span class="hs-rq__lab">Skills</span>Do you have the in-house skills to keep it running?</legend>
+            <div class="hs-rq__opts"><label><input type="radio" name="rq-skills" value="0"><span>Not yet</span></label><label><input type="radio" name="rq-skills" value="1"><span>Partly</span></label><label><input type="radio" name="rq-skills" value="2"><span>In place</span></label></div>
+          </fieldset>
+        <button class="hs-rk__reset" type="reset">Start again</button>
+      </form>
     </div>
   </div>
 </section>

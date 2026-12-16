@@ -300,6 +300,84 @@
     } else { oSeen = true; run(); }
   }
 
+  /* Photo band collage: arm, then reveal the 5 tiles once on scroll */
+  (function () {
+    var col = document.querySelector('.hs-collage');
+    if (!col || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    col.classList.add('is-armed');
+    var io = new IntersectionObserver(function (es) {
+      if (es[0].isIntersecting) { col.classList.add('is-in'); io.disconnect(); }
+    }, { threshold: 0.25 });
+    io.observe(col);
+  })();
+
+  /* Readiness self-check: 5 answers (0, 1, 2) drive the radar, the score and a tailored line */
+  (function () {
+  var rk = document.querySelector('.hs-rk');
+  if (rk) {
+    var NS = 'http://www.w3.org/2000/svg', R = 78, N = 5;
+    var radar = rk.querySelector('.hs-rk__radar'), shape = rk.querySelector('.hs-rk__shape');
+    var fields = [].slice.call(rk.querySelectorAll('.hs-rq'));
+    var labels = fields.map(function (f) { return f.querySelector('.hs-rq__lab').textContent; });
+    var pt = function (i, r) { var a = -Math.PI / 2 + i * 2 * Math.PI / N; return [Math.cos(a) * r, Math.sin(a) * r]; };
+    var poly = function (rs) { return rs.map(function (r, i) { return pt(i, r).map(function (v) { return v.toFixed(1); }).join(','); }).join(' '); };
+    [].slice.call(radar.querySelectorAll('.hs-rk__grid polygon')).forEach(function (g, j) { g.setAttribute('points', poly([0,0,0,0,0].map(function () { return R * (j + 1) / 3; }))); });
+    var axes = radar.querySelector('.hs-rk__axes'), dotsG = radar.querySelector('.hs-rk__dots'), labG = radar.querySelector('.hs-rk__labels'), dots = [], labs = [];
+    for (var i = 0; i < N; i++) {
+      var e = pt(i, R), ln = document.createElementNS(NS, 'line');
+      ln.setAttribute('x1', 0); ln.setAttribute('y1', 0); ln.setAttribute('x2', e[0]); ln.setAttribute('y2', e[1]); axes.appendChild(ln);
+      var d = document.createElementNS(NS, 'circle'); d.setAttribute('r', 0); dotsG.appendChild(d); dots.push(d);
+      var lp = pt(i, R + 20), t = document.createElementNS(NS, 'text');
+      t.setAttribute('x', lp[0]); t.setAttribute('y', lp[1] + 4);
+      t.setAttribute('text-anchor', 'middle');
+      t.textContent = labels[i].replace(' (MBSE)', ''); labG.appendChild(t); labs.push(t);
+    }
+    var cur = [0,0,0,0,0].map(function () { return R * 0.08; }), anim = 0;
+    var draw = function (rs) {
+      shape.setAttribute('points', poly(rs));
+      rs.forEach(function (r, k) { var p2 = pt(k, r); dots[k].setAttribute('cx', p2[0]); dots[k].setAttribute('cy', p2[1]); });
+    };
+    var tween = function (to) {
+      cancelAnimationFrame(anim);
+      if (reduce) { cur = to; draw(cur); return; }
+      var from = cur.slice(), t0 = performance.now();
+      var step = function (now) {
+        var k = Math.min(1, (now - t0) / 450), e2 = 1 - Math.pow(1 - k, 3);
+        cur = from.map(function (f, j) { return f + (to[j] - f) * e2; }); draw(cur);
+        if (k < 1) anim = requestAnimationFrame(step);
+      };
+      anim = requestAnimationFrame(step);
+    };
+    var LEVELS = [
+      [3, 'Getting started', 'Most programmes start here. A short assessment shows where to begin.'],
+      [6, 'Building', 'The basics are there. Connecting them is the next step.'],
+      [8, 'Established', 'A solid base. The next gains come from models and the digital thread.'],
+      [10, 'Advanced', 'You are ahead of most teams. An outside view can still find the gaps.']
+    ];
+    var scoreEl = rk.querySelector('[data-rk-score]'), levelEl = rk.querySelector('[data-rk-level]'), tipEl = rk.querySelector('[data-rk-tip]'), countEl = rk.querySelector('[data-rk-count]');
+    var update = function () {
+      var vals = fields.map(function (f) { var c = f.querySelector('input:checked'); return c ? +c.value : null; });
+      var answered = vals.filter(function (v) { return v !== null; }).length;
+      var total = vals.reduce(function (a, v) { return a + (v || 0); }, 0);
+      tween(vals.map(function (v) { return v === null ? R * 0.08 : R * [0.2, 0.6, 1][v]; }));
+      dots.forEach(function (d, k) { d.setAttribute('r', vals[k] === null ? 0 : 4.5); });
+      scoreEl.textContent = total;
+      countEl.textContent = answered + ' of 5 answered';
+      var low = -1, lowV = 3;
+      vals.forEach(function (v, k) { if (v !== null && v < lowV) { lowV = v; low = k; } });
+      labs.forEach(function (t, k) { t.classList.toggle('is-low', k === low && lowV < 2); });
+      if (!answered) { levelEl.textContent = 'Answer the questions to see your result'; tipEl.textContent = 'Your first priority will show here.'; return; }
+      if (answered < 5) { levelEl.textContent = (5 - answered) + ' to go'; }
+      else { var L = LEVELS.filter(function (l) { return total <= l[0]; })[0]; levelEl.textContent = L[1] + '. ' + L[2]; }
+      tipEl.innerHTML = low >= 0 && lowV < 2 ? 'Your first priority: <b>' + labels[low] + '</b>' : 'No weak spot so far. Keep going.';
+    };
+    rk.addEventListener('change', update);
+    rk.querySelector('.hs-rk__form').addEventListener('reset', function () { setTimeout(update, 0); });
+    rk.querySelector('.hs-rk__form').addEventListener('submit', function (e) { e.preventDefault(); });
+    draw(cur); update();
+  }
+  })();
+
   /* Services flip cards: hover flips on mouse; tap flips on touch screens */
   var canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   document.querySelectorAll('.hs-flip').forEach(function (f) {
