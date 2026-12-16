@@ -145,6 +145,17 @@
     }, { threshold: 0.2 }).observe(gs);
   }
 
+  /* Services flip cards: hover flips on mouse; tap flips on touch screens */
+  var canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  document.querySelectorAll('.hs-flip').forEach(function (f) {
+    f.addEventListener('click', function (e) {
+      if (canHover || e.target.closest('a')) return;
+      var open = !f.classList.contains('is-flipped');
+      document.querySelectorAll('.hs-flip.is-flipped').forEach(function (o) { o.classList.remove('is-flipped'); });
+      f.classList.toggle('is-flipped', open);
+    });
+  });
+
   /* Challenges: one active card at a time; the central model shows its topic */
   var chx = document.querySelector('.hs-chx');
   if (chx) {
