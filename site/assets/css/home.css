@@ -963,3 +963,5 @@ html.bk-home { scroll-padding-top: 88px; }
   .bk-home .hs-proof__track ul[aria-hidden] { display: none; }
   .bk-home .hs-proof__marquee { overflow-x: auto; }
 }
+/* Client logos: drop an <img> into each marquee item (SVG or transparent PNG); shown white on the navy band */
+.bk-home .hs-proof__track li img { display: block; height: 30px; width: auto; max-width: 160px; object-fit: contain; filter: brightness(0) invert(1); opacity: .85; }
