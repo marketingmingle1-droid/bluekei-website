@@ -14,8 +14,8 @@ Stack: WordPress + Astra (free) + Elementor. The contact form needs Elementor Pr
 | Secondary (Slate) | `#5B6676` | Captions, small text |
 | Text (Ink) | `#0B1B33` | Body text, HyperKube band |
 | Accent (Signal Blue) | `#2B67FF` | Buttons, links, chevron bullets |
-| Marker Red | `#FF1F44` | Tiny square marker before kickers only. Never text or buttons |
-| Sky | `#8FB0FF` | Kicker and link text on navy |
+| Marker Red | `#FF1F44` | Logo accent only. Never text or buttons |
+| Sky | `#8FB0FF` | Link text on navy |
 | Paper | `#F4F7FC` | Page background |
 | Blue Tint | `#EAF0FF` | Tags |
 | Line | `#D5DDE9` | Borders, dividers |
@@ -32,7 +32,7 @@ Stack: WordPress + Astra (free) + Elementor. The contact form needs Elementor Pr
 | H3 | 700 | 112% | 21 px |
 | Body | 400 | 100% | 16 px, line height 1.6 |
 | Lead | 400 | 100% | 18 px, line height 1.65 |
-| Kicker | 600 | 100% | 15 px, Signal Blue, red 8 px square before it |
+| Kicker (eyebrow) | n/a | n/a | Not used. No section on any page has eyebrow text above its heading |
 
 Headings are two-tone: the first part light (300), the second part bold (750) on its own line. In Elementor, put the bold part in `<b>` inside the Heading widget and add this once in Site Settings › Custom CSS:
 
@@ -64,7 +64,7 @@ Elementor's font picker can't set width. Copy the whole `:root` block and the `@
 | 12 | Home / Testimonials | Boxed. No eyebrow. Centred heading on 2 lines, then a 380 px row (phone: stacked list) | Text accordion of 4 quotes. One is open (navy gradient card, pink quote mark, quote 20 to 28 px, name + role under a thin line, pink progress bar at the bottom); the others fold to 84 px white tabs showing the number and the company name written vertically. Every 7 s the next quote opens; hovering the row, keyboard focus or scrolling away pauses it; clicking a tab opens that quote. On open the quote mark, the quote and the name rise in one after another with a light blur. Phone: stacked rows, the open one expands below its title. Elementor: Pro **Accordion** or **Toggle** styled like this gets close (no auto-advance); for the exact version paste the section HTML into an HTML widget and load `home.css` + `home.js`. Reduced motion: no auto-advance, no rise |
 | 13 | Home / Perspectives | White, boxed. Heading row with button, then 2 columns | Left: featured post (big image, tag, title). Right: list of 4 posts with small image, tag and title. Loop Grid with 2 templates, or Posts widget |
 | 14 | Home / HyperKube | Navy to Deep gradient, 2 columns. No eyebrow | Heading, Text, then the 4 features as a 2 x 2 grid of tiles (Icon Box widgets or an inner container grid: icon in a sky-tinted circle on top, text below, 1 px light border, 6 px radius; 1 column under 420 px), Button. Right: the HyperKube screen inside a laptop mock-up (dark lid with 14 px bezel, small window bar, silver base wider than the lid), tilted slightly in 3D (rotate Y -14°, X 5°, Z 1° with 1800 px perspective; less on tablet and phone). In Elementor use an Image widget with the real screenshot already placed in a laptop frame, or an HTML widget with the `.hs-hk__laptop` markup and CSS |
-| 15 | Home / FAQs | Boxed, 2 columns 4:8 | Heading (no eyebrow). **Accordion** widget, + / − icons in Signal Blue. Also add FAQ schema (Rank Math or Yoast) |
+| 15 | Home / FAQs | Light blue gradient background, boxed. One white card (24 px radius, soft shadow, 56 px padding), 2 columns 1:1.75 | Left: Heading (no eyebrow) in 2 lines, then a vertical list of topic tabs (General; MBSE and Systems Engineering; Working with us); active tab light blue `#EAF0FF` with blue text. In Elementor use the **Tabs** widget set to vertical, with an **Accordion** inside each tab (thin dividers, + / − icons in Ink, first item open, one open at a time). On tablet and phone the tabs become a row of pills above the questions. Also add FAQ schema (Rank Math or Yoast) |
 | 16 | Home / Contact | Navy, 2 columns | Left: Heading, Text, Image. Right: **Form** widget (Pro) on white, radius 8: service chips, Name, Work email, Company, Industry (select), Message. Actions After Submit: Email + Collect Submissions |
 | 17 | Footer | Night `#071631` | Astra footer builder or an Elementor footer template: logo, line, address, link columns, legal links, photo credits |
 

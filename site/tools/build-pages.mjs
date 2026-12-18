@@ -132,7 +132,6 @@ ${header(p, page.nav || "Services")}
   <div class="bk-wrap bk-hero__grid">
     <div class="bk-hero__copy bk-enter">
       <ol class="bk-crumbs" aria-label="Breadcrumb">${crumbs}</ol>
-      ${page.kicker ? `<p class="bk-kicker">${page.kicker}</p>` : ""}
       <h1 class="bk-h1">${page.h1}</h1>
       <p class="bk-hero__lead">${t(page.lead)}</p>
       <div class="bk-hero__actions">
@@ -156,7 +155,6 @@ ${header(p, page.nav || "Services")}
 function headRow(kicker, h2, id, lead, dark) {
   return `<div class="bk-head">
       <div class="bk-head__title">
-        <p class="bk-kicker">${kicker}</p>
         <h2 class="bk-h2" id="${id}">${h2}</h2>
       </div>
       ${lead ? `<p class="bk-lead">${t(lead)}</p>` : "<span></span>"}
@@ -183,7 +181,7 @@ function whoFor(page) {
 function gets(page) {
   const li = page.gets.map(([a, b]) => `<li><strong>${t(a)}</strong>${b ? `<p>${t(b)}</p>` : ""}</li>`).join("\n        ");
   return sec(`${page.el} / What you get`, "get-h", "", `<div class="bk-duo">
-      <div class="bk-duo__head"><p class="bk-kicker">What you get</p><h2 class="bk-h2" id="get-h">${page.getsH2}</h2></div>
+      <div class="bk-duo__head"><h2 class="bk-h2" id="get-h">${page.getsH2}</h2></div>
       <ol class="bk-gets">
         ${li}
       </ol>
@@ -243,7 +241,7 @@ function faqs(page) {
   const d = page.faqs.map(([q, a], i) => `<details${i === 0 ? " open" : ""}><summary>${t(q)}<i aria-hidden="true"></i></summary><p>${t(a)}</p></details>`).join("\n      ");
   return `<section class="bk-section" data-el="${page.el} / FAQs" aria-labelledby="faq-h" style="padding-top:0">
   <div class="bk-wrap bk-faq">
-    <div class="bk-faq__head"><p class="bk-kicker">FAQs</p><h2 class="bk-h2" id="faq-h">Questions <b>we hear often.</b></h2></div>
+    <div class="bk-faq__head"><h2 class="bk-h2" id="faq-h">Questions <b>we hear often.</b></h2></div>
     <div class="bk-faq__list">
       ${d}
     </div>
@@ -258,7 +256,6 @@ function closing(p, page) {
   return `<section class="bk-section bk-section--navy" data-el="${page.el} / Call to action" aria-labelledby="close-h">
   <div class="bk-wrap bk-close">
     <div class="bk-close__copy">
-      <p class="bk-kicker">Talk to us</p>
       <h2 class="bk-h2" id="close-h">${page.closeH2}</h2>
       ${page.closeBody ? `<p class="bk-lead">${t(page.closeBody)}</p>` : ""}
     </div>
@@ -570,7 +567,7 @@ function overviewBody(p) {
       ${cards}
     </div>`)
   + sec("Services / Path", "path-h", "", `<div class="bk-duo">
-      <div class="bk-duo__head"><p class="bk-kicker">How the services connect</p><h2 class="bk-h2" id="path-h">One path, <b>at your pace.</b></h2></div>
+      <div class="bk-duo__head"><h2 class="bk-h2" id="path-h">One path, <b>at your pace.</b></h2></div>
       <div>
         <p class="bk-lead" style="margin-bottom:48px">Most clients start with a Readiness Assessment or consulting, then move into implementation and training as the practice grows. You can start at any step, and stop at any step.</p>
         <ol class="bk-flow">${flow}</ol>
@@ -700,7 +697,7 @@ function expanders(p, people, first, label) {
 function aboutBody(p) {
   const P = about;
   const who = sec("About / Who we are", "who-h", "", `<div class="bk-duo">
-      <div class="bk-duo__head"><p class="bk-kicker">Who we are</p><h2 class="bk-h2" id="who-h">Systems Engineering expertise. <b>Practical engineering application.</b></h2></div>
+      <div class="bk-duo__head"><h2 class="bk-h2" id="who-h">Systems Engineering expertise. <b>Practical engineering application.</b></h2></div>
       <div class="bk-about-who">
         <p class="bk-lead">Products keep getting more complex and more connected. Engineering practices, tools and teams don't always keep up.</p>
         <p class="bk-p">BlueKei closes that gap. Since 2020, we have paired Systems Engineering methods with hands-on work inside live programmes, for teams at Tata Motors, Tata Advanced Systems, Saint-Gobain and NewSpace.</p>
@@ -743,7 +740,6 @@ function aboutBody(p) {
   const journey = `<section class="bk-section bk-section--arc" id="journey" data-el="About / Our journey" aria-labelledby="journey-h">
   <div class="bk-wrap">
     <div class="bk-arc__head">
-      <p class="bk-kicker">Our journey</p>
       <h2 class="bk-h2" id="journey-h">Since 2020, <b>one programme at a time.</b></h2>
       <p class="bk-lead">The milestones that have shaped BlueKei, from a Pune start-up to teams in Pune and Bengaluru working across five industries.</p>
     </div>
@@ -846,7 +842,7 @@ function aboutBody(p) {
     ["Digital Thread", "Maintaining connected engineering information and traceability across the lifecycle."],
   ].map(([a, b]) => `<li><strong>${a}</strong><p>${b}</p></li>`).join("\n        ");
   const expertise = sec("About / Our expertise", "exp-h", "", `<div class="bk-duo">
-      <div class="bk-duo__head"><p class="bk-kicker">Our expertise</p><h2 class="bk-h2" id="exp-h">Connecting engineering methods, <b>models and information.</b></h2></div>
+      <div class="bk-duo__head"><h2 class="bk-h2" id="exp-h">Connecting engineering methods, <b>models and information.</b></h2></div>
       <ol class="bk-gets">
         ${exp}
       </ol>

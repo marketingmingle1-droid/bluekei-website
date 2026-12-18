@@ -568,7 +568,6 @@
     <div class="hs-head hs-head--row">
       <div>
         <span class="hs-num" aria-hidden="true">09</span>
-        <p class="hs-eyebrow">Insights</p>
         <h2 class="hs-h2" id="bl-h">Perspectives on the evolving world <b>of Systems Engineering.</b></h2>
       </div>
       <a class="hs-btn hs-btn--ghost" href="#">Read the blog</a>
@@ -626,20 +625,32 @@
 </section>
 
 <!-- ============ FAQ ============ -->
-<section class="hs-section hs-faq" data-el="Home / FAQs" aria-labelledby="fq-h">
-  <div class="hs-wrap hs-faq__grid">
-    <div class="hs-head">
-      <span class="hs-num" aria-hidden="true">11</span>
-      <h2 class="hs-h2" id="fq-h">Questions we hear <b>most often.</b></h2>
-    </div>
-    <div class="hs-faq__list">
-      <details open><summary>What does BlueKei do?<i aria-hidden="true"></i></summary><p>BlueKei is an independent Systems Engineering and MBSE consultancy based in Pune, India. We help aerospace, defence, automotive, rail and MedTech teams set up a working SE practice through consulting, hands-on implementation and training.</p></details>
-      <details><summary>What is MBSE, and why are OEMs asking for it?<i aria-hidden="true"></i></summary><p>Model-based systems engineering (MBSE) replaces scattered documents with one connected system model. OEMs ask for it because it catches requirement and interface problems early, when they are far cheaper to fix.</p></details>
-      <details><summary>Do you sell or resell MBSE tools?<i aria-hidden="true"></i></summary><p>No. BlueKei sells no third-party software licences. We work with the tools you already have, or help you choose the right ones.</p></details>
-      <details><summary>How is this different from Six Sigma or process training?<i aria-hidden="true"></i></summary><p>Six Sigma improves an existing process. Systems Engineering changes how you define, design and verify a product from the start. Our work runs on your live programme.</p></details>
-      <details><summary>Can't we just hire one MBSE expert and do it ourselves?<i aria-hidden="true"></i></summary><p>You can, but one hire rarely builds a lasting practice. We set it up with your team and hand it over, so it does not depend on one person.</p></details>
-      <details><summary>How long does MBSE adoption take?<i aria-hidden="true"></i></summary><p>A Readiness Assessment takes <span class="hs-todo">[X weeks]</span>. A pilot on one subsystem usually takes <span class="hs-todo">[X to Y months]</span>. Full rollout depends on programme and team size.</p></details>
-      <details><summary>Where is the best place to start?<i aria-hidden="true"></i></summary><p>The Readiness Assessment. You get a clear view of your gaps and a costed roadmap before you spend on tools, training or hires.</p></details>
+<section class="hs-section hs-faq hs-fq" data-el="Home / FAQs" aria-labelledby="fq-h">
+  <div class="hs-wrap">
+    <div class="hs-fq__card">
+      <div class="hs-fq__side">
+        <h2 class="hs-h2 hs-fq__title" id="fq-h">Questions we hear <b>most often.</b></h2>
+        <div class="hs-fq__tabs" role="tablist" aria-orientation="vertical" aria-label="FAQ topics">
+          <button type="button" role="tab" id="fq-t-general" aria-controls="fq-p-general" aria-selected="true">General</button>
+          <button type="button" role="tab" id="fq-t-mbse" aria-controls="fq-p-mbse" aria-selected="false" tabindex="-1">MBSE and Systems Engineering</button>
+          <button type="button" role="tab" id="fq-t-start" aria-controls="fq-p-start" aria-selected="false" tabindex="-1">Working with us</button>
+        </div>
+      </div>
+      <div class="hs-fq__list">
+        <div class="hs-fq__panel" role="tabpanel" id="fq-p-general" aria-labelledby="fq-t-general">
+          <details name="fq-general" open><summary>What does BlueKei do?<i aria-hidden="true"></i></summary><p>BlueKei is an independent Systems Engineering and MBSE consultancy based in Pune, India. We help aerospace, defence, automotive, rail and MedTech teams set up a working SE practice through consulting, hands-on implementation and training.</p></details>
+          <details name="fq-general"><summary>Do you sell or resell MBSE tools?<i aria-hidden="true"></i></summary><p>No. BlueKei sells no third-party software licences. We work with the tools you already have, or help you choose the right ones.</p></details>
+        </div>
+        <div class="hs-fq__panel" role="tabpanel" id="fq-p-mbse" aria-labelledby="fq-t-mbse" hidden>
+          <details name="fq-mbse" open><summary>What is MBSE, and why are OEMs asking for it?<i aria-hidden="true"></i></summary><p>Model-based systems engineering (MBSE) replaces scattered documents with one connected system model. OEMs ask for it because it catches requirement and interface problems early, when they are far cheaper to fix.</p></details>
+          <details name="fq-mbse"><summary>How is this different from Six Sigma or process training?<i aria-hidden="true"></i></summary><p>Six Sigma improves an existing process. Systems Engineering changes how you define, design and verify a product from the start. Our work runs on your live programme.</p></details>
+          <details name="fq-mbse"><summary>Can't we just hire one MBSE expert and do it ourselves?<i aria-hidden="true"></i></summary><p>You can, but one hire rarely builds a lasting practice. We set it up with your team and hand it over, so it does not depend on one person.</p></details>
+        </div>
+        <div class="hs-fq__panel" role="tabpanel" id="fq-p-start" aria-labelledby="fq-t-start" hidden>
+          <details name="fq-start" open><summary>Where is the best place to start?<i aria-hidden="true"></i></summary><p>The Readiness Assessment. You get a clear view of your gaps and a costed roadmap before you spend on tools, training or hires.</p></details>
+          <details name="fq-start"><summary>How long does MBSE adoption take?<i aria-hidden="true"></i></summary><p>A Readiness Assessment takes <span class="hs-todo">[X weeks]</span>. A pilot on one subsystem usually takes <span class="hs-todo">[X to Y months]</span>. Full rollout depends on programme and team size.</p></details>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -649,7 +660,6 @@
   <div class="hs-wrap">
     <div class="hs-head">
       <span class="hs-num" aria-hidden="true">12</span>
-      <p class="hs-eyebrow">Talk to us</p>
       <h2 class="hs-h2" id="ct-h">Let's solve your <b>engineering challenges.</b></h2>
     </div>
     <div class="hs-contact__grid">
