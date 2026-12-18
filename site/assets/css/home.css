@@ -1143,3 +1143,6 @@ html.bk-home { scroll-padding-top: 88px; }
 /* Hero outline button: red border (logo red), fills red on hover */
 .bk-home .hs-hero .hs-btn--ghost { border-color: #FF1F44; }
 @media (hover: hover) and (pointer: fine) { .bk-home .hs-hero .hs-btn--ghost:hover { background: #E8183D; border-color: #E8183D; color: #FFF; } }
+/* Intro "Know more about us": red border, fills red on hover */
+.bk-home .hs-intro .hs-btn--ghost { border-color: #FF1F44; }
+@media (hover: hover) and (pointer: fine) { .bk-home .hs-intro .hs-btn--ghost:hover { background: #E8183D; border-color: #E8183D; color: #FFF; } }
