@@ -111,7 +111,7 @@
 
   /* Form: in WordPress the Elementor Pro Form widget sends it. Here it shows the thank-you line. */
   var form = document.querySelector(".hs-form");
-  form.addEventListener("submit", function (e) {
+  if (form) form.addEventListener("submit", function (e) {
     e.preventDefault();
     form.querySelector(".hs-form__done").hidden = false;
   });
@@ -433,4 +433,17 @@
     });
     dots.forEach(function (d, k) { d.addEventListener('click', function () { pick(k); }); });
   }
+})();
+
+/* News page: filter cards by type */
+(function () {
+  var f = document.querySelector('.hs-ncs__filter');
+  if (!f) return;
+  var btns = f.querySelectorAll('button'), cards = document.querySelectorAll('.hs-nc');
+  f.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    var k = b.getAttribute('data-f');
+    btns.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+    cards.forEach(function (c) { c.hidden = !(k === 'all' || c.getAttribute('data-cat') === k); });
+  });
 })();

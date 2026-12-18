@@ -142,3 +142,12 @@ Schema in the page: AboutPage, Organization (founded 2020-05), one Person per di
 Service page placeholders still to fill: engagement lengths, reply time, the hands-on percentage and trainer credentials on Training, which courses are confirmed (anything marked `[To confirm]`), real case studies and testimonials for each service.
 
 Open decisions from the 12 Dec call that affect this page: five industries (this build uses five), which three case studies go live, and whether the testimonials section is added.
+
+## News page (`news/index.html`)
+
+The homepage "What's new" section links here with its "View all" button. Same header, footer, `home.css` and `home.js` as the homepage.
+
+| # | Container | Layout | Widgets and notes |
+|---|---|---|---|
+| N1 | News / Hero | Full width, navy radial gradient, padding 168 px top, 72 px bottom | Header as on the homepage (Resources marked current). H1 "What's new / **at BlueKei.**", one line of lead text. No eyebrow |
+| N2 | News / Cards | Boxed, light grey `#F4F6F9` | Filter pills (All, Events, Training, Blog): use Elementor Loop Grid with a taxonomy filter, or the `.hs-ncs__filter` buttons. Grid 3 columns (2 under 1024 px, 1 under 640 px), 32 px gap. Each card is a Loop Item template: 34 px radius, photo on the top half fading into a dark tint picked from the photo (set per post as a custom field, used as `--tint`), title in white with a small dark chip on the right (date or read time), 2 lines of grey text, 2 pill tags, then a full-width white pill button (Register, Read article or View dates). The whole card is clickable. On hover the card lifts 6 px and the photo zooms slightly |
