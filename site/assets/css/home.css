@@ -1137,3 +1137,6 @@ html.bk-home { scroll-padding-top: 88px; }
 @media (prefers-reduced-motion: no-preference) { .bk-home .hs-li__img { animation: hs-li-shimmer 2.4s linear infinite; } }
 @keyframes hs-li-shimmer { to { background-position: -200% 0; } }
 @media (max-width: 900px) { .bk-home .hs-li__feed { grid-template-columns: 1fr; } .bk-home .hs-li__post:nth-child(n+2) { display: none; } }
+/* Header CTA in brand red (#E8183D: deeper than the logo red so white text passes 4.5:1) */
+.bk-home .hs-header__cta, .bk-home .hs-menu .hs-btn { background: #E8183D; border-color: #E8183D; color: #FFF; }
+@media (hover: hover) and (pointer: fine) { .bk-home .hs-header__cta:hover, .bk-home .hs-menu .hs-btn:hover { background: #C8102F; border-color: #C8102F; color: #FFF; } }
