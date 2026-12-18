@@ -53,7 +53,7 @@ function header(p, current) {
     ["Services", p + URL.services],
     ["Industries", p + "index.html#industries"],
     ["HyperKube", p + "index.html#hyperkube"],
-    ["Resources", p + "index.html#news"],
+    ["Resources", p + "news/index.html"],
     ["About", p + URL.about],
     ["Careers", p + "index.html#careers"],
   ];
@@ -96,7 +96,7 @@ function footer(p, credits) {
       </div>
       <nav class="bk-footer__col" aria-label="Services"><strong>Services</strong><a href="${p}${URL.consulting}">Consulting</a><a href="${p}${URL.implementation}">Implementation</a><a href="${p}${URL.training}">Training</a></nav>
       <nav class="bk-footer__col" aria-label="Industries"><strong>Industries</strong>${ind}</nav>
-      <nav class="bk-footer__col" aria-label="Resources"><strong>Resources</strong><a href="${p}index.html#news">Case studies</a><a href="${p}index.html#news">Articles</a><a href="${p}index.html#news">Blog</a></nav>
+      <nav class="bk-footer__col" aria-label="Resources"><strong>Resources</strong><a href="${p}news/index.html">Case studies</a><a href="${p}news/index.html">Articles</a><a href="${p}news/index.html">Blog</a></nav>
       <nav class="bk-footer__col" aria-label="Company"><strong>Company</strong><a href="${p}${URL.about}">About us</a><a href="${p}${URL.about}#recognition">BlueKei in Action</a><a href="${p}index.html#careers">Careers</a><a href="${p}index.html#contact">Contact</a></nav>
       <nav class="bk-footer__col" aria-label="Product"><strong>Product</strong><a href="${p}index.html#hyperkube">HyperKube™</a><strong style="margin-top:12px">Follow</strong><a href="#">LinkedIn</a></nav>
     </div>
