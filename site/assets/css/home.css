@@ -1236,3 +1236,5 @@ html.bk-home { scroll-padding-top: 88px; }
   .bk-home .hs-fq__list details p { padding-right: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .bk-home .hs-fq__list details[open] p, .hs-fq__panel:not([hidden]) { animation: none; } }
+/* Contact form card: soft layered shadow so it lifts off the section */
+.bk-home .hs-contact .hs-form { box-shadow: 0 40px 80px -36px rgba(15,42,78,.45), 0 12px 24px -12px rgba(15,42,78,.18), 0 1px 3px rgba(15,42,78,.06); }
