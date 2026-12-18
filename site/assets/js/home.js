@@ -474,3 +474,37 @@
     });
   });
 })();
+
+/* HyperKube feature tiles: stagger in the first time they are on screen */
+(function () {
+  var g = document.querySelector('.hs-hk__list--grid');
+  if (!g || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  g.classList.add('is-armed');
+  var io = new IntersectionObserver(function (es) {
+    if (!es[0].isIntersecting) return;
+    io.disconnect();
+    g.classList.add('is-in');
+    setTimeout(function () { g.classList.add('is-done'); g.classList.remove('is-armed'); }, 1300);
+  }, { threshold: 0.25 });
+  io.observe(g);
+})();
+
+/* Contact pop-up: "Book a discussion" buttons and #contact links open the form in a dialog */
+(function () {
+  var dlg = document.getElementById('hs-cdlg');
+  if (!dlg || typeof dlg.showModal !== 'function') return;
+  var opener = null;
+  var open = function (e) {
+    if (e) e.preventDefault();
+    opener = document.activeElement;
+    dlg.showModal();
+    var first = dlg.querySelector('input'); if (first) first.focus();
+  };
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-open-form], a[href="#contact"]');
+    if (t) open(e);
+  });
+  dlg.querySelector('[data-close-form]').addEventListener('click', function () { dlg.close(); });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener('close', function () { if (opener && opener.focus) opener.focus(); });
+})();
