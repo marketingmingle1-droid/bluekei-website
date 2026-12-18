@@ -1202,3 +1202,9 @@ html.bk-home { scroll-padding-top: 88px; }
 .hs-pg__media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8,27,58,.94) 0%, rgba(8,27,58,.78) 40%, rgba(8,27,58,.35) 100%), linear-gradient(0deg, rgba(8,27,58,.7) 0%, transparent 45%); }
 .hs-pg__head { position: relative; z-index: 1; }
 @media (max-width: 640px) { .bk-home .hs-hero--page { min-height: 420px; } .hs-pg__media::after { background: linear-gradient(0deg, rgba(8,27,58,.95) 10%, rgba(8,27,58,.6) 100%); } }
+/* HyperKube laptop: slight 3D tilt toward the text, eases a little flatter on hover */
+.bk-home .hs-hk__grid { perspective: 1800px; }
+.bk-home .hs-hk__laptop { transform: rotateY(-14deg) rotateX(5deg) rotateZ(1deg); transform-origin: 30% 50%; transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+@media (hover: hover) and (pointer: fine) { .bk-home .hs-hk__laptop:hover { transform: rotateY(-7deg) rotateX(3deg) rotateZ(.5deg); } }
+@media (max-width: 900px) { .bk-home .hs-hk__laptop { transform: rotateY(-5deg) rotateX(3deg); transform-origin: 50% 50%; } }
+@media (prefers-reduced-motion: reduce) { .bk-home .hs-hk__laptop { transition: none; } }
