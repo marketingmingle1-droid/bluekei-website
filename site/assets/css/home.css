@@ -1195,3 +1195,10 @@ html.bk-home { scroll-padding-top: 88px; }
 @media (max-width: 1024px) { .hs-ncs__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; } }
 @media (max-width: 640px) { .hs-ncs__grid { grid-template-columns: 1fr; } .bk-home .hs-hero--page { padding: 132px 0 48px; } .hs-nc { min-height: 480px; border-radius: 28px; } }
 @media (prefers-reduced-motion: reduce) { .hs-nc, .hs-nc__media img { transition: none; } }
+/* News page hero photo: briefing room behind a navy gradient so the white text stays readable */
+.bk-home .hs-hero--page { min-height: 520px; display: flex; flex-direction: column; justify-content: flex-end; }
+.hs-pg__media { position: absolute; inset: 0; z-index: 0; }
+.hs-pg__media img { width: 100%; height: 100%; object-fit: cover; object-position: center 40%; display: block; }
+.hs-pg__media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8,27,58,.94) 0%, rgba(8,27,58,.78) 40%, rgba(8,27,58,.35) 100%), linear-gradient(0deg, rgba(8,27,58,.7) 0%, transparent 45%); }
+.hs-pg__head { position: relative; z-index: 1; }
+@media (max-width: 640px) { .bk-home .hs-hero--page { min-height: 420px; } .hs-pg__media::after { background: linear-gradient(0deg, rgba(8,27,58,.95) 10%, rgba(8,27,58,.6) 100%); } }

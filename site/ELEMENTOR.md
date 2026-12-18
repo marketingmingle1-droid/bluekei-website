@@ -149,5 +149,5 @@ The homepage "What's new" section links here with its "View all" button. Same he
 
 | # | Container | Layout | Widgets and notes |
 |---|---|---|---|
-| N1 | News / Hero | Full width, navy radial gradient, padding 168 px top, 72 px bottom | Header as on the homepage (Resources marked current). H1 "What's new / **at BlueKei.**", one line of lead text. No eyebrow |
+| N1 | News / Hero | Full width, min height 520 px, content at the bottom. Background image `contact.jpg` (briefing room) with a navy overlay, darkest on the left and bottom | Header as on the homepage (Resources marked current). H1 "What's new / **at BlueKei.**", one line of lead text. No eyebrow |
 | N2 | News / Cards | Boxed, light grey `#F4F6F9` | Filter pills (All, Events, Training, Blog): use Elementor Loop Grid with a taxonomy filter, or the `.hs-ncs__filter` buttons. Grid 3 columns (2 under 1024 px, 1 under 640 px), 32 px gap. Each card is a Loop Item template: 34 px radius, photo on the top half fading into a dark tint picked from the photo (set per post as a custom field, used as `--tint`), title in white with a small dark chip on the right (date or read time), 2 lines of grey text, 2 pill tags, then a full-width white pill button (Register, Read article or View dates). The whole card is clickable. On hover the card lifts 6 px and the photo zooms slightly |
