@@ -673,12 +673,18 @@ function overviewBody(p) {
   const FLOW_ICONS = [svgI('<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9z"/><path d="M9 13l2 2 4-4"/>'), SEL_ICONS[0], SEL_ICONS[3], SEL_ICONS[5]];
   const flow = PATH.map(([k, l, line, h], i) => `<li style="--i:${i}"><span class="bk-flow__dot" aria-hidden="true">${FLOW_ICONS[i]}</span><a href="${p}${h}">${l}</a><span class="bk-flow__line">${line}</span></li>`).join("");
 
+  // Line icons: MBSE = linked model blocks, Digital Engineering = stacked layers, Digital Thread = a thread through nodes
+  const CAP_ICONS = [
+    '<rect x="3" y="3" width="7" height="6" rx="1.5"/><rect x="14" y="3" width="7" height="6" rx="1.5"/><rect x="8.5" y="15" width="7" height="6" rx="1.5"/><path d="M6.5 9v2.5h11V9M12 11.5V15"/>',
+    '<path d="M12 3 3 7.5 12 12l9-4.5L12 3Z"/><path d="m3 12 9 4.5 9-4.5"/><path d="m3 16.5 9 4.5 9-4.5"/>',
+    '<circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="12" cy="18" r="2"/><path d="M6.8 7.2C9 10 15 3 17.2 6.6M17.8 7.7c-1.6 3.5-5 5-5.6 8.4M6 7.9c.8 4 3.6 6 4.4 8.6"/>',
+  ];
   // Capability pages are not built yet: the "Explore" lines become links once they exist.
   const caps = [
     ["Model-Based Systems Engineering (MBSE)", "Apply model-based methodologies to represent, analyse and manage complex systems, connecting requirements, architecture and design through system models.", "Explore MBSE"],
     ["Digital Engineering", "Bring engineering processes, digital models, data and technologies together to support connected engineering activities across the product lifecycle.", "Explore Digital Engineering"],
     ["Digital Thread", "Establish continuity and traceability of engineering information across disciplines, tools, teams and product lifecycle stages.", "Explore Digital Thread"],
-  ].map(([a, b, l]) => `<div class="bk-focus__card">${chev}<strong>${a}</strong><p>${b}</p><span class="bk-cap-link">${l} ${arrow}</span></div>`).join("");
+  ].map(([a, b, l], i) => `<div class="bk-focus__card bk-capcard"><span class="bk-capcard__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${CAP_ICONS[i]}</svg></span><strong>${a}</strong><p>${b}</p><span class="bk-cap-link">${l} ${arrow}</span></div>`).join("");
 
   return sec("Services / Which service", "which-h", "bk-sel-sec", `${headRow("Which service do I need?", "Start with <b>where you are.</b>", "which-h", "Pick the situation that sounds most like yours.")}
     <div class="bk-sel" data-sel>
@@ -701,7 +707,7 @@ function overviewBody(p) {
         <ol class="bk-flow bk-flow--pop" data-pop>${flow}</ol>
       </div>
     </div>`)
-  + sec("Services / Capabilities", "caps-h", "", `${headRow("Capabilities behind the services", "Capabilities behind <b>every service</b>", "caps-h", "Every service draws on three capabilities. Each has its own page with more detail.")}
+  + sec("Services / Capabilities", "caps-h", "bk-caps-sec", `${headRow("Capabilities behind the services", "Capabilities behind <b>every service</b>", "caps-h", "Every service draws on three capabilities. Each has its own page with more detail.")}
     <div class="bk-focus">${caps}</div>`).replace('class="bk-section"', 'class="bk-section" style="padding-top:0"')
   + sec("Services / Industries", "where-h", "", `${headRow("Industries", "Where we <b>work</b>", "where-h", "")}
     <!-- Five industry cards in a curved carousel (bluekei.js "industry carousel"). Each links to its industry page. -->

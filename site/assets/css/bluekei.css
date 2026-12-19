@@ -1855,3 +1855,18 @@ a:hover .bk-link, .bk-link:hover { background-size: 0 1.5px; background-position
 .bk-ours .bk-head > span:empty { display: none; }
 .bk-scard[href*="implementation"] .bk-scard__img img { object-position: 88% 50%; }
 .bk-wk.is-auto .bk-wk__item { transition: transform 1400ms cubic-bezier(.65,0,.35,1), opacity 900ms ease; }
+
+/* Services overview: capability cards with icons and a hover lift */
+.bk-capcard { position: relative; border-radius: 18px; padding: 32px; transition: transform 350ms var(--bk-ease-out), box-shadow 350ms ease, border-color 350ms ease; }
+.bk-capcard__icon { width: 56px; height: 56px; border-radius: 14px; display: grid; place-items: center; background: var(--bk-tint); color: var(--bk-accent); margin-bottom: 6px; transition: background 350ms ease, color 350ms ease; }
+.bk-capcard__icon svg path, .bk-capcard__icon svg rect, .bk-capcard__icon svg circle { stroke-dasharray: 1; stroke-dashoffset: 0; }
+@media (hover: hover) {
+  .bk-capcard:hover { transform: translateY(-6px); border-color: transparent; box-shadow: 0 28px 50px -24px rgba(15,42,78,.35), 0 0 0 1px rgba(43,103,255,.18); }
+  .bk-capcard:hover .bk-capcard__icon { background: var(--bk-accent); color: #FFFFFF; }
+  .bk-capcard:hover .bk-cap-link .bk-arrow { transform: translateX(4px); }
+}
+.bk-cap-link .bk-arrow { display: inline-block; transition: transform 300ms var(--bk-ease-out); }
+@media (prefers-reduced-motion: reduce) { .bk-capcard, .bk-capcard__icon { transition: none; } .bk-capcard:hover { transform: none; } }
+.bk-caps-sec .bk-head { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; }
+.bk-caps-sec .bk-head .bk-lead { max-width: 620px; margin: 0; }
+.bk-caps-sec .bk-head .bk-lead { text-wrap: balance; } .bk-capcard__icon svg { width: 30px; height: 30px; }
