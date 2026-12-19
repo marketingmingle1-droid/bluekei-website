@@ -596,7 +596,7 @@ function formatsSection() {
 }
 
 const overview = {
-  key: "overview", el: "Services", serviceName: "Systems Engineering Services", noPath: true, leadBelow: true, animateH1: true, bg: ["assets/img/stock/services-hero.jpg", 2400, 1601], credits: [["thisisengineering", "ThisisEngineering"], ["officestock", "Sebastian Herrmann"], ["followtherabbit", "Evgeniy Surzhan"], ["campaign_creators", "Campaign Creators"], ["ngital", "Ngital"], ["ofspace", "Ofspace LLC"]],
+  key: "overview", el: "Services", serviceName: "Systems Engineering Services", noPath: true, leadBelow: true, animateH1: true, bg: ["assets/img/stock/services-hero.jpg", 2400, 1601], credits: [["thisisengineering", "ThisisEngineering"], ["officestock", "Sebastian Herrmann"], ["followtherabbit", "Evgeniy Surzhan"], ["campaign_creators", "Campaign Creators"], ["silverkblack", "Vitaly Gariev"], ["drpanga", "Azhar Munir Din"], ["prayagraj_meri_jaan_", "Faisal Qureshi"]],
   metaTitle: "Systems Engineering Services in India | BlueKei",
   metaDescription: "Systems Engineering and MBSE services for aerospace, defence, automotive, space, rail and MedTech teams: consulting, implementation and training.",
   crumbs: [["Home", "index.html"], ["Services"]],
