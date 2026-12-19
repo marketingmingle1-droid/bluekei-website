@@ -1911,3 +1911,7 @@ a:hover .bk-link, .bk-link:hover { background-size: 0 1.5px; background-position
 .bk-path-sec .bk-h2 b { display: inline; }
 .bk-path-sec .bk-lead { max-width: none; }
 @media (min-width: 1200px) { .bk-path-sec .bk-lead { white-space: nowrap; font-size: 17px; } }
+/* Services overview: Where we work heading centred on one line */
+.bk-wk-sec .bk-head { display: flex; justify-content: center; text-align: center; }
+.bk-wk-sec .bk-head > span:empty { display: none; }
+.bk-wk-sec .bk-h2 b { display: inline; }
