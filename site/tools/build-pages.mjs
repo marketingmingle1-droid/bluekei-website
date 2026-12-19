@@ -596,7 +596,7 @@ function formatsSection() {
 }
 
 const overview = {
-  key: "overview", el: "Services", serviceName: "Systems Engineering Services", noPath: true, leadBelow: true, animateH1: true, bg: ["assets/img/stock/services-hero.jpg", 2400, 1601], credits: [["thisisengineering", "ThisisEngineering"], ["ngital", "Ngital"], ["smartworkscoworking", "Smartworks Coworking"], ["aswintb", "Aswin Thomas Bony"], ["equalstock", "EqualStock"], ["alwarsunrise", "sunrise University"], ["silverkblack", "Vitaly Gariev"], ["shoeibabhn", "Shoeib Abolhassani"], ["prayagraj_meri_jaan_", "Faisal Qureshi"]],
+  key: "overview", el: "Services", serviceName: "Systems Engineering Services", noPath: true, leadBelow: true, animateH1: true, bg: ["assets/img/stock/services-hero.jpg", 2400, 1601], credits: [["equalstock", "EqualStock"], ["lz233", "鱼 鱼"], ["insideshehar", "Aditya Prakash"], ["spacex", "SpaceX"], ["snowscat", "Snowscat"], ["bhupathi_", "Bhupathi Srinu"], ["ngital", "Ngital"], ["smartworkscoworking", "Smartworks Coworking"], ["aswintb", "Aswin Thomas Bony"], ["alwarsunrise", "sunrise University"], ["silverkblack", "Vitaly Gariev"], ["shoeibabhn", "Shoeib Abolhassani"], ["prayagraj_meri_jaan_", "Faisal Qureshi"]],
   metaTitle: "Systems Engineering Services in India | BlueKei",
   metaDescription: "Systems Engineering and MBSE services for aerospace, defence, automotive, space, rail and MedTech teams: consulting, implementation and training.",
   crumbs: [["Home", "index.html"], ["Services"]],
@@ -662,11 +662,11 @@ function overviewBody(p) {
       </a>`).join("\n      ");
 
   const WORK = [
-    ["Aerospace and Defence", "Aircraft, UAV and defence programmes", "wk-aero.jpg", "An aircraft in flight", "aerospace-defence"],
-    ["Automotive", "Vehicles, platforms and E/E systems", "wk-auto.jpg", "A car on an assembly line", "automotive"],
-    ["Space", "Satellites and launch systems", "wk-space.jpg", "A satellite above the Earth", "space"],
-    ["Rail and Metro", "Rolling stock and signalling", "wk-rail.jpg", "A metro train at a platform", "rail-metro"],
-    ["MedTech", "Regulated medical devices", "wk-medtech.jpg", "A medical device being tested", "medtech"],
+    ["Aerospace and Defence", "Aircraft, UAV and defence programmes", "wk-aero.jpg", "A jet engine on an airport apron", "aerospace-defence"],
+    ["Automotive", "Vehicles, platforms and E/E systems", "wk-auto.jpg", "Cars and taxis crossing a steel bridge", "automotive"],
+    ["Space", "Satellites and launch systems", "wk-space.jpg", "A rocket lifting off from the launch pad", "space"],
+    ["Rail and Metro", "Rolling stock and signalling", "wk-rail.jpg", "Commuters riding a suburban train in India", "rail-metro"],
+    ["MedTech", "Regulated medical devices", "wk-medtech.jpg", "A lab technician testing samples", "medtech"],
   ];
 
   // How we work: four steps that pop in one by one (bluekei.js adds is-armed, then is-in on scroll)
