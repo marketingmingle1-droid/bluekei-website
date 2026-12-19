@@ -1846,3 +1846,8 @@ a:hover .bk-link, .bk-link:hover { background-size: 0 1.5px; background-position
   .bk-cs-diagram__lines line, .bk-cs-diagram__lines circle, .bk-cs-diagram__node { transition: none; }
   .bk-art-progress { display: none; }
 }
+
+/* Services overview: Our services on a blue gradient */
+.bk-ours { background: radial-gradient(900px 520px at 85% 10%, rgba(43,103,255,.45), transparent 70%), linear-gradient(160deg, #0B2347 0%, #123A78 55%, #1F55E0 130%); }
+.bk-ours .bk-h2 b { color: var(--bk-sky); }
+.bk-ours .bk-scard { border-color: transparent; box-shadow: 0 24px 48px -28px rgba(0,0,0,.55); }

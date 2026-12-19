@@ -690,7 +690,7 @@ function overviewBody(p) {
       </div>
     </div>
     <p class="bk-p" style="margin-top:24px">Not sure? <a href="${p}index.html#contact" style="color:#1F55E0;font-weight:600">Book a discussion</a> and we'll point you to the right starting place, even if it isn't us.</p>`)
-  + sec("Services / Our services", "ours-h", "", `${headRow("Our services", "Our <b>services</b>", "ours-h", "")}
+  + sec("Services / Our services", "ours-h", "bk-section--deep bk-ours", `${headRow("Our services", "Our <b>services</b>", "ours-h", "")}
     <div class="bk-scards">
       ${cards}
     </div>`)
