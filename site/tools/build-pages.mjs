@@ -567,7 +567,17 @@ function overviewBody(p) {
     ["We bought the tools, but nobody uses them properly.", "Consulting, then Implementation", "Consulting agrees one method for the tools you already own. Implementation then puts that method to work on a live programme.", [["Explore Consulting", URL.consulting], ["Explore Implementation", URL.implementation]], "Colleagues reviewing 3D designs on two monitors"],
     ["Our engineers need Systems Engineering or MBSE skills.", "Training", "Hands-on courses in Systems Engineering and MBSE, as public courses or in-house programmes, with optional coaching on live work.", [["Explore Training", URL.training]], "A trainer leading a session for a group with laptops"],
   ];
-  const selBtns = SIT.map(([q], i) => `<li><button type="button" class="bk-sel__opt" id="sel-o${i}" aria-controls="sel-p${i}" aria-pressed="${i === 0}"><span class="bk-sel__n">${String(i + 1).padStart(2, "0")}</span><q>${esc(q)}</q></button></li>`).join("\n        ");
+  // Line icons for the six situations; pathLength="1" lets CSS redraw the strokes on hover
+  const svgI = (d) => `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${d.replace(/<(path|circle|rect|polyline|line)/g, '<$1 pathLength="1"')}</svg>`;
+  const SEL_ICONS = [
+    '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>', // compass: no plan yet
+    '<path d="M4 7h13M14 4l3 3-3 3"/><path d="M20 17H7M10 14l-3 3 3 3"/>', // arrows: what, in what order
+    '<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/>', // shield check: audit
+    '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/>', // gear: live programme
+    '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/>', // wrench: tools not used
+    '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/>', // cap: skills
+  ].map(svgI);
+  const selBtns = SIT.map(([q], i) => `<li><button type="button" class="bk-sel__opt" id="sel-o${i}" aria-controls="sel-p${i}" aria-pressed="${i === 0}"><span class="bk-sel__ico" aria-hidden="true">${SEL_ICONS[i]}</span><q>${esc(q)}</q></button></li>`).join("\n        ");
   const selPanels = SIT.map(([q, a, why, links, alt], i) => `<div class="bk-sel__panel${i === 0 ? " is-on" : ""}" id="sel-p${i}" aria-labelledby="sel-o${i}">
           <div class="bk-sel__img"><img src="${p}assets/img/stock/sel-${i + 1}.jpg" alt="${esc(alt)}" width="1200" height="800"${i ? ' loading="lazy"' : ""}></div>
           <div class="bk-sel__body">
