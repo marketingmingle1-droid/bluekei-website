@@ -1853,3 +1853,4 @@ a:hover .bk-link, .bk-link:hover { background-size: 0 1.5px; background-position
 .bk-ours .bk-scard { border-color: transparent; box-shadow: 0 24px 48px -28px rgba(0,0,0,.55); }
 .bk-ours .bk-head { display: flex; justify-content: center; text-align: center; }
 .bk-ours .bk-head > span:empty { display: none; }
+.bk-scard[href*="implementation"] .bk-scard__img img { object-position: 88% 50%; }
