@@ -1393,7 +1393,8 @@ a:hover .bk-link, .bk-link:hover { background-size: 0 1.5px; background-position
 .bk-scard__text { font-size: 15px; line-height: 1.5; color: var(--bk-body); }
 .bk-scard__go { margin-top: auto; width: 46px; height: 46px; display: grid; place-items: center; border-radius: 50%; background: var(--bk-primary); color: #FFFFFF;
   transition: background-color 300ms ease, transform 400ms cubic-bezier(.34,1.56,.64,1); }
-.bk-scard:hover { transform: translateY(-4px); box-shadow: 0 30px 50px -30px rgba(15,42,78,.55); }
+@media (hover: hover) { .bk-scard:hover { transform: translateY(-6px) scale(1.04); z-index: 2; box-shadow: 0 40px 60px -30px rgba(15,42,78,.6); } }
+.bk-scard:active { transform: scale(.99); }
 .bk-scard:hover .bk-scard__img img { transform: scale(1.05); }
 .bk-scard:hover .bk-scard__go { background: var(--bk-accent); transform: translateX(4px); }
 .bk-scard:focus-visible { outline: 3px solid var(--bk-accent); outline-offset: 3px; }
