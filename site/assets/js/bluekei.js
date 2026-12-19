@@ -503,4 +503,45 @@
       dds.forEach(function (dd) { if (!dd.contains(e.target)) close(dd); });
     });
   })();
+  /* Article: reading progress, contents highlight, share links. Case study: diagram reveal. */
+  (function () {
+    var bar = document.querySelector(".bk-art-progress span");
+    var body = document.querySelector(".bk-art__body");
+    if (bar && body) {
+      var tick = function () {
+        var r = body.getBoundingClientRect();
+        var total = r.height - window.innerHeight;
+        var p = total > 0 ? Math.min(1, Math.max(0, -r.top / total)) : 1;
+        bar.style.setProperty("--p", p.toFixed(3));
+      };
+      window.addEventListener("scroll", tick, { passive: true });
+      tick();
+    }
+    var tocLinks = [].slice.call(document.querySelectorAll(".bk-toc a"));
+    if (tocLinks.length && "IntersectionObserver" in window) {
+      var byId = {};
+      tocLinks.forEach(function (a) { byId[a.getAttribute("href").slice(1)] = a; });
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting && byId[e.target.id]) {
+            tocLinks.forEach(function (a) { a.removeAttribute("aria-current"); });
+            byId[e.target.id].setAttribute("aria-current", "true");
+          }
+        });
+      }, { rootMargin: "0px 0px -70% 0px" });
+      Object.keys(byId).forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
+    }
+    var li = document.querySelector('.bk-share a[aria-label="Share on LinkedIn"]');
+    if (li) { li.href = "https://www.linkedin.com/sharing/share-offsite/?url=" + encodeURIComponent(location.href); li.target = "_blank"; li.rel = "noopener"; }
+    var copy = document.querySelector("[data-copy]");
+    if (copy) copy.addEventListener("click", function () {
+      var done = function () { copy.textContent = "Link copied"; setTimeout(function () { copy.textContent = "Copy link"; }, 2000); };
+      if (navigator.clipboard) navigator.clipboard.writeText(location.href).then(done, function () {}); 
+    });
+    var fig = document.querySelector(".bk-cs-diagram");
+    if (fig) {
+      if (!("IntersectionObserver" in window)) fig.classList.add("is-in");
+      else new IntersectionObserver(function (en, o) { if (en[0].isIntersecting) { fig.classList.add("is-in"); o.disconnect(); } }, { threshold: 0.35 }).observe(fig);
+    }
+  })();
 })();

@@ -1107,7 +1107,7 @@ function articleCard(p, [title, topic, ind, type], i, opts = {}) {
         <span class="bk-acard__tag">${esc(tagStr)}</span>
         <h3 class="bk-acard__title">${t(title)}</h3>
         <p class="bk-acard__meta"><span class="bk-todo">[Author]</span> · <span class="bk-todo">[X min read]</span></p>
-        <a class="bk-link bk-acard__link" href="${opts.href || "#"}">Read ${type === "Article" ? "the article" : type === "Talk" ? "about the talk" : "the paper"}<span class="bk-sr">: ${esc(title.replace(/\[|\]/g, ""))}</span></a>
+        <a class="bk-link bk-acard__link" href="${opts.href || (title.startsWith("Systems Engineering vs MBSE") ? p + "articles/systems-engineering-vs-mbse/index.html" : "#")}">Read ${type === "Article" ? "the article" : type === "Talk" ? "about the talk" : "the paper"}<span class="bk-sr">: ${esc(title.replace(/\[|\]/g, ""))}</span></a>
       </article>`;
 }
 
@@ -1662,12 +1662,12 @@ const casesPage = {
   closeButtons: [["Book a discussion", "index.html#contact"]],
 };
 function casesBody(p) {
-  const cards = CASES.map(([h, ind, svc, num, numL, client]) => `<article class="bk-ccard" data-industry="${esc(ind)}" data-service="${esc(svc)}">
+  const cards = CASES.map(([h, ind, svc, num, numL, client], ci) => `<article class="bk-ccard" data-industry="${esc(ind)}" data-service="${esc(svc)}">
         <span class="bk-ccard__tags">${t(ind)} · ${svc}</span>
         <h2 class="bk-ccard__title">${t(h)}</h2>
         <p class="bk-ccard__num">${t(num)}<small>${t(numL)}</small></p>
         <p class="bk-ccard__client">${t(client)}</p>
-        <span class="bk-link">Read the story</span>
+        ${ci === 0 ? `<a class="bk-link bk-ccard__link" href="${p}case-studies/mbse-ee-product-development/index.html">Read the story<span class="bk-sr">: ${esc(h)}</span></a>` : `<span class="bk-link">Read the story</span>`}
       </article>`).join("\n      ");
   return sec("Case studies / List", "cs-h", "bk-section--paper", `<h2 class="bk-sr" id="cs-h">All case studies</h2>
     ${filters([["industry", "Industry", IND.map(([, n]) => [n, n])], ["service", "Service", [["Consulting", "Consulting"], ["Implementation", "Implementation"], ["Training", "Training"]]]], "Filter case studies")}
@@ -1699,7 +1699,7 @@ function articlesBody(p) {
       <h3>${t(feat[0])}</h3>
       <p>${t("[Two or three sentences that answer the title question directly.]")}</p>
       <p class="bk-acard__meta"><span class="bk-todo">[Author, role]</span> · <span class="bk-todo">[Date]</span> · <span class="bk-todo">[X min read]</span></p>
-      <a class="bk-btn" href="#">Read the article ${arrow}</a>
+      <a class="bk-btn" href="${p}articles/systems-engineering-vs-mbse/index.html">Read the article ${arrow}</a>
     </article>
     ${filters([["topic", "Topic", topics.map((x) => [x, x])], ["industry", "Industry", IND.map(([, n]) => [n, n])], ["type", "Type", [["Article", "Article"], ["Paper", "Paper"], ["Talk", "Talk"], ["Guide", "Guide"]]]], "Filter articles")}
     <div class="bk-acards" data-items>
@@ -1825,6 +1825,254 @@ simplePage(URL.cases, casesPage, casesBody);
 simplePage(URL.articles, articlesPage, articlesBody);
 simplePage(URL.calendar, calendarPage, calendarBody);
 simplePage(URL.action, actionPage, actionBody);
+
+/* ======================================================================
+   Case study and article page templates (one filled example of each)
+   Case study copy: Drive "Case Studies.pptx". Article copy: Drive blog
+   "Systems Engineering vs MBSE What's the Difference and Why It Matters".
+   ====================================================================== */
+const CASE_URL = "case-studies/mbse-ee-product-development/index.html";
+const ARTICLE_URL = "articles/systems-engineering-vs-mbse/index.html";
+
+const caseStudy = {
+  key: "case", el: "Case study", nav: "Resources",
+  metaTitle: "MBSE for E/E Product Development: Case Study | BlueKei",
+  metaDescription: "How BlueKei linked 15 ALM, PLM, architecture, design and V&V tools into one digital thread for E/E product development, with 25+ MBSE artefacts.",
+  crumbs: [["Home", "index.html"], ["Case studies", URL.cases], ["MBSE for E/E Product Development"]],
+  label: "Case study · Automotive [confirm] · Consulting and Implementation",
+  h1: "Traceability across <b>15 engineering tools</b> for E/E product development",
+  lead: "An engineering team's product data sat in fifteen separate tools. We set up the process, the models and the tool links to connect them in one digital thread.",
+  cta: ["Talk to us about a similar challenge", "index.html#contact"], noPath: true,
+  closeH2: "Talk to us about <b>a similar challenge.</b>", closeBody: "",
+  closeButtons: [["Book a discussion", "index.html#contact"], ["See all case studies", URL.cases]],
+};
+
+function caseBody(p) {
+  const glance = [
+    ["Client", "[Client name, or a description such as \"a Tier-1 automotive supplier\" if confidential]"],
+    ["Industry", "[Automotive, to confirm]"],
+    ["Services", "Consulting, Implementation"],
+    ["Duration", "[X months]"],
+    ["Tools and standards", "[ALM, PLM and SysML tools, to confirm] · INCOSE needs and requirements guidelines"],
+    ["Key result", "15 tools linked in one digital thread"],
+  ];
+  const did = [
+    ["Mapped the tool landscape", "Traced how requirements, architecture, design and V&V data moved between 15 ALM, PLM, architecture, design and test tools, and where it broke."],
+    ["Defined the process and roadmap", "Set up a digital engineering architecture with an agreed process, and a roadmap for rolling it out."],
+    ["Built the system model", "Created 25+ MBSE artefacts and libraries for features, requirements, variants and models."],
+    ["Rewrote the requirements", "Wrote 70+ new requirements that meet INCOSE needs and requirements guidelines."],
+    ["Connected the tools", "Linked the tools into a digital thread with custom plug-ins, and proved it on 3 use cases."],
+  ];
+  const changed = ["Requirements traced across the whole lifecycle, not rebuilt by hand", "Changes checked for impact before they reach other teams and suppliers", "Problems found in early validation instead of late testing", "Reusable libraries that keep designs consistent across the organisation and its suppliers"];
+  const tools = [["ALM", -90], ["PLM", -18], ["Architecture", 54], ["Design", 126], ["V&V", 198]];
+  const diagram = `<figure class="bk-cs-diagram" aria-labelledby="cs-fig">
+      <div class="bk-cs-diagram__stage" aria-hidden="true">
+        <svg class="bk-cs-diagram__lines" viewBox="0 0 400 400">${tools.map(([, a]) => { const r = a * Math.PI / 180; return `<line x1="200" y1="200" x2="${(200 + 150 * Math.cos(r)).toFixed(1)}" y2="${(200 + 150 * Math.sin(r)).toFixed(1)}" pathLength="1"/>`; }).join("")}<circle cx="200" cy="200" r="150" pathLength="1"/></svg>
+        <span class="bk-cs-diagram__hub"><b>System model</b><small>Digital thread</small></span>
+        ${tools.map(([n, a], i) => { const r = a * Math.PI / 180; return `<span class="bk-cs-diagram__node" style="--x:${(50 + 37.5 * Math.cos(r)).toFixed(2)}%;--y:${(50 + 37.5 * Math.sin(r)).toFixed(2)}%;--i:${i}">${esc(n)}</span>`; }).join("")}
+      </div>
+      <figcaption id="cs-fig">Representative view: one system model linking the ALM, PLM, architecture, design and V&amp;V tools. ${t("[Split of the 15 tools per area to confirm.]")}</figcaption>
+    </figure>`;
+  return `<section class="bk-section bk-section--paper" data-el="Case study / At a glance" aria-labelledby="glance-h">
+  <div class="bk-wrap">
+    <h2 class="bk-sr" id="glance-h">At a glance</h2>
+    <dl class="bk-glance">
+      ${glance.map(([k, v]) => `<div><dt>${k}</dt><dd>${t(v)}</dd></div>`).join("\n      ")}
+    </dl>
+  </div>
+</section>
+` + sec("Case study / The challenge", "chal-h", "", `<div class="bk-duo">
+      <div class="bk-duo__head"><h2 class="bk-h2" id="chal-h">The <b>challenge</b></h2></div>
+      <div class="bk-prose">
+        <p class="bk-lead">The team wanted to make product development more efficient by streamlining its processes and engineering data. That data sat in 15 separate ALM, PLM, architecture, design and V&amp;V tools, with no reliable link between them.</p>
+        <p>They also wanted a digital twin of the product, which needs every requirement, design decision and test result to connect.</p>
+        <h3>Why it mattered</h3>
+        <p>${t("[The business stakes, in the client's terms: a contract, an audit, a launch date or supplier pressure. To confirm with BlueKei.]")}</p>
+        <p>The client chose MBSE to get three things: traceability across federated sources of truth, reuse and design consistency across the organisation and its suppliers, and impact analysis before a change is made.</p>
+      </div>
+    </div>`)
+  + sec("Case study / What we did", "did-h", "bk-section--deep", `${headRow("", "What <b>we did</b>", "did-h", "")}
+    <ol class="bk-did">
+      ${did.map(([a, b], i) => `<li><span>${pad(i)}</span><div><strong>${a}</strong><p>${b}</p></div></li>`).join("\n      ")}
+    </ol>`)
+  + sec("Case study / Results", "res-h", "", `${headRow("", "The <b>results</b>", "res-h", "")}
+    <dl class="bk-results">
+      <div><dt>15</dt><dd>engineering tools linked in one digital thread</dd></div>
+      <div><dt>70<span>+</span></dt><dd>new requirements written to INCOSE guidelines</dd></div>
+      <div><dt>3</dt><dd>digital thread use cases running</dd></div>
+    </dl>
+    <div class="bk-duo bk-results__more">
+      <div class="bk-duo__head"><h3 class="bk-h3">What changed for the team</h3></div>
+      <ul class="bk-ticks">${changed.map((x) => `<li>${x}</li>`).join("")}</ul>
+    </div>`)
+  + sec("Case study / Visual", "vis-h", "bk-section--paper", `<h2 class="bk-sr" id="vis-h">How the tools connect</h2>
+    ${diagram}`)
+  + sec("Case study / Client quote", "q-h", "", `<h2 class="bk-sr" id="q-h">In the client's words</h2>
+    <figure class="bk-pull bk-pull--lg"><blockquote>${t("[A named quote from the client about what changed, if they agree to one.]")}</blockquote><figcaption>${t("[Name, role, company]")}</figcaption></figure>`)
+  + sec("Case study / Related", "rel-h", "", `<h2 class="bk-h2" id="rel-h" style="margin-bottom:32px">Related <b>pages</b></h2>
+    <div class="bk-chiplinks bk-chiplinks--lg"><a href="${p}${indUrl("automotive")}">Automotive</a><a href="${p}${URL.implementation}">Implementation</a><a href="${p}${URL.consulting}">Consulting</a><a href="${p}${ARTICLE_URL}">Systems Engineering vs MBSE</a></div>`).replace('class="bk-section"', 'class="bk-section" style="padding-top:0"');
+}
+
+/* ---------------- Article ---------------- */
+const article = {
+  key: "article", el: "Article", nav: "Resources",
+  metaTitle: "Systems Engineering vs MBSE: What's the Difference? | BlueKei",
+  metaDescription: "Systems engineering is the discipline; MBSE is a way of doing it with connected models instead of documents. What changes, what stays and why it matters.",
+  crumbs: [["Home", "index.html"], ["Articles", URL.articles], ["Systems Engineering vs MBSE"]],
+  title: "Systems Engineering vs MBSE: What's the Difference and Why It Matters",
+  summary: "Systems engineering is the discipline: the what and why of building complex systems that meet their requirements. MBSE is a way of practising it, using connected digital models instead of documents. MBSE does not replace systems engineering, and teams that treat it as \"buying a new tool\" struggle.",
+};
+
+function articleHTML(p) {
+  const A = article;
+  const toc = [["what-se", "What is Systems Engineering?"], ["what-mbse", "What is MBSE?"], ["diff", "The key differences"], ["overlap", "Where they overlap"], ["bottom", "The bottom line"]];
+  const diff = [
+    ["Scope", "The broader discipline covering processes, people, and tools.", "A specific methodology within that discipline."],
+    ["Primary artifact", "Traditionally produces documents (specs, ICDs, plans).", "Produces formal, interconnected digital models."],
+    ["Traceability", "Manually maintained and prone to drift.", "Built into the model structure."],
+    ["Communication", "Documents are static and can become outdated quickly.", "Models are living, queryable, and easier to keep synchronized across teams."],
+    ["Tooling", "Any combination of tools, including word processors and spreadsheets.", "Specialized modeling tools and often a modeling language like SysML."],
+    ["Learning curve", "Principles can be applied with moderate training.", "Requires investment in new skills, tools, and organizational processes."],
+  ];
+  const takeaways = [
+    "MBSE is not a replacement for systems engineering. It is a way of doing systems engineering.",
+    "Document-based SE keeps traceability by hand; in MBSE it is built into the model.",
+    "MBSE practitioners still need SE fundamentals: functional analysis, requirements decomposition, architecture and V&V.",
+    "Many teams run hybrid: models for some of the system, documents for regulatory or contractual needs.",
+    "Treat MBSE as a methodology shift, not a tool purchase.",
+  ];
+  const faq = [
+    ["Is MBSE a replacement for systems engineering?", "No. MBSE is a way of doing systems engineering. It changes how you capture, communicate and validate system information, not what you need to achieve."],
+    ["Do we need SysML to do MBSE?", "MBSE uses formal models, usually in a modelling language such as SysML, and tools such as Cameo, Rhapsody or Capella. Capella uses its own Arcadia method rather than SysML."],
+    ["Can we use models and documents together?", "Yes. Many organisations run hybrid environments: models for parts of the system, documents for regulatory or contractual compliance. This is common in defence and medical devices."],
+  ];
+  const related = ARTICLES.filter((a) => a[1] === "MBSE" && !a[0].startsWith("Systems Engineering vs")).slice(0, 2).concat([ARTICLES.find((a) => a[0].startsWith("The Role of Systems Engineering"))]);
+  A.faqs = faq;
+  A.schema = { "@context": "https://schema.org", "@graph": [
+    { "@type": "Article", headline: A.title, author: { "@type": "Person", name: "[Author]" }, publisher: { "@type": "Organization", name: "BlueKei Solutions" }, datePublished: "[YYYY-MM-DD]" },
+    crumbLd(A.crumbs),
+    { "@type": "FAQPage", mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
+  ] };
+  const crumbs = A.crumbs.map(([l, h]) => (h ? `<li><a href="${p}${h}">${l}</a></li>` : `<li aria-current="page">${l}</li>`)).join("");
+  return head(p, A) + `<section class="bk-hero bk-hero--page bk-hero--article" data-el="Article / Header" aria-label="Article">
+${header(p, "Resources")}
+  <div class="bk-wrap bk-art-head bk-enter">
+    <ol class="bk-crumbs" aria-label="Breadcrumb">${crumbs}</ol>
+    <p class="bk-hero__label">MBSE · Article</p>
+    <h1 class="bk-h1 bk-art-title">${esc(A.title)}</h1>
+    <div class="bk-byline">
+      <span class="bk-byline__ph" aria-hidden="true">${t("[Photo]")}</span>
+      <span><strong>${t("[Author name]")}</strong><small>${t("[Role], BlueKei")} · ${t("[Date]")} · 6 min read</small></span>
+    </div>
+  </div>
+  <div class="bk-art-progress" aria-hidden="true"><span></span></div>
+</section>
+
+<main id="main">
+<section class="bk-section bk-art" data-el="Article / Body" aria-label="Article text">
+  <div class="bk-wrap bk-art__grid">
+    <aside class="bk-art__side">
+      <nav class="bk-toc" aria-label="On this page">
+        <p>On this page</p>
+        <ol>${toc.map(([id, l]) => `<li><a href="#${id}">${l}</a></li>`).join("")}</ol>
+      </nav>
+      <div class="bk-share"><p>Share</p><a href="#" aria-label="Share on LinkedIn">LinkedIn</a><button type="button" data-copy>Copy link</button></div>
+    </aside>
+    <article class="bk-art__body bk-prose">
+      <div class="bk-summary"><p class="bk-summary__label">In short</p><p>${esc(A.summary)}</p></div>
+
+      <p>If you work in aerospace, defense, automotive, or any complex systems domain, you've heard both terms thrown around, often interchangeably. But systems engineering and Model-Based Systems Engineering (MBSE) are not the same thing. Confusing the two can lead to poor tooling decisions, misaligned teams, and costly rework.</p>
+      <p>This post breaks down what each discipline actually is, how they relate, and why the distinction matters for your organization.</p>
+
+      <h2 id="what-se">What Is Systems Engineering?</h2>
+      <p>Systems engineering (SE) is a structured, interdisciplinary approach to designing, developing, and managing complex systems throughout their entire lifecycle. It has been around since the mid-20th century, with roots in military and aerospace programs.</p>
+      <p>At its core, systems engineering is about making sure all the parts of a complex system (hardware, software, people, and processes) work together to meet defined requirements. It covers everything from concept development and requirements analysis to integration, verification, and eventual decommissioning.</p>
+      <p>Key activities in systems engineering include:</p>
+      <ul>
+        <li>Defining and managing stakeholder requirements</li>
+        <li>System architecture design and decomposition</li>
+        <li>Interface definition and management</li>
+        <li>Verification and validation (V&amp;V)</li>
+        <li>Risk management and trade-off analysis</li>
+        <li>Configuration and change management</li>
+      </ul>
+      <p>Traditional systems engineering relies heavily on documents: requirements specs, interface control documents (ICDs), design description documents, and test plans. These text- and spreadsheet-based artifacts form the backbone of the SE process for many organizations.</p>
+
+      <h2 id="what-mbse">What Is MBSE?</h2>
+      <p>Model-Based Systems Engineering (MBSE) is a methodology that uses formal, digital models as the primary means of expressing, communicating, and managing system information, instead of relying on documents.</p>
+      <p>Rather than writing a 200-page requirements document, an MBSE practitioner builds a structured model that captures requirements, architecture, behavior, and interfaces in a connected, queryable system. These models are typically created using modeling languages like SysML (Systems Modeling Language) and tools such as Cameo, Rhapsody, or Capella.</p>
+      <p>The defining characteristic of MBSE is traceability. Every requirement links to an architecture element, every architecture element links to a test, and every change ripples through the model in a visible, controllable way.</p>
+      <figure class="bk-art-fig" aria-labelledby="fig1">
+        <div class="bk-art-fig__docs" aria-hidden="true">
+          <div class="bk-art-fig__col"><p>Document-based</p><span>Requirements spec</span><span>ICD</span><span>Design description</span><span>Test plan</span></div>
+          <div class="bk-art-fig__col bk-art-fig__col--model"><p>Model-based</p><span>Requirement</span><span>Architecture element</span><span>Interface</span><span>Test</span></div>
+        </div>
+        <figcaption id="fig1">In document-based SE each artefact stands alone and links are kept by hand. In MBSE the same information sits in one model, linked end to end.</figcaption>
+      </figure>
+      <h3>Why Did MBSE Emerge?</h3>
+      <p>As systems became more complex (think modern fighter jets, autonomous vehicles, or satellite constellations), the document-centric approach began to buckle. Documents go stale, get siloed across teams, and create dangerous ambiguity. MBSE emerged as a direct response to these pain points.</p>
+      <p>INCOSE (the International Council on Systems Engineering) has been a major proponent of MBSE adoption. Their Vision 2025 document (published several years ago) called for a broad industry shift toward model-based practices. ${t("[Editor: the draft says to check INCOSE's current roadmap here. Update this line to the latest INCOSE Vision before publishing.]")}</p>
+
+      <h2 id="diff">Systems Engineering vs MBSE: The Key Differences</h2>
+      <p>Here is the most important thing to understand: <strong>MBSE is not a replacement for systems engineering. It is a way of doing systems engineering.</strong></p>
+      <p>Think of systems engineering as the discipline: the what and why. MBSE is the methodology: the how.</p>
+      <p>Here is a side-by-side breakdown:</p>
+      <div class="bk-table-wrap" tabindex="0" role="region" aria-label="Systems Engineering and MBSE compared">
+        <table class="bk-table">
+          <thead><tr><th scope="col"></th><th scope="col">Systems Engineering</th><th scope="col">MBSE</th></tr></thead>
+          <tbody>${diff.map(([k, a, b]) => `<tr><th scope="row">${k}</th><td>${a}</td><td>${b}</td></tr>`).join("")}</tbody>
+        </table>
+      </div>
+
+      <h2 id="overlap">Where They Overlap</h2>
+      <p>Both systems engineering and MBSE share the same core goals: manage complexity, ensure requirements are met, and reduce the risk of costly failures late in development.</p>
+      <p>A skilled MBSE practitioner still needs to understand SE fundamentals: functional analysis, requirements decomposition, system architecture, and V&amp;V. MBSE does not change what you need to accomplish; it changes how you capture, communicate, and validate that information.</p>
+      <p>Many organizations run hybrid environments, using models for some aspects of the system (like software interfaces or hardware architecture) while maintaining traditional documents for regulatory or contractual compliance. This is common in defense and medical device industries.</p>
+
+      <aside class="bk-svcbox" aria-label="Related service">
+        <p class="bk-svcbox__label">Related service</p>
+        <strong>Not sure if your team is ready for MBSE?</strong>
+        <p>A Readiness Assessment shows where your requirements and traceability break down today, and what to fix first.</p>
+        <a class="bk-btn" href="${p}index.html#readiness">Explore the Readiness Assessment ${arrow}</a>
+      </aside>
+
+      <h2 id="bottom">The Bottom Line</h2>
+      <p>Systems engineering is the discipline. MBSE is the modern, model-driven approach to practicing that discipline. Understanding the difference is not just a semantic exercise; it shapes how you hire, train, select tools, and structure your engineering processes.</p>
+      <p>Organizations that treat MBSE as simply "buying a new tool" consistently struggle with adoption. The ones that treat it as a methodology shift, grounded in solid systems engineering fundamentals, are the ones that see real returns.</p>
+      <p>Whether you are just starting with SE principles or evaluating an MBSE transition, the foundation is the same: understand your system, manage your requirements, and make sure every part connects back to stakeholder needs.</p>
+
+      <div class="bk-takeaways">
+        <h2>Key takeaways</h2>
+        <ol>${takeaways.map((x) => `<li>${esc(x)}</li>`).join("")}</ol>
+      </div>
+
+      <h2 id="faq">Questions</h2>
+      <div class="bk-faq bk-faq--art"><div class="bk-faq__list">
+        ${faq.map(([q, a], i) => `<details${i === 0 ? " open" : ""}><summary>${q}<i aria-hidden="true"></i></summary><p>${a}</p></details>`).join("\n        ")}
+      </div></div>
+
+      <div class="bk-author">
+        <span class="bk-byline__ph bk-byline__ph--lg" aria-hidden="true">${t("[Photo]")}</span>
+        <div><p class="bk-author__label">About the author</p><strong>${t("[Author name], [Role]")}</strong><p>${t("[Two lines on the author's background and what they work on at BlueKei.]")}</p><a class="bk-link" href="#">LinkedIn</a></div>
+      </div>
+    </article>
+  </div>
+</section>
+` + sec("Article / Related articles", "rel-h", "bk-section--paper", `${headRow("", "Related <b>articles</b>", "rel-h", "")}
+    <div class="bk-acards">
+      ${related.map((a, i) => articleCard(p, a, i)).join("\n      ")}
+    </div>`)
+  + closing(p, { el: "Article", closeH2: "Ready to take <b>the next step?</b>", closeBody: "If your team is evaluating whether to move toward MBSE, or wants to strengthen its systems engineering processes, start with a conversation.", closeButtons: [["Book a discussion", "index.html#contact"]] })
+  + `</main>\n\n` + footer(p);
+}
+
+const crumbLd = (c) => ({ "@type": "BreadcrumbList", itemListElement: c.map(([n, h], i) => ({ "@type": "ListItem", position: i + 1, name: n, ...(h ? { item: "https://bluekei.com/" + h.replace("index.html", "") } : {}) })) });
+caseStudy.schema = { "@context": "https://schema.org", "@graph": [
+  { "@type": "Article", headline: "Traceability across 15 engineering tools for E/E product development", publisher: { "@type": "Organization", name: "BlueKei Solutions" } },
+  crumbLd(caseStudy.crumbs),
+] };
+simplePage(CASE_URL, caseStudy, caseBody);
+write("article", ARTICLE_URL, articleHTML("../../"));
 
 /* Homepage and news use the hs-* header (home.css / home.js). Keep their nav in step. */
 import { readFileSync } from "node:fs";

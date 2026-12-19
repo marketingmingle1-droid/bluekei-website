@@ -229,3 +229,35 @@ All four use the navy grid hero (breadcrumbs, H1, paragraph, one button), a Pape
 | Articles | `articles/` | A navy featured card on top, then filters (Topic, Industry, Type) and 3-column article cards (tag, title, author and read time, "Read the article"). All 21 existing blog posts, papers and talks are listed. LinkedIn follow strip below |
 | Training calendar | `services/training/calendar/` | Filter: Format. One row per course date: dates and IST times, course name, format and city, fee, seats left, Register button. Register opens a pop-up form with the course chosen, then online payment. Links to the refund and terms pages |
 | BlueKei in Action | `in-action/` | Filter: Type. Masonry grid of photos (3 columns, 2 on tablet, 1 on phones) with a tag and a caption that says what is happening. Placeholders until each photo has the client's written approval |
+
+## 11. Case study and article templates
+
+Build each once as an Elementor Theme Builder **Single** template, then every new case study or article uses it. One filled example of each is in the build.
+
+### Case study (`case-studies/mbse-ee-product-development/`)
+
+| Section | Container | Notes |
+|---|---|---|
+| Hero | `Case study / Hero` | Pill label (industry · services), H1 = the result, one-line lead, button "Talk to us about a similar challenge". |
+| At a glance | `Case study / At a glance` | 6 fields in a 3-column grid (2 on tablet, 1 on phone): client, industry, services, duration, tools and standards, key result. Use ACF fields. |
+| The challenge | `Case study / The challenge` | Two columns: H2 left, text right. "Why it mattered" is an H3 inside. |
+| What we did | `Case study / What we did` | Navy. 3 to 5 numbered steps, each a title and one sentence. |
+| Results | `Case study / Results` | Up to 3 number cards, then "What changed for the team" tick list. |
+| Visual | `Case study / Visual` | Diagram: system model in the centre, tool areas around it. Lines draw in, nodes pop in one by one when scrolled into view. Swap for the client's own diagram if approved. |
+| Client quote | `Case study / Client quote` | Named quote. Hide the section if there is none. |
+| Related | `Case study / Related` | Chip links: industry, service(s), one article. |
+| CTA | `Case study / Call to action` | Book a discussion, See all case studies. |
+
+Length 400 to 700 words. `[..]` fields need the client's details and approval.
+
+### Article (`articles/systems-engineering-vs-mbse/`)
+
+| Section | Container | Notes |
+|---|---|---|
+| Header | `Article / Header` | Breadcrumbs, topic pill, title, author photo, name, role, date, reading time. A 3px blue reading-progress bar runs along the top of the window. |
+| Body | `Article / Body` | Two columns on desktop: left sticky "On this page" list (highlights the section you are reading) and Share (LinkedIn, Copy link); right the text column, max 720px. On tablet and phone the contents list hides and Share sits above the text. |
+| In the body | | "In short" summary box (2 to 3 sentences), subheadings, optional figure, comparison table (scrolls sideways on phone), Related service box (navy), Key takeaways (3 to 5, numbered), Questions (2 to 3, accordion, with FAQ schema), About the author. |
+| Related articles | `Article / Related articles` | 3 cards, same as the Articles list cards. |
+| CTA | `Article / Call to action` | Book a discussion. |
+
+Copy is the Drive blog draft as written; the INCOSE Vision line is flagged to update before publishing. Schema: Article, BreadcrumbList, FAQPage.
