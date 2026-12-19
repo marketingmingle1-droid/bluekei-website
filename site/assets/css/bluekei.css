@@ -1223,3 +1223,9 @@ a:hover .bk-link, .bk-link:hover { background-size: 0 1.5px; background-position
 .bk-hero--bg .bk-hero__copy { align-items: center; text-align: center; max-width: 1080px; }
 .bk-hero--bg .bk-crumbs, .bk-hero--bg .bk-hero__actions { justify-content: center; }
 .bk-hero--bg .bk-hero__lead { margin-left: auto; margin-right: auto; }
+/* Intro band under the overview hero */
+.bk-intro { padding-bottom: 0; }
+.bk-intro__inner { display: flex; flex-direction: column; align-items: center; gap: 28px; text-align: center; }
+.bk-intro .bk-hero__lead { color: var(--bk-text); font-size: clamp(18px, 1.6vw, 21px); max-width: 1080px; margin: 0 auto; }
+.bk-intro .bk-hero__actions { justify-content: center; }
+.bk-hero--bg { padding-bottom: 120px; }

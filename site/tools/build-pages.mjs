@@ -121,6 +121,19 @@ const PATH = [
   ["implementation", "Implementation", "Make it work on a live programme.", URL.implementation],
   ["training", "Training", "Build skills that stay with your team.", URL.training],
 ];
+function leadBlock(p, page) {
+  return `      <p class="bk-hero__lead">${Array.isArray(page.lead) ? page.lead.map((l) => `<span class="bk-line">${t(l)}</span>`).join(" ") : t(page.lead)}</p>
+      <div class="bk-hero__actions">
+        <a class="bk-btn" href="${page.cta[1].startsWith("#") ? page.cta[1] : p + page.cta[1]}">${page.cta[0]} ${arrow}</a>${page.cta2 ? `\n        <a class="bk-btn bk-btn--ghost" href="${page.cta2[1].startsWith("#") ? page.cta2[1] : p + page.cta2[1]}">${page.cta2[0]}</a>` : ""}
+      </div>
+`;
+}
+// Intro text and button in their own band right under the hero (Services overview)
+const introBelow = (p, page) => `<section class="bk-section bk-intro" data-el="${page.el} / Intro" aria-label="About our services">
+  <div class="bk-wrap bk-intro__inner">
+${leadBlock(p, page)}  </div>
+</section>
+`;
 function hero(p, page) {
   const crumbs = page.crumbs.map(([l, h]) => (h ? `<li><a href="${p}${h}">${l}</a></li>` : `<li aria-current="page">${l}</li>`)).join("");
   const path = PATH.map(([k, name, line, href]) =>
@@ -133,11 +146,7 @@ ${page.bg ? `<img class="bk-hero__bgimg" src="${p}${page.bg[0]}" alt="" width="$
     <div class="bk-hero__copy bk-enter">
       <ol class="bk-crumbs" aria-label="Breadcrumb">${crumbs}</ol>
       <h1 class="bk-h1">${page.h1}</h1>${page.sub ? `\n      <p class="bk-hero__sub">${t(page.sub)}</p>` : ""}
-      <p class="bk-hero__lead">${Array.isArray(page.lead) ? page.lead.map((l) => `<span class="bk-line">${t(l)}</span>`).join(" ") : t(page.lead)}</p>
-      <div class="bk-hero__actions">
-        <a class="bk-btn" href="${page.cta[1].startsWith("#") ? page.cta[1] : p + page.cta[1]}">${page.cta[0]} ${arrow}</a>${page.cta2 ? `\n        <a class="bk-btn bk-btn--ghost" href="${page.cta2[1].startsWith("#") ? page.cta2[1] : p + page.cta2[1]}">${page.cta2[0]}</a>` : ""}
-      </div>
-      ${second}
+${page.leadBelow ? "" : leadBlock(p, page)}      ${second}
     </div>
     ${page.noPath ? "" : page.photo ? `<div class="bk-enter-visual bk-hero__photo"><div class="bk-photo"><img src="${p}${page.photo[0]}" alt="${esc(page.photo[1])}" width="${page.photo[2]}" height="${page.photo[3]}" fetchpriority="high"></div></div>` : `<div class="bk-enter-visual bk-stack" style="max-width:none">
       <div class="bk-path">
@@ -523,7 +532,7 @@ function formatsSection() {
 }
 
 const overview = {
-  key: "overview", el: "Services", serviceName: "Systems Engineering Services", noPath: true, bg: ["assets/img/stock/hero-implement.jpg", 2400, 1601],
+  key: "overview", el: "Services", serviceName: "Systems Engineering Services", noPath: true, leadBelow: true, bg: ["assets/img/stock/hero-implement.jpg", 2400, 1601],
   metaTitle: "Systems Engineering Services in India | BlueKei",
   metaDescription: "Systems Engineering and MBSE services for aerospace, defence, automotive, space, rail and MedTech teams: consulting, implementation and training.",
   crumbs: [["Home", "index.html"], ["Services"]],
@@ -919,7 +928,7 @@ write("training", URL.training, servicePage(training, URL.training, coursesSecti
 {
   const p = "../";
   overview.schema = schema(overview, URL.services);
-  write("overview", URL.services, head(p, overview) + hero(p, overview) + `\n<main id="main">\n` + overviewBody(p) + faqs(overview) + closing(p, overview) + `</main>\n\n` + footer(p));
+  write("overview", URL.services, head(p, overview) + hero(p, overview) + `\n<main id="main">\n` + introBelow(p, overview) + overviewBody(p) + faqs(overview) + closing(p, overview) + `</main>\n\n` + footer(p));
 }
 {
   const p = "../";
