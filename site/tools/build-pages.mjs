@@ -127,8 +127,8 @@ function hero(p, page) {
     `<li class="${k === page.key ? "is-here" : ""}"><span class="bk-path__node" aria-hidden="true"></span><a href="${p}${href}"><strong>${name}</strong><span>${line}</span></a></li>`
   ).join("\n          ");
   const second = page.secondary ? `<a class="bk-hero__second" href="${page.secondary[1].startsWith("#") ? page.secondary[1] : p + page.secondary[1]}">${t(page.secondary[2])} <span class="bk-link">${t(page.secondary[0])}</span></a>` : "";
-  return `<section class="bk-hero bk-hero--page" data-el="${page.el} / Hero" aria-label="Introduction">
-${header(p, page.nav || "Services")}
+  return `<section class="bk-hero bk-hero--page${page.bg ? " bk-hero--bg" : ""}" data-el="${page.el} / Hero" aria-label="Introduction">
+${page.bg ? `<img class="bk-hero__bgimg" src="${p}${page.bg[0]}" alt="" width="${page.bg[1]}" height="${page.bg[2]}" fetchpriority="high">\n` : ""}${header(p, page.nav || "Services")}
   <div class="bk-wrap bk-hero__grid">
     <div class="bk-hero__copy bk-enter">
       <ol class="bk-crumbs" aria-label="Breadcrumb">${crumbs}</ol>
@@ -139,7 +139,7 @@ ${header(p, page.nav || "Services")}
       </div>
       ${second}
     </div>
-    ${page.photo ? `<div class="bk-enter-visual bk-hero__photo"><div class="bk-photo"><img src="${p}${page.photo[0]}" alt="${esc(page.photo[1])}" width="${page.photo[2]}" height="${page.photo[3]}" fetchpriority="high"></div></div>` : `<div class="bk-enter-visual bk-stack" style="max-width:none">
+    ${page.noPath ? "" : page.photo ? `<div class="bk-enter-visual bk-hero__photo"><div class="bk-photo"><img src="${p}${page.photo[0]}" alt="${esc(page.photo[1])}" width="${page.photo[2]}" height="${page.photo[3]}" fetchpriority="high"></div></div>` : `<div class="bk-enter-visual bk-stack" style="max-width:none">
       <div class="bk-path">
         <p class="bk-path__title">${page.key === "overview" ? "Start at any step" : "Where this service sits"}</p>
         <ol aria-label="How BlueKei services connect">
@@ -523,7 +523,7 @@ function formatsSection() {
 }
 
 const overview = {
-  key: "overview", el: "Services", serviceName: "Systems Engineering Services",
+  key: "overview", el: "Services", serviceName: "Systems Engineering Services", noPath: true, bg: ["assets/img/stock/hero-implement.jpg", 2400, 1601],
   metaTitle: "Systems Engineering Services in India | BlueKei",
   metaDescription: "Systems Engineering and MBSE services for aerospace, defence, automotive, space, rail and MedTech teams: consulting, implementation and training.",
   crumbs: [["Home", "index.html"], ["Services"]],

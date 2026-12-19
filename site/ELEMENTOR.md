@@ -106,7 +106,7 @@ All four pages reuse the homepage header, footer, buttons and FAQ. Save these as
 
 | Template | Used on | Elementor build |
 |---|---|---|
-| Page hero | all 4 | Navy grid background. Breadcrumbs (Rank Math or Yoast breadcrumb widget), two-tone Heading, a bold white subline (Consulting, Implementation, Training), Text (one or two paragraphs), Buttons (Training has two: "See course dates" and an outline "Plan an in-house programme"). Right: "Where this service sits" box, an Icon List with the current service marked "You are here" (set per page) |
+| Page hero | all 4 | Navy grid background. Breadcrumbs (Rank Math or Yoast breadcrumb widget), two-tone Heading, a bold white subline (Consulting, Implementation, Training), Text (one or two paragraphs), Buttons (Training has two: "See course dates" and an outline "Plan an in-house programme"). Then the "Where this service sits" box, an Icon List with the current service marked "You are here" (set per page). The overview hero has no box: its copy is centred over a full-width background image (`hero-implement.jpg`, cover) under a navy overlay (`rgba(7,22,49,.9)` to `.8` to `.94`, top to bottom) |
 | Who it's for | 3 service pages | Heading left, 2-column Icon List with chevron bullets |
 | What you get | 3 service pages | 2 columns 5:7. Right: numbered list (Icon List with numbers, or Text Editor with an ordered list) |
 | Areas of expertise | Consulting, Implementation | Heading left, lead right, then a 2 × 2 grid of white cards (1 px Line border, radius 8, 32 px padding; 1 column on phones). Each card: number 01 to 04 in blue, area name, one line of text, a thin divider, a small label ("Consulting scope" or "Areas of implementation"), then an Icon List with small blue square bullets |
