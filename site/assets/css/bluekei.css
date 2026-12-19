@@ -1892,3 +1892,4 @@ a:hover .bk-link, .bk-link:hover { background-size: 0 1.5px; background-position
 @media (max-width: 767px) { .bk-close-bg { padding: 96px 0; } }
 .bk-dialog .bk-form--flat { padding: 8px 32px 32px; }
 @media (max-width: 767px) { .bk-dialog .bk-form--flat { padding: 4px 20px 24px; } }
+.bk-caps-sec .bk-h2 b { display: inline; }
