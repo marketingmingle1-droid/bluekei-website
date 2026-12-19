@@ -133,7 +133,7 @@ ${header(p, page.nav || "Services")}
     <div class="bk-hero__copy bk-enter">
       <ol class="bk-crumbs" aria-label="Breadcrumb">${crumbs}</ol>
       <h1 class="bk-h1">${page.h1}</h1>
-      <p class="bk-hero__lead">${t(page.lead)}</p>
+      <p class="bk-hero__lead">${Array.isArray(page.lead) ? page.lead.map((l) => `<span class="bk-line">${t(l)}</span>`).join(" ") : t(page.lead)}</p>
       <div class="bk-hero__actions">
         <a class="bk-btn" href="${page.cta[1].startsWith("#") ? page.cta[1] : p + page.cta[1]}">${page.cta[0]} ${arrow}</a>
       </div>
@@ -511,7 +511,7 @@ const overview = {
   metaDescription: "Systems Engineering and MBSE services for aerospace, defence, automotive, space, rail and MedTech teams: consulting, implementation and training.",
   crumbs: [["Home", "index.html"], ["Services"]],
   h1: "Engineering expertise. <b>From strategy to application.</b>",
-  lead: "BlueKei offers three Systems Engineering services: consulting to set the direction, implementation to make it work on a live programme, and training to build skills that last. We work with aerospace, defence, automotive, space, rail and MedTech teams, in the tools they already use. We resell no vendor tools.",
+  lead: ["Consulting to set the direction, implementation that works on a live programme, and training that builds lasting skills.", "For aerospace, defence, automotive, space, rail and MedTech teams, in the tools they already use. We resell no vendor tools."],
   cta: ["Book a discussion", "index.html#contact"],
   faqs: [
     ["What Systems Engineering services does BlueKei offer?", "Three: Systems Engineering consulting, MBSE and Systems Engineering implementation, and training and capability development. Most clients start with a Readiness Assessment or consulting."],

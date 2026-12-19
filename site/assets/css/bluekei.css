@@ -1178,3 +1178,6 @@ a:hover .bk-link, .bk-link:hover { background-size: 0 1.5px; background-position
 @media (prefers-reduced-motion: reduce) {
   .bk-open, .bk-open:hover, .bk-open:active, .bk-dialog, .bk-dialog:not([open]) { transform: none !important; }
 }
+/* Hero lead set as two lines (Services overview) */
+.bk-hero__lead:has(.bk-line) { max-width: 1080px; }
+@media (min-width: 1100px) { .bk-hero__lead .bk-line { display: block; } }
