@@ -734,7 +734,7 @@ function overviewBody(p) {
     <div class="bk-scards">
       ${cards}
     </div>`)
-  + sec("Services / Path", "path-h", "", `<div class="bk-duo">
+  + sec("Services / Path", "path-h", "bk-path-sec", `<div class="bk-duo">
       <div class="bk-duo__head"><h2 class="bk-h2" id="path-h">How we <b>work</b></h2></div>
       <div>
         <p class="bk-lead" style="margin-bottom:48px">Most clients start with a Readiness Assessment or consulting, then move into implementation and training as the practice grows. You can start at any step.</p>

@@ -1901,3 +1901,13 @@ a:hover .bk-link, .bk-link:hover { background-size: 0 1.5px; background-position
 .bk-capcard .bk-cap-link { margin-top: auto; }
 @media (hover: hover) { .bk-capcard:hover { background: #EDF3FF; } }
 .bk-capcard .bk-cap-link { color: #1A4CCB; }
+/* Services overview: How we work, centred */
+.bk-path-sec .bk-duo { display: block; text-align: center; }
+.bk-path-sec .bk-duo__head { position: static; align-items: center; margin-bottom: 16px; }
+.bk-path-sec .bk-lead { max-width: 720px; margin-left: auto; margin-right: auto; }
+.bk-path-sec .bk-flow--pop li { padding: 0 16px; align-items: center; text-align: center; }
+.bk-path-sec .bk-flow--pop li::before { left: calc(50% + 34px); right: calc(-50% + 34px); }
+@media (max-width: 767px) { .bk-path-sec .bk-flow--pop li { padding: 0 0 32px; } .bk-path-sec .bk-flow--pop li::before { display: none; } }
+.bk-path-sec .bk-h2 b { display: inline; }
+.bk-path-sec .bk-lead { max-width: none; }
+@media (min-width: 1200px) { .bk-path-sec .bk-lead { white-space: nowrap; font-size: 17px; } }
