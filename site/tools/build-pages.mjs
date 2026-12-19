@@ -569,7 +569,7 @@ function overviewBody(p) {
   ];
   const selBtns = SIT.map(([q], i) => `<li><button type="button" class="bk-sel__opt" id="sel-o${i}" aria-controls="sel-p${i}" aria-pressed="${i === 0}"><span class="bk-sel__n">${String(i + 1).padStart(2, "0")}</span><q>${esc(q)}</q></button></li>`).join("\n        ");
   const selPanels = SIT.map(([q, a, why, links, alt], i) => `<div class="bk-sel__panel${i === 0 ? " is-on" : ""}" id="sel-p${i}" aria-labelledby="sel-o${i}">
-          <div class="bk-sel__img"><img src="${p}assets/img/stock/sel-${i + 1}.jpg" alt="${esc(alt)}" width="1200" height="800" loading="lazy"></div>
+          <div class="bk-sel__img"><img src="${p}assets/img/stock/sel-${i + 1}.jpg" alt="${esc(alt)}" width="1200" height="800"${i ? ' loading="lazy"' : ""}></div>
           <div class="bk-sel__body">
           <span class="bk-sel__label">Where to start</span>
           <h3 class="bk-sel__title">${esc(a)}</h3>
@@ -602,7 +602,7 @@ function overviewBody(p) {
     ["Digital Thread", "Establish continuity and traceability of engineering information across disciplines, tools, teams and product lifecycle stages.", "Explore Digital Thread"],
   ].map(([a, b, l]) => `<div class="bk-focus__card">${chev}<strong>${a}</strong><p>${b}</p><span class="bk-cap-link">${l} ${arrow}</span></div>`).join("");
 
-  return sec("Services / Which service", "which-h", "", `${headRow("Which service do I need?", "Start with <b>where you are.</b>", "which-h", "Pick the situation that sounds most like yours.")}
+  return sec("Services / Which service", "which-h", "bk-sel-sec", `${headRow("Which service do I need?", "Start with <b>where you are.</b>", "which-h", "Pick the situation that sounds most like yours.")}
     <div class="bk-sel" data-sel>
       <ol class="bk-sel__list" aria-label="Your situation">
         ${selBtns}

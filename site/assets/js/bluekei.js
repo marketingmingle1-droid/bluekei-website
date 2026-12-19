@@ -336,28 +336,30 @@
     var opts = Array.prototype.slice.call(sel.querySelectorAll(".bk-sel__opt"));
     var panels = Array.prototype.slice.call(sel.querySelectorAll(".bk-sel__panel"));
     sel.classList.add("is-ready");
-    var stack = [2, 1, 0];
+    var current = -1;
+    var canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
     function pick(i, focus, init) {
+      if (i === current && !focus) return;
+      current = i;
       opts.forEach(function (o, k) { o.setAttribute("aria-pressed", k === i ? "true" : "false"); });
-      /* Deck of slides: the chosen one lands on top, the last two chosen peek out behind it */
-      stack = [i].concat(stack.filter(function (x) { return x !== i; })).slice(0, 3);
       panels.forEach(function (p, k) {
-        var pos = stack.indexOf(k);
-        p.classList.toggle("is-on", pos === 0);
-        p.classList.toggle("is-b1", pos === 1);
-        p.classList.toggle("is-b2", pos === 2);
-        p.setAttribute("aria-hidden", pos === 0 ? "false" : "true");
-        if (pos === 0) p.removeAttribute("inert"); else p.setAttribute("inert", "");
+        p.classList.toggle("is-on", k === i);
+        p.setAttribute("aria-hidden", k === i ? "false" : "true");
+        if (k === i) p.removeAttribute("inert"); else p.setAttribute("inert", "");
       });
       if (focus) opts[i].focus();
-      /* On narrow screens the panel sits under the list: bring it into view */
-      if (window.innerWidth <= 1024 && !focus && !init) {
-        var r = sel.querySelector(".bk-sel__stage").getBoundingClientRect();
-        if (r.top > window.innerHeight - 120) sel.querySelector(".bk-sel__stage").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "nearest" });
-      }
+    }
+    /* On narrow screens the panel sits under the list: after a tap, bring it into view */
+    function reveal() {
+      if (window.innerWidth > 1024) return;
+      var st = sel.querySelector(".bk-sel__stage"), r = st.getBoundingClientRect();
+      if (r.top > window.innerHeight - 160) st.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "nearest" });
     }
     opts.forEach(function (o, i) {
-      o.addEventListener("click", function () { pick(i, false); });
+      o.addEventListener("click", function () { pick(i, false); reveal(); });
+      /* Desktop: hovering or tabbing to a situation shows its answer straight away */
+      if (canHover) o.addEventListener("mouseenter", function () { pick(i, false, true); });
+      o.addEventListener("focus", function () { pick(i, false, true); });
       o.addEventListener("keydown", function (e) {
         var n = null;
         if (e.key === "ArrowDown" || e.key === "ArrowRight") n = (i + 1) % opts.length;
