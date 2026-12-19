@@ -1300,3 +1300,16 @@ a:hover .bk-link, .bk-link:hover { background-size: 0 1.5px; background-position
 @media (max-width: 1024px) { .bk-sel__body { justify-content: flex-start; } }
 @media (max-width: 767px) { .bk-sel__panel { padding: 0; } }
 @media (max-width: 1024px) { .bk-sel__panel { align-content: start; } }
+/* Situation selector v3: recommendations as a deck of slides stacking on each other */
+.bk-sel__stage { padding-bottom: 36px; }
+.bk-sel.is-ready .bk-sel__panel { transform-origin: 50% 100%; opacity: 0; visibility: hidden; transform: translateY(-28px) scale(1.02);
+  transition: transform 560ms cubic-bezier(.23,1,.32,1), opacity 300ms ease, visibility 0s 560ms, box-shadow 400ms ease; z-index: 0; }
+.bk-sel.is-ready .bk-sel__panel.is-on { z-index: 3; opacity: 1; visibility: visible; transform: none; transition: transform 560ms cubic-bezier(.23,1,.32,1), opacity 300ms ease, visibility 0s; box-shadow: 0 28px 56px -30px rgba(15,42,78,.45); }
+.bk-sel.is-ready .bk-sel__panel.is-b1 { z-index: 2; opacity: 1; visibility: visible; transform: translateY(18px) scale(.965); transition: transform 560ms cubic-bezier(.23,1,.32,1), opacity 300ms ease, visibility 0s; }
+.bk-sel.is-ready .bk-sel__panel.is-b2 { z-index: 1; opacity: 1; visibility: visible; transform: translateY(36px) scale(.93); transition: transform 560ms cubic-bezier(.23,1,.32,1), opacity 300ms ease, visibility 0s; }
+.bk-sel.is-ready .bk-sel__panel.is-b1 > *, .bk-sel.is-ready .bk-sel__panel.is-b2 > * { opacity: 0; transition: opacity 200ms ease; }
+.bk-sel.is-ready .bk-sel__panel.is-on > * { opacity: 1; transition: opacity 300ms ease 120ms; }
+.bk-sel.is-ready .bk-sel__panel.is-b1 { background: #EDF2FA; }
+.bk-sel.is-ready .bk-sel__panel.is-b2 { background: #DFE7F4; }
+@media (prefers-reduced-motion: reduce) { .bk-sel.is-ready .bk-sel__panel, .bk-sel.is-ready .bk-sel__panel > * { transition: none !important; } }
+@media (max-width: 767px) { .bk-sel__stage { padding-bottom: 26px; } .bk-sel.is-ready .bk-sel__panel.is-b1 { transform: translateY(13px) scale(.96); } .bk-sel.is-ready .bk-sel__panel.is-b2 { transform: translateY(26px) scale(.92); } }

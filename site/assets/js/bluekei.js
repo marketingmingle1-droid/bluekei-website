@@ -336,9 +336,19 @@
     var opts = Array.prototype.slice.call(sel.querySelectorAll(".bk-sel__opt"));
     var panels = Array.prototype.slice.call(sel.querySelectorAll(".bk-sel__panel"));
     sel.classList.add("is-ready");
+    var stack = [2, 1, 0];
     function pick(i, focus, init) {
       opts.forEach(function (o, k) { o.setAttribute("aria-pressed", k === i ? "true" : "false"); });
-      panels.forEach(function (p, k) { p.classList.toggle("is-on", k === i); p.setAttribute("aria-hidden", k === i ? "false" : "true"); });
+      /* Deck of slides: the chosen one lands on top, the last two chosen peek out behind it */
+      stack = [i].concat(stack.filter(function (x) { return x !== i; })).slice(0, 3);
+      panels.forEach(function (p, k) {
+        var pos = stack.indexOf(k);
+        p.classList.toggle("is-on", pos === 0);
+        p.classList.toggle("is-b1", pos === 1);
+        p.classList.toggle("is-b2", pos === 2);
+        p.setAttribute("aria-hidden", pos === 0 ? "false" : "true");
+        if (pos === 0) p.removeAttribute("inert"); else p.setAttribute("inert", "");
+      });
       if (focus) opts[i].focus();
       /* On narrow screens the panel sits under the list: bring it into view */
       if (window.innerWidth <= 1024 && !focus && !init) {
