@@ -328,4 +328,35 @@
       form.querySelector("button[type=submit]").disabled = true;
     });
   }
+
+  /* Services overview: situation selector. Buttons on the left pick the panel on the right. */
+  (function () {
+    var sel = document.querySelector("[data-sel]");
+    if (!sel) return;
+    var opts = Array.prototype.slice.call(sel.querySelectorAll(".bk-sel__opt"));
+    var panels = Array.prototype.slice.call(sel.querySelectorAll(".bk-sel__panel"));
+    sel.classList.add("is-ready");
+    function pick(i, focus, init) {
+      opts.forEach(function (o, k) { o.setAttribute("aria-pressed", k === i ? "true" : "false"); });
+      panels.forEach(function (p, k) { p.classList.toggle("is-on", k === i); p.setAttribute("aria-hidden", k === i ? "false" : "true"); });
+      if (focus) opts[i].focus();
+      /* On narrow screens the panel sits under the list: bring it into view */
+      if (window.innerWidth <= 1024 && !focus && !init) {
+        var r = sel.querySelector(".bk-sel__stage").getBoundingClientRect();
+        if (r.top > window.innerHeight - 120) sel.querySelector(".bk-sel__stage").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "nearest" });
+      }
+    }
+    opts.forEach(function (o, i) {
+      o.addEventListener("click", function () { pick(i, false); });
+      o.addEventListener("keydown", function (e) {
+        var n = null;
+        if (e.key === "ArrowDown" || e.key === "ArrowRight") n = (i + 1) % opts.length;
+        if (e.key === "ArrowUp" || e.key === "ArrowLeft") n = (i - 1 + opts.length) % opts.length;
+        if (e.key === "Home") n = 0;
+        if (e.key === "End") n = opts.length - 1;
+        if (n !== null) { e.preventDefault(); pick(n, true); }
+      });
+    });
+    pick(0, false, true);
+  })();
 })();

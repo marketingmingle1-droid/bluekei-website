@@ -78,16 +78,55 @@
       <div class="bk-head__title">
         <h2 class="bk-h2" id="which-h">Start with <b>where you are.</b></h2>
       </div>
-      <span></span>
+      <p class="bk-lead">Pick the situation that sounds most like yours.</p>
     </div>
-    <div class="bk-match">
-      <div class="bk-match__head" aria-hidden="true"><span>Your situation</span><span>Where to start</span></div>
-      <div class="bk-match__row"><q>Our customer is asking for MBSE and we don't have a plan.</q><a href="../index.html#readiness"><span class="bk-chev"></span>Readiness Assessment, then Consulting</a></div>
-      <div class="bk-match__row"><q>We know we need to change, but not exactly what or in what order.</q><a href="../services/systems-engineering-consulting/index.html"><span class="bk-chev"></span>Consulting</a></div>
-      <div class="bk-match__row"><q>An audit or customer review is coming and we're not sure we'll pass.</q><a href="../services/systems-engineering-consulting/index.html"><span class="bk-chev"></span>Consulting (gap analysis)</a></div>
-      <div class="bk-match__row"><q>We have a roadmap, but no one who has done this on a live programme.</q><a href="../services/implementation/index.html"><span class="bk-chev"></span>Implementation</a></div>
-      <div class="bk-match__row"><q>We bought the tools, but nobody uses them properly.</q><a href="../services/systems-engineering-consulting/index.html"><span class="bk-chev"></span>Consulting, then Implementation</a></div>
-      <div class="bk-match__row"><q>Our engineers need Systems Engineering or MBSE skills.</q><a href="../services/training/index.html"><span class="bk-chev"></span>Training</a></div>
+    <div class="bk-sel" data-sel>
+      <ol class="bk-sel__list" aria-label="Your situation">
+        <li><button type="button" class="bk-sel__opt" id="sel-o0" aria-controls="sel-p0" aria-pressed="true"><span class="bk-sel__n">01</span><q>Our customer is asking for MBSE and we don't have a plan.</q></button></li>
+        <li><button type="button" class="bk-sel__opt" id="sel-o1" aria-controls="sel-p1" aria-pressed="false"><span class="bk-sel__n">02</span><q>We know we need to change, but not exactly what or in what order.</q></button></li>
+        <li><button type="button" class="bk-sel__opt" id="sel-o2" aria-controls="sel-p2" aria-pressed="false"><span class="bk-sel__n">03</span><q>An audit or customer review is coming and we're not sure we'll pass.</q></button></li>
+        <li><button type="button" class="bk-sel__opt" id="sel-o3" aria-controls="sel-p3" aria-pressed="false"><span class="bk-sel__n">04</span><q>We have a roadmap, but no one who has done this on a live programme.</q></button></li>
+        <li><button type="button" class="bk-sel__opt" id="sel-o4" aria-controls="sel-p4" aria-pressed="false"><span class="bk-sel__n">05</span><q>We bought the tools, but nobody uses them properly.</q></button></li>
+        <li><button type="button" class="bk-sel__opt" id="sel-o5" aria-controls="sel-p5" aria-pressed="false"><span class="bk-sel__n">06</span><q>Our engineers need Systems Engineering or MBSE skills.</q></button></li>
+      </ol>
+      <div class="bk-sel__stage" aria-live="polite">
+        <div class="bk-sel__panel is-on" id="sel-p0" aria-labelledby="sel-o0">
+          <span class="bk-sel__label">Where to start</span>
+          <h3 class="bk-sel__title">Readiness Assessment, then Consulting</h3>
+          <p>Start with a short Readiness Assessment to see where you stand. Consulting then turns that into a plan that meets the requirement without stalling delivery.</p>
+          <div class="bk-sel__links"><a class="bk-btn" href="../index.html#readiness">Book a Readiness Assessment <span class="bk-arrow" aria-hidden="true">→</span></a><a class="bk-btn bk-btn--line" href="../services/systems-engineering-consulting/index.html">Explore Consulting</a></div>
+        </div>
+        <div class="bk-sel__panel" id="sel-p1" aria-labelledby="sel-o1">
+          <span class="bk-sel__label">Where to start</span>
+          <h3 class="bk-sel__title">Consulting</h3>
+          <p>We find where your engineering practice falls short and give you a costed roadmap: priorities, effort and timeline, written for leadership sign-off.</p>
+          <div class="bk-sel__links"><a class="bk-btn" href="../services/systems-engineering-consulting/index.html">Explore Consulting <span class="bk-arrow" aria-hidden="true">→</span></a></div>
+        </div>
+        <div class="bk-sel__panel" id="sel-p2" aria-labelledby="sel-o2">
+          <span class="bk-sel__label">Where to start</span>
+          <h3 class="bk-sel__title">Consulting (gap analysis)</h3>
+          <p>A gap analysis compares your current practice with the standard or customer requirement, and tells you exactly what must change before the review.</p>
+          <div class="bk-sel__links"><a class="bk-btn" href="../services/systems-engineering-consulting/index.html">Explore Consulting <span class="bk-arrow" aria-hidden="true">→</span></a></div>
+        </div>
+        <div class="bk-sel__panel" id="sel-p3" aria-labelledby="sel-o3">
+          <span class="bk-sel__label">Where to start</span>
+          <h3 class="bk-sel__title">Implementation</h3>
+          <p>Our engineers work alongside yours on the live programme. We start on one subsystem to prove the approach, then hand over step by step.</p>
+          <div class="bk-sel__links"><a class="bk-btn" href="../services/implementation/index.html">Explore Implementation <span class="bk-arrow" aria-hidden="true">→</span></a></div>
+        </div>
+        <div class="bk-sel__panel" id="sel-p4" aria-labelledby="sel-o4">
+          <span class="bk-sel__label">Where to start</span>
+          <h3 class="bk-sel__title">Consulting, then Implementation</h3>
+          <p>Consulting agrees one method for the tools you already own. Implementation then puts that method to work on a live programme.</p>
+          <div class="bk-sel__links"><a class="bk-btn" href="../services/systems-engineering-consulting/index.html">Explore Consulting <span class="bk-arrow" aria-hidden="true">→</span></a><a class="bk-btn bk-btn--line" href="../services/implementation/index.html">Explore Implementation</a></div>
+        </div>
+        <div class="bk-sel__panel" id="sel-p5" aria-labelledby="sel-o5">
+          <span class="bk-sel__label">Where to start</span>
+          <h3 class="bk-sel__title">Training</h3>
+          <p>Hands-on courses in Systems Engineering and MBSE, as public courses or in-house programmes, with optional coaching on live work.</p>
+          <div class="bk-sel__links"><a class="bk-btn" href="../services/training/index.html">Explore Training <span class="bk-arrow" aria-hidden="true">→</span></a></div>
+        </div>
+      </div>
     </div>
     <p class="bk-p" style="margin-top:24px">Not sure? <a href="../index.html#contact" style="color:#1F55E0;font-weight:600">Book a discussion</a> and we'll point you to the right starting place, even if it isn't us.</p>
   </div>

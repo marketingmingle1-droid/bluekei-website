@@ -557,14 +557,23 @@ const overview = {
 };
 
 function overviewBody(p) {
-  const rows = [
-    ["Our customer is asking for MBSE and we don't have a plan.", "Readiness Assessment, then Consulting", "index.html#readiness"],
-    ["We know we need to change, but not exactly what or in what order.", "Consulting", URL.consulting],
-    ["An audit or customer review is coming and we're not sure we'll pass.", "Consulting (gap analysis)", URL.consulting],
-    ["We have a roadmap, but no one who has done this on a live programme.", "Implementation", URL.implementation],
-    ["We bought the tools, but nobody uses them properly.", "Consulting, then Implementation", URL.consulting],
-    ["Our engineers need Systems Engineering or MBSE skills.", "Training", URL.training],
-  ].map(([q, a, h]) => `<div class="bk-match__row"><q>${esc(q)}</q><a href="${p}${h}">${chev}${a}</a></div>`).join("\n      ");
+  // Situation selector: pick a situation on the left, the panel on the right shows where to start.
+  // All six panels are in the HTML (readable without JS and by search engines); bluekei.js shows one at a time.
+  const SIT = [
+    ["Our customer is asking for MBSE and we don't have a plan.", "Readiness Assessment, then Consulting", "Start with a short Readiness Assessment to see where you stand. Consulting then turns that into a plan that meets the requirement without stalling delivery.", [["Book a Readiness Assessment", "index.html#readiness"], ["Explore Consulting", URL.consulting]]],
+    ["We know we need to change, but not exactly what or in what order.", "Consulting", "We find where your engineering practice falls short and give you a costed roadmap: priorities, effort and timeline, written for leadership sign-off.", [["Explore Consulting", URL.consulting]]],
+    ["An audit or customer review is coming and we're not sure we'll pass.", "Consulting (gap analysis)", "A gap analysis compares your current practice with the standard or customer requirement, and tells you exactly what must change before the review.", [["Explore Consulting", URL.consulting]]],
+    ["We have a roadmap, but no one who has done this on a live programme.", "Implementation", "Our engineers work alongside yours on the live programme. We start on one subsystem to prove the approach, then hand over step by step.", [["Explore Implementation", URL.implementation]]],
+    ["We bought the tools, but nobody uses them properly.", "Consulting, then Implementation", "Consulting agrees one method for the tools you already own. Implementation then puts that method to work on a live programme.", [["Explore Consulting", URL.consulting], ["Explore Implementation", URL.implementation]]],
+    ["Our engineers need Systems Engineering or MBSE skills.", "Training", "Hands-on courses in Systems Engineering and MBSE, as public courses or in-house programmes, with optional coaching on live work.", [["Explore Training", URL.training]]],
+  ];
+  const selBtns = SIT.map(([q], i) => `<li><button type="button" class="bk-sel__opt" id="sel-o${i}" aria-controls="sel-p${i}" aria-pressed="${i === 0}"><span class="bk-sel__n">${String(i + 1).padStart(2, "0")}</span><q>${esc(q)}</q></button></li>`).join("\n        ");
+  const selPanels = SIT.map(([q, a, why, links], i) => `<div class="bk-sel__panel${i === 0 ? " is-on" : ""}" id="sel-p${i}" aria-labelledby="sel-o${i}">
+          <span class="bk-sel__label">Where to start</span>
+          <h3 class="bk-sel__title">${esc(a)}</h3>
+          <p>${esc(why)}</p>
+          <div class="bk-sel__links">${links.map(([l, h], k) => `<a class="bk-btn${k ? " bk-btn--line" : ""}" href="${p}${h}">${l}${k ? "" : " " + arrow}</a>`).join("")}</div>
+        </div>`).join("\n        ");
 
   const cards = [
     ["01 · Advisory", "Systems Engineering Consulting", "Understand your current position. Define the way forward.", "Assess existing engineering practices, identify capability gaps and develop strategies and roadmaps for Systems Engineering, MBSE, Digital Engineering and Digital Thread adoption.", ["Systems Engineering assessment and strategy", "MBSE advisory and adoption roadmap", "Digital Engineering strategy", "Digital Thread strategy", "Engineering process and systems architecture assessment"], URL.consulting, "Explore Consulting", ""],
@@ -590,10 +599,14 @@ function overviewBody(p) {
     ["Digital Thread", "Establish continuity and traceability of engineering information across disciplines, tools, teams and product lifecycle stages.", "Explore Digital Thread"],
   ].map(([a, b, l]) => `<div class="bk-focus__card">${chev}<strong>${a}</strong><p>${b}</p><span class="bk-cap-link">${l} ${arrow}</span></div>`).join("");
 
-  return sec("Services / Which service", "which-h", "", `${headRow("Which service do I need?", "Start with <b>where you are.</b>", "which-h", "")}
-    <div class="bk-match">
-      <div class="bk-match__head" aria-hidden="true"><span>Your situation</span><span>Where to start</span></div>
-      ${rows}
+  return sec("Services / Which service", "which-h", "", `${headRow("Which service do I need?", "Start with <b>where you are.</b>", "which-h", "Pick the situation that sounds most like yours.")}
+    <div class="bk-sel" data-sel>
+      <ol class="bk-sel__list" aria-label="Your situation">
+        ${selBtns}
+      </ol>
+      <div class="bk-sel__stage" aria-live="polite">
+        ${selPanels}
+      </div>
     </div>
     <p class="bk-p" style="margin-top:24px">Not sure? <a href="${p}index.html#contact" style="color:#1F55E0;font-weight:600">Book a discussion</a> and we'll point you to the right starting place, even if it isn't us.</p>`)
   + sec("Services / Our services", "ours-h", "bk-section--deep", `${headRow("Our services", "Our <b>services</b>", "ours-h", "")}
