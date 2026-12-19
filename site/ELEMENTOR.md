@@ -106,16 +106,18 @@ All four pages reuse the homepage header, footer, buttons and FAQ. Save these as
 
 | Template | Used on | Elementor build |
 |---|---|---|
-| Page hero | all 4 | Navy grid background. Breadcrumbs (Rank Math or Yoast breadcrumb widget), two-tone Heading, Text, Buttons. Right: "Where this service sits" box, an Icon List with the current service marked "You are here" (set per page) |
+| Page hero | all 4 | Navy grid background. Breadcrumbs (Rank Math or Yoast breadcrumb widget), two-tone Heading, a bold white subline (Consulting, Implementation, Training), Text (one or two paragraphs), Buttons (Training has two: "See course dates" and an outline "Plan an in-house programme"). Right: "Where this service sits" box, an Icon List with the current service marked "You are here" (set per page) |
 | Who it's for | 3 service pages | Heading left, 2-column Icon List with chevron bullets |
 | What you get | 3 service pages | 2 columns 5:7. Right: numbered list (Icon List with numbers, or Text Editor with an ordered list) |
-| Areas of focus | Consulting, Implementation | 3-column grid of Icon Box widgets, white cards, 1 px Line border |
-| How it runs | 3 service pages | Navy. 4 steps in a row with a connecting line (HTML widget, or 4 Icon Boxes). Text below for typical duration |
+| Areas of expertise | Consulting, Implementation | Heading left, lead right, then a 2 × 2 grid of white cards (1 px Line border, radius 8, 32 px padding; 1 column on phones). Each card: number 01 to 04 in blue, area name, one line of text, a thin divider, a small label ("Consulting scope" or "Areas of implementation"), then an Icon List with small blue square bullets |
+| Our approach | Consulting, Implementation | Navy. Heading left, lead right. Stages in a row with a connecting line: 5 on Consulting, 4 on Implementation (HTML widget, or Icon Boxes). 2 per row on tablet, 1 on phones. One note line below the stages |
 | Proof | 3 service pages | Two dashed placeholder cards (case study 7, testimonial 5). Replace with the real case study card and Testimonial widget when ready |
 | Related pages | all 4 | 3 columns of Button widgets styled as outline chips |
 | Closing CTA | all 4 | Navy, heading left, buttons right |
-| Overview: which service | overview | Table or 2-column rows: situation quote left, linked service right |
-| Training: courses | training | One block per track: heading + 2-column grid of cards. Each card: title, text, small table (Duration, For, Group size). Add the calendar link once it exists |
+| Overview: which service | overview | Table or 2-column rows: situation quote left, linked service right. Line below: "Not sure? Book a discussion ..." |
+| Overview: our services | overview | Navy. 3 cards (the middle one Signal Blue): label (01 · Advisory, 02 · Delivery, 03 · Capability Development), service name, one bold line, a paragraph, "Key areas" with an Icon List, "Explore" link. The whole card links to the service page |
+| Overview: capabilities, how we work, where we work | overview | Capabilities: heading, lead, 3 white cards, each with an "Explore" line that becomes a link once the MBSE, Digital Engineering and Digital Thread pages exist. How we work: heading left, text and the 4-step flow right. Where we work: heading and 5 industry chips (link each to its industry page when built) |
+| Training: courses | training | Heading "Courses". One block per track: heading + 2-column grid of cards. Each card: title, text, small table (Duration, For, Group size). Add the calendar link once it exists |
 
 Service schema and FAQ schema are in each page's `<head>` as JSON-LD. In WordPress, let Rank Math or Yoast output these instead, and confirm the domain (`https://bluekei.com/` is a guess).
 

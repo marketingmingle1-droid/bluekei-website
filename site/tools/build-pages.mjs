@@ -132,10 +132,10 @@ ${header(p, page.nav || "Services")}
   <div class="bk-wrap bk-hero__grid">
     <div class="bk-hero__copy bk-enter">
       <ol class="bk-crumbs" aria-label="Breadcrumb">${crumbs}</ol>
-      <h1 class="bk-h1">${page.h1}</h1>
+      <h1 class="bk-h1">${page.h1}</h1>${page.sub ? `\n      <p class="bk-hero__sub">${t(page.sub)}</p>` : ""}
       <p class="bk-hero__lead">${Array.isArray(page.lead) ? page.lead.map((l) => `<span class="bk-line">${t(l)}</span>`).join(" ") : t(page.lead)}</p>
       <div class="bk-hero__actions">
-        <a class="bk-btn" href="${page.cta[1].startsWith("#") ? page.cta[1] : p + page.cta[1]}">${page.cta[0]} ${arrow}</a>
+        <a class="bk-btn" href="${page.cta[1].startsWith("#") ? page.cta[1] : p + page.cta[1]}">${page.cta[0]} ${arrow}</a>${page.cta2 ? `\n        <a class="bk-btn bk-btn--ghost" href="${page.cta2[1].startsWith("#") ? page.cta2[1] : p + page.cta2[1]}">${page.cta2[0]}</a>` : ""}
       </div>
       ${second}
     </div>
@@ -196,11 +196,25 @@ function focus(page) {
     </div>`).replace('class="bk-section"', 'class="bk-section" style="padding-top:0"');
 }
 
+function areas(page) {
+  const c = page.areas.map(([a, b, list], i) => `<article class="bk-area">
+        <span class="bk-area__num">${String(i + 1).padStart(2, "0")}</span>
+        <h3 class="bk-area__title">${t(a)}</h3>
+        <p>${t(b)}</p>
+        <h4 class="bk-area__label">${page.areasLabel}</h4>
+        <ul>${list.map((x) => `<li>${t(x)}</li>`).join("")}</ul>
+      </article>`).join("\n      ");
+  return sec(`${page.el} / Areas of expertise`, "focus-h", "", `${headRow("", page.areasH2, "focus-h", page.areasLead)}
+    <div class="bk-areas">
+      ${c}
+    </div>`).replace('class="bk-section"', 'class="bk-section" style="padding-top:0"');
+}
+
 function runs(page) {
-  const li = page.steps.map(([a, b], i) => `<li><i aria-hidden="true"></i><small>Step ${i + 1}</small><strong>${t(a)}</strong><p>${t(b)}</p></li>`).join("\n      ");
-  const notes = (page.runNotes || []).map(([a, b]) => `<p class="bk-note"><strong>${a}</strong> ${t(b)}</p>`).join("\n    ");
+  const li = page.steps.map(([a, b], i) => `<li><i aria-hidden="true"></i><small>Stage ${i + 1}</small><strong>${t(a)}</strong><p>${t(b)}</p></li>`).join("\n      ");
+  const notes = (page.runNotes || []).map(([a, b]) => `<p class="bk-note">${a ? `<strong>${a}</strong> ` : ""}${t(b)}</p>`).join("\n    ");
   return sec(`${page.el} / How it runs`, "runs-h", "bk-section--deep", `${headRow("How it runs", page.runsH2, "runs-h", page.runsLead)}
-    <ol class="bk-steps4">
+    <ol class="bk-steps4${page.steps.length === 5 ? " bk-steps4--5" : ""}">
       ${li}
     </ol>
     ${notes}`);
@@ -289,9 +303,9 @@ const consulting = {
   metaDescription: "Systems Engineering consulting for aerospace, defence, automotive, rail and MedTech teams. Gap analysis, SE strategy, roadmaps and MBSE advice.",
   crumbs: [["Home", "index.html"], ["Services", URL.services], ["Consulting"]],
   h1: "Systems Engineering <b>Consulting</b>",
+  sub: "Make engineering complexity manageable. Start with the right strategy.",
   lead: "Get the direction right before you commit budget. We find where your engineering practice falls short, design the approach that fits your programmes, and give you a roadmap your leadership can sign off.",
   cta: ["Book a discussion", "index.html#contact"],
-  secondary: ["Begin with a Readiness Assessment", "index.html#readiness", "Not sure where to start?"],
   whoH2: "When teams call us <b>for consulting</b>",
   who: [
     "An OEM or customer now requires Systems Engineering or MBSE, and you need a plan that meets the requirement without stalling delivery.",
@@ -306,28 +320,30 @@ const consulting = {
     ["A costed roadmap", "Priorities, effort and timeline, written for leadership sign-off."],
     ["Tool advice with no sales target", "We recommend what fits your process, including the tools you already own. We resell no vendor tools."],
   ],
-  focusH2: "Areas <b>of focus</b>",
-  focus: [
-    ["Gap analysis and engineering process assessment", "How your current process, tools and data compare with where you need to be."],
-    ["Strategy and roadmap development", "What to change first, what it costs and who owns it."],
-    ["MBSE advisory", "Method, modelling standards, tool choice and how MBSE fits your existing process."],
-    ["Systems architecture and design", "Architecture frameworks, interface definitions and design reviews on live programmes."],
-    ["Process and workflow design", "Requirements management workflows, traceability between requirements, architecture and interfaces, and interface agreements with suppliers."],
-    ["Readiness Assessment or gap analysis?", "The Readiness Assessment is a short, fixed-scope first step: are we ready, and where do we start? A gap analysis is part of a consulting engagement and goes into detail against a specific target."],
+  areasH2: "Our areas of <b>consulting expertise</b>",
+  areasLead: "Engineering strategy across systems, models, data and digital practices.",
+  areasLabel: "Consulting scope",
+  areas: [
+    ["Systems Engineering", "The foundation for engineering complex systems through structured methodologies, processes and lifecycle thinking.", ["Systems Engineering strategy and roadmap", "Engineering process assessment and improvement", "Requirements, architecture and verification approach"]],
+    ["Model-Based Systems Engineering (MBSE)", "Help organisations transition from document-centric practices towards model-based approaches for representing, analysing and managing complex systems.", ["MBSE adoption gap analysis and roadmap", "Modelling method, framework and SysML guidance", "MBSE tool evaluation and selection"]],
+    ["Digital Engineering", "Define how engineering processes, models, data, technology and organisational practices can work together to support connected engineering across the product lifecycle.", ["Digital Engineering gap analysis and roadmap", "Technology and infrastructure considerations", "Capability and governance advice"]],
+    ["Digital Thread", "Develop an approach to connecting engineering information, models and decisions across tools, disciplines, teams and lifecycle stages.", ["Digital Thread strategy and roadmap", "Requirements and lifecycle traceability strategy", "Tool interoperability and data flow advice"]],
   ],
-  runsH2: "How a consulting <b>engagement works</b>",
+  runsH2: "Understand first. Recommend with context. <b>Plan for application.</b>",
+  runsLead: "BlueKei follows a structured consulting approach that considers the organisation's existing practices, programme requirements, technology environment and internal capabilities.",
   steps: [
-    ["Understand", "Interviews, document and model reviews, and time with the teams doing the work."],
-    ["Analyse", "The gap analysis: where you are against where you need to be, ranked by risk to your programmes."],
-    ["Design", "The approach and roadmap, built with your engineers, not handed over from outside."],
-    ["Agree", "A read-out with leadership, and a plan to move into implementation and training."],
+    ["Understand the engineering environment", "Establish the organisation's objectives, programme context, existing methodologies, tools and engineering challenges."],
+    ["Assess current practices and capabilities", "Evaluate relevant engineering processes, Systems Engineering practices, MBSE adoption, digital capabilities and organisational readiness."],
+    ["Identify gaps and priorities", "Determine where existing practices fall short, what needs improvement and which changes should take priority."],
+    ["Define the strategy and roadmap", "Develop recommendations, implementation priorities and a practical roadmap aligned with organisational objectives."],
+    ["Support the next stage", "Where required, transition into implementation support or training and capability development."],
   ],
-  runNotes: [["Typical duration:", "[X to Y weeks, to confirm]."]],
+  runNotes: [["", "Not every engagement requires all five stages. BlueKei can be engaged for a focused assessment, a specific advisory requirement or a broader engineering strategy exercise."]],
   proofH2: "Consulting <b>in practice</b>",
   proofHint: "[Likely fit: Radiometer, Systems Engineering capability work. To confirm with BlueKei.]",
   caps: CAPS,
   nextLabel: "Next step",
-  next: [["Implementation", URL.implementation]],
+  next: [["Implementation, to put the roadmap into practice", URL.implementation]],
   faqs: [
     ["How is a gap analysis different from the Readiness Assessment?", "The Readiness Assessment is a short first step that tells you whether you are ready and where to start. A gap analysis is part of a consulting engagement and goes into detail: it compares your current practice with a specific target and tells you exactly what must change."],
     ["Do you recommend specific tools?", "Only when it helps, and never for a commission. We resell no vendor tools, so we recommend what fits your process, often starting with tools you already own."],
@@ -343,8 +359,9 @@ const implementation = {
   metaTitle: "MBSE and Systems Engineering Implementation | BlueKei",
   metaDescription: "MBSE and Systems Engineering implementation on live programmes. Models, requirements, interfaces and tool links set up with your engineers, not for them.",
   crumbs: [["Home", "index.html"], ["Services", URL.services], ["Implementation"]],
-  h1: "MBSE and Systems Engineering <b>Implementation</b>",
-  lead: "A roadmap only pays off once it runs on a real programme. Our engineers work alongside yours to build the models, requirements, interfaces and tool links, and keep them running until your team can do it without us.",
+  h1: "Implementation",
+  sub: "Turn engineering strategies into working practices.",
+  lead: ["BlueKei supports engineering organisations in applying Systems Engineering, Model-Based Systems Engineering (MBSE), Digital Engineering and Digital Thread practices across real engineering programmes.", "We work alongside your engineers on live programmes, build the models, requirements and tool links with them, and stay until your team can run the practice without us."],
   cta: ["Book a discussion", "index.html#contact"],
   whoH2: "When teams call us <b>for implementation</b>",
   who: [
@@ -361,31 +378,29 @@ const implementation = {
     ["Connected tools", "Requirements, models and test data stay linked as they change."],
     ["A team that can carry on", "We hand over step by step, not all at the end."],
   ],
-  focusH2: "Areas <b>of focus</b>",
-  focus: [
-    ["Systems Engineering implementation", "Putting the agreed process, roles and reviews into daily use."],
-    ["MBSE implementation", "System models in SysML or Capella, from context and use cases to functional and physical architecture."],
-    ["Requirements engineering and management", "Writing, structuring and tracing requirements, and managing change."],
-    ["Systems integration and interface management", "Interface definitions, interface agreements with suppliers, and integration planning."],
-    ["Digital Thread and tool integration", "Connecting requirements, modelling, PLM and test tools so information flows without re-typing."],
-    ["Change impact analysis and reuse", "Finding what a requirement change affects, and which models and artefacts can be reused."],
+  areasH2: "Our areas of <b>implementation expertise</b>",
+  areasLead: "Applying Systems Engineering across processes, models, tools and data. BlueKei's implementation work covers four related areas. The actual scope depends on the programme, its engineering environment and your objectives.",
+  areasLabel: "Areas of implementation",
+  areas: [
+    ["Systems Engineering Implementation", "Apply structured Systems Engineering methodologies and processes across engineering activities and programme lifecycles.", ["Setting up Systems Engineering processes, roles and reviews", "Requirements engineering and management", "System integration, interface management and V&V planning"]],
+    ["MBSE Implementation", "Apply model-based approaches to represent system structure, behaviour, requirements and relationships through engineering models.", ["System models in SysML or Capella, from context to physical architecture", "Requirements-to-model traceability", "Modelling guidelines and templates your team can reuse"]],
+    ["Digital Engineering Implementation", "Apply digital engineering practices that connect models, engineering information, tools and processes to support lifecycle activities.", ["Connecting engineering models and data across the lifecycle", "Engineering toolchain configuration"]],
+    ["Digital Thread Implementation", "Establish connections between engineering information and activities to improve continuity, traceability and information exchange across the product lifecycle.", ["Traceability from requirements to models and verification data", "Tool interoperability and data exchange"]],
   ],
-  runsH2: "How an implementation <b>engagement works</b>",
+  runsH2: "From defined engineering approaches <b>to practical application.</b>",
+  runsLead: "Implementation requirements differ from programme to programme. BlueKei can support focused engineering activities or broader implementation initiatives.",
   steps: [
-    ["Pilot", "We start on one subsystem or feature, so you see results within [X weeks] before scaling."],
-    ["Build", "Our engineers and yours build the models, requirements and tool links together on the live programme."],
-    ["Scale", "We extend the practice to more teams and programmes, with guidelines and templates in place."],
-    ["Hand over", "Your engineers take ownership, with coaching from us until they are confident."],
+    ["Define the implementation scope", "Understand programme objectives, engineering requirements, existing processes, tools and expected outcomes. Establish the scope and priorities for implementation."],
+    ["Establish the engineering approach", "Translate the agreed methodology into practical processes, modelling approaches, workflows and engineering activities appropriate to the programme."],
+    ["Pilot, then apply across the programme", "Start on one subsystem or feature to prove the approach, then extend the practices across requirements management, system modelling, architecture, integration and verification."],
+    ["Validate and refine", "Review how the implemented practices perform, identify gaps and refine the approach to improve consistency and usability."],
   ],
-  runNotes: [
-    ["Ways of working:", "on your site, from BlueKei's offices in Pune, Bengaluru and Chennai, or a mix of both. [Confirm with BlueKei.]"],
-    ["Tools we work in:", "[List from BlueKei, for example Cameo Systems Modeler, Capella, IBM Rhapsody, DOORS, Polarion, Jama Connect.] We work in the tools you have. We resell none of them."],
-  ],
+  runNotes: [["", "These stages describe a flexible engagement model. A client may engage BlueKei for a specific implementation activity without requiring a full programme-wide engagement."]],
   proofH2: "Implementation <b>in practice</b>",
   proofHint: "[Likely featured stories: Tata Motors (MBSE and Digital Thread) and Tata Advanced Systems (MBSE adoption on a land combat vehicle programme). To confirm with BlueKei.]",
   caps: ["Model-Based Systems Engineering (MBSE)", "Digital Thread and Interoperability", "Digital Engineering"],
   nextLabel: "Before and after",
-  next: [["Consulting", URL.consulting], ["Training", URL.training]],
+  next: [["Consulting, to set the direction", URL.consulting], ["Training, to build lasting skills", URL.training]],
   faqs: [
     ["Can you implement MBSE without slowing our programme?", "Yes. We start on one subsystem in parallel with your current way of working, and only scale once the approach has proved itself."],
     ["Which MBSE tools do you work with?", "[Tool list.] We work in the tools you already own, and advise on new ones only if there is a real gap. We resell no vendor tools."],
@@ -428,16 +443,18 @@ const training = {
   metaTitle: "Systems Engineering and MBSE Training | BlueKei",
   metaDescription: "Systems Engineering and MBSE training in India for engineers and leaders. Hands-on courses, SysML, INCOSE SEP exam prep and in-house programmes.",
   crumbs: [["Home", "index.html"], ["Services", URL.services], ["Training"]],
-  h1: "Systems Engineering and <b>MBSE Training</b>",
-  lead: "Courses built by practitioners, not presenters. Your engineers learn on real system problems, and often on their own programmes, so the skills last after the course ends.",
+  h1: "Training &amp; <b>Capability Development</b>",
+  sub: "Develop the engineering capabilities your organisation needs to move forward.",
+  lead: ["Equip your engineering teams with the methods and hands-on skills to apply Systems Engineering and MBSE on real programmes.", "BlueKei delivers focused engineering training and capability development programmes designed around organisational requirements, technical objectives and real-world engineering applications."],
   cta: ["See course dates", "#courses"],
-  secondary: ["Plan an in-house programme for your team", "index.html#contact", ""],
+  cta2: ["Plan an in-house programme", "index.html#contact"],
   whoH2: "Training for every level <b>of the team</b>",
   who: [
     "Engineers new to Systems Engineering who need the foundations: the V-model, requirements, architecture and verification.",
     "Engineers moving to MBSE who need hands-on SysML modelling, not slide decks.",
     "Senior engineers and architects who want depth in requirements, architecture, interfaces and verification.",
-    "Engineering leaders who need to plan, staff and govern a Systems Engineering practice, and professionals preparing for INCOSE certification.",
+    "Engineering leaders who need to plan, staff and govern a Systems Engineering practice.",
+    "Professionals preparing for INCOSE certification.",
   ],
   getsH2: "Why our <b>training works</b>",
   gets: [
@@ -449,8 +466,8 @@ const training = {
   runsH2: "", steps: [],
   proofH2: "What participants <b>and clients say</b>",
   caps: ["Model-Based Systems Engineering (MBSE)", "Digital Engineering"],
-  nextLabel: "Services",
-  next: [["Consulting", URL.consulting], ["Implementation", URL.implementation]],
+  nextLabel: "Dates and services",
+  next: [["Training calendar: upcoming public course dates", "#courses"], ["Consulting", URL.consulting], ["Implementation", URL.implementation]],
   faqs: [
     ["Do I need a Systems Engineering background to join?", "No, not for the foundation courses. Systems Engineering Fundamentals starts from first principles. Advanced courses and masterclasses assume the foundations."],
     ["Which tool do you use in the MBSE course?", "We teach in Capella, IBM Rhapsody and Sparx Enterprise Architect [plus any other tools BlueKei confirms]. The method transfers to any SysML tool. In-house programmes can use the tool your team already has."],
@@ -480,7 +497,7 @@ function coursesSection() {
   }).join("\n    ");
   return `<section class="bk-section" id="courses" data-el="Training / Courses" aria-labelledby="courses-h" style="padding-top:0">
   <div class="bk-wrap">
-    ${headRow("Courses", "Courses by <b>track</b>", "courses-h", "Every course can be tailored. Dates for public courses go on the training calendar. [Link the calendar once it exists.]")}
+    ${headRow("Courses", "Courses", "courses-h", "[Each course card links to its own course page with full modules and dates, once those pages exist.]")}
     <!-- In WordPress, make each course a post (custom post type "Course") and render this with a Loop Grid grouped by track. -->
     ${tracks}
     <p class="bk-extra"><strong>MBSE add-on modules</strong> (4 hours each, on request): model management and reuse at scale, parametric analysis, and customising SysML with stereotypes and value types.</p>
@@ -511,7 +528,7 @@ const overview = {
   metaDescription: "Systems Engineering and MBSE services for aerospace, defence, automotive, space, rail and MedTech teams: consulting, implementation and training.",
   crumbs: [["Home", "index.html"], ["Services"]],
   h1: "Engineering expertise. <b>From strategy to application.</b>",
-  lead: ["Consulting to set the direction, implementation that works on a live programme, and training that builds lasting skills.", "For aerospace, defence, automotive, space, rail and MedTech teams, in the tools they already use. We resell no vendor tools."],
+  lead: ["BlueKei offers three Systems Engineering services: consulting to set the direction, implementation to make it work on a live programme, and training to build skills that last.", "We work with aerospace, defence, automotive, space, rail and MedTech teams, in the tools they already use. We resell no vendor tools."],
   cta: ["Book a discussion", "index.html#contact"],
   faqs: [
     ["What Systems Engineering services does BlueKei offer?", "Three: Systems Engineering consulting, MBSE and Systems Engineering implementation, and training and capability development. Most clients start with a Readiness Assessment or consulting."],
@@ -535,49 +552,51 @@ function overviewBody(p) {
   ].map(([q, a, h]) => `<div class="bk-match__row"><q>${esc(q)}</q><a href="${p}${h}">${chev}${a}</a></div>`).join("\n      ");
 
   const cards = [
-    ["01", "Consulting", "Get the direction right.", "We compare your current practice with where you need to be, design the approach that fits your programmes, and give you a costed roadmap.", "Gap analysis, Systems Engineering approach, roadmap, tool advice.", URL.consulting, "Explore Consulting", ""],
-    ["02", "Implementation", "Make it work on a live programme.", "Our engineers work alongside yours to build the models, requirements, interfaces and tool links, then hand them over step by step.", "Working models, traceability, connected tools, a team that can carry on.", URL.implementation, "Explore Implementation", " bk-service--featured"],
-    ["03", "Training and Capability Development", "Build skills that last.", "Hands-on courses in Systems Engineering and MBSE, in-house programmes, and coaching on live work.", "Trained engineers and leaders, INCOSE SEP exam preparation, coaching.", URL.training, "Explore Training", ""],
-  ].map(([n, h, tag, body, del, href, l, cls]) => `<a class="bk-service${cls}" href="${p}${href}">
+    ["01 · Advisory", "Systems Engineering Consulting", "Understand your current position. Define the way forward.", "Assess existing engineering practices, identify capability gaps and develop strategies and roadmaps for Systems Engineering, MBSE, Digital Engineering and Digital Thread adoption.", ["Systems Engineering assessment and strategy", "MBSE advisory and adoption roadmap", "Digital Engineering strategy", "Digital Thread strategy", "Engineering process and systems architecture assessment"], URL.consulting, "Explore Consulting", ""],
+    ["02 · Delivery", "Implementation", "Move from engineering strategy to practical application.", "Apply Systems Engineering and MBSE methodologies to live programmes. BlueKei supports organisations in translating engineering processes and strategies into practical applications across requirements, architecture, integration and verification.", ["Systems Engineering implementation", "MBSE implementation", "Requirements engineering and management", "Systems integration and interface management", "Digital Thread and interoperability", "Engineering technology integration"], URL.implementation, "Explore Implementation", " bk-service--featured"],
+    ["03 · Capability Development", "Training &amp; Capability Development", "Build engineering capabilities that last.", "Develop the knowledge and practical skills required to adopt, apply and sustain modern engineering practices. BlueKei offers training and capability development aligned with organisational needs and real engineering applications.", ["Systems Engineering training", "MBSE and SysML training", "Engineering tool-specific training", "Customised corporate programmes", "Coaching on live engineering work"], URL.training, "Explore Training", ""],
+  ].map(([n, h, tag, body, keys, href, l, cls]) => `<a class="bk-service${cls}" href="${p}${href}">
         <span class="bk-service__num">${n}</span>
         <strong class="bk-h3">${h}</strong>
         <span class="bk-service__tag">${tag}</span>
         <span class="bk-service__text">${body}</span>
-        <span class="bk-service__text"><strong style="color:#FFFFFF">Delivers:</strong> ${del}</span>
+        <span class="bk-service__keys">Key areas</span>
+        <ul class="bk-service__list">${keys.map((k) => `<li>${k}</li>`).join("")}</ul>
         <span class="bk-link">${l}</span>
       </a>`).join("\n      ");
 
   const flow = [["Readiness Assessment", "index.html#readiness"], ["Consulting", URL.consulting], ["Implementation", URL.implementation], ["Training", URL.training]]
     .map(([l, h]) => `<li><i aria-hidden="true"></i><a href="${p}${h}">${l}</a></li>`).join("");
 
+  // Capability pages are not built yet: the "Explore" lines become links once they exist.
   const caps = [
-    ["Digital Engineering", "Connecting engineering methods, data and tools across the product lifecycle."],
-    ["Model-Based Systems Engineering (MBSE)", "System models as the main engineering record, from needs to verification."],
-    ["Digital Thread and Interoperability", "Keeping requirements, models, PLM and test data linked as they change."],
-  ].map(([a, b]) => `<div class="bk-focus__card">${chev}<strong>${a}</strong><p>${b}</p></div>`).join("");
+    ["Model-Based Systems Engineering (MBSE)", "Apply model-based methodologies to represent, analyse and manage complex systems, connecting requirements, architecture and design through system models.", "Explore MBSE"],
+    ["Digital Engineering", "Bring engineering processes, digital models, data and technologies together to support connected engineering activities across the product lifecycle.", "Explore Digital Engineering"],
+    ["Digital Thread", "Establish continuity and traceability of engineering information across disciplines, tools, teams and product lifecycle stages.", "Explore Digital Thread"],
+  ].map(([a, b, l]) => `<div class="bk-focus__card">${chev}<strong>${a}</strong><p>${b}</p><span class="bk-cap-link">${l} ${arrow}</span></div>`).join("");
 
   return sec("Services / Which service", "which-h", "", `${headRow("Which service do I need?", "Start with <b>where you are.</b>", "which-h", "")}
     <div class="bk-match">
       <div class="bk-match__head" aria-hidden="true"><span>Your situation</span><span>Where to start</span></div>
       ${rows}
     </div>
-    <p class="bk-p" style="margin-top:24px">Not sure? <a href="${p}index.html#contact" style="color:var(--bk-accent);font-weight:600">Book a discussion</a> and we'll point you to the right starting place, even if it isn't us.</p>`)
-  + sec("Services / Our services", "ours-h", "bk-section--deep", `${headRow("Our services", "Three services, <b>one practice.</b>", "ours-h", "")}
+    <p class="bk-p" style="margin-top:24px">Not sure? <a href="${p}index.html#contact" style="color:#1F55E0;font-weight:600">Book a discussion</a> and we'll point you to the right starting place, even if it isn't us.</p>`)
+  + sec("Services / Our services", "ours-h", "bk-section--deep", `${headRow("Our services", "Our <b>services</b>", "ours-h", "")}
     <div class="bk-cards3">
       ${cards}
     </div>`)
   + sec("Services / Path", "path-h", "", `<div class="bk-duo">
-      <div class="bk-duo__head"><h2 class="bk-h2" id="path-h">One path, <b>at your pace.</b></h2></div>
+      <div class="bk-duo__head"><h2 class="bk-h2" id="path-h">How we <b>work</b></h2></div>
       <div>
-        <p class="bk-lead" style="margin-bottom:48px">Most clients start with a Readiness Assessment or consulting, then move into implementation and training as the practice grows. You can start at any step, and stop at any step.</p>
+        <p class="bk-lead" style="margin-bottom:48px">Most clients start with a Readiness Assessment or consulting, then move into implementation and training as the practice grows. You can start at any step.</p>
         <ol class="bk-flow">${flow}</ol>
       </div>
     </div>`)
-  + sec("Services / Capabilities", "caps-h", "", `${headRow("Capabilities behind the services", "What we bring <b>to every engagement.</b>", "caps-h", "")}
-    <div class="bk-focus">${caps}</div>
-    <div class="bk-related" style="margin-top:56px">
-      <div class="bk-related__col" style="grid-column:1 / -1"><h3>Where we work</h3><div class="bk-chiplinks">${INDUSTRIES.map((i) => `<a href="${p}index.html#industries">${i}</a>`).join("")}</div></div>
-    </div>`).replace('class="bk-section"', 'class="bk-section" style="padding-top:0"');
+  + sec("Services / Capabilities", "caps-h", "", `${headRow("Capabilities behind the services", "Capabilities behind <b>every service</b>", "caps-h", "Every service draws on three capabilities. Each has its own page with more detail.")}
+    <div class="bk-focus">${caps}</div>`).replace('class="bk-section"', 'class="bk-section" style="padding-top:0"')
+  + sec("Services / Industries", "where-h", "", `${headRow("Industries", "Where we <b>work</b>", "where-h", "")}
+    <!-- Each name links to its industry page once those pages exist. -->
+    <div class="bk-chiplinks">${INDUSTRIES.map((i) => `<a href="${p}index.html#industries">${i}</a>`).join("")}</div>`).replace('class="bk-section"', 'class="bk-section" style="padding-top:0"');
 }
 
 /* ---------------- About page ---------------- */
@@ -890,7 +909,7 @@ function servicePage(page, url, extra = "") {
   const p = "../".repeat(url.split("/").length - 1);
   page.schema = schema(page, url);
   return head(p, page) + hero(p, page) + `\n<main id="main">\n` + whoFor(page) + gets(page)
-    + (page.focus ? focus(page) : "") + extra + (page.steps.length ? runs(page) : "")
+    + (page.areas ? areas(page) : page.focus ? focus(page) : "") + extra + (page.steps.length ? runs(page) : "")
     + proof(page) + related(p, page) + faqs(page) + closing(p, page) + `</main>\n\n` + footer(p);
 }
 
