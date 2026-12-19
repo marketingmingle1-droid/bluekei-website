@@ -510,7 +510,7 @@ const overview = {
   metaTitle: "Systems Engineering Services in India | BlueKei",
   metaDescription: "Systems Engineering and MBSE services for aerospace, defence, automotive, space, rail and MedTech teams: consulting, implementation and training.",
   crumbs: [["Home", "index.html"], ["Services"]],
-  h1: "Systems Engineering <b>Services</b>",
+  h1: "Engineering expertise. <b>From strategy to application.</b>",
   lead: "BlueKei offers three Systems Engineering services: consulting to set the direction, implementation to make it work on a live programme, and training to build skills that last. We work with aerospace, defence, automotive, space, rail and MedTech teams, in the tools they already use. We resell no vendor tools.",
   cta: ["Book a discussion", "index.html#contact"],
   faqs: [
