@@ -508,3 +508,34 @@
   dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
   dlg.addEventListener('close', function () { if (opener && opener.focus) opener.focus(); });
 })();
+
+/* Header submenus: hover opens them with a mouse (CSS); the chevron button
+   toggles them for touch and keyboard. Escape or a click outside closes. */
+(function () {
+  var dds = document.querySelectorAll("[data-dd]");
+  if (!dds.length) return;
+  function close(dd, focus) {
+    dd.classList.remove("is-open");
+    var b = dd.querySelector(".bk-dd__btn");
+    b.setAttribute("aria-expanded", "false");
+    if (focus) b.focus();
+  }
+  dds.forEach(function (dd) {
+    var btn = dd.querySelector(".bk-dd__btn");
+    btn.addEventListener("click", function () {
+      var open = !dd.classList.contains("is-open");
+      dds.forEach(function (o) { if (o !== dd) close(o); });
+      dd.classList.toggle("is-open", open);
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    dd.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && dd.classList.contains("is-open")) { e.stopPropagation(); close(dd, true); }
+    });
+    dd.addEventListener("focusout", function (e) {
+      if (!dd.contains(e.relatedTarget)) close(dd);
+    });
+  });
+  document.addEventListener("click", function (e) {
+    dds.forEach(function (dd) { if (!dd.contains(e.target)) close(dd); });
+  });
+})();

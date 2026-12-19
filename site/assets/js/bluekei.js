@@ -10,6 +10,8 @@
   var menu = document.getElementById("bk-menu");
   var openBtn = document.querySelector(".bk-header .bk-burger");
   var closeBtn = document.querySelector(".bk-menu__close");
+  /* Lift the menu out of the hero so no section's stacking context can cover it */
+  if (menu && menu.parentNode !== document.body) document.body.appendChild(menu);
   function setMenu(open) {
     if (!menu) return;
     menu.classList.toggle("is-open", open);
@@ -370,5 +372,94 @@
       });
     });
     pick(0, false, true);
+  })();
+
+  /* Lists marked data-pop: items pop in one by one when they scroll into view */
+  (function () {
+    var lists = document.querySelectorAll("[data-pop]");
+    if (!lists.length || reduce || !("IntersectionObserver" in window)) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.classList.add("is-in");
+        io.unobserve(e.target);
+      });
+    }, { threshold: 0.35 });
+    lists.forEach(function (l) { l.classList.add("is-armed"); io.observe(l); });
+  })();
+
+  /* Industry carousel (Services overview): curved row of cards, the centre one is active */
+  (function () {
+    var wk = document.querySelector("[data-wk]");
+    if (!wk) return;
+    var items = Array.prototype.slice.call(wk.querySelectorAll(".bk-wk__item"));
+    var prev = wk.querySelector("[data-wk-prev]"), next = wk.querySelector("[data-wk-next]");
+    var cur = Math.min(2, items.length - 1);
+    wk.classList.add("is-ready");
+    function go(n) {
+      cur = Math.max(0, Math.min(items.length - 1, n));
+      items.forEach(function (it, i) {
+        var d = i - cur, ad = Math.abs(d);
+        it.style.setProperty("--d", d);
+        it.style.setProperty("--ad", ad);
+        it.style.setProperty("--op", ad > 3 ? 0 : 1);
+        it.classList.toggle("is-active", d === 0);
+      });
+      prev.disabled = cur === 0;
+      next.disabled = cur === items.length - 1;
+    }
+    prev.addEventListener("click", function () { go(cur - 1); });
+    next.addEventListener("click", function () { go(cur + 1); });
+    items.forEach(function (it, i) {
+      var a = it.querySelector("a");
+      /* A side card comes to the centre first; the centre card follows its link */
+      a.addEventListener("click", function (e) { if (i !== cur) { e.preventDefault(); go(i); } });
+      /* Keyboard focus brings the card to the centre (mouse clicks are handled above) */
+      a.addEventListener("focus", function () { if (a.matches(":focus-visible")) go(i); });
+    });
+    /* Swipe on touch screens */
+    var x0 = null;
+    wk.addEventListener("pointerdown", function (e) { if (e.pointerType !== "mouse") x0 = e.clientX; });
+    wk.addEventListener("pointerup", function (e) {
+      if (x0 === null) return;
+      var dx = e.clientX - x0; x0 = null;
+      if (Math.abs(dx) > 40) go(cur + (dx < 0 ? 1 : -1));
+    });
+    wk.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") { e.preventDefault(); go(cur + 1); items[cur].querySelector("a").focus(); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); go(cur - 1); items[cur].querySelector("a").focus(); }
+    });
+    go(cur);
+  })();
+
+  /* Header submenus: hover opens them with a mouse (CSS); the chevron button
+     toggles them for touch and keyboard. Escape or a click outside closes. */
+  (function () {
+    var dds = document.querySelectorAll("[data-dd]");
+    if (!dds.length) return;
+    function close(dd, focus) {
+      dd.classList.remove("is-open");
+      var b = dd.querySelector(".bk-dd__btn");
+      b.setAttribute("aria-expanded", "false");
+      if (focus) b.focus();
+    }
+    dds.forEach(function (dd) {
+      var btn = dd.querySelector(".bk-dd__btn");
+      btn.addEventListener("click", function () {
+        var open = !dd.classList.contains("is-open");
+        dds.forEach(function (o) { if (o !== dd) close(o); });
+        dd.classList.toggle("is-open", open);
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+      dd.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && dd.classList.contains("is-open")) { e.stopPropagation(); close(dd, true); }
+      });
+      dd.addEventListener("focusout", function (e) {
+        if (!dd.contains(e.relatedTarget)) close(dd);
+      });
+    });
+    document.addEventListener("click", function (e) {
+      dds.forEach(function (dd) { if (!dd.contains(e.target)) close(dd); });
+    });
   })();
 })();

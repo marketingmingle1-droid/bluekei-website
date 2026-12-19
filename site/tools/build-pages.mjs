@@ -18,6 +18,7 @@ const URL = {
   about: "about/index.html",
 };
 const INDUSTRIES = ["Aerospace and Defence", "Automotive", "Space", "Rail and Metro", "MedTech"];
+const WORK_NAMES = ["Aerospace", "Defence", "Automotive", "Space", "Rail and Metro", "MedTech"];
 const CAPS = ["Digital Engineering", "Model-Based Systems Engineering (MBSE)", "Digital Thread and Interoperability"];
 
 const chev = '<span class="bk-chev"></span>';
@@ -48,17 +49,54 @@ function head(p, page) {
 `;
 }
 
-function header(p, current) {
-  const nav = [
-    ["Services", p + URL.services],
-    ["Industries", p + "index.html#industries"],
-    ["HyperKube", p + "index.html#hyperkube"],
-    ["Resources", p + "news/index.html"],
-    ["About", p + URL.about],
-    ["Careers", p + "index.html#careers"],
+/* Main navigation with submenus. Shared by the inner pages and the homepage
+   (the homepage header is patched between the nav:start / nav:end markers). */
+function navData(p, home) {
+  const h = (x) => (home && x.startsWith("index.html#") ? x.slice(10) : p + x);
+  return [
+    ["Services", h(URL.services), [
+      ["Services overview", h(URL.services), "Find the right starting point"],
+      ["Systems Engineering Consulting", h(URL.consulting), "Understand your position. Define the way forward."],
+      ["Implementation", h(URL.implementation), "Move from strategy to practical application."],
+      ["Training &amp; Capability Development", h(URL.training), "Build engineering capabilities that last."],
+      ["Readiness Assessment", h("index.html#readiness"), "Find out where you stand and where to start."],
+    ]],
+    ["Industries", h("index.html#industries"), WORK_NAMES.map((n) => [n, h("index.html#industries")])],
+    ["HyperKube", h("index.html#hyperkube")],
+    ["Resources", h("news/index.html"), [
+      ["Case studies", h("news/index.html")],
+      ["Articles", h("news/index.html")],
+      ["Blog", h("news/index.html")],
+    ]],
+    ["About", h(URL.about), [
+      ["About BlueKei", h(URL.about)],
+      ["BlueKei in Action", h(URL.about + "#recognition")],
+      ["Contact", h("index.html#contact")],
+    ]],
+    ["Careers", h("index.html#contact")],
   ];
-  const links = nav.map(([l, h]) => `<a href="${h}"${l === current ? ' aria-current="page"' : ""}>${l}</a>`).join("\n        ");
-  const mlinks = nav.map(([l, h]) => `<a class="bk-menu__link" href="${h}">${l}</a>`).join("\n    ");
+}
+const DD_CHEV = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function navLinks(p, current, home) {
+  return navData(p, home).map(([l, href, sub]) => {
+    const cur = l === current ? ' aria-current="page"' : "";
+    if (!sub) return `<a href="${href}"${cur}>${l}</a>`;
+    const id = "dd-" + l.toLowerCase();
+    const wide = sub.some((x) => x[2]);
+    const items = sub.map(([n, sh, d]) => `<li><a href="${sh}">${d ? `<b>${n}</b><span>${d}</span>` : n}</a></li>`).join("");
+    return `<div class="bk-dd" data-dd><a class="bk-dd__top" href="${href}"${cur}>${l}</a><button type="button" class="bk-dd__btn" aria-expanded="false" aria-controls="${id}" aria-label="${l} menu">${DD_CHEV}</button><div class="bk-dd__panel${wide ? " bk-dd__panel--wide" : ""}" id="${id}"><ul>${items}</ul></div></div>`;
+  }).join("\n        ");
+}
+function menuLinks(p, home, linkCls) {
+  return navData(p, home).map(([l, href, sub]) => {
+    if (!sub) return `<a class="${linkCls}" href="${href}">${l}</a>`;
+    return `<details class="bk-mdd"><summary class="${linkCls}">${l}</summary><div class="bk-mdd__list">${sub.map(([n, sh]) => `<a href="${sh}">${n}</a>`).join("")}</div></details>`;
+  }).join("\n    ");
+}
+
+function header(p, current) {
+  const links = navLinks(p, current, false);
+  const mlinks = menuLinks(p, false, "bk-menu__link");
   return `  <header class="bk-header">
     <div class="bk-wrap bk-header__bar">
       <a class="bk-logo" href="${p}index.html" aria-label="BlueKei home"><img src="${p}assets/img/logo-white.svg" alt="BlueKei" width="127" height="26"></a>
@@ -592,18 +630,29 @@ function overviewBody(p) {
     ["01 · Advisory", "Systems Engineering Consulting", "Understand your current position. Define the way forward.", "Assess existing engineering practices, identify capability gaps and develop strategies and roadmaps for Systems Engineering, MBSE, Digital Engineering and Digital Thread adoption.", ["Systems Engineering assessment and strategy", "MBSE advisory and adoption roadmap", "Digital Engineering strategy", "Digital Thread strategy", "Engineering process and systems architecture assessment"], URL.consulting, "Explore Consulting", ""],
     ["02 · Delivery", "Implementation", "Move from engineering strategy to practical application.", "Apply Systems Engineering and MBSE methodologies to live programmes. BlueKei supports organisations in translating engineering processes and strategies into practical applications across requirements, architecture, integration and verification.", ["Systems Engineering implementation", "MBSE implementation", "Requirements engineering and management", "Systems integration and interface management", "Digital Thread and interoperability", "Engineering technology integration"], URL.implementation, "Explore Implementation", " bk-service--featured"],
     ["03 · Capability Development", "Training &amp; Capability Development", "Build engineering capabilities that last.", "Develop the knowledge and practical skills required to adopt, apply and sustain modern engineering practices. BlueKei offers training and capability development aligned with organisational needs and real engineering applications.", ["Systems Engineering training", "MBSE and SysML training", "Engineering tool-specific training", "Customised corporate programmes", "Coaching on live engineering work"], URL.training, "Explore Training", ""],
-  ].map(([n, h, tag, body, keys, href, l, cls]) => `<a class="bk-service${cls}" href="${p}${href}">
-        <span class="bk-service__num">${n}</span>
-        <strong class="bk-h3">${h}</strong>
-        <span class="bk-service__tag">${tag}</span>
-        <span class="bk-service__text">${body}</span>
-        <span class="bk-service__keys">Key areas</span>
-        <ul class="bk-service__list">${keys.map((k) => `<li>${k}</li>`).join("")}</ul>
-        <span class="bk-link">${l}</span>
+  ].map(([n, h, tag, body, keys, href, l, cls], i) => `<a class="bk-scard" href="${p}${href}" style="--i:${i}">
+        <span class="bk-scard__img" aria-hidden="true"><img src="${p}assets/img/stock/svc-${["consulting", "implementation", "training"][i]}.jpg" alt="" width="1200" height="800" loading="lazy"></span>
+        <span class="bk-scard__body">
+          <span class="bk-scard__label">${n}</span>
+          <strong class="bk-scard__title">${h}</strong>
+          <span class="bk-scard__text">${tag}</span>
+          <span class="bk-scard__go" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          <span class="bk-sr">${l}</span>
+        </span>
       </a>`).join("\n      ");
 
-  const flow = [["Readiness Assessment", "index.html#readiness"], ["Consulting", URL.consulting], ["Implementation", URL.implementation], ["Training", URL.training]]
-    .map(([l, h]) => `<li><i aria-hidden="true"></i><a href="${p}${h}">${l}</a></li>`).join("");
+  const WORK = [
+    ["Aerospace", "Aircraft and avionics programmes", "wk-aero.jpg", "An aircraft in flight"],
+    ["Defence", "Land, air and naval systems", "wk-defence.jpg", "Defence engineering"],
+    ["Automotive", "Vehicles, platforms and E/E systems", "wk-auto.jpg", "A car on an assembly line"],
+    ["Space", "Satellites and launch systems", "wk-space.jpg", "A satellite above the Earth"],
+    ["Rail and Metro", "Rolling stock and signalling", "wk-rail.jpg", "A metro train at a platform"],
+    ["MedTech", "Regulated medical devices", "wk-medtech.jpg", "A medical device being tested"],
+  ];
+
+  // How we work: four steps that pop in one by one (bluekei.js adds is-armed, then is-in on scroll)
+  const FLOW_ICONS = [svgI('<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9z"/><path d="M9 13l2 2 4-4"/>'), SEL_ICONS[0], SEL_ICONS[3], SEL_ICONS[5]];
+  const flow = PATH.map(([k, l, line, h], i) => `<li style="--i:${i}"><span class="bk-flow__dot" aria-hidden="true">${FLOW_ICONS[i]}</span><a href="${p}${h}">${l}</a><span class="bk-flow__line">${line}</span></li>`).join("");
 
   // Capability pages are not built yet: the "Explore" lines become links once they exist.
   const caps = [
@@ -622,22 +671,30 @@ function overviewBody(p) {
       </div>
     </div>
     <p class="bk-p" style="margin-top:24px">Not sure? <a href="${p}index.html#contact" style="color:#1F55E0;font-weight:600">Book a discussion</a> and we'll point you to the right starting place, even if it isn't us.</p>`)
-  + sec("Services / Our services", "ours-h", "bk-section--deep", `${headRow("Our services", "Our <b>services</b>", "ours-h", "")}
-    <div class="bk-cards3">
+  + sec("Services / Our services", "ours-h", "", `${headRow("Our services", "Our <b>services</b>", "ours-h", "")}
+    <div class="bk-scards">
       ${cards}
     </div>`)
   + sec("Services / Path", "path-h", "", `<div class="bk-duo">
       <div class="bk-duo__head"><h2 class="bk-h2" id="path-h">How we <b>work</b></h2></div>
       <div>
         <p class="bk-lead" style="margin-bottom:48px">Most clients start with a Readiness Assessment or consulting, then move into implementation and training as the practice grows. You can start at any step.</p>
-        <ol class="bk-flow">${flow}</ol>
+        <ol class="bk-flow bk-flow--pop" data-pop>${flow}</ol>
       </div>
     </div>`)
   + sec("Services / Capabilities", "caps-h", "", `${headRow("Capabilities behind the services", "Capabilities behind <b>every service</b>", "caps-h", "Every service draws on three capabilities. Each has its own page with more detail.")}
     <div class="bk-focus">${caps}</div>`).replace('class="bk-section"', 'class="bk-section" style="padding-top:0"')
   + sec("Services / Industries", "where-h", "", `${headRow("Industries", "Where we <b>work</b>", "where-h", "")}
-    <!-- Each name links to its industry page once those pages exist. -->
-    <div class="bk-chiplinks">${INDUSTRIES.map((i) => `<a href="${p}index.html#industries">${i}</a>`).join("")}</div>`).replace('class="bk-section"', 'class="bk-section" style="padding-top:0"');
+    <!-- Six industry cards in a curved carousel (bluekei.js "industry carousel"). Each links to its industry page once those pages exist. -->
+    <div class="bk-wk" data-wk>
+      <ul class="bk-wk__track" aria-label="Industries we work in">
+        ${WORK.map(([n, line, img, alt], i) => `<li class="bk-wk__item" style="--i:${i}"><a class="bk-wk__card" href="${p}index.html#industries" aria-label="${esc(n)}"><img src="${p}assets/img/stock/${img}" alt="${esc(alt)}" width="1200" height="800" loading="lazy"><span class="bk-wk__name">${n}</span><span class="bk-wk__line"><span>${line}</span></span></a></li>`).join("\n        ")}
+      </ul>
+      <div class="bk-wk__nav">
+        <button type="button" class="bk-wk__btn" data-wk-prev aria-label="Previous industry"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+        <button type="button" class="bk-wk__btn bk-wk__btn--next" data-wk-next aria-label="Next industry"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </div>
+    </div>`).replace('class="bk-section"', 'class="bk-section bk-wk-sec" style="padding-top:0"');
 }
 
 /* ---------------- About page ---------------- */
@@ -966,4 +1023,14 @@ write("training", URL.training, servicePage(training, URL.training, coursesSecti
   const p = "../";
   about.schema = aboutSchema();
   write("about", URL.about, head(p, about) + hero(p, about) + `\n<main id="main">\n` + aboutBody(p) + closing(p, about) + `</main>\n\n` + footer(p, about.credits));
+}
+
+/* Homepage and news use the hs-* header (home.css / home.js). Keep their nav in step. */
+import { readFileSync } from "node:fs";
+for (const [file, p, home, current] of [["index.html", "", true, ""], ["news/index.html", "../", false, "Resources"]]) {
+  let html = readFileSync(file, "utf8");
+  html = html.replace(/(<nav class="hs-nav" aria-label="Main">)[\s\S]*?(\n      <\/nav>)/, `$1\n        ${navLinks(p, current, home)}$2`);
+  html = html.replace(/(<div class="hs-menu" id="hs-menu" hidden>)[\s\S]*?(\n      <a class="hs-btn")/, `$1\n      ${menuLinks(p, home, "hs-menu__link").replace(/\n    /g, "\n      ")}$2`);
+  writeFileSync(file, html);
+  console.log("patched nav in", file);
 }

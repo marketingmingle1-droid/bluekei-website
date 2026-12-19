@@ -33,11 +33,11 @@
         <img class="hs-logo--navy" src="assets/img/logo-navy.svg" alt="" width="127" height="26">
       </a>
       <nav class="hs-nav" aria-label="Main">
-        <a href="services/index.html">Services</a>
-        <a href="#industries">Industries</a>
+        <div class="bk-dd" data-dd><a class="bk-dd__top" href="services/index.html">Services</a><button type="button" class="bk-dd__btn" aria-expanded="false" aria-controls="dd-services" aria-label="Services menu"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="bk-dd__panel bk-dd__panel--wide" id="dd-services"><ul><li><a href="services/index.html"><b>Services overview</b><span>Find the right starting point</span></a></li><li><a href="services/systems-engineering-consulting/index.html"><b>Systems Engineering Consulting</b><span>Understand your position. Define the way forward.</span></a></li><li><a href="services/implementation/index.html"><b>Implementation</b><span>Move from strategy to practical application.</span></a></li><li><a href="services/training/index.html"><b>Training &amp; Capability Development</b><span>Build engineering capabilities that last.</span></a></li><li><a href="#readiness"><b>Readiness Assessment</b><span>Find out where you stand and where to start.</span></a></li></ul></div></div>
+        <div class="bk-dd" data-dd><a class="bk-dd__top" href="#industries">Industries</a><button type="button" class="bk-dd__btn" aria-expanded="false" aria-controls="dd-industries" aria-label="Industries menu"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="bk-dd__panel" id="dd-industries"><ul><li><a href="#industries">Aerospace</a></li><li><a href="#industries">Defence</a></li><li><a href="#industries">Automotive</a></li><li><a href="#industries">Space</a></li><li><a href="#industries">Rail and Metro</a></li><li><a href="#industries">MedTech</a></li></ul></div></div>
         <a href="#hyperkube">HyperKube</a>
-        <a href="news/index.html">Resources</a>
-        <a href="about/index.html">About</a>
+        <div class="bk-dd" data-dd><a class="bk-dd__top" href="news/index.html">Resources</a><button type="button" class="bk-dd__btn" aria-expanded="false" aria-controls="dd-resources" aria-label="Resources menu"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="bk-dd__panel" id="dd-resources"><ul><li><a href="news/index.html">Case studies</a></li><li><a href="news/index.html">Articles</a></li><li><a href="news/index.html">Blog</a></li></ul></div></div>
+        <div class="bk-dd" data-dd><a class="bk-dd__top" href="about/index.html">About</a><button type="button" class="bk-dd__btn" aria-expanded="false" aria-controls="dd-about" aria-label="About menu"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="bk-dd__panel" id="dd-about"><ul><li><a href="about/index.html">About BlueKei</a></li><li><a href="about/index.html#recognition">BlueKei in Action</a></li><li><a href="#contact">Contact</a></li></ul></div></div>
         <a href="#contact">Careers</a>
       </nav>
       <a class="hs-btn hs-btn--sm hs-header__cta" href="#contact">Book a discussion</a>
@@ -46,11 +46,12 @@
       </button>
     </div>
     <div class="hs-menu" id="hs-menu" hidden>
-      <a href="services/index.html">Services</a>
-      <a href="#industries">Industries</a>
-      <a href="#hyperkube">HyperKube</a>
-      <a href="news/index.html">Resources</a>
-      <a href="about/index.html">About</a>
+      <details class="bk-mdd"><summary class="hs-menu__link">Services</summary><div class="bk-mdd__list"><a href="services/index.html">Services overview</a><a href="services/systems-engineering-consulting/index.html">Systems Engineering Consulting</a><a href="services/implementation/index.html">Implementation</a><a href="services/training/index.html">Training &amp; Capability Development</a><a href="#readiness">Readiness Assessment</a></div></details>
+      <details class="bk-mdd"><summary class="hs-menu__link">Industries</summary><div class="bk-mdd__list"><a href="#industries">Aerospace</a><a href="#industries">Defence</a><a href="#industries">Automotive</a><a href="#industries">Space</a><a href="#industries">Rail and Metro</a><a href="#industries">MedTech</a></div></details>
+      <a class="hs-menu__link" href="#hyperkube">HyperKube</a>
+      <details class="bk-mdd"><summary class="hs-menu__link">Resources</summary><div class="bk-mdd__list"><a href="news/index.html">Case studies</a><a href="news/index.html">Articles</a><a href="news/index.html">Blog</a></div></details>
+      <details class="bk-mdd"><summary class="hs-menu__link">About</summary><div class="bk-mdd__list"><a href="about/index.html">About BlueKei</a><a href="about/index.html#recognition">BlueKei in Action</a><a href="#contact">Contact</a></div></details>
+      <a class="hs-menu__link" href="#contact">Careers</a>
       <a class="hs-btn" href="#contact">Book a discussion</a>
     </div>
   </header>
