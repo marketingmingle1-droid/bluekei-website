@@ -538,7 +538,7 @@ function formatsSection() {
 }
 
 const overview = {
-  key: "overview", el: "Services", serviceName: "Systems Engineering Services", noPath: true, leadBelow: true, animateH1: true, bg: ["assets/img/stock/services-hero.jpg", 2400, 1601], credits: [["thisisengineering", "ThisisEngineering"]],
+  key: "overview", el: "Services", serviceName: "Systems Engineering Services", noPath: true, leadBelow: true, animateH1: true, bg: ["assets/img/stock/services-hero.jpg", 2400, 1601], credits: [["thisisengineering", "ThisisEngineering"], ["officestock", "Sebastian Herrmann"], ["followtherabbit", "Evgeniy Surzhan"], ["campaign_creators", "Campaign Creators"]],
   metaTitle: "Systems Engineering Services in India | BlueKei",
   metaDescription: "Systems Engineering and MBSE services for aerospace, defence, automotive, space, rail and MedTech teams: consulting, implementation and training.",
   crumbs: [["Home", "index.html"], ["Services"]],
@@ -560,19 +560,22 @@ function overviewBody(p) {
   // Situation selector: pick a situation on the left, the panel on the right shows where to start.
   // All six panels are in the HTML (readable without JS and by search engines); bluekei.js shows one at a time.
   const SIT = [
-    ["Our customer is asking for MBSE and we don't have a plan.", "Readiness Assessment, then Consulting", "Start with a short Readiness Assessment to see where you stand. Consulting then turns that into a plan that meets the requirement without stalling delivery.", [["Book a Readiness Assessment", "index.html#readiness"], ["Explore Consulting", URL.consulting]]],
-    ["We know we need to change, but not exactly what or in what order.", "Consulting", "We find where your engineering practice falls short and give you a costed roadmap: priorities, effort and timeline, written for leadership sign-off.", [["Explore Consulting", URL.consulting]]],
-    ["An audit or customer review is coming and we're not sure we'll pass.", "Consulting (gap analysis)", "A gap analysis compares your current practice with the standard or customer requirement, and tells you exactly what must change before the review.", [["Explore Consulting", URL.consulting]]],
-    ["We have a roadmap, but no one who has done this on a live programme.", "Implementation", "Our engineers work alongside yours on the live programme. We start on one subsystem to prove the approach, then hand over step by step.", [["Explore Implementation", URL.implementation]]],
-    ["We bought the tools, but nobody uses them properly.", "Consulting, then Implementation", "Consulting agrees one method for the tools you already own. Implementation then puts that method to work on a live programme.", [["Explore Consulting", URL.consulting], ["Explore Implementation", URL.implementation]]],
-    ["Our engineers need Systems Engineering or MBSE skills.", "Training", "Hands-on courses in Systems Engineering and MBSE, as public courses or in-house programmes, with optional coaching on live work.", [["Explore Training", URL.training]]],
+    ["Our customer is asking for MBSE and we don't have a plan.", "Readiness Assessment, then Consulting", "Start with a short Readiness Assessment to see where you stand. Consulting then turns that into a plan that meets the requirement without stalling delivery.", [["Book a Readiness Assessment", "index.html#readiness"], ["Explore Consulting", URL.consulting]], "Four engineers reviewing papers together at a table"],
+    ["We know we need to change, but not exactly what or in what order.", "Consulting", "We find where your engineering practice falls short and give you a costed roadmap: priorities, effort and timeline, written for leadership sign-off.", [["Explore Consulting", URL.consulting]], "Two colleagues sketching ideas on a whiteboard"],
+    ["An audit or customer review is coming and we're not sure we'll pass.", "Consulting (gap analysis)", "A gap analysis compares your current practice with the standard or customer requirement, and tells you exactly what must change before the review.", [["Explore Consulting", URL.consulting]], "An engineer measuring technical drawings with a caliper"],
+    ["We have a roadmap, but no one who has done this on a live programme.", "Implementation", "Our engineers work alongside yours on the live programme. We start on one subsystem to prove the approach, then hand over step by step.", [["Explore Implementation", URL.implementation]], "Two engineers pointing at a printed plan on a table"],
+    ["We bought the tools, but nobody uses them properly.", "Consulting, then Implementation", "Consulting agrees one method for the tools you already own. Implementation then puts that method to work on a live programme.", [["Explore Consulting", URL.consulting], ["Explore Implementation", URL.implementation]], "Colleagues reviewing 3D designs on two monitors"],
+    ["Our engineers need Systems Engineering or MBSE skills.", "Training", "Hands-on courses in Systems Engineering and MBSE, as public courses or in-house programmes, with optional coaching on live work.", [["Explore Training", URL.training]], "A trainer leading a session for a group with laptops"],
   ];
   const selBtns = SIT.map(([q], i) => `<li><button type="button" class="bk-sel__opt" id="sel-o${i}" aria-controls="sel-p${i}" aria-pressed="${i === 0}"><span class="bk-sel__n">${String(i + 1).padStart(2, "0")}</span><q>${esc(q)}</q></button></li>`).join("\n        ");
-  const selPanels = SIT.map(([q, a, why, links], i) => `<div class="bk-sel__panel${i === 0 ? " is-on" : ""}" id="sel-p${i}" aria-labelledby="sel-o${i}">
+  const selPanels = SIT.map(([q, a, why, links, alt], i) => `<div class="bk-sel__panel${i === 0 ? " is-on" : ""}" id="sel-p${i}" aria-labelledby="sel-o${i}">
+          <div class="bk-sel__img"><img src="${p}assets/img/stock/sel-${i + 1}.jpg" alt="${esc(alt)}" width="1200" height="800" loading="lazy"></div>
+          <div class="bk-sel__body">
           <span class="bk-sel__label">Where to start</span>
           <h3 class="bk-sel__title">${esc(a)}</h3>
           <p>${esc(why)}</p>
           <div class="bk-sel__links">${links.map(([l, h], k) => `<a class="bk-btn${k ? " bk-btn--line" : ""}" href="${p}${h}">${l}${k ? "" : " " + arrow}</a>`).join("")}</div>
+          </div>
         </div>`).join("\n        ");
 
   const cards = [
