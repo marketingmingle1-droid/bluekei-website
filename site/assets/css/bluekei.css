@@ -1854,3 +1854,4 @@ a:hover .bk-link, .bk-link:hover { background-size: 0 1.5px; background-position
 .bk-ours .bk-head { display: flex; justify-content: center; text-align: center; }
 .bk-ours .bk-head > span:empty { display: none; }
 .bk-scard[href*="implementation"] .bk-scard__img img { object-position: 88% 50%; }
+.bk-wk.is-auto .bk-wk__item { transition: transform 1400ms cubic-bezier(.65,0,.35,1), opacity 900ms ease; }
