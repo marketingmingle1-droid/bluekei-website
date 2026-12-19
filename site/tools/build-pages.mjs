@@ -1045,8 +1045,8 @@ write("training", URL.training, servicePage(training, URL.training, coursesSecti
 }
 
 /* Unsplash credits for the stand-in photos on these pages (filled when photos are chosen) */
-const INDUSTRY_CREDITS = {};
-const CAREERS_CREDITS = null;
+const INDUSTRY_CREDITS = {"aerospace-defence": [["kasparseglitis", "Kaspars Eglitis"]], "automotive": [["mgrhotelmaangement", "MGR P"]], "space": [["spacex", "SpaceX"]], "rail-metro": [["bhataku", "Rushikesh Patil"]], "medtech": [["bhupathi_", "Bhupathi Srinu"]]};
+const CAREERS_CREDITS = [["garakta", "Gatot Adri"]];
 
 /* ======================================================================
    Industry, HyperKube, Careers and Resources pages
