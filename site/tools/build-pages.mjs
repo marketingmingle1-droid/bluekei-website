@@ -121,6 +121,12 @@ const PATH = [
   ["implementation", "Implementation", "Make it work on a live programme.", URL.implementation],
   ["training", "Training", "Build skills that stay with your team.", URL.training],
 ];
+// Wraps each word of a heading in a mask span so the words can rise in one after another.
+function splitWords(html) {
+  let i = 0;
+  return html.split(/(<[^>]+>)/).map((part) => part.startsWith("<") ? part
+    : part.split(/(\s+)/).map((w) => (w.trim() ? `<span class="bk-w"><span style="--i:${i++}">${w}</span></span>` : w)).join("")).join("");
+}
 function leadBlock(p, page) {
   return `      <p class="bk-hero__lead">${Array.isArray(page.lead) ? page.lead.map((l) => `<span class="bk-line">${t(l)}</span>`).join(" ") : t(page.lead)}</p>
       <div class="bk-hero__actions">
@@ -145,7 +151,7 @@ ${page.bg ? `<img class="bk-hero__bgimg" src="${p}${page.bg[0]}" alt="" width="$
   <div class="bk-wrap bk-hero__grid">
     <div class="bk-hero__copy bk-enter">
       <ol class="bk-crumbs" aria-label="Breadcrumb">${crumbs}</ol>
-      <h1 class="bk-h1">${page.h1}</h1>${page.sub ? `\n      <p class="bk-hero__sub">${t(page.sub)}</p>` : ""}
+      <h1 class="bk-h1${page.animateH1 ? " bk-h1--words" : ""}">${page.animateH1 ? splitWords(page.h1) : page.h1}</h1>${page.sub ? `\n      <p class="bk-hero__sub">${t(page.sub)}</p>` : ""}
 ${page.leadBelow ? "" : leadBlock(p, page)}      ${second}
     </div>
     ${page.noPath ? "" : page.photo ? `<div class="bk-enter-visual bk-hero__photo"><div class="bk-photo"><img src="${p}${page.photo[0]}" alt="${esc(page.photo[1])}" width="${page.photo[2]}" height="${page.photo[3]}" fetchpriority="high"></div></div>` : `<div class="bk-enter-visual bk-stack" style="max-width:none">
@@ -532,7 +538,7 @@ function formatsSection() {
 }
 
 const overview = {
-  key: "overview", el: "Services", serviceName: "Systems Engineering Services", noPath: true, leadBelow: true, bg: ["assets/img/stock/hero-implement.jpg", 2400, 1601],
+  key: "overview", el: "Services", serviceName: "Systems Engineering Services", noPath: true, leadBelow: true, animateH1: true, bg: ["assets/img/stock/services-hero.jpg", 2400, 1601], credits: [["thisisengineering", "ThisisEngineering"]],
   metaTitle: "Systems Engineering Services in India | BlueKei",
   metaDescription: "Systems Engineering and MBSE services for aerospace, defence, automotive, space, rail and MedTech teams: consulting, implementation and training.",
   crumbs: [["Home", "index.html"], ["Services"]],
@@ -928,7 +934,7 @@ write("training", URL.training, servicePage(training, URL.training, coursesSecti
 {
   const p = "../";
   overview.schema = schema(overview, URL.services);
-  write("overview", URL.services, head(p, overview) + hero(p, overview) + `\n<main id="main">\n` + introBelow(p, overview) + overviewBody(p) + faqs(overview) + closing(p, overview) + `</main>\n\n` + footer(p));
+  write("overview", URL.services, head(p, overview) + hero(p, overview) + `\n<main id="main">\n` + introBelow(p, overview) + overviewBody(p) + faqs(overview) + closing(p, overview) + `</main>\n\n` + footer(p, overview.credits));
 }
 {
   const p = "../";
