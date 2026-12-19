@@ -125,9 +125,10 @@ All four pages reuse the homepage header, footer, buttons and FAQ. Save these as
 The main nav has dropdowns on Services, Industries, Resources and About. HyperKube and Careers stay plain links.
 
 - **Services:** Services overview, Systems Engineering Consulting, Implementation, Training & Capability Development, Readiness Assessment. Each with a one-line description under the name.
-- **Industries:** Aerospace, Defence, Automotive, Space, Rail and Metro, MedTech.
-- **Resources:** Case studies, Articles, Blog.
-- **About:** About BlueKei, BlueKei in Action, Contact.
+- **Industries:** Aerospace and Defence, Automotive, Space, Rail and Metro, MedTech (one page each).
+- **Resources:** Case studies, Articles, News and Events, Training calendar, BlueKei in Action.
+- **About:** About BlueKei, Our journey, Our team, Recognition and partners, Contact (anchors on the About page).
+- **HyperKube** and **Careers** link to their own pages.
 
 Build it in Astra's header builder with a WordPress menu (Appearance › Menus, child items under each parent), or with Elementor Pro's Nav Menu widget. Style the dropdown as a white card: radius 16, 1 px Line border, soft navy shadow, 8 px padding, links navy 15 px with 13 px grey descriptions, Paper background on hover. It opens on hover with a mouse and from a small chevron button on touch and keyboard; it fades and rises 6 px in about 200 ms. On phones the menu shows each group as a tap-to-open list. The static build has this in `.bk-dd` / `.bk-mdd` (both stylesheets) and the "Header submenus" block in both JS files.
 
@@ -167,5 +168,64 @@ The homepage has no news section any more: the header "Resources" link, the "Wha
 
 | # | Container | Layout | Widgets and notes |
 |---|---|---|---|
-| N1 | News / Hero | Full width, min height 520 px, content at the bottom. Background image `contact.jpg` (briefing room) with a navy overlay, darkest on the left and bottom | Header as on the homepage (Resources marked current). H1 "What's new / **at BlueKei.**", one line of lead text. No eyebrow |
-| N2 | News / Cards | Boxed, light grey `#F4F6F9` | Filter pills (All, Events, Training, Blog): use Elementor Loop Grid with a taxonomy filter, or the `.hs-ncs__filter` buttons. Grid 3 columns (2 under 1024 px, 1 under 640 px), 32 px gap. Each card is a Loop Item template: 34 px radius, photo on the top half fading into a dark tint picked from the photo (set per post as a custom field, used as `--tint`), title in white with a small dark chip on the right (date or read time), 2 lines of grey text, 2 pill tags, then a full-width white pill button (Register, Read article or View dates). The whole card is clickable. On hover the card lifts 6 px and the photo zooms slightly |
+| N1 | News / Hero | Full width, min height 520 px, content at the bottom. Background image `contact.jpg` (briefing room) with a navy overlay, darkest on the left and bottom | Header as on the homepage (Resources marked current). H1 "News and / **Events**", one line of lead text. No eyebrow. In WordPress this is the News and Events page (`/news-events/`) |
+| N2 | News / Cards | Boxed, light grey `#F4F6F9` | Filter pills (All, News, Upcoming events, Past events). Below the cards, a "Past events" list (date, event, BlueKei's role, place) that the same filter shows or hides, and an empty-state line when nothing matches: use Elementor Loop Grid with a taxonomy filter, or the `.hs-ncs__filter` buttons. Grid 3 columns (2 under 1024 px, 1 under 640 px), 32 px gap. Each card is a Loop Item template: 34 px radius, photo on the top half fading into a dark tint picked from the photo (set per post as a custom field, used as `--tint`), title in white with a small dark chip on the right (date or read time), 2 lines of grey text, 2 pill tags, then a full-width white pill button (Register, Read article or View dates). The whole card is clickable. On hover the card lifts 6 px and the photo zooms slightly |
+
+
+## 7. Industry pages (`industries/<slug>/`)
+
+Five pages from one template: Aerospace and Defence, Automotive, Space, Rail and Metro, MedTech. Copy is in `tools/build-pages.mjs` (`INDUSTRY_PAGES`), taken from the Drive doc "BlueKei _Industry Specific Pages Content". Build the template once in Elementor Theme Builder and fill it per page.
+
+| # | Container | Elementor build |
+|---|---|---|
+| I1 | Hero | Full-width photo with a dark overlay, copy centred: breadcrumbs (Home › Industries › name), H1 (industry name), bold subline, one paragraph, one blue button ("Talk to a … Specialist"). Same as the Services overview hero |
+| I2 | Who we've worked with | Thin band, 36 px padding: small grey line ("Trusted by … at") and client names in bold navy. Swap names for a Logo Carousel once logos and permission arrive. Hidden on Rail and Metro until there is a client |
+| I3 | Context | 2 columns 5:7, heading left, one larger paragraph right |
+| I4 | Challenges | Heading, then a 2 × 2 grid of white cards (number, title, text). Rail has 5: the last card spans both columns. Aerospace and Defence uses quote cards instead ("What teams tell us") |
+| I5 | How BlueKei helps | Navy. Heading and lead, then 3 columns: Consulting, Implementation, Training. Each card: label, name, bold line, short dash list, "Explore" link to the service page |
+| I6 | Methods and standards | 2 columns: heading left, pill chips right, with the "confirm with BlueKei" note until the list is checked |
+| I6b | Talks (Space only) | Year and talk title in rows with thin dividers |
+| I7 | Featured case study | One wide card: copy left (tag, title, text, "See all case studies"), navy panel right with up to 3 numbers. Pull it in by industry tag once case studies are posts |
+| I8 | Related insights | 3 article cards (Loop Grid filtered by the industry tag) and "All articles" |
+| I9 | FAQs, closing CTA | Same as the service pages. FAQPage schema per page |
+
+## 8. HyperKube page (`hyperkube/`)
+
+| # | Container | Elementor build |
+|---|---|---|
+| H1 | Hero | Navy grid hero in 2 columns. Left: pill label "A BlueKei product · Patent pending", H1, paragraph, 2 buttons (Request a demo, Visit hyperkube.systems). Right: HTML widget with the looping diagram (3 documents slide in, the HyperKube box pulses, 4 requirement rows appear with "Traced", "Ambiguous" and "Conflict" tags, and an "Engineer reviews and approves" line). Replace with a product screenshot or short loop video when BlueKei has one. Reduced motion shows it still |
+| H2 | The problem | 2 columns, heading and one paragraph |
+| H3 | What it does | 3 white cards: Analyse, Assure, Connect, each with a round blue line icon and 3 dash points. Note line linking hyperkube.systems |
+| H4 | How it works | Navy. 3 steps on a line (Upload, Review, Decide and baseline), same style as "Our approach" |
+| H5 | What changes | 2 × 2 white cards. "Weeks in hours" stays flagged until there is evidence |
+| H6 | Built by systems engineers | 2 columns, heading and one paragraph |
+| H7 | Request a demo (`#demo`) | Paper background. Copy left, Elementor Pro Form right: Name, Work email, Company, Role, Industry (select), Requirements tool (select), "What do you want to see?" (checkbox chips), notes. Note about not uploading confidential documents. Thank-you message from the doc |
+| H8 | FAQs, closing CTA | 3 FAQs with schema. Closing CTA with both buttons |
+
+## 9. Careers page (`careers/`)
+
+| # | Container | Elementor build |
+|---|---|---|
+| C1 | Hero | Full-width photo, dark overlay, centred: H1, paragraph, "See open roles" (to `#roles`) and "Send us your CV" (to `#cv`). Use a photo from the Team folder once the people shown agree |
+| C2 | Facts | One line: Pune and Bengaluru · SE, MBSE and Digital Engineering · Capella, Rhapsody and Sparx EA |
+| C3 | What makes BlueKei different | Heading and lead, 2 × 2 cards, then a pull quote with a blue left border |
+| C4 | Where our work shows up | Navy, 3 columns: talks and events list, partnerships and recognition, a big "10+" projects number. Link to BlueKei in Action |
+| C5 | Keep growing | 2 columns: heading and lead left, numbered list right |
+| C6 | In their words | 3 story cards (round photo, name and role, time at BlueKei, quote, "A normal week for me" with 3 bullets). Placeholders until BlueKei sends stories |
+| C7 | Life at BlueKei | 6 tall photos in a staggered row (3 on tablet, 2 on phones), then the two offices. Placeholders until consent |
+| C8 | LinkedIn strip | One line and a "Follow BlueKei on LinkedIn" button |
+| C9 | How we hire | 6 steps on a line with numbers (3 per row on tablet, 2 on phones). Placeholder steps |
+| C10 | Open roles (`#roles`) | Search box and 4 selects (location, type, experience, category) above the job list. Feed it from the careers portal; JobPosting schema per job page. Shows "We have no open roles right now" with a link to the CV form when empty |
+| C11 | Send your CV (`#cv`) | Copy left, Elementor Pro Form right with the fields, helper text, consent checkbox and error messages from the doc. File upload: PDF or Word |
+| C12 | FAQs, closing CTA | 6 FAQs, closing CTA with both buttons |
+
+## 10. Resources pages
+
+All four use the navy grid hero (breadcrumbs, H1, paragraph, one button), a Paper section for the list, and the navy closing CTA. Filters are pill buttons in rows with a small label; in Elementor use Loop Grid with taxonomy filters. Each list has an empty-state line from the doc.
+
+| Page | Path | Elementor build |
+|---|---|---|
+| Case studies | `case-studies/` | Filters: Industry, Service. 3-column cards: tags, result headline, one big number with its label, client line, "Read the story". The 5 proposed case studies are in as placeholders. Case study page layout is in the Resources doc |
+| Articles | `articles/` | A navy featured card on top, then filters (Topic, Industry, Type) and 3-column article cards (tag, title, author and read time, "Read the article"). All 21 existing blog posts, papers and talks are listed. LinkedIn follow strip below |
+| Training calendar | `services/training/calendar/` | Filter: Format. One row per course date: dates and IST times, course name, format and city, fee, seats left, Register button. Register opens a pop-up form with the course chosen, then online payment. Links to the refund and terms pages |
+| BlueKei in Action | `in-action/` | Filter: Type. Masonry grid of photos (3 columns, 2 on tablet, 1 on phones) with a tag and a caption that says what is happening. Placeholders until each photo has the client's written approval |

@@ -439,12 +439,15 @@
 (function () {
   var f = document.querySelector('.hs-ncs__filter');
   if (!f) return;
-  var btns = f.querySelectorAll('button'), cards = document.querySelectorAll('.hs-nc');
+  var btns = f.querySelectorAll('button'), cards = document.querySelectorAll('.hs-nc, .hs-pe, .hs-pe__head');
+  var list = document.querySelector('.hs-pe__list'), empty = document.querySelector('.hs-ncs__empty');
   f.addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
-    var k = b.getAttribute('data-f');
+    var k = b.getAttribute('data-f'), shown = 0;
     btns.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-    cards.forEach(function (c) { c.hidden = !(k === 'all' || c.getAttribute('data-cat') === k); });
+    cards.forEach(function (c) { var on = k === 'all' || c.getAttribute('data-cat') === k; c.hidden = !on; if (on && !c.classList.contains('hs-pe__head')) shown++; });
+    if (list) list.hidden = !(k === 'all' || k === 'past');
+    if (empty) empty.hidden = shown > 0;
   });
 })();
 

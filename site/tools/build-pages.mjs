@@ -16,9 +16,24 @@ const URL = {
   implementation: "services/implementation/index.html",
   training: "services/training/index.html",
   about: "about/index.html",
+  hyperkube: "hyperkube/index.html",
+  careers: "careers/index.html",
+  cases: "case-studies/index.html",
+  articles: "articles/index.html",
+  news: "news/index.html",
+  calendar: "services/training/calendar/index.html",
+  action: "in-action/index.html",
 };
+/* Industry pages: [slug, name used in links, name in headings] */
+const IND = [
+  ["aerospace-defence", "Aerospace and Defence", "Aerospace &amp; Defence"],
+  ["automotive", "Automotive", "Automotive"],
+  ["space", "Space", "Space"],
+  ["rail-metro", "Rail and Metro", "Rail and Metro"],
+  ["medtech", "MedTech", "MedTech"],
+];
+const indUrl = (slug) => `industries/${slug}/index.html`;
 const INDUSTRIES = ["Aerospace and Defence", "Automotive", "Space", "Rail and Metro", "MedTech"];
-const WORK_NAMES = ["Aerospace", "Defence", "Automotive", "Space", "Rail and Metro", "MedTech"];
 const CAPS = ["Digital Engineering", "Model-Based Systems Engineering (MBSE)", "Digital Thread and Interoperability"];
 
 const chev = '<span class="bk-chev"></span>';
@@ -61,19 +76,23 @@ function navData(p, home) {
       ["Training &amp; Capability Development", h(URL.training), "Build engineering capabilities that last."],
       ["Readiness Assessment", h("index.html#readiness"), "Find out where you stand and where to start."],
     ]],
-    ["Industries", h("index.html#industries"), WORK_NAMES.map((n) => [n, h("index.html#industries")])],
-    ["HyperKube", h("index.html#hyperkube")],
-    ["Resources", h("news/index.html"), [
-      ["Case studies", h("news/index.html")],
-      ["Articles", h("news/index.html")],
-      ["Blog", h("news/index.html")],
+    ["Industries", h("index.html#industries"), IND.map(([slug, n]) => [n, h(indUrl(slug))])],
+    ["HyperKube", h(URL.hyperkube)],
+    ["Resources", h(URL.articles), [
+      ["Case studies", h(URL.cases)],
+      ["Articles", h(URL.articles)],
+      ["News and Events", h(URL.news)],
+      ["Training calendar", h(URL.calendar)],
+      ["BlueKei in Action", h(URL.action)],
     ]],
     ["About", h(URL.about), [
       ["About BlueKei", h(URL.about)],
-      ["BlueKei in Action", h(URL.about + "#recognition")],
+      ["Our journey", h(URL.about + "#journey")],
+      ["Our team", h(URL.about + "#team")],
+      ["Recognition and partners", h(URL.about + "#recognition")],
       ["Contact", h("index.html#contact")],
     ]],
-    ["Careers", h("index.html#contact")],
+    ["Careers", h(URL.careers)],
   ];
 }
 const DD_CHEV = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -123,7 +142,7 @@ function header(p, current) {
 }
 
 function footer(p, credits) {
-  const ind = INDUSTRIES.map((i) => `<a href="${p}index.html#industries">${i}</a>`).join("");
+  const ind = IND.map(([slug, n]) => `<a href="${p}${indUrl(slug)}">${n}</a>`).join("");
   return `<footer class="bk-footer" data-el="Footer">
   <div class="bk-wrap">
     <div class="bk-footer__cols">
@@ -132,11 +151,11 @@ function footer(p, credits) {
         <p>Independent Systems Engineering for complex programmes.</p>
         <address><span class="bk-todo">[Office address]</span>, Kharadi, Pune<br><span class="bk-todo">[Phone]</span> · <span class="bk-todo">[Email]</span></address>
       </div>
-      <nav class="bk-footer__col" aria-label="Services"><strong>Services</strong><a href="${p}${URL.consulting}">Consulting</a><a href="${p}${URL.implementation}">Implementation</a><a href="${p}${URL.training}">Training</a></nav>
+      <nav class="bk-footer__col" aria-label="Services"><strong>Services</strong><a href="${p}${URL.consulting}">Consulting</a><a href="${p}${URL.implementation}">Implementation</a><a href="${p}${URL.training}">Training</a><a href="${p}${URL.calendar}">Course dates</a></nav>
       <nav class="bk-footer__col" aria-label="Industries"><strong>Industries</strong>${ind}</nav>
-      <nav class="bk-footer__col" aria-label="Resources"><strong>Resources</strong><a href="${p}news/index.html">Case studies</a><a href="${p}news/index.html">Articles</a><a href="${p}news/index.html">Blog</a></nav>
-      <nav class="bk-footer__col" aria-label="Company"><strong>Company</strong><a href="${p}${URL.about}">About us</a><a href="${p}${URL.about}#recognition">BlueKei in Action</a><a href="${p}index.html#careers">Careers</a><a href="${p}index.html#contact">Contact</a></nav>
-      <nav class="bk-footer__col" aria-label="Product"><strong>Product</strong><a href="${p}index.html#hyperkube">HyperKube™</a><strong style="margin-top:12px">Follow</strong><a href="#">LinkedIn</a></nav>
+      <nav class="bk-footer__col" aria-label="Resources"><strong>Resources</strong><a href="${p}${URL.cases}">Case studies</a><a href="${p}${URL.articles}">Articles</a><a href="${p}${URL.news}">News and Events</a><a href="${p}${URL.action}">BlueKei in Action</a></nav>
+      <nav class="bk-footer__col" aria-label="Company"><strong>Company</strong><a href="${p}${URL.about}">About us</a><a href="${p}${URL.careers}">Careers</a><a href="${p}index.html#contact">Contact</a></nav>
+      <nav class="bk-footer__col" aria-label="Product"><strong>Product</strong><a href="${p}${URL.hyperkube}">HyperKube™</a><strong style="margin-top:12px">Follow</strong><a href="#">LinkedIn</a></nav>
     </div>
     <div class="bk-footer__base">
       <span>© 2026 BlueKei Solutions</span>
@@ -168,7 +187,7 @@ function splitWords(html) {
 function leadBlock(p, page) {
   return `      <p class="bk-hero__lead">${Array.isArray(page.lead) ? page.lead.map((l) => `<span class="bk-line">${t(l)}</span>`).join(" ") : t(page.lead)}</p>
       <div class="bk-hero__actions">
-        <a class="bk-btn" href="${page.cta[1].startsWith("#") ? page.cta[1] : p + page.cta[1]}">${page.cta[0]} ${arrow}</a>${page.cta2 ? `\n        <a class="bk-btn bk-btn--ghost" href="${page.cta2[1].startsWith("#") ? page.cta2[1] : p + page.cta2[1]}">${page.cta2[0]}</a>` : ""}
+        <a class="bk-btn" href="${/^(#|https?:)/.test(page.cta[1]) ? page.cta[1] : p + page.cta[1]}">${page.cta[0]} ${arrow}</a>${page.cta2 ? `\n        <a class="bk-btn bk-btn--ghost" href="${/^(#|https?:)/.test(page.cta2[1]) ? page.cta2[1] : p + page.cta2[1]}">${page.cta2[0]}</a>` : ""}
       </div>
 `;
 }
@@ -189,10 +208,11 @@ ${page.bg ? `<img class="bk-hero__bgimg" src="${p}${page.bg[0]}" alt="" width="$
   <div class="bk-wrap bk-hero__grid">
     <div class="bk-hero__copy bk-enter">
       <ol class="bk-crumbs" aria-label="Breadcrumb">${crumbs}</ol>
-      <h1 class="bk-h1${page.animateH1 ? " bk-h1--words" : ""}">${page.animateH1 ? splitWords(page.h1) : page.h1}</h1>${page.sub ? `\n      <p class="bk-hero__sub">${t(page.sub)}</p>` : ""}
+      ${page.label ? `<p class="bk-hero__label">${page.label}</p>
+      ` : ""}<h1 class="bk-h1${page.animateH1 ? " bk-h1--words" : ""}">${page.animateH1 ? splitWords(page.h1) : page.h1}</h1>${page.sub ? `\n      <p class="bk-hero__sub">${t(page.sub)}</p>` : ""}
 ${page.leadBelow ? "" : leadBlock(p, page)}      ${second}
     </div>
-    ${page.noPath ? "" : page.photo ? `<div class="bk-enter-visual bk-hero__photo"><div class="bk-photo"><img src="${p}${page.photo[0]}" alt="${esc(page.photo[1])}" width="${page.photo[2]}" height="${page.photo[3]}" fetchpriority="high"></div></div>` : `<div class="bk-enter-visual bk-stack" style="max-width:none">
+    ${page.visual ? page.visual : page.noPath ? "" : page.photo ? `<div class="bk-enter-visual bk-hero__photo"><div class="bk-photo"><img src="${p}${page.photo[0]}" alt="${esc(page.photo[1])}" width="${page.photo[2]}" height="${page.photo[3]}" fetchpriority="high"></div></div>` : `<div class="bk-enter-visual bk-stack" style="max-width:none">
       <div class="bk-path">
         <p class="bk-path__title">${page.key === "overview" ? "Start at any step" : "Where this service sits"}</p>
         <ol aria-label="How BlueKei services connect">
@@ -293,7 +313,7 @@ function proof(page) {
 }
 
 function related(p, page) {
-  const ind = INDUSTRIES.map((i) => `<a href="${p}index.html#industries">${i}</a>`).join("");
+  const ind = IND.map(([slug, n]) => `<a href="${p}${indUrl(slug)}">${n}</a>`).join("");
   const caps = page.caps.map((c) => `<span>${c}</span>`).join("");
   const next = page.next.map(([l, h]) => `<a href="${p}${h}">${l}</a>`).join("");
   return sec(`${page.el} / Related`, "rel-h", "", `<h2 class="bk-h2" id="rel-h" style="margin-bottom:40px">Related <b>pages</b></h2>
@@ -319,7 +339,7 @@ function faqs(page) {
 
 function closing(p, page) {
   const btns = page.closeButtons.map(([l, h], i) =>
-    `<a class="bk-btn${i ? " bk-btn--ghost" : ""}" href="${h.startsWith("#") ? h : p + h}">${l}${i ? "" : " " + arrow}</a>`).join("");
+    `<a class="bk-btn${i ? " bk-btn--ghost" : ""}" href="${/^(#|https?:)/.test(h) ? h : p + h}">${l}${i ? "" : " " + arrow}</a>`).join("");
   return `<section class="bk-section bk-section--navy" data-el="${page.el} / Call to action" aria-labelledby="close-h">
   <div class="bk-wrap bk-close">
     <div class="bk-close__copy">
@@ -642,12 +662,11 @@ function overviewBody(p) {
       </a>`).join("\n      ");
 
   const WORK = [
-    ["Aerospace", "Aircraft and avionics programmes", "wk-aero.jpg", "An aircraft in flight"],
-    ["Defence", "Land, air and naval systems", "wk-defence.jpg", "Defence engineering"],
-    ["Automotive", "Vehicles, platforms and E/E systems", "wk-auto.jpg", "A car on an assembly line"],
-    ["Space", "Satellites and launch systems", "wk-space.jpg", "A satellite above the Earth"],
-    ["Rail and Metro", "Rolling stock and signalling", "wk-rail.jpg", "A metro train at a platform"],
-    ["MedTech", "Regulated medical devices", "wk-medtech.jpg", "A medical device being tested"],
+    ["Aerospace and Defence", "Aircraft, UAV and defence programmes", "wk-aero.jpg", "An aircraft in flight", "aerospace-defence"],
+    ["Automotive", "Vehicles, platforms and E/E systems", "wk-auto.jpg", "A car on an assembly line", "automotive"],
+    ["Space", "Satellites and launch systems", "wk-space.jpg", "A satellite above the Earth", "space"],
+    ["Rail and Metro", "Rolling stock and signalling", "wk-rail.jpg", "A metro train at a platform", "rail-metro"],
+    ["MedTech", "Regulated medical devices", "wk-medtech.jpg", "A medical device being tested", "medtech"],
   ];
 
   // How we work: four steps that pop in one by one (bluekei.js adds is-armed, then is-in on scroll)
@@ -685,10 +704,10 @@ function overviewBody(p) {
   + sec("Services / Capabilities", "caps-h", "", `${headRow("Capabilities behind the services", "Capabilities behind <b>every service</b>", "caps-h", "Every service draws on three capabilities. Each has its own page with more detail.")}
     <div class="bk-focus">${caps}</div>`).replace('class="bk-section"', 'class="bk-section" style="padding-top:0"')
   + sec("Services / Industries", "where-h", "", `${headRow("Industries", "Where we <b>work</b>", "where-h", "")}
-    <!-- Six industry cards in a curved carousel (bluekei.js "industry carousel"). Each links to its industry page once those pages exist. -->
+    <!-- Five industry cards in a curved carousel (bluekei.js "industry carousel"). Each links to its industry page. -->
     <div class="bk-wk" data-wk>
       <ul class="bk-wk__track" aria-label="Industries we work in">
-        ${WORK.map(([n, line, img, alt], i) => `<li class="bk-wk__item" style="--i:${i}"><a class="bk-wk__card" href="${p}index.html#industries" aria-label="${esc(n)}"><img src="${p}assets/img/stock/${img}" alt="${esc(alt)}" width="1200" height="800" loading="lazy"><span class="bk-wk__name">${n}</span><span class="bk-wk__line"><span>${line}</span></span></a></li>`).join("\n        ")}
+        ${WORK.map(([n, line, img, alt, slug], i) => `<li class="bk-wk__item" style="--i:${i}"><a class="bk-wk__card" href="${p}${indUrl(slug)}" aria-label="${esc(n)}"><img src="${p}assets/img/stock/${img}" alt="${esc(alt)}" width="1200" height="800" loading="lazy"><span class="bk-wk__name">${n}</span><span class="bk-wk__line"><span>${line}</span></span></a></li>`).join("\n        ")}
       </ul>
       <div class="bk-wk__nav">
         <button type="button" class="bk-wk__btn" data-wk-prev aria-label="Previous industry"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
@@ -707,7 +726,7 @@ const about = {
   crumbs: [["Home", "index.html"], ["About"]],
   kicker: "About BlueKei Solutions",
   h1: "Engineering better systems begins <b>with better systems thinking.</b>",
-  lead: "BlueKei Solutions is a Systems Engineering and technology consulting company in Pune, India. We help engineering teams put Systems Engineering, MBSE and Digital Engineering into practice, through consulting, implementation and capability development.",
+  lead: "BlueKei is a Systems Engineering and technology consulting company in Pune, India. Through consulting, implementation and capability development, we help engineering teams put Systems Engineering, MBSE and Digital Engineering into practice.",
   cta: ["Book a discussion", "index.html#contact"],
   photo: ["assets/img/stock/about-hero.jpg", "Two engineers discussing system sketches at a whiteboard", 1600, 1067],
   /* [year, short label on the arc, title, milestones as [icon, month, text], photo alt]. Icons: see ICONS. */
@@ -754,7 +773,7 @@ const about = {
   partners: ["Obeo", "Equilibrant Force", "MeshBA", "JB Engineering Systems", "Certification Training International (CTI)"],
   faqs: [],
   closeH2: "Working on a <b>complex programme?</b>",
-  closeBody: "Whether you are setting up Systems Engineering practices, implementing MBSE or building your team's capability, we can help you find a practical way forward.",
+  closeBody: "Whether you are establishing Systems Engineering practices, implementing MBSE or strengthening your engineering capabilities, BlueKei can help you identify a practical way forward.",
   closeButtons: [["Book a discussion", "index.html#contact"], ["Explore our services", URL.services]],
 };
 
@@ -816,9 +835,9 @@ function aboutBody(p) {
   const who = sec("About / Who we are", "who-h", "", `<div class="bk-duo">
       <div class="bk-duo__head"><h2 class="bk-h2" id="who-h">Systems Engineering expertise. <b>Practical engineering application.</b></h2></div>
       <div class="bk-about-who">
-        <p class="bk-lead">Products keep getting more complex and more connected. Engineering practices, tools and teams don't always keep up.</p>
-        <p class="bk-p">BlueKei closes that gap. Since 2020, we have paired Systems Engineering methods with hands-on work inside live programmes, for teams at Tata Motors, Tata Advanced Systems, Saint-Gobain and NewSpace.</p>
-        <p class="bk-p">Our work covers consulting, implementation, and training and capability development, with focused expertise in MBSE, Digital Engineering and Digital Thread.</p>
+        <p class="bk-lead">Engineering organisations are dealing with increasingly complex products and interconnected technologies. Yet engineering practices, tools and teams do not always evolve at the same pace.</p>
+        <p class="bk-p">BlueKei closes that gap. Since 2020, we have worked with engineering teams at Tata Motors, Tata Advanced Systems, Saint-Gobain and NewSpace. We bring together Systems Engineering methodologies, technology expertise and practical implementation experience to help organisations establish more connected and structured engineering practices.</p>
+        <p class="bk-p">Our work spans three services: Systems Engineering Consulting, Implementation, and Training and Capability Development. These are supported by focused capabilities in MBSE, Digital Engineering and Digital Thread.</p>
         <dl class="bk-numbers">
           <div><dt>70<span>+</span></dt><dd>clients served</dd></div>
           <div><dt>40<span>+</span></dt><dd>implementations</dd></div>
@@ -835,10 +854,10 @@ function aboutBody(p) {
     <p class="bk-note">${t("[Proposed wording. Both lines need BlueKei's approval.]")}</p>`);
 
   const guide = [
-    ["Think beyond individual components", "See how requirements, functions, subsystems, interfaces and technologies fit together as one system."],
-    ["Connect engineering disciplines", "Give teams shared methods, structured processes and one connected source of engineering information."],
-    ["Make methods work in practice", "Apply them on real programmes, not just in frameworks, documents or tool rollouts."],
-    ["Build capability that stays", "Leave your engineers able to run and improve the practice on their own."],
+    ["Think beyond individual components", "Understand how requirements, functions, subsystems, interfaces and technologies come together to form a complete system."],
+    ["Connect engineering disciplines", "Encourage collaboration across teams and disciplines through shared methodologies, structured processes and connected engineering information."],
+    ["Make methodologies work in practice", "Focus on practical application, not just frameworks, documentation or technology adoption."],
+    ["Build capabilities that last", "Help engineering teams develop the knowledge and skills to apply and sustain effective engineering practices."],
     ["Stay independent of tools", "We resell no vendor tools, so our advice fits your programme, not a licence target."],
   ].map(([a, b], i) => `<div class="bk-focus__card"><span class="bk-focus__num">${String(i + 1).padStart(2, "0")}</span><strong>${a}</strong><p>${b}</p></div>`).join("\n      ");
   const guides = sec("About / What guides our work", "guide-h", "", `${headRow("What guides our work", "A systems-level perspective. <b>A practical approach to engineering.</b>", "guide-h", "")}
@@ -858,7 +877,7 @@ function aboutBody(p) {
   <div class="bk-wrap">
     <div class="bk-arc__head">
       <h2 class="bk-h2" id="journey-h">Since 2020, <b>one programme at a time.</b></h2>
-      <p class="bk-lead">The milestones that have shaped BlueKei, from a Pune start-up to teams in Pune and Bengaluru working across five industries.</p>
+      <p class="bk-lead">Explore the milestones, developments and defining moments that have shaped BlueKei.</p>
     </div>
     <div class="bk-arc" style="--i:${at}" data-autoplay="5000" data-years='${JSON.stringify(T.map((x) => x[0]))}' data-alts='${esc(JSON.stringify(T.map((x) => x[4])))}'>
       <div class="bk-arc__stage">
@@ -886,7 +905,7 @@ function aboutBody(p) {
 
   const team = `<section class="bk-section" id="team" data-el="About / Our team" aria-labelledby="team-h">
   <div class="bk-wrap">
-    ${headRow("Our team", "The engineers <b>behind the work.</b>", "team-h", "Our consultants have built Systems Engineering practices inside OEMs and suppliers, not only taught them.")}
+    ${headRow("Our team", "The engineers <b>behind the work.</b>", "team-h", "Meet the people bringing Systems Engineering knowledge and practical experience to BlueKei's work.")}
     <h3 class="bk-team__label">Leadership</h3>
     ${spotlight(p, P.leaders)}
     <h3 class="bk-team__label">Principal consultants</h3>
@@ -895,7 +914,7 @@ function aboutBody(p) {
     ${expanders(p, P.advisors, 9, "Advisors")}
     <div class="bk-team__wider">
       <p>${t("Wider team: engineers from mechanical, electrical and electronics, mechatronics, avionics and aerospace backgrounds. [Number of engineers.]")}</p>
-      <a class="bk-btn bk-btn--line" href="${p}index.html#careers">See careers ${arrow}</a>
+      <a class="bk-btn bk-btn--line" href="${p}${URL.careers}">See careers ${arrow}</a>
     </div>
   </div>
 </section>
@@ -964,7 +983,7 @@ function aboutBody(p) {
     </div>`);
 
   const ind = sec("About / Industries", "ind-h", "", `${headRow("Industries we work across", "Engineering expertise across <b>complex industries.</b>", "ind-h", "")}
-    <div class="bk-chiplinks bk-chiplinks--lg">${INDUSTRIES.map((i) => `<a href="${p}index.html#industries">${i}</a>`).join("")}</div>`).replace('class="bk-section"', 'class="bk-section" style="padding-top:0"');
+    <div class="bk-chiplinks bk-chiplinks--lg">${IND.map(([slug, n]) => `<a href="${p}${indUrl(slug)}">${n}</a>`).join("")}</div>`).replace('class="bk-section"', 'class="bk-section" style="padding-top:0"');
 
   return who + why + guides + journey + team + more + what + expertise + ind;
 }
@@ -1025,12 +1044,802 @@ write("training", URL.training, servicePage(training, URL.training, coursesSecti
   write("about", URL.about, head(p, about) + hero(p, about) + `\n<main id="main">\n` + aboutBody(p) + closing(p, about) + `</main>\n\n` + footer(p, about.credits));
 }
 
+/* Unsplash credits for the stand-in photos on these pages (filled when photos are chosen) */
+const INDUSTRY_CREDITS = {};
+const CAREERS_CREDITS = null;
+
+/* ======================================================================
+   Industry, HyperKube, Careers and Resources pages
+   Copy from the Drive docs: "BlueKei _Industry Specific Pages Content",
+   "BlueKei_HyperKube Page", "BlueKei-Careers", "BlueKei_Resources".
+   ====================================================================== */
+const ARROW_SVG = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+const lineIcon = (d, size = 24) => `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const pad = (i) => String(i + 1).padStart(2, "0");
+const href = (p, h) => (h.startsWith("#") || h.startsWith("http") ? h : p + h);
+
+/* Articles: the existing blog, moving to Articles with its titles kept.
+   [title, topic, industry or "", type] */
+const ARTICLES = [
+  ["Systems Engineering vs MBSE: What's the Difference and Why It Matters", "MBSE", "", "Article"],
+  ["Is MBSE Worth Using for a Hardware Person?", "MBSE", "", "Article"],
+  ["Overcoming Complexities in Aerospace Systems Engineering: Challenges, Solutions, and Impact", "Industry Perspectives", "Aerospace and Defence", "Article"],
+  ["[AS9100 and ISO/IEC/IEEE 15288: title to confirm]", "Systems Engineering", "Aerospace and Defence", "Article"],
+  ["Steering Towards Automotive Intelligence", "Industry Perspectives", "Automotive", "Article"],
+  ["Systems Engineering for Future Mobility: Designing Solutions for Autonomous Vehicles and Smart Transportation Networks", "Industry Perspectives", "Automotive", "Article"],
+  ["The Impact of Systems Engineering in Healthcare: Improving Patient Outcomes", "Industry Perspectives", "MedTech", "Article"],
+  ["Data-Driven Decision-Making in Systems Engineering: Leveraging Analytics for Insights", "Digital Engineering", "", "Article"],
+  ["The Role of Systems Engineering in the Success of Modern-Day Projects", "Systems Engineering", "", "Article"],
+  ["Agile Systems Engineering in the Era of Rapid Technological Advancements", "Systems Engineering", "", "Article"],
+  ["Realizing the Benefits of Agile Systems Engineering: Principles and Implementation Strategies", "Systems Engineering", "", "Article"],
+  ["Integrating Human Factors Engineering into System Design for Enhanced User Experience", "Systems Engineering", "", "Article"],
+  ["Building Ethical and Responsible AI Systems: The Role of Systems Engineering", "Systems Engineering", "", "Article"],
+  ["Managing Stakeholder Expectations in Systems Engineering Projects: Communication Strategies", "Systems Engineering", "", "Article"],
+  ["Balancing Cost, Schedule, and Performance in Systems Engineering Projects", "Systems Engineering", "", "Article"],
+  ["The Marriage of Systems Engineering and Lean Manufacturing: Streamlining Processes for Efficiency", "Systems Engineering", "", "Article"],
+  ["Future-proofing Systems Engineering: Adapting to Technological Disruptions and Paradigm Shifts", "Systems Engineering", "", "Article"],
+  ["The Evolution of Systems Engineering: Trends and Future Directions", "Systems Engineering", "", "Article"],
+  ["[Risk transfer in Systems Engineering: title to confirm]", "Systems Engineering", "", "Article"],
+  ["Capella for Modelling CubeSat: Tailored SE Process for Leveraging MBSE (Capella Days 2023)", "MBSE", "Space", "Talk"],
+  ["Uniting ASPICE Rigor with MBPLE for Variant Management (INCOSE MBSE Summit 2025)", "MBSE", "Automotive", "Paper"],
+];
+
+/* Case studies proposed in the Resources doc. [headline, industry, service, key number, number label, client] */
+const CASES = [
+  ["Traceability set up across 15 engineering tools for E/E product development", "Automotive", "Implementation", "15", "ALM, PLM, architecture, design and V&V tools linked", "MBSE for E/E Product Development. [Confirm client and industry.]"],
+  ["Requirements verifiability up 300% before the first prototype", "[Industry to confirm]", "Consulting", "300%", "more verifiable requirements", "A Product's Systemic View. [Confirm client and industry.]"],
+  ["A Systems Engineering process tailored to ARP guidelines to fix certification conformity", "Aerospace and Defence", "Consulting", "[Result]", "[One measurable result]", "Systems Engineering Process Improvement. [Confirm client.]"],
+  ["MBSE adopted on a land combat vehicle programme", "Aerospace and Defence", "Implementation", "[Result]", "[One measurable result]", "Tata Advanced Systems. [Confirm permission.]"],
+  ["MBSE and a digital thread for vehicle development", "Automotive", "Implementation", "[Result]", "[One measurable result]", "Tata Motors. [Confirm permission.]"],
+];
+
+const helpCol = (p, [label, name, tag, list, url, link], i) => `<article class="bk-help__card">
+        <span class="bk-help__num">${label}</span>
+        <h3 class="bk-help__name">${name}</h3>
+        <p class="bk-help__tag">${t(tag)}</p>
+        <ul>${list.map((x) => `<li>${t(x)}</li>`).join("")}</ul>
+        <a class="bk-link" href="${p}${url}">${link}</a>
+      </article>`;
+
+function articleCard(p, [title, topic, ind, type], i, opts = {}) {
+  const tagStr = [type === "Article" ? topic : type, ind].filter(Boolean).join(" · ");
+  return `<article class="bk-acard" data-topic="${esc(topic)}" data-industry="${esc(ind || "none")}" data-type="${esc(type)}">
+        <span class="bk-acard__tag">${esc(tagStr)}</span>
+        <h3 class="bk-acard__title">${t(title)}</h3>
+        <p class="bk-acard__meta"><span class="bk-todo">[Author]</span> · <span class="bk-todo">[X min read]</span></p>
+        <a class="bk-link bk-acard__link" href="${opts.href || "#"}">Read ${type === "Article" ? "the article" : type === "Talk" ? "about the talk" : "the paper"}<span class="bk-sr">: ${esc(title.replace(/\[|\]/g, ""))}</span></a>
+      </article>`;
+}
+
+/* Filter buttons. groups: [[key, label, [[value, text]]]] */
+function filters(groups, label) {
+  return `<div class="bk-filters" data-filters aria-label="${label}">
+      ${groups.map(([key, lab, opts]) => `<div class="bk-fgroup" role="group" aria-label="${lab}" data-key="${key}">
+        <span class="bk-fgroup__label">${lab}</span>
+        <button type="button" aria-pressed="true" data-v="all">All</button>${opts.map(([v, txt]) => `<button type="button" aria-pressed="false" data-v="${esc(v)}">${txt}</button>`).join("")}
+      </div>`).join("\n      ")}
+    </div>`;
+}
+
+/* ---------------- Industry pages ---------------- */
+const SVC = (c, i, tr) => [
+  ["01 · Consulting", "Consulting", c[0], c.slice(1), URL.consulting, "Explore Systems Engineering Consulting"],
+  ["02 · Implementation", "Implementation", i[0], i.slice(1), URL.implementation, "Explore Implementation"],
+  ["03 · Training", "Training &amp; Capability Development", tr[0], tr.slice(1), URL.training, "Explore Training &amp; Capability Development"],
+];
+
+const INDUSTRY_PAGES = [
+  {
+    slug: "aerospace-defence", name: "Aerospace and Defence",
+    metaTitle: "Aerospace and Defence Systems Engineering | BlueKei",
+    metaDescription: "Systems Engineering and MBSE for aerospace, defence and UAV programmes in India. Requirements, interfaces and certification evidence that hold up in review.",
+    h1: "Aerospace &amp; <b>Defence</b>",
+    sub: "Bringing structure, traceability and integration to complex aerospace and defence programmes.",
+    lead: "Long programmes, many suppliers and reviews that leave no room for gaps. We help aerospace, defence and UAV teams keep requirements, interfaces and certification evidence under control, from concept to qualification.",
+    cta: "Talk to an Aerospace & Defence Systems Engineering Specialist",
+    bg: "ind-hero-aerospace-defence.jpg", bgAlt: "",
+    clientsLine: "Trusted on programmes at",
+    clients: ["Aeronautical Development Agency (ADA)", "CABS, DRDO", "Tata Advanced Systems", "Rangsons Aerospace", "SyberJet", "Anadrone"],
+    ctxH2: "Complex systems. Long development cycles. <b>High expectations of engineering discipline.</b>",
+    ctx: "Aerospace and defence programmes bring together many disciplines, suppliers and stakeholders over many years, and every requirement has to hold up in design reviews and certification.",
+    chH2: "What aerospace and defence <b>teams tell us</b>",
+    quotes: [
+      ["The customer now requires MBSE on the programme.", "Defence and aerospace customers increasingly ask for model-based evidence, and the team has to deliver it without slowing the schedule."],
+      ["Requirements keep changing over a ten-year programme.", "Changes ripple across subsystems and suppliers, and nobody can see the full impact until integration."],
+      ["Interfaces with suppliers are where things break.", "Interface definitions sit in documents that drift out of date, so problems appear at integration or test."],
+      ["Certification evidence takes too long to pull together.", "Traceability is rebuilt by hand before every design review and audit."],
+    ],
+    helpH2: "How <b>we help</b>", helpLead: "",
+    help: SVC(
+      ["Establish the right Systems Engineering approach.", "Gap analysis against programme and certification requirements.", "SE process tailored to aerospace guidelines such as ARP4754A.", "MBSE adoption roadmap for the programme."],
+      ["Apply engineering practices across complex programmes.", "System models and requirements traceability on the live programme.", "Interface management across suppliers.", "Verification planning and certification evidence."],
+      ["Develop the expertise needed to sustain engineering practices.", "Systems Engineering Fundamentals (Basic and Advanced).", "MBSE with SysML or Capella.", "Systems Engineering Overview for Leadership, for programme heads."]),
+    stdH2: "Structured engineering practices for <b>demanding programme environments.</b>",
+    standards: ["ISO/IEC/IEEE 15288", "ARP4754A", "ARP4761", "DO-178C", "DO-254", "AS9100"],
+    caseH2: "Engineering challenges. <b>Practical application.</b>",
+    caseTitle: "Systems Engineering Process Improvement",
+    caseText: "A client facing certification conformity problems while moving to digital engineering. BlueKei set up process and management guidelines and tailored the SE process to ARP guidelines for aerospace systems.",
+    caseAlso: "Also strong: Tata Advanced Systems, MBSE adoption on a land combat vehicle programme. [Confirm client, one measurable result and permission.]",
+    insightsH2: "Engineering perspectives for <b>aerospace and defence.</b>",
+    faqs: [
+      ["How is MBSE used on defence programmes?", "MBSE replaces scattered documents with one connected system model. On defence programmes it keeps requirements, interfaces and verification linked across many suppliers, so the impact of a change is visible early and design reviews draw on one source of evidence."],
+      ["Do you work on UAV and drone programmes?", "Yes. Our aerospace work includes UAV systems engineering, with clients such as Anadrone. [Confirm.]"],
+      ["How do you handle confidential programme information?", "We work under each client's security and confidentiality rules, on site where required. [Confirm BlueKei's standard terms.]"],
+    ],
+    closeH2: "Bring greater structure to your <b>aerospace and defence engineering programmes.</b>",
+    closeBody: "Whether you are strengthening Systems Engineering practices, implementing MBSE or addressing complex requirements and integration challenges, BlueKei can help you define a practical way forward.",
+  },
+  {
+    slug: "automotive", name: "Automotive",
+    metaTitle: "MBSE and Systems Engineering for Automotive | BlueKei",
+    metaDescription: "MBSE and Systems Engineering for automotive OEMs and Tier-1 suppliers. Connect MBSE with ASPICE and functional safety, and manage variants without rework.",
+    h1: "<b>Automotive</b>",
+    sub: "Engineering increasingly complex vehicles requires a connected systems approach.",
+    lead: "Your OEM wants MBSE, your next ASPICE assessment is coming, and every product has a dozen variants. We help OEMs and Tier-1 suppliers build one traceable practice that meets all three, without audits driving rework.",
+    cta: "Talk to an Automotive Systems Engineering Specialist",
+    bg: "ind-hero-automotive.jpg",
+    clientsLine: "Trusted by automotive teams at",
+    clients: ["Tata Motors", "Bosch", "Garrett Motion"],
+    clientsNote: "[Add one line of impact per client where BlueKei can share it.]",
+    ctxH2: "Vehicle development is no longer a collection of <b>independent engineering activities.</b>",
+    ctx: "Mechanical, electrical, electronic and software systems are now tightly integrated, and software-defined vehicles spread engineering data across many tools.",
+    chH2: "Where automotive engineering teams face <b>increasing complexity.</b>",
+    challenges: [
+      ["Managing product variants and platform complexity", "Multiple vehicle variants and product lines create dependencies across requirements, architecture, components and engineering activities. Changes need to be managed without losing consistency across the product family."],
+      ["Meeting evolving OEM Systems Engineering expectations", "Suppliers are increasingly asked to show how requirements, design decisions and verification are managed, as a condition of the next programme."],
+      ["Passing ASPICE and functional safety assessments", "ASPICE and ISO 26262 assessments expect consistent, traceable evidence, and teams often rebuild it by hand before every assessment."],
+      ["Connecting E/E architecture, requirements and tools", "Software-defined vehicles spread requirements, models and test data across ALM, PLM, architecture and test tools that don't talk to each other."],
+    ],
+    helpH2: "Practical Systems Engineering support across <b>automotive development programmes.</b>",
+    helpLead: "BlueKei works with automotive organisations to establish, apply and strengthen engineering practices suited to their programme requirements.",
+    help: SVC(
+      ["Establish the right engineering approach.", "Gap analysis against ASPICE and functional safety expectations.", "Systems Engineering strategy and adoption roadmap.", "MBSE approach that supports ASPICE and ISO 26262.", "Product line engineering approach for variants."],
+      ["Put Systems Engineering into practice.", "System models for E/E architecture and vehicle features.", "Variant management with model-based product line engineering.", "Traceability across ALM, PLM, architecture and test tools."],
+      ["Build engineering capabilities within your teams.", "SysML and UML for Embedded Automotive Software.", "MBSE with SysML, also taught in IBM Rhapsody.", "Systems Engineering Overview for Project Managers, with automotive examples."]),
+    stdH2: "Engineering practices aligned with <b>automotive development requirements.</b>",
+    stdLead: "We work to the standards your OEM and programme require.",
+    standards: ["Automotive SPICE (ASPICE)", "ISO 26262 (functional safety)", "ISO/SAE 21434 (cybersecurity)", "ISO 21448 (SOTIF)", "ISO/IEC/IEEE 15288"],
+    caseH2: "Systems Engineering <b>in practice.</b>",
+    caseTitle: "MBSE for E/E Product Development",
+    caseText: "Traceability set up across 15 ALM, PLM, architecture, design and V&V tools; 25+ MBSE artefacts and 70+ new requirements written to INCOSE guidelines; a digital thread with 3 use cases.",
+    caseStats: [["15", "tools connected"], ["25+", "MBSE artefacts"], ["70+", "new requirements"]],
+    caseAlso: "Also strong: Tata Motors, MBSE and Digital Thread. [Confirm client, industry and permission.]",
+    insightsH2: "Systems Engineering thinking for <b>automotive programmes.</b>",
+    faqs: [
+      ["How does MBSE support ASPICE?", "ASPICE assessors look for consistent, traceable work products from stakeholder requirements down to tests. A system model holds those links in one place, so traceability is maintained as you work rather than rebuilt before each assessment."],
+      ["Can MBSE handle product variants?", "Yes. With model-based product line engineering, common parts of the system are modelled once and variants are defined as features, so a change is made in one place and flows to every variant affected."],
+      ["Do you work with Tier-1 suppliers as well as OEMs?", "Yes. Many of our automotive clients are suppliers adopting Systems Engineering because an OEM asked them to."],
+    ],
+    closeH2: "Strengthen your <b>automotive engineering practices.</b>",
+    closeBody: "Whether you are responding to an OEM's Systems Engineering requirements, introducing MBSE or improving traceability across product development, speak with BlueKei about your engineering challenges.",
+  },
+  {
+    slug: "space", name: "Space",
+    metaTitle: "Space Systems Engineering and MBSE | BlueKei",
+    metaDescription: "Systems Engineering and MBSE for space and NewSpace teams. Tailored processes, Capella models and mission traceability for small teams on tight schedules.",
+    h1: "<b>Space</b>",
+    sub: "Complex space missions demand clear engineering decisions from the start.",
+    lead: "Space missions need full Systems Engineering rigour, but NewSpace teams don't have the time or headcount for a heavyweight process. We tailor the process to your team and use MBSE to keep mission requirements, interfaces and verification aligned across partners.",
+    cta: "Talk to a Space Systems Engineering Specialist",
+    bg: "ind-hero-space.jpg",
+    clientsLine: "Space work presented with",
+    clients: ["[Pixxel, with permission]", "[Other space clients, to confirm]"],
+    ctxH2: "A mission begins with an objective. <b>Delivering it requires an integrated system.</b>",
+    ctx: "Mission objectives have to become system requirements, architectures and interfaces. On a small team with a fixed launch date, that structure has to be in place early.",
+    chH2: "Where space engineering teams need <b>greater structure and clarity.</b>",
+    challenges: [
+      ["Translating mission objectives into system requirements", "Mission objectives need to be translated into clear, structured and verifiable engineering requirements. Gaps between mission intent and system-level requirements can create uncertainty during design and development."],
+      ["Managing dependencies across subsystems", "Space systems bring together multiple subsystems, functions and interfaces. Understanding how these elements interact is essential to maintaining system-level consistency."],
+      ["Working effectively with small engineering teams", "Smaller teams often have to manage multiple engineering responsibilities with limited specialist resources. Structured processes and shared engineering information help reduce dependence on individual knowledge."],
+      ["Maintaining engineering discipline under short schedules", "Compressed programme schedules leave little room for repeated analysis, unclear requirements or late discovery of system-level gaps. Teams need efficient ways to organise engineering activities and review decisions."],
+    ],
+    helpH2: "Apply Systems Engineering where mission objectives <b>meet engineering execution.</b>",
+    helpLead: "BlueKei's three service areas can support space engineering organisations at different stages of their Systems Engineering journey.",
+    help: SVC(
+      ["Establish a structured engineering approach.", "Systems Engineering process tailored to team size and mission risk.", "Mission and system requirements structuring.", "MBSE adoption roadmap."],
+      ["Connect requirements, architecture and engineering activities.", "Mission and system models in Capella or SysML.", "Interface management across payload, launch and ground segment partners.", "Traceability from mission needs to verification."],
+      ["Build the capabilities required for complex system development.", "MBSE with Capella.", "Systems Engineering Fundamentals.", "Requirements Engineering Masterclass."]),
+    stdH2: "A structured approach to <b>mission and system development.</b>",
+    standards: ["ECSS system engineering standards", "NASA Systems Engineering Handbook practices", "ISO/IEC/IEEE 15288"],
+    talks: [
+      ["Capella Days 2023", "Capella for Modelling CubeSat: Tailored SE Process for Leveraging MBSE"],
+      ["Capella Days 2024", "Joint talk with Pixxel [title to confirm]"],
+      ["2023", "INCOSE India, INCOSE Thailand and Engineering Institute of Thailand webinar"],
+    ],
+    caseH2: "Systems Engineering <b>in practice.</b>",
+    caseTitle: "[Space case study to add]",
+    caseText: "[BlueKei to confirm whether any story in the case study deck is a space programme.]",
+    insightsH2: "Systems Engineering perspectives for <b>space missions.</b>",
+    faqs: [
+      ["Is Systems Engineering too heavy for a small NewSpace team?", "Not if it is tailored. We keep the steps that protect the mission (clear requirements, interface control and verification planning) and drop the paperwork that doesn't add value for a small team."],
+      ["Can MBSE be used for CubeSats and small satellites?", "Yes. A Capella or SysML model gives a small team one view of the mission, the system and its interfaces, and makes the impact of a design change visible early."],
+      ["Which modelling tools do you use for space projects?", "Capella and SysML tools [confirm which]. We work in the tool your team already uses."],
+    ],
+    closeH2: "Bring greater structure to your <b>space engineering programmes.</b>",
+    closeBody: "From mission requirements to system architecture and integration, explore how BlueKei's Systems Engineering expertise can support your engineering objectives.",
+  },
+  {
+    slug: "rail-metro", name: "Rail and Metro",
+    metaTitle: "Rail and Metro Systems Engineering | BlueKei",
+    metaDescription: "Systems Engineering and MBSE for rail and metro programmes. RAMS and safety traceability, interface control across suppliers, and lifecycle-long requirements.",
+    h1: "Rail and <b>Metro</b>",
+    sub: "Connected rail systems need connected engineering.",
+    lead: "Rail systems must be proven safe before they carry a single passenger, and they stay in service for decades. We help rail and metro teams build the system architecture, safety traceability and interface control that RAMS assessments expect.",
+    cta: "Talk to our team about your rail or metro project",
+    bg: "ind-hero-rail-metro.jpg",
+    clients: null,
+    ctxH2: "A railway is more than <b>the sum of its components.</b>",
+    ctx: "Rail and metro systems depend on multiple engineering disciplines and technologies working together. Rolling stock, signalling, control systems, communications, power supply and infrastructure have to operate as part of an integrated system.",
+    chH2: "Where rail and metro engineering teams need <b>greater coordination.</b>",
+    challenges: [
+      ["Proving safety across the RAMS lifecycle", "The safety case needs a clear line from each hazard to a requirement, to the design and to its verification, and that evidence is hard to trace across documents and suppliers."],
+      ["Managing interfaces across interconnected systems", "Rail programmes involve multiple systems that must work together. Poorly defined interfaces between rolling stock, signalling, communications, power and infrastructure can create integration difficulties."],
+      ["Keeping requirements traceable for decades", "Requirements come from many stakeholders and long tender specifications, and the system will be in service for 30 years or more. Upgrades need decisions that stay traceable long after the project team moves on."],
+      ["Integrating hardware, software and control systems", "Modern rail systems combine mechanical equipment, electronics, software and control technologies. Engineering teams need a common system-level understanding of how these elements interact."],
+      ["Managing changes across the programme lifecycle", "A change in one system or subsystem can affect other engineering elements. Without connected engineering information, assessing downstream impact and maintaining consistency becomes difficult."],
+    ],
+    helpH2: "Bring engineering disciplines together through a <b>structured Systems Engineering approach.</b>",
+    helpLead: "BlueKei's services can support rail and metro organisations at different stages of their engineering capability development.",
+    help: SVC(
+      ["Define the engineering approach before complexity increases.", "Systems Engineering approach aligned with the RAMS lifecycle.", "Gap analysis against EN 50126 expectations.", "Roadmap from documents to models."],
+      ["Apply Systems Engineering practices to real programmes.", "System architecture showing where each safety function sits.", "Interface management across signalling, rolling stock, power and telecom suppliers.", "Traceability from hazards and requirements to verification."],
+      ["Build the skills needed to manage system complexity.", "Systems Engineering Fundamentals.", "Requirements Engineering and Architecture masterclasses.", "MBSE with SysML or Capella."]),
+    stdH2: "Structured engineering practices for <b>integrated rail systems.</b>",
+    standards: ["EN 50126 (RAMS)", "EN 50129 (safety-related electronic systems)", "EN 50716 (railway software, replaces EN 50128)", "IEC 62278", "ISO/IEC/IEEE 15288"],
+    caseH2: "How structured engineering works <b>in complex programmes.</b>",
+    caseTitle: "[Rail or metro case study, to add]",
+    caseText: "Until then: \"Traceability from Product Development through Manufacturing\" (systems supported for 20 to 30 years), shown as related experience on long-life systems, not as a rail project. [Confirm client and permission.]",
+    insightsH2: "Systems Engineering perspectives for <b>connected rail systems.</b>",
+    faqs: [
+      ["How does Systems Engineering support EN 50126?", "EN 50126 sets out a RAMS lifecycle from concept to decommissioning. Systems Engineering gives that lifecycle its structure: clear system requirements, an architecture that shows where each safety function sits, and traceability from every hazard to its verification."],
+      ["Can MBSE be used on rail and metro projects?", "Yes. A system model keeps requirements, architecture and interfaces between subsystems linked, so the impact of a change across signalling, rolling stock and infrastructure is visible early."],
+      ["Do you work with system integrators or with operators?", "[To confirm with BlueKei.]"],
+    ],
+    closeH2: "Bring greater engineering clarity to <b>complex rail and metro systems.</b>",
+    closeBody: "From requirements and system architecture to interfaces and integration, explore how BlueKei's Systems Engineering expertise can support your engineering objectives.",
+  },
+  {
+    slug: "medtech", name: "MedTech",
+    metaTitle: "Medical Device Systems Engineering | BlueKei",
+    metaDescription: "Systems Engineering and MBSE for medical device teams. Requirements and risk traceability that design controls and regulatory submissions depend on.",
+    h1: "<b>MedTech</b>",
+    sub: "Connecting requirements, risk and engineering decisions in medical technology.",
+    lead: "Medical devices now combine hardware, software and connectivity, and regulators expect every requirement and risk to be traced. We help MedTech teams build the requirements and risk traceability that design controls and regulatory submissions depend on.",
+    cta: "Talk to a MedTech Systems Engineering Specialist",
+    bg: "ind-hero-medtech.jpg",
+    clientsLine: "Trusted by MedTech teams at",
+    clients: ["Radiometer", "[Other MedTech clients, to confirm]"],
+    ctxH2: "Medical technology development requires more than <b>getting the product design right.</b>",
+    ctx: "Engineering teams must translate user and stakeholder needs into clear requirements, manage dependencies across hardware and software, and maintain evidence that design decisions address identified risks.",
+    chH2: "Where MedTech engineering teams need <b>greater control and traceability.</b>",
+    challenges: [
+      ["Building the design history", "Pulling together the trace from user needs to design inputs, outputs and verification takes weeks before every submission or audit."],
+      ["Managing risks across interconnected systems", "Hazards, ISO 14971 risk controls and the requirements that implement them are often kept in separate files, so gaps are easy to miss."],
+      ["Addressing cybersecurity considerations", "Connected medical devices introduce cybersecurity considerations across product architecture, software, interfaces and lifecycle management. Engineering teams need to account for these considerations alongside other system requirements."],
+      ["Keeping engineering information connected", "When requirements, design information, risk records and verification evidence are maintained separately, understanding their relationships and assessing the impact of changes becomes more difficult."],
+    ],
+    helpH2: "Bring structure and connectivity to <b>medical technology development.</b>",
+    helpLead: "BlueKei's three service areas can support MedTech organisations in establishing and applying Systems Engineering practices.",
+    help: SVC(
+      ["Establish a structured engineering approach.", "SE approach that fits your quality system and design controls.", "Gap analysis of requirements and risk traceability.", "MBSE adoption roadmap."],
+      ["Connect requirements, design and verification activities.", "Tracing ISO 14971 risk controls to requirements and tests.", "System architecture and interfaces across hardware, software and connectivity.", "Verification records linked to every requirement."],
+      ["Build engineering capabilities within your teams.", "Systems Engineering Fundamentals.", "Requirements Engineering Masterclass.", "MBSE with SysML."]),
+    stdH2: "Structured engineering practices for <b>medical technology development.</b>",
+    standards: ["ISO 13485", "ISO 14971", "IEC 62304", "IEC 60601", "IEC 62366-1", "FDA design control requirements"],
+    caseH2: "Systems Engineering <b>in practice.</b>",
+    caseTitle: "Radiometer: Systems Engineering capability enhancement",
+    caseText: "[Write up with one measurable result and permission.]",
+    caseAlso: "Possible second story: \"A Product's Systemic View\" (requirements refined 3x, verifiability up 300%, 25% of design risk addressed), only if BlueKei confirms it is a MedTech client.",
+    insightsH2: "Systems Engineering perspectives for <b>MedTech.</b>",
+    faqs: [
+      ["How does Systems Engineering help with medical device design controls?", "Design controls require a clear trace from user needs to design inputs, outputs, verification and validation. Systems Engineering gives that trace a structure, and MBSE keeps it in one connected model instead of many documents."],
+      ["How do requirements and risk management connect?", "Each risk control identified under ISO 14971 should become a requirement that is designed in and verified. Tracing hazards to requirements and tests in one place shows reviewers that every risk control is in place."],
+      ["Do you prepare regulatory submissions?", "[To confirm with BlueKei. Suggested answer:] No. We build the engineering evidence: requirements, architecture, risk traceability and verification records. Your regulatory team uses it to prepare the submission."],
+    ],
+    closeH2: "Build greater clarity into your <b>medical technology engineering processes.</b>",
+    closeBody: "From requirements and risk considerations to system architecture and verification, explore how BlueKei's Systems Engineering expertise can support your engineering objectives.",
+  },
+];
+
+function industryBody(p, P) {
+  const el = P.name;
+  const clients = P.clients ? `<section class="bk-section bk-clients-sec" data-el="${el} / Who we've worked with" aria-label="Who we've worked with">
+  <div class="bk-wrap bk-clients">
+    <p class="bk-clients__line">${P.clientsLine}</p>
+    <ul class="bk-clients__list">${P.clients.map((c) => `<li>${t(c)}</li>`).join("")}</ul>
+    ${P.clientsNote ? `<p class="bk-note">${t(P.clientsNote)}</p>` : ""}
+  </div>
+</section>
+` : `<!-- Who we've worked with: hidden until BlueKei confirms at least one rail or metro client. -->\n`;
+
+  const ctx = sec(`${el} / Context`, "ctx-h", "", `<div class="bk-duo">
+      <div class="bk-duo__head"><h2 class="bk-h2" id="ctx-h">${P.ctxH2}</h2></div>
+      <p class="bk-lead bk-ctx">${t(P.ctx)}</p>
+    </div>`);
+
+  const ch = P.quotes
+    ? sec(`${el} / Challenges`, "ch-h", "", `${headRow("", P.chH2, "ch-h", "")}
+    <div class="bk-quotes bk-quotes--cards">
+      ${P.quotes.map(([q, b]) => `<figure class="bk-qcard"><blockquote>“${t(q)}”</blockquote><figcaption>${t(b)}</figcaption></figure>`).join("\n      ")}
+    </div>`).replace('class="bk-section"', 'class="bk-section" style="padding-top:0"')
+    : sec(`${el} / Challenges`, "ch-h", "", `${headRow("", P.chH2, "ch-h", "")}
+    <div class="bk-focus bk-focus--2${P.challenges.length === 5 ? " bk-focus--odd" : ""}">
+      ${P.challenges.map(([a, b], i) => `<div class="bk-focus__card"><span class="bk-focus__num">${pad(i)}</span><strong>${t(a)}</strong><p>${t(b)}</p></div>`).join("\n      ")}
+    </div>`).replace('class="bk-section"', 'class="bk-section" style="padding-top:0"');
+
+  const help = sec(`${el} / How BlueKei helps`, "help-h", "bk-section--deep", `${headRow("", P.helpH2, "help-h", P.helpLead)}
+    <div class="bk-help">
+      ${P.help.map((c, i) => helpCol(p, c, i)).join("\n      ")}
+    </div>`);
+
+  const std = sec(`${el} / Methods and standards`, "std-h", "", `<div class="bk-duo">
+      <div class="bk-duo__head"><h2 class="bk-h2" id="std-h">${P.stdH2}</h2></div>
+      <div>
+        ${P.stdLead ? `<p class="bk-lead" style="margin-bottom:24px">${t(P.stdLead)}</p>` : ""}
+        <ul class="bk-std">${P.standards.map((x) => `<li>${t(x)}</li>`).join("")}</ul>
+        <p class="bk-note">${t("[Confirm with BlueKei: keep only the standards BlueKei has delivered against.]")}</p>
+      </div>
+    </div>`);
+
+  const talks = P.talks ? sec(`${el} / Talks`, "talks-h", "", `${headRow("", "Our space work, <b>on stage.</b>", "talks-h", "")}
+    <ol class="bk-talks">${P.talks.map(([y, x]) => `<li><span>${y}</span><p>${t(x)}</p></li>`).join("")}</ol>`).replace('class="bk-section"', 'class="bk-section" style="padding-top:0"') : "";
+
+  const cs = sec(`${el} / Featured case study`, "case-h", "", `${headRow("", P.caseH2, "case-h", "")}
+    <article class="bk-feature">
+      <div class="bk-feature__copy">
+        <span class="bk-tag">Case study · ${P.name}</span>
+        <h3 class="bk-feature__title">${t(P.caseTitle)}</h3>
+        <p>${t(P.caseText)}</p>
+        ${P.caseAlso ? `<p class="bk-feature__also">${t(P.caseAlso)}</p>` : ""}
+        <a class="bk-link" href="${p}${URL.cases}">See all case studies</a>
+      </div>
+      ${P.caseStats ? `<dl class="bk-feature__stats">${P.caseStats.map(([n, l]) => `<div><dt>${n}</dt><dd>${l}</dd></div>`).join("")}</dl>` : `<div class="bk-feature__stats bk-feature__stats--empty"><span class="bk-todo">[Key result]</span></div>`}
+    </article>`).replace('class="bk-section"', 'class="bk-section" style="padding-top:0"');
+
+  const mine = ARTICLES.filter((a) => a[2] === P.name).slice(0, 3);
+  const fill = ARTICLES.filter((a) => !a[2] && a[1] !== "Industry Perspectives").slice(0, 3 - mine.length);
+  const insights = sec(`${el} / Related insights`, "ins-h", "", `${headRow("", P.insightsH2, "ins-h", "")}
+    <!-- In WordPress, pull these automatically by the "${P.name}" industry tag (Loop Grid). -->
+    <div class="bk-acards">
+      ${[...mine, ...fill].map((a, i) => articleCard(p, a, i)).join("\n      ")}
+    </div>
+    <p style="margin-top:28px"><a class="bk-link" href="${p}${URL.articles}">All articles</a></p>`).replace('class="bk-section"', 'class="bk-section" style="padding-top:0"');
+
+  return clients + ctx + ch + help + std + talks + cs + insights;
+}
+
+/* ---------------- HyperKube ---------------- */
+const hyperkube = {
+  key: "hyperkube", el: "HyperKube", nav: "HyperKube",
+  metaTitle: "HyperKube™ AI Requirements Platform | BlueKei",
+  metaDescription: "HyperKube turns RFQs and customer documents into structured, traceable requirements in hours. AI does the groundwork, your engineers decide. Patent pending.",
+  crumbs: [["Home", "index.html"], ["HyperKube"]],
+  label: "A BlueKei product · Patent pending",
+  h1: "HyperKube™: turn customer documents into <b>structured, traceable requirements</b>",
+  lead: "HyperKube is an AI-first Systems Engineering platform. It reads RFQs and statements of requirements, drafts standards-aligned stakeholder requirements, and keeps them traceable through the whole product lifecycle. AI does the groundwork. Your engineers review and decide.",
+  cta: ["Request a demo", "#demo"],
+  cta2: ["Visit hyperkube.systems", "https://hyperkube.systems"],
+  faqs: [
+    ["What is HyperKube?", "An AI-first Systems Engineering platform from BlueKei Solutions. It turns customer documents such as RFQs and SORs into structured, standards-aligned requirements and keeps them traceable across the product lifecycle."],
+    ["Does HyperKube replace systems engineers?", "No. It is human-in-the-loop. AI does the time-consuming analysis, and engineers review, decide and approve every requirement."],
+    ["Which tools does HyperKube work with?", "It integrates with requirements management tools such as DOORS, with PLM tools and with SysML modelling tools. [Confirm the full list.]"],
+  ],
+  closeH2: "See HyperKube on <b>your own documents.</b>",
+  closeBody: "Book a 30-minute demo. Use one of our sample RFQs, or bring a non-confidential document of your own, and we will show you what HyperKube does with it. [Confirm the demo format.]",
+  closeButtons: [["Request a demo", "#demo"], ["Visit hyperkube.systems", "https://hyperkube.systems"]],
+};
+/* Hero visual: documents in, structured requirements out, with a reviewer in the loop */
+const HK_VISUAL = `<div class="bk-enter-visual bk-hkv" aria-hidden="true">
+      <div class="bk-hkv__docs">
+        <span class="bk-hkv__doc"><b>RFQ</b><i></i><i></i><i></i></span>
+        <span class="bk-hkv__doc"><b>SOR</b><i></i><i></i><i></i></span>
+        <span class="bk-hkv__doc"><b>Spec</b><i></i><i></i><i></i></span>
+      </div>
+      <div class="bk-hkv__core"><span class="bk-hkv__pulse"></span><b>HyperKube</b><small>AI analysis</small></div>
+      <ul class="bk-hkv__reqs">
+        <li><span>REQ-001</span>Shall operate from −40 °C to 85 °C<em class="ok">Traced</em></li>
+        <li><span>REQ-002</span>Shall report faults within 50 ms<em class="flag">Ambiguous</em></li>
+        <li><span>REQ-003</span>Shall comply with DO-160G<em class="ok">Traced</em></li>
+        <li><span>REQ-004</span>Shall weigh under 2.5 kg<em class="flag">Conflict</em></li>
+      </ul>
+      <div class="bk-hkv__review">${lineIcon('<circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/>', 18)}<span>Engineer reviews and approves</span></div>
+    </div>`;
+
+function hyperkubeBody(p) {
+  const pillars = [
+    ["Analyse", '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M8.5 11h5M11 8.5v5"/>', ["Turns RFQs and customer documents into structured stakeholder requirements", "Builds system context and interface analysis", "Drafts test cases from the requirements"]],
+    ["Assure", '<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/>', ["Flags ambiguous, conflicting and incomplete requirements", "Checks alignment with industry standards", "Keeps baselines and revision history for a clear audit trail"]],
+    ["Connect", '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>', ["Links every requirement to its source, analysis, design, baseline and tests", "Integrates with requirements tools such as DOORS, PLM tools and SysML modelling tools", "Covers the full lifecycle, from requirements gathering to end of life"]],
+  ];
+  const steps = [
+    ["Upload", "Upload the customer documents: RFQs, SORs and specifications."],
+    ["Review", "Review the requirements HyperKube drafts, with gaps, conflicts and compliance issues flagged for attention."],
+    ["Decide and baseline", "Your engineers approve the requirements, and HyperKube keeps them traceable as they change."],
+  ];
+  const gains = [
+    ["Faster turnaround", "Weeks of requirement analysis done in hours. [Keep only with evidence: one client example or a timed trial.]"],
+    ["Fewer surprises", "Gaps, conflicts and compliance issues surface early."],
+    ["Reviews that focus", "Quality flags and change impact point reviewers to the requirements that need attention."],
+    ["One source for everyone", "Business, engineering, manufacturing and after-sales teams work from the same traceable data."],
+  ];
+  const opt = (arr) => arr.map((x) => `<option>${x}</option>`).join("");
+  return sec("HyperKube / The problem", "prob-h", "", `<div class="bk-duo">
+      <div class="bk-duo__head"><h2 class="bk-h2" id="prob-h">Requirements arrive as <b>a pile of documents</b></h2></div>
+      <p class="bk-lead bk-ctx">RFQs, SORs, emails and spreadsheets come in different formats. Requirements, design, cost and compliance data sit in separate places. Gaps and conflicts surface late, when they cost the most to fix.</p>
+    </div>`)
+  + sec("HyperKube / What it does", "does-h", "", `${headRow("", "From documents <b>to decisions</b>", "does-h", "")}
+    <div class="bk-pillars">
+      ${pillars.map(([n, ic, list]) => `<article class="bk-pillar"><span class="bk-pillar__ico">${lineIcon(ic, 26)}</span><h3>${n}</h3><ul>${list.map((x) => `<li>${x}</li>`).join("")}</ul></article>`).join("\n      ")}
+    </div>
+    <p class="bk-note">The full feature list lives on <a href="https://hyperkube.systems" style="color:#1F55E0;font-weight:600">hyperkube.systems</a>.</p>`).replace('class="bk-section"', 'class="bk-section" style="padding-top:0"')
+  + sec("HyperKube / How it works", "how-h", "bk-section--deep", `${headRow("", "AI does the groundwork. <b>Engineers decide.</b>", "how-h", "")}
+    <ol class="bk-steps4 bk-steps4--3">
+      ${steps.map(([a, b], i) => `<li><i aria-hidden="true"></i><small>Step ${i + 1}</small><strong>${a}</strong><p>${b}</p></li>`).join("\n      ")}
+    </ol>`)
+  + sec("HyperKube / What changes", "gain-h", "", `${headRow("", "What changes <b>for your team</b>", "gain-h", "")}
+    <div class="bk-focus bk-focus--2">
+      ${gains.map(([a, b], i) => `<div class="bk-focus__card"><span class="bk-focus__num">${pad(i)}</span><strong>${a}</strong><p>${t(b)}</p></div>`).join("\n      ")}
+    </div>`)
+  + sec("HyperKube / Built by systems engineers", "built-h", "", `<div class="bk-duo">
+      <div class="bk-duo__head"><h2 class="bk-h2" id="built-h">From the BlueKei <b>Systems Engineering team</b></h2></div>
+      <p class="bk-lead bk-ctx">HyperKube comes from the same team that helps aerospace, defence, automotive, rail and MedTech programmes set up Systems Engineering. It is BlueKei's own product. Our consulting stays tool-neutral: we recommend HyperKube only where it fits your process.</p>
+    </div>`).replace('class="bk-section"', 'class="bk-section" style="padding-top:0"')
+  + `<section class="bk-section bk-section--paper" id="demo" data-el="HyperKube / Request a demo" aria-labelledby="demo-h">
+  <div class="bk-wrap bk-contact">
+    <div class="bk-contact__copy">
+      <h2 class="bk-h2" id="demo-h">Request a <b>HyperKube demo</b></h2>
+      <p class="bk-lead">See how HyperKube turns customer documents into structured, traceable requirements. Tell us a little about your team, and we will set up a demo at a time that suits you.</p>
+      <p class="bk-p">Please don't upload confidential documents here. If you want the demo on your own material, we will agree a secure way to share it first.</p>
+    </div>
+    <form class="bk-form" novalidate>
+      <label class="bk-field">Name<input name="name" autocomplete="name" required><span class="bk-err">Please fill this in.</span></label>
+      <label class="bk-field">Work email<input name="email" type="email" autocomplete="email" required><span class="bk-err">Please enter a valid email address, like name@example.com.</span></label>
+      <label class="bk-field">Company<input name="company" autocomplete="organization" required><span class="bk-err">Please fill this in.</span></label>
+      <label class="bk-field">Role<input name="role" autocomplete="organization-title"></label>
+      <label class="bk-field">Industry<select name="industry" required><option value="">Choose one</option>${opt(["Aerospace and Defence", "Automotive", "Space", "Rail and Metro", "MedTech", "Other"])}</select><span class="bk-err">Please choose one.</span></label>
+      <label class="bk-field">Requirements tool you use today<select name="tool"><option value="">Choose one</option>${opt(["DOORS", "Polarion", "Jama Connect", "Codebeamer", "Word or Excel", "Other"])}</select></label>
+      <fieldset class="full"><legend>What do you want to see?</legend><div class="bk-chips">${["RFQ and requirement analysis", "Quality checks", "Traceability", "Integration with our tools"].map((x) => `<label><input type="checkbox" name="see" value="${x}"><span>${x}</span></label>`).join("")}</div></fieldset>
+      <label class="bk-field full">Anything else we should know (optional)<textarea name="notes"></textarea></label>
+      <div class="bk-form__foot full"><button class="bk-btn" type="submit">Request a demo ${arrow}</button></div>
+      <p class="bk-form__done" role="status">${t("Thanks. A member of the HyperKube team will contact you within [1 working day] to arrange the demo.")}</p>
+    </form>
+  </div>
+</section>
+`;
+}
+
+/* ---------------- Careers ---------------- */
+const careers = {
+  key: "careers", el: "Careers", nav: "Careers",
+  metaTitle: "Systems Engineer Jobs in Pune | Careers at BlueKei",
+  metaDescription: "Systems engineer and MBSE jobs in Pune at BlueKei. Work on real aerospace, defence and automotive programmes with senior engineers. See open roles.",
+  crumbs: [["Home", "index.html"], ["Careers"]],
+  h1: "Build the systems behind aircraft, cars, <b>satellites and medical devices.</b>",
+  lead: "At BlueKei you work on live programmes in aerospace, defence, automotive, space and MedTech, and learn systems engineering and MBSE from senior consultants who do this work every day.",
+  cta: ["See open roles", "#roles"],
+  cta2: ["Send us your CV", "#cv"],
+  noPath: true,
+  bg: ["assets/img/stock/careers-hero.jpg", 2400, 1600],
+  faqs: [
+    ["Where are BlueKei's offices?", "Pune (Kharadi) and Bengaluru (Hebbal). [Confirm Chennai, and whether any roles are hybrid or remote.]"],
+    ["Do I need MBSE experience to apply?", "[Need to confirm from BlueKei Team.] Each role lists the skills it needs. Our team includes mechanical, electrical and aeronautical engineers who learned Systems Engineering and MBSE along the way."],
+    ["Will I get training?", "[Need to confirm from BlueKei Team.]"],
+    ["How long does hiring take?", "Usually [X weeks] from application to offer."],
+    ["Can I apply for more than one role?", "[Need to confirm from BlueKei Team.]"],
+    ["What happens to my CV?", "We keep your CV private and use it only for hiring. We keep it for [X months], then delete it, in line with India's DPDP Act. [Confirm retention period.]"],
+  ],
+  closeH2: "Ready to work on <b>systems that matter?</b>",
+  closeBody: "See where you fit.",
+  closeButtons: [["See open roles", "#roles"], ["Send us your CV", "#cv"]],
+};
+
+function careersBody(p) {
+  const why = [
+    ["Programmes that matter", "Work on the systems behind aerospace, defence, automotive, space, rail and metro, and MedTech products, for clients such as Tata Motors, Tata Advanced Systems, Bosch, ADA and Radiometer. [Confirm which client names can appear on the Careers page.]"],
+    ["Learn from people who do the work", "Our principal consultants lead programmes in aerospace, automotive, embedded systems and MBSE. You work beside them on client projects and see how they think through a problem."],
+    ["Independent by design", "We resell no vendor tools, so the method and the tool are chosen for the problem, not for a sales target. You build real skill in Capella, IBM Rhapsody and Sparx Enterprise Architect."],
+    ["Many disciplines, one way of thinking", "Our team comes from mechanical, electrical and aeronautical engineering. Systems Engineering is what connects them."],
+  ];
+  const facts = ["Pune and Bengaluru", "Systems Engineering, MBSE and Digital Engineering", "Hands-on with Capella, Rhapsody and Sparx EA"];
+  const talks = ["INCOSE International Symposium: Hawaii (2023) and Dublin (2024)", "AOSEC 2023: co-presentations with our customers", "Capella Days 2023: a session on modelling a CubeSat", "INCOSE India and Thailand webinar (2023)", "PLMSS 2023", "Aero India 2023 (exhibitor) and SIAT 2024 Expo", "INCOSE Singapore SE Day 2024: Bronze Sponsor"];
+  const growth = [
+    ["Structured training", "SE and MBSE courses built by our own trainers, about 65% hands-on. [Confirm access for employees.]"],
+    ["Certification support", "[Need to confirm from BlueKei Team. For example, INCOSE SEP exam fees or study time.]"],
+    ["Present your work", "[Confirm: do engineers get to attend or present at events like INCOSE and Capella Days?]"],
+  ];
+  const hire = [
+    ["Apply online", "You get an email confirming we have your CV."],
+    ["CV review", "[X working days]"],
+    ["First call", "With [HR owner]. [X working days]"],
+    ["Technical round", "With [team]. [Confirm: interview, task or case study]"],
+    ["Final round", "With [leadership]. [X working days]"],
+    ["Offer", ""],
+  ];
+  const story = (k) => `<article class="bk-story">
+        <div class="bk-ph bk-ph--sq"><span>${t("[Photo]")}</span></div>
+        <strong>${t(`[Name], [Role]`)}</strong>
+        <small>${t("[Time at BlueKei]")}</small>
+        <blockquote>${t("[2 to 3 line quote: the most interesting problem they worked on, or what they learned here.]")}</blockquote>
+        <p class="bk-story__label">A normal week for me</p>
+        <ul><li>${t("[Bullet]")}</li><li>${t("[Bullet]")}</li><li>${t("[Bullet]")}</li></ul>
+      </article>`;
+  const sel = (name, label, opts) => `<label class="bk-field bk-field--sm">${label}<select name="${name}" data-key="${name}"><option value="all">All</option>${opts.map((o) => `<option>${o}</option>`).join("")}</select></label>`;
+  return sec("Careers / Facts", "facts-h", "bk-intro", `<h2 class="bk-sr" id="facts-h">At a glance</h2><ul class="bk-facts">${facts.map((f) => `<li>${f}</li>`).join("")}</ul>`)
+  + sec("Careers / Why BlueKei", "why-h", "", `${headRow("", "What makes <b>BlueKei different</b>", "why-h", "Since 2020, BlueKei has helped engineering teams put Systems Engineering and MBSE to work on real products. Because we work across many clients and industries, you see how very different systems are built, and why they are built that way.")}
+    <div class="bk-focus bk-focus--2">
+      ${why.map(([a, b], i) => `<div class="bk-focus__card"><span class="bk-focus__num">${pad(i)}</span><strong>${a}</strong><p>${t(b)}</p></div>`).join("\n      ")}
+    </div>
+    <figure class="bk-pull"><blockquote>“At BlueKei, trust isn't written into policies, it's woven into how we collaborate every day.”</blockquote><figcaption>We deliver results through ownership, discipline and integrity.</figcaption></figure>`)
+  + sec("Careers / Where our work shows up", "show-h", "bk-section--deep", `${headRow("", "Where our <b>work shows up</b>", "show-h", "Our work reaches beyond client projects, into conferences, partnerships and the wider Systems Engineering community.")}
+    <div class="bk-show">
+      <div><h3>Talks and events</h3><ul>${talks.map((x) => `<li>${x}</li>`).join("")}</ul></div>
+      <div><h3>Partnerships and recognition</h3><ul><li>Partnership with Obeo (2024)</li><li>${t("Certifications: [Confirm: trainer certifications from MIT, Caltech, SERC and Stevens]")}</li><li>${t("Awards and recognition: [Need to confirm from BlueKei Team]")}</li></ul></div>
+      <div><h3>Projects</h3><p class="bk-show__num">10<span>+</span></p><p>Systems Engineering and MBSE projects delivered.</p><a class="bk-link" href="${p}${URL.cases}">See case studies</a></div>
+    </div>
+    <p style="margin-top:32px"><a class="bk-link" href="${p}${URL.action}">See more in BlueKei in Action</a></p>`)
+  + sec("Careers / Learning and growth", "grow-h", "", `<div class="bk-duo">
+      <div class="bk-duo__head"><h2 class="bk-h2" id="grow-h">Keep growing <b>as an engineer</b></h2>
+        <p class="bk-lead" style="margin-top:20px">${t("Teaching engineers is part of what we do. Our trainers have trained 1200+ engineers and leaders across 5 countries in Systems Engineering and MBSE, and that same depth shapes how our own team learns. [Confirm: can employees attend these courses?]")}</p></div>
+      <ol class="bk-gets">
+        ${growth.map(([a, b]) => `<li><strong>${a}</strong><p>${t(b)}</p></li>`).join("\n        ")}
+      </ol>
+    </div>`)
+  + sec("Careers / Employee stories", "story-h", "", `${headRow("", "In <b>their words</b>", "story-h", "The people who do the work, on what it is like to do it here.")}
+    <!-- Need to confirm from BlueKei Team: suggested mix is one engineer in their first 2 years, one trainer, one senior consultant. -->
+    <div class="bk-stories">
+      ${[0, 1, 2].map(story).join("\n      ")}
+    </div>`).replace('class="bk-section"', 'class="bk-section" style="padding-top:0"')
+  + sec("Careers / Life at BlueKei", "life-h", "", `${headRow("", "Life at <b>BlueKei</b>", "life-h", "Behind the engineering is a team that learns, travels and celebrates together. A glimpse into our moments of innovation, collaboration and celebration.")}
+    <!-- 6 to 8 photos from the "Life at BlueKei photographs" folder, once the people shown have agreed. -->
+    <ul class="bk-life">${["Team outing", "Celebration", "Office day", "Workshop", "Festival", "Team lunch"].map((x) => `<li class="bk-ph"><span>${t(`[Photo: ${x}]`)}</span></li>`).join("")}</ul>
+    <div class="bk-offices">
+      <div><h3>Pune</h3><p>City Vista, Kharadi</p></div>
+      <div><h3>Bengaluru</h3><p>Golden Square, Hebbal</p></div>
+      <p class="bk-note">${t("[Confirm: does the Chennai team still exist, and should it be listed?]")}</p>
+    </div>
+    <p style="margin-top:24px"><a class="bk-link" href="${p}${URL.action}">See more in BlueKei in Action</a></p>`).replace('class="bk-section"', 'class="bk-section" style="padding-top:0"')
+  + sec("Careers / LinkedIn", "li-h", "bk-section--paper", `<div class="bk-strip">
+      <div><h2 class="bk-h3" id="li-h">From the team, on LinkedIn</h2><p class="bk-p">${t("Project learnings, event moments and talks, shared by BlueKei and our engineers. Posting about BlueKei? Use #[hashtag] so we can find it.")}</p></div>
+      <a class="bk-btn bk-btn--line" href="#">Follow BlueKei on LinkedIn</a>
+    </div>`)
+  + sec("Careers / How we hire", "hire-h", "", `${headRow("", "How <b>we hire</b>", "hire-h", "A clear process, so you always know where you stand. Most hires take [X weeks] from application to offer.")}
+    <ol class="bk-hire">
+      ${hire.map(([a, b], i) => `<li><span>${pad(i)}</span><strong>${a}</strong>${b ? `<p>${t(b)}</p>` : ""}</li>`).join("\n      ")}
+    </ol>
+    <p class="bk-note">${t("[Placeholder steps: replace with BlueKei's real steps.]")}</p>`)
+  + `<section class="bk-section bk-section--paper" id="roles" data-el="Careers / Open roles" aria-labelledby="roles-h">
+  <div class="bk-wrap">
+    ${headRow("", "Open <b>roles</b>", "roles-h", "Find a role that fits your skills and the problems you want to solve.")}
+    <!-- Jobs come from the careers portal (see "BlueKei_Careers_Portal_Requirements"). Each card: title, location, type, experience, View role. -->
+    <div class="bk-roles" data-roles>
+      <div class="bk-roles__bar">
+        <label class="bk-field bk-roles__search">Search<input type="search" placeholder="Search by role, skill, tool or industry" data-search></label>
+        ${sel("location", "Location", ["Pune", "Bengaluru"])}
+        ${sel("type", "Employment type", ["Full time", "Internship"])}
+        ${sel("exp", "Experience", ["0 to 2 years", "3 to 5 years", "6+ years"])}
+        ${sel("cat", "Job category", ["Systems Engineering", "MBSE", "Training"])}
+      </div>
+      <ul class="bk-roles__list" data-items></ul>
+      <p class="bk-empty" data-empty>We have no open roles right now. <a href="#cv">Send us your CV</a> and we will be in touch when one opens.</p>
+    </div>
+  </div>
+</section>
+`
+  + `<section class="bk-section" id="cv" data-el="Careers / Send your CV" aria-labelledby="cv-h">
+  <div class="bk-wrap bk-contact">
+    <div class="bk-contact__copy">
+      <h2 class="bk-h2" id="cv-h">Don't see <b>the right role?</b></h2>
+      <p class="bk-lead">Good engineers don't always fit a job title. Send us your CV and tell us the kind of problems you want to work on. We will contact you when a role fits.</p>
+    </div>
+    <form class="bk-form" novalidate>
+      <label class="bk-field">Full name<input name="name" autocomplete="name" required><span class="bk-err">Please fill this in.</span></label>
+      <label class="bk-field">Email<input name="email" type="email" autocomplete="email" required><span class="bk-err">Please enter a valid email address, like name@example.com.</span></label>
+      <label class="bk-field">Phone<input name="phone" type="tel" autocomplete="tel" pattern="[0-9+()\\s-]{7,}" required><span class="bk-err">Please enter a valid phone number.</span></label>
+      <label class="bk-field">Current location<input name="location" required><span class="bk-err">Please fill this in.</span></label>
+      <label class="bk-field">Years of experience<input name="years" type="number" min="0" max="50" inputmode="numeric" required><span class="bk-err">Please fill this in.</span></label>
+      <label class="bk-field">LinkedIn profile (optional)<input name="linkedin" type="url" placeholder="https://"></label>
+      <label class="bk-field full">Cover note (optional)<textarea name="note" placeholder="Tell us in a few lines what you would like to work on."></textarea></label>
+      <label class="bk-field full">Upload your CV<input name="cv" type="file" accept=".pdf,.doc,.docx" required><small class="bk-help-text">${t("PDF or Word, up to [X] MB.")}</small><span class="bk-err">Please upload a PDF or Word file.</span></label>
+      <label class="bk-check full"><input type="checkbox" name="consent" required><span>${t("I agree that BlueKei may store and use my details to assess my application. [Link to privacy policy]")}</span></label>
+      <div class="bk-form__foot full"><button class="bk-btn" type="submit">Submit application ${arrow}</button></div>
+      <p class="bk-form__done" role="status">${t("Thanks, we have your application. We have sent a confirmation to your email. Our team will review your CV and get back to you within [X working days] if your profile fits the role.")}</p>
+    </form>
+  </div>
+</section>
+`;
+}
+
+/* ---------------- Resources: Case studies ---------------- */
+const casesPage = {
+  key: "cases", el: "Case studies", nav: "Resources",
+  metaTitle: "MBSE and Systems Engineering Case Studies | BlueKei",
+  metaDescription: "How aerospace, defence, automotive and other engineering teams adopted Systems Engineering and MBSE with BlueKei, and the results they measured.",
+  crumbs: [["Home", "index.html"], ["Resources", URL.articles], ["Case studies"]],
+  h1: "Case <b>studies</b>",
+  lead: "Real programmes, real results. See how engineering teams adopted Systems Engineering and MBSE with BlueKei, and what changed for them.",
+  cta: ["Book a discussion", "index.html#contact"], noPath: true,
+  closeH2: "Facing a <b>similar challenge?</b>", closeBody: "",
+  closeButtons: [["Book a discussion", "index.html#contact"]],
+};
+function casesBody(p) {
+  const cards = CASES.map(([h, ind, svc, num, numL, client]) => `<article class="bk-ccard" data-industry="${esc(ind)}" data-service="${esc(svc)}">
+        <span class="bk-ccard__tags">${t(ind)} · ${svc}</span>
+        <h2 class="bk-ccard__title">${t(h)}</h2>
+        <p class="bk-ccard__num">${t(num)}<small>${t(numL)}</small></p>
+        <p class="bk-ccard__client">${t(client)}</p>
+        <span class="bk-link">Read the story</span>
+      </article>`).join("\n      ");
+  return sec("Case studies / List", "cs-h", "bk-section--paper", `<h2 class="bk-sr" id="cs-h">All case studies</h2>
+    ${filters([["industry", "Industry", IND.map(([, n]) => [n, n])], ["service", "Service", [["Consulting", "Consulting"], ["Implementation", "Implementation"], ["Training", "Training"]]]], "Filter case studies")}
+    <div class="bk-ccards" data-items>
+      ${cards}
+    </div>
+    <p class="bk-empty" data-empty hidden>No case studies for this filter yet. <a href="${p}${URL.articles}">Read related articles</a>, or <a href="${p}index.html#contact">book a discussion</a> to hear about our work in this area.</p>
+    <p class="bk-note" style="margin-top:28px">${t("[Proposed first case studies from the case study deck and the BlueKei questionnaire. Each needs the client name or description, one measurable result and approval to publish. Every case study page follows the same layout: result headline, at a glance, challenge, why it mattered, what we did, results, client quote, diagram, related pages.]")}</p>`);
+}
+
+/* ---------------- Resources: Articles ---------------- */
+const articlesPage = {
+  key: "articles", el: "Articles", nav: "Resources",
+  metaTitle: "Systems Engineering and MBSE Articles | BlueKei",
+  metaDescription: "Practical articles, papers and talks on Systems Engineering, MBSE, Digital Thread and Digital Engineering, written by BlueKei's engineers.",
+  crumbs: [["Home", "index.html"], ["Resources", URL.articles], ["Articles"]],
+  h1: "<b>Articles</b>",
+  lead: "Practical writing on Systems Engineering and MBSE from engineers who apply it on live programmes. No vendor pitch: we resell no tools.",
+  cta: ["Follow BlueKei on LinkedIn", "#"], noPath: true,
+  closeH2: "Want to talk it through <b>for your programme?</b>", closeBody: "",
+  closeButtons: [["Book a discussion", "index.html#contact"]],
+};
+function articlesBody(p) {
+  const topics = ["Systems Engineering", "MBSE", "Digital Thread", "Digital Engineering", "Industry Perspectives", "Guides and Whitepapers"];
+  const [feat, ...rest] = ARTICLES;
+  return sec("Articles / List", "ar-h", "bk-section--paper", `<h2 class="bk-sr" id="ar-h">All articles</h2>
+    <article class="bk-afeat">
+      <span class="bk-tag bk-tag--solid">Featured</span>
+      <h3>${t(feat[0])}</h3>
+      <p>${t("[Two or three sentences that answer the title question directly.]")}</p>
+      <p class="bk-acard__meta"><span class="bk-todo">[Author, role]</span> · <span class="bk-todo">[Date]</span> · <span class="bk-todo">[X min read]</span></p>
+      <a class="bk-btn" href="#">Read the article ${arrow}</a>
+    </article>
+    ${filters([["topic", "Topic", topics.map((x) => [x, x])], ["industry", "Industry", IND.map(([, n]) => [n, n])], ["type", "Type", [["Article", "Article"], ["Paper", "Paper"], ["Talk", "Talk"], ["Guide", "Guide"]]]], "Filter articles")}
+    <div class="bk-acards" data-items>
+      ${rest.map((a, i) => articleCard(p, a, i)).join("\n      ")}
+    </div>
+    <p class="bk-empty" data-empty hidden>Nothing here yet for this filter. Try another topic, or follow BlueKei on LinkedIn to see new articles first.</p>
+    <p class="bk-note" style="margin-top:28px">${t("[All existing blog posts move here with their titles and content; old web addresses redirect. Proposed new articles: How to implement MBSE; MBSE vs Systems Engineering; MBSE for ASPICE; How to run an MBSE readiness assessment; Systems Engineering for EN 50126; How MBSE is used on defence programmes.]")}</p>`)
+  + sec("Articles / Follow", "fl-h", "", `<div class="bk-strip">
+      <div><h2 class="bk-h3" id="fl-h">Get new articles on LinkedIn</h2><p class="bk-p">Talks, papers and articles from BlueKei's engineers, as they are published.</p></div>
+      <a class="bk-btn bk-btn--line" href="#">Follow BlueKei on LinkedIn</a>
+    </div>`);
+}
+
+/* ---------------- Resources: Training calendar ---------------- */
+const calendarPage = {
+  key: "calendar", el: "Training calendar", nav: "Resources",
+  metaTitle: "Systems Engineering and MBSE Course Dates | BlueKei",
+  metaDescription: "Upcoming Systems Engineering and MBSE course dates in India and online. Check formats and fees, and register online.",
+  crumbs: [["Home", "index.html"], ["Services", URL.services], ["Training", URL.training], ["Course dates"]],
+  h1: "Course <b>dates</b>",
+  lead: "Public Systems Engineering and MBSE courses, online and in person. Register and pay online, or ask us about an in-house programme for your team.",
+  cta: ["See all courses", URL.training + "#courses"], noPath: true,
+  closeH2: "Need this course <b>for your team?</b>",
+  closeBody: "In-house programmes can be tailored to your products and tools.",
+  closeButtons: [["Plan an in-house programme", "index.html#contact"]],
+};
+function calendarBody(p) {
+  const all = COURSES.flatMap(([, , list]) => list.map((c) => c[0]));
+  const rows = all.slice(0, 6).map((c, i) => `<li class="bk-date" data-course="${esc(c)}" data-format="${i % 2 ? "In person" : "Online"}" data-month="[Month]">
+        <div class="bk-date__when"><strong>${t("[Dates]")}</strong><small>${t("[Times] IST")}</small></div>
+        <div class="bk-date__what"><h2>${esc(c)}</h2><p>${i % 2 ? t("In person · [City]") : "Online"} · ${t("[Duration]")}</p></div>
+        <div class="bk-date__fee"><strong>${t("[Fee]")}</strong><small>${t("[incl. or excl. GST]")}</small></div>
+        <div class="bk-date__seats">${t("[X] seats left")}</div>
+        <button class="bk-btn" type="button" data-dialog="dlg-register" data-course-name="${esc(c)}">Register<span class="bk-sr"> for ${esc(c)}</span></button>
+      </li>`).join("\n      ");
+  const opt = (arr) => arr.map((x) => `<option>${esc(x)}</option>`).join("");
+  return sec("Training calendar / Dates", "dt-h", "bk-section--paper", `<h2 class="bk-sr" id="dt-h">Upcoming course dates</h2>
+    ${filters([["format", "Format", [["Online", "Online"], ["In person", "In person"]]]], "Filter course dates")}
+    <ul class="bk-dates" data-items>
+      ${rows}
+    </ul>
+    <p class="bk-empty" data-empty hidden>No public dates scheduled for this course yet. <a href="${p}index.html#contact">Ask us about the next date</a>, or plan an in-house programme.</p>
+    <p class="bk-note" style="margin-top:24px">${t("[Sample rows: dates, fees and seats come from BlueKei's course schedule. Add Course and Month filters once real dates exist.]")} <a href="#">Refund and cancellation policy</a> · <a href="#">Terms and conditions</a></p>
+  <dialog class="bk-dialog" id="dlg-register" aria-labelledby="dlg-register-h">
+    <div class="bk-dialog__head"><h3 id="dlg-register-h">Register for a course</h3><button type="button" class="bk-dialog__close" aria-label="Close">${closeIcon}</button></div>
+    <form class="bk-form bk-form--flat" novalidate>
+      <label class="bk-field">Name<input name="name" autocomplete="name" required><span class="bk-err">Please fill this in.</span></label>
+      <label class="bk-field">Work email<input name="email" type="email" autocomplete="email" required><span class="bk-err">Please enter a valid email address, like name@example.com.</span></label>
+      <label class="bk-field">Phone<input name="phone" type="tel" autocomplete="tel" required><span class="bk-err">Please enter a valid phone number.</span></label>
+      <label class="bk-field">Company<input name="company" autocomplete="organization" required><span class="bk-err">Please fill this in.</span></label>
+      <label class="bk-field">Designation<input name="designation" autocomplete="organization-title"></label>
+      <label class="bk-field">Course<select name="course" required data-course-select>${opt(all)}</select></label>
+      <label class="bk-field full">Date<select name="date" required><option>${esc("[Dates]")}</option></select></label>
+      <div class="bk-form__foot full"><button class="bk-btn" type="submit">Continue to payment ${arrow}</button><small>A confirmation email is sent automatically after payment.</small></div>
+      <p class="bk-form__done" role="status">${t("Thanks. [Payment step goes here, then a confirmation email.]")}</p>
+    </form>
+  </dialog>`);
+}
+
+/* ---------------- Resources: BlueKei in Action ---------------- */
+const actionPage = {
+  key: "action", el: "BlueKei in Action", nav: "Resources",
+  metaTitle: "BlueKei in Action: Project Moments | BlueKei",
+  metaDescription: "Photos from BlueKei's project work, training sessions, client workshops and conference talks.",
+  crumbs: [["Home", "index.html"], ["Resources", URL.articles], ["BlueKei in Action"]],
+  h1: "BlueKei <b>in Action</b>",
+  sub: "Systems Engineering, on the ground.",
+  lead: "Moments from our work with clients: on programmes, in training rooms, at workshops and on stage.",
+  cta: ["Book a discussion", "index.html#contact"], noPath: true,
+  closeH2: "Want this <b>for your team?</b>", closeBody: "",
+  closeButtons: [["Book a discussion", "index.html#contact"]],
+};
+function actionBody(p) {
+  const items = [
+    ["Client workshop", "Running an MBSE modelling workshop with a client's systems team, Pune, [Month Year]", "[Industry]"],
+    ["Conference or talk", "INCOSE International Symposium, Dublin, 2024", ""],
+    ["Training", "[Course name] with [client or public batch], [City, Month Year]", ""],
+    ["Conference or talk", "BlueKei stand at Aero India, Bengaluru, 2023", "Aerospace and Defence"],
+    ["Project work", "[What is happening, client or programme where approved, place and date]", "[Industry]"],
+    ["Conference or talk", "Capella Days 2023: modelling a CubeSat", "Space"],
+    ["Training", "[Course name], [City, Month Year]", ""],
+    ["Conference or talk", "Bronze Sponsor at INCOSE Singapore Systems Engineering Day, 2024", ""],
+  ];
+  return sec("BlueKei in Action / Gallery", "ga-h", "bk-section--paper", `<h2 class="bk-sr" id="ga-h">Photos</h2>
+    ${filters([["type", "Type", [["Project work", "Project work"], ["Training", "Training"], ["Client workshop", "Client workshop"], ["Conference or talk", "Conference or talk"]]]], "Filter photos")}
+    <!-- Photos come from BlueKei's own folders (Project, Expo and event, Trainings) once each has the client's written approval. No readable screens or whiteboards. -->
+    <ul class="bk-gallery" data-items>
+      ${items.map(([type, cap, ind]) => `<li class="bk-gcard" data-type="${esc(type)}">
+        <div class="bk-ph"><span>${t("[Photo, with client approval]")}</span></div>
+        <span class="bk-gcard__tag">${type}${ind ? ` · ${t(ind)}` : ""}</span>
+        <p>${t(cap)}</p>
+      </li>`).join("\n      ")}
+    </ul>
+    <p class="bk-empty" data-empty hidden>No photos for this filter yet.</p>
+    <p class="bk-note" style="margin-top:24px">Caption style: say what is happening, then who, where and when. Every photo needs the client's written approval, especially for defence and aerospace work.</p>`);
+}
+
+/* ---------------- write the new pages ---------------- */
+function simplePage(url, page, body, credits) {
+  const p = "../".repeat(url.split("/").length - 1);
+  page.schema = page.schema || { "@context": "https://schema.org", "@graph": page.faqs && page.faqs.length ? [{ "@type": "FAQPage", mainEntity: page.faqs.map(([q, a]) => ({ "@type": "Question", name: q.replace(/\[|\]/g, ""), acceptedAnswer: { "@type": "Answer", text: a.replace(/\[|\]/g, "") } })) }] : [{ "@type": "WebPage", name: page.metaTitle }] };
+  write(page.key, url, head(p, page) + hero(p, page) + `\n<main id="main">\n` + body(p) + (page.faqs && page.faqs.length ? faqs(page) : "") + closing(p, page) + `</main>\n\n` + footer(p, credits));
+}
+
+for (const P of INDUSTRY_PAGES) {
+  const url = indUrl(P.slug);
+  const page = {
+    key: P.slug, el: P.name, nav: "Industries", metaTitle: P.metaTitle, metaDescription: P.metaDescription,
+    crumbs: [["Home", "index.html"], ["Industries", "index.html#industries"], [P.name]],
+    h1: P.h1, sub: P.sub, lead: P.lead, cta: [P.cta, "index.html#contact"], noPath: true,
+    bg: [`assets/img/stock/${P.bg}`, 2400, 1600],
+    faqs: P.faqs, closeH2: P.closeH2, closeBody: P.closeBody, closeButtons: [[P.cta, "index.html#contact"]],
+  };
+  page.schema = { "@context": "https://schema.org", "@graph": [
+    { "@type": "FAQPage", mainEntity: P.faqs.map(([q, a]) => ({ "@type": "Question", name: q.replace(/\[|\]/g, ""), acceptedAnswer: { "@type": "Answer", text: a.replace(/\[|\]/g, "") } })) },
+    { "@type": "Service", name: `${P.name} Systems Engineering`, provider: { "@type": "Organization", name: "BlueKei" }, areaServed: "IN" },
+  ] };
+  simplePage(url, page, (p) => industryBody(p, P), INDUSTRY_CREDITS[P.slug]);
+}
+simplePage(URL.hyperkube, { ...hyperkube, noPath: false, visual: HK_VISUAL }, hyperkubeBody);
+simplePage(URL.careers, careers, careersBody, CAREERS_CREDITS);
+simplePage(URL.cases, casesPage, casesBody);
+simplePage(URL.articles, articlesPage, articlesBody);
+simplePage(URL.calendar, calendarPage, calendarBody);
+simplePage(URL.action, actionPage, actionBody);
+
 /* Homepage and news use the hs-* header (home.css / home.js). Keep their nav in step. */
 import { readFileSync } from "node:fs";
 for (const [file, p, home, current] of [["index.html", "", true, ""], ["news/index.html", "../", false, "Resources"]]) {
   let html = readFileSync(file, "utf8");
   html = html.replace(/(<nav class="hs-nav" aria-label="Main">)[\s\S]*?(\n      <\/nav>)/, `$1\n        ${navLinks(p, current, home)}$2`);
   html = html.replace(/(<div class="hs-menu" id="hs-menu" hidden>)[\s\S]*?(\n      <a class="hs-btn")/, `$1\n      ${menuLinks(p, home, "hs-menu__link").replace(/\n    /g, "\n      ")}$2`);
+  // Footer columns and homepage industry buttons point at the real pages
+  const r = (u) => (home ? u : p + u);
+  html = html.replace(/<nav aria-label="Industries"><strong>Industries<\/strong>[\s\S]*?<\/nav>/, `<nav aria-label="Industries"><strong>Industries</strong>${IND.map(([slug, n]) => `<a href="${r(indUrl(slug))}">${n}</a>`).join("")}</nav>`);
+  html = html.replace(/<nav aria-label="Product"><strong>Product<\/strong>[\s\S]*?<\/nav>/, `<nav aria-label="Product"><strong>Product</strong><a href="${r(URL.hyperkube)}">HyperKube™</a></nav>`);
+  html = html.replace(/<nav aria-label="Resources"><strong>Resources<\/strong>[\s\S]*?<\/nav>/, `<nav aria-label="Resources"><strong>Resources</strong><a href="${r(URL.cases)}">Case studies</a><a href="${r(URL.articles)}">Articles</a><a href="${r(URL.news)}">News and Events</a><a href="${r(URL.action)}">BlueKei in Action</a></nav>`);
+  html = html.replace(/<nav aria-label="Company"><strong>Company<\/strong>[\s\S]*?<\/nav>/, `<nav aria-label="Company"><strong>Company</strong><a href="${r(URL.about)}">About us</a><a href="${r(URL.careers)}">Careers</a><a href="${home ? "#contact" : p + "index.html#contact"}">Contact</a></nav>`);
+  html = html.replace(/href="[^"]*">Explore HyperKube /, `href="${r(URL.hyperkube)}">Explore HyperKube `);
+  for (const [slug, n] of IND) html = html.replace(new RegExp(`href="[^"]*">Explore ${n}</a>`), `href="${r(indUrl(slug))}">Explore ${n}</a>`);
   writeFileSync(file, html);
   console.log("patched nav in", file);
 }

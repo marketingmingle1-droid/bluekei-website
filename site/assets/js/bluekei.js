@@ -165,10 +165,12 @@
   document.querySelectorAll("[data-dialog]").forEach(function (btn) {
     var dlg = document.getElementById(btn.dataset.dialog);
     if (!dlg || !dlg.showModal) return;
-    btn.addEventListener("click", function () { dlg.showModal(); });
+    btn.addEventListener("click", function () { dlg._opener = btn; dlg.showModal(); });
+    if (dlg._wired) return;
+    dlg._wired = true;
     dlg.querySelector(".bk-dialog__close").addEventListener("click", function () { dlg.close(); });
     dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); }); /* click on the backdrop */
-    dlg.addEventListener("close", function () { btn.focus(); });
+    dlg.addEventListener("close", function () { if (dlg._opener) dlg._opener.focus(); });
   });
 
   /* About: arc timeline. Setting --i turns the ring (CSS animates it). */
@@ -311,13 +313,13 @@
     });
   });
 
-  /* Contact form: client-side checks. Elementor Pro Form handles the real send. */
-  var form = document.querySelector(".bk-form");
-  if (form) {
+  /* Forms (contact, demo request, CV, course registration): client-side checks.
+     Elementor Pro Form handles the real send. */
+  document.querySelectorAll(".bk-form").forEach(function (form) {
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       var ok = true;
-      form.querySelectorAll(".bk-field").forEach(function (f) {
+      form.querySelectorAll(".bk-field, .bk-check").forEach(function (f) {
         var el = f.querySelector("input, select, textarea");
         var bad = el && !el.checkValidity();
         f.classList.toggle("is-invalid", !!bad);
@@ -329,7 +331,46 @@
       form.classList.add("is-sent");
       form.querySelector("button[type=submit]").disabled = true;
     });
-  }
+  });
+
+  /* Filters on listing pages: every group must match (All matches anything).
+     Items carry data-<key> values; an empty-state line shows when nothing matches. */
+  document.querySelectorAll("[data-filters]").forEach(function (box) {
+    var scope = box.parentNode;
+    var list = scope.querySelector("[data-items]");
+    var empty = scope.querySelector("[data-empty]");
+    if (!list) return;
+    var items = Array.prototype.slice.call(list.children);
+    var state = {};
+    function apply() {
+      var shown = 0;
+      items.forEach(function (it) {
+        var ok = Object.keys(state).every(function (k) { return state[k] === "all" || (it.getAttribute("data-" + k) || "") === state[k]; });
+        it.hidden = !ok;
+        if (ok) shown++;
+      });
+      if (empty) empty.hidden = shown > 0;
+    }
+    box.querySelectorAll(".bk-fgroup").forEach(function (g) {
+      var key = g.getAttribute("data-key");
+      state[key] = "all";
+      g.addEventListener("click", function (e) {
+        var b = e.target.closest("button");
+        if (!b) return;
+        g.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+        state[key] = b.getAttribute("data-v");
+        apply();
+      });
+    });
+  });
+
+  /* Course dates: the Register button opens the form with that course chosen */
+  document.querySelectorAll("[data-course-name]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var s = document.querySelector("[data-course-select]");
+      if (s) s.value = b.getAttribute("data-course-name");
+    });
+  });
 
   /* Services overview: situation selector. Buttons on the left pick the panel on the right. */
   (function () {
