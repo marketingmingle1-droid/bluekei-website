@@ -261,3 +261,6 @@ Length 400 to 700 words. `[..]` fields need the client's details and approval.
 | CTA | `Article / Call to action` | Book a discussion. |
 
 Copy is the Drive blog draft as written; the INCOSE Vision line is flagged to update before publishing. Schema: Article, BreadcrumbList, FAQPage.
+
+### Services overview: closing CTA (`Services / Call to action`)
+Centred heading, line and two buttons over a full-width photo (`services-close.jpg`) with a 72% navy overlay. Both buttons open the same Elementor Popup with the enquiry form (name, work email, phone, company, topic, message). Each button pre-selects the topic: "A general discussion" or "Readiness Assessment" (in Elementor, use a hidden field or a URL parameter per button).

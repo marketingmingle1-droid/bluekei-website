@@ -338,6 +338,7 @@ function faqs(page) {
 }
 
 function closing(p, page) {
+  if (page.closePopup) return closingPopup(p, page);
   const btns = page.closeButtons.map(([l, h], i) =>
     `<a class="bk-btn${i ? " bk-btn--ghost" : ""}" href="${/^(#|https?:)/.test(h) ? h : p + h}">${l}${i ? "" : " " + arrow}</a>`).join("");
   return `<section class="bk-section bk-section--navy" data-el="${page.el} / Call to action" aria-labelledby="close-h">
@@ -348,6 +349,38 @@ function closing(p, page) {
     </div>
     <div class="bk-close__actions">${btns}</div>
   </div>
+</section>
+`;
+}
+
+/* Closing CTA with a photo behind it, centred; each button opens the enquiry form in a dialog */
+function closingPopup(p, page) {
+  const x = '<svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="2" fill="none"/></svg>';
+  const topics = ["A general discussion", "Readiness Assessment", "Consulting", "Implementation", "Training"];
+  const btns = page.closeButtons.map(([l, topic], i) =>
+    `<button type="button" class="bk-btn${i ? " bk-btn--ghost" : ""}" data-dialog="dlg-enquiry" data-topic="${esc(topic)}">${l}${i ? "" : " " + arrow}</button>`).join("");
+  return `<section class="bk-section bk-section--navy bk-close-bg" data-el="${page.el} / Call to action" aria-labelledby="close-h">
+  <img class="bk-close-bg__img" src="${p}${page.closePopup.img}" alt="" width="2400" height="1200" loading="lazy">
+  <div class="bk-wrap bk-close bk-close--center">
+    <div class="bk-close__copy">
+      <h2 class="bk-h2" id="close-h">${page.closeH2}</h2>
+      ${page.closeBody ? `<p class="bk-lead">${t(page.closeBody)}</p>` : ""}
+    </div>
+    <div class="bk-close__actions">${btns}</div>
+  </div>
+  <dialog class="bk-dialog" id="dlg-enquiry" aria-labelledby="dlg-enquiry-h">
+    <div class="bk-dialog__head"><h3 id="dlg-enquiry-h">Book a discussion</h3><button type="button" class="bk-dialog__close" aria-label="Close">${x}</button></div>
+    <form class="bk-form bk-form--flat" novalidate>
+      <label class="bk-field">Name<input name="name" autocomplete="name" required><span class="bk-err">Please fill this in.</span></label>
+      <label class="bk-field">Work email<input name="email" type="email" autocomplete="email" required><span class="bk-err">Please enter a valid email address, like name@example.com.</span></label>
+      <label class="bk-field">Phone<input name="phone" type="tel" autocomplete="tel"></label>
+      <label class="bk-field">Company<input name="company" autocomplete="organization" required><span class="bk-err">Please fill this in.</span></label>
+      <label class="bk-field full">What would you like to talk about?<select name="topic" data-topic-select>${topics.map((o) => `<option>${o}</option>`).join("")}</select></label>
+      <label class="bk-field full">Tell us a little about your programme<textarea name="message" rows="4"></textarea></label>
+      <div class="bk-form__foot full"><button class="bk-btn" type="submit">Send ${arrow}</button><small>We reply within one working day.</small></div>
+      <p class="bk-form__done" role="status">Thanks. We'll get back to you within one working day.</p>
+    </form>
+  </dialog>
 </section>
 `;
 }
@@ -596,7 +629,7 @@ function formatsSection() {
 }
 
 const overview = {
-  key: "overview", el: "Services", serviceName: "Systems Engineering Services", noPath: true, leadBelow: true, animateH1: true, bg: ["assets/img/stock/services-hero.jpg", 2400, 1601], credits: [["equalstock", "EqualStock"], ["lz233", "鱼 鱼"], ["insideshehar", "Aditya Prakash"], ["spacex", "SpaceX"], ["snowscat", "Snowscat"], ["bhupathi_", "Bhupathi Srinu"], ["ngital", "Ngital"], ["smartworkscoworking", "Smartworks Coworking"], ["aswintb", "Aswin Thomas Bony"], ["alwarsunrise", "sunrise University"], ["silverkblack", "Vitaly Gariev"], ["shoeibabhn", "Shoeib Abolhassani"], ["prayagraj_meri_jaan_", "Faisal Qureshi"]],
+  key: "overview", el: "Services", serviceName: "Systems Engineering Services", noPath: true, leadBelow: true, animateH1: true, bg: ["assets/img/stock/services-hero.jpg", 2400, 1601], credits: [["equalstock", "EqualStock"], ["ngital", "Ngital"], ["lz233", "鱼 鱼"], ["insideshehar", "Aditya Prakash"], ["spacex", "SpaceX"], ["snowscat", "Snowscat"], ["bhupathi_", "Bhupathi Srinu"], ["smartworkscoworking", "Smartworks Coworking"], ["aswintb", "Aswin Thomas Bony"], ["alwarsunrise", "sunrise University"], ["silverkblack", "Vitaly Gariev"], ["shoeibabhn", "Shoeib Abolhassani"], ["prayagraj_meri_jaan_", "Faisal Qureshi"]],
   metaTitle: "Systems Engineering Services in India | BlueKei",
   metaDescription: "Systems Engineering and MBSE services for aerospace, defence, automotive, space, rail and MedTech teams: consulting, implementation and training.",
   crumbs: [["Home", "index.html"], ["Services"]],
@@ -611,7 +644,8 @@ const overview = {
   ],
   closeH2: "Not sure <b>where to start?</b>",
   closeBody: "Tell us about your programme. A senior systems engineer will reply within [1 working day] and suggest the right first step.",
-  closeButtons: [["Book a discussion", "index.html#contact"], ["Book a Readiness Assessment", "index.html#readiness"]],
+  closeButtons: [["Book a discussion", "A general discussion"], ["Book a Readiness Assessment", "Readiness Assessment"]],
+  closePopup: { img: "assets/img/stock/services-close.jpg" },
 };
 
 function overviewBody(p) {

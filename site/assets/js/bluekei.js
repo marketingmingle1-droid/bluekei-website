@@ -165,7 +165,12 @@
   document.querySelectorAll("[data-dialog]").forEach(function (btn) {
     var dlg = document.getElementById(btn.dataset.dialog);
     if (!dlg || !dlg.showModal) return;
-    btn.addEventListener("click", function () { dlg._opener = btn; dlg.showModal(); });
+    btn.addEventListener("click", function () {
+      dlg._opener = btn;
+      var sel = dlg.querySelector("[data-topic-select]");
+      if (sel && btn.dataset.topic) sel.value = btn.dataset.topic;
+      dlg.showModal();
+    });
     if (dlg._wired) return;
     dlg._wired = true;
     dlg.querySelector(".bk-dialog__close").addEventListener("click", function () { dlg.close(); });
