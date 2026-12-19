@@ -1894,3 +1894,10 @@ a:hover .bk-link, .bk-link:hover { background-size: 0 1.5px; background-position
 @media (max-width: 767px) { .bk-dialog .bk-form--flat { padding: 4px 20px 24px; } }
 .bk-caps-sec .bk-h2 b { display: inline; }
 .bk-caps-sec .bk-head .bk-lead { max-width: none; text-wrap: wrap; }
+/* Capability cards: centred content on a light blue card */
+.bk-capcard { align-items: center; text-align: center; background: #E6EEFF; border-color: #D3E0FC; }
+.bk-capcard .bk-capcard__icon { background: #FFFFFF; box-shadow: 0 6px 16px -8px rgba(15,42,78,.25); }
+.bk-capcard p { max-width: 34ch; }
+.bk-capcard .bk-cap-link { margin-top: auto; }
+@media (hover: hover) { .bk-capcard:hover { background: #EDF3FF; } }
+.bk-capcard .bk-cap-link { color: #1A4CCB; }
