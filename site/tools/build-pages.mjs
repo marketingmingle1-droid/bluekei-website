@@ -564,8 +564,41 @@ function animateHeadings(html) {
   return html.replace(/(<h2 class="bk-h2[^"]*"[^>]*>)([\s\S]*?)(<\/h2>)/g, (m, open, inner, close) =>
     inner.includes("bk-aword") ? m : open + inner.replace(/<b>([^<]+)<\/b>/, (mm, w) => animWord(w).replace('class="bk-aword"', 'class="bk-aword bk-aword--blk"')) + close);
 }
+
+/* Spell out each acronym the first time it appears in body text (paragraphs, list items,
+   table cells) on a page. Headings, nav, footer, dialogs and the client strip are left alone. */
+const ACRONYMS = [
+  ["MBSE", "Model-Based Systems Engineering"], ["INCOSE", "International Council on Systems Engineering"],
+  ["SysML", "Systems Modeling Language"], ["UML", "Unified Modeling Language"],
+  ["RFLP", "Requirements, Functional, Logical, Physical"], ["ASPICE", "Automotive SPICE"],
+  ["OEMs", "original equipment manufacturers"], ["OEM", "original equipment manufacturer"],
+  ["RAMS", "reliability, availability, maintainability and safety"], ["V&amp;V", "verification and validation"],
+  ["ALM", "application lifecycle management"], ["PLM", "product lifecycle management"],
+  ["E/E", "electrical and electronic"], ["ICD", "interface control document"],
+  ["SERC", "Systems Engineering Research Center"], ["UAVs", "unmanned aerial vehicles"],
+];
+function expandAcronyms(html) {
+  const masks = [];
+  html = html.replace(/<(nav|footer|dialog|template|script|style|blockquote|h[1-6])\b[\s\S]*?<\/\1>|<ul class="(?:hs-ticks|(?:bk|hs)-cls__track)"[\s\S]*?<\/ul>/g, (m) => { masks.push(m); return `\u0000${masks.length - 1}\u0000`; });
+  const done = new Set();
+  for (const [a] of ACRONYMS) if (new RegExp(`\\(${a.replace(/[&/]/g, "\\$&")}\\)`).test(html)) done.add(a);
+  html = html.replace(/<(p|li|td|dd)\b([^>]*)>([\s\S]*?)<\/\1>/g, (m, tag, attrs, inner) => {
+    if (inner.includes("<p") || inner.includes("<li")) return m;
+    const out = inner.replace(/(^|>)([^<]+)/g, (mm, gt, text) => {
+      for (const [a, full] of ACRONYMS) {
+        if (done.has(a)) continue;
+        const re = new RegExp(`(^|[^A-Za-z0-9&/-])(${a.replace(/[&/]/g, "\\$&")})(?![A-Za-z0-9&/-])`);
+        if (re.test(text)) { text = text.replace(re, `$1${full} ($2)`); done.add(a); if (a === "OEMs") done.add("OEM"); if (a === "OEM") done.add("OEMs"); }
+      }
+      return gt + text;
+    });
+    return `<${tag}${attrs}>${out}</${tag}>`;
+  });
+  return html.replace(/\u0000(\d+)\u0000/g, (m, i) => masks[+i]);
+}
+
 function write(key, url, html) {
-  html = animateHeadings(html);
+  html = expandAcronyms(animateHeadings(html));
   const out = url;
   mkdirSync(dirname(out), { recursive: true });
   writeFileSync(out, html);
@@ -753,7 +786,7 @@ const training = {
   closeButtons: [["See course dates", "#courses"], ["Book a discussion", "index.html#contact"]],
 };
 
-/* Training courses: photo cards (image, track, play-style arrow; title and length below),
+/* Training courses: photo cards (image, track, open arrow; title and length below),
    track tabs on laptops, track accordions on phones, a search box and an audience filter.
    Each card opens one shared dialog with the full course details. */
 const CX_AUD = [["students", "Students and graduates"], ["engineers", "Engineers"], ["senior", "Senior engineers"], ["leaders", "Managers and leaders"]];
@@ -772,7 +805,7 @@ const CX_ALT = [
   "Engineer working on a laptop in a bright room", "Professional with a laptop and notes, preparing at his desk",
 ];
 const cxSlug = (x) => x.toLowerCase().replace(/[^a-z]+/g, "-").replace(/^-|-$/g, "");
-const cxPlay = `<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>`;
+const cxPlay = `<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const REQ_TOPICS = ["Interface Management", "System Behavioural Modelling and Analysis", "Integration, Verification and Validation", "System Safety, Security, Risk, Reliability and Resilience", "Systems Thinking", "System Dynamics Modelling", "System of Systems Engineering", "Mission Engineering"];
 function coursesSection(P = "../../") {
   let k = 0;
@@ -791,7 +824,7 @@ function coursesSection(P = "../../") {
                 <span class="bk-cx__play">${cxPlay}</span>
               </span>
               <span class="bk-cx__title">${t(n)}</span>
-              <span class="bk-cx__meta">Course, ${t(short)}</span>
+              <span class="bk-cx__meta">${t(short)} · Next date ${t("[Month Year]")}</span>
             </button>
             <template id="${id}-d"><p>${t(what)}</p>
               <dl>
@@ -2444,6 +2477,7 @@ for (const [file, p, home, current] of [["index.html", "", true, ""], ["news/ind
     const cr = (m.match(/<p class="(?:hs|bk)-credit">[\s\S]*?<\/p>/) || [""])[0].replace('class="hs-credit"', 'class="bk-credit"');
     return footerBlock(p, null, cr);
   });
+  html = expandAcronyms(html);
   writeFileSync(file, html);
   console.log("patched nav in", file);
 }

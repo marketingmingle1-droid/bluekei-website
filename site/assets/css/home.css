@@ -1492,3 +1492,10 @@ html.bk-home { scroll-padding-top: 88px; }
 .hs-chx__dots button:hover::before { background: rgba(43,103,255,.5); }
 .hs-chx__dots button.is-active:hover::before { background: var(--blue); }
 @media (pointer: coarse), (max-width: 1024px) { .hs-chx__dots { gap: 18px; } }
+
+/* Testimonials: the key line stands out, the rest steps back; closed rows name the person */
+.bk-home .hs-tq__fig blockquote p { color: var(--mist, #C3D0E6); }
+.bk-home .hs-tq__fig blockquote b { color: #FFF; font-weight: 600; }
+.bk-home .hs-tq--stack .hs-tq__who { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 12px; row-gap: 2px; }
+.bk-home .hs-tq__who small { font-size: 13px; font-weight: 500; letter-spacing: 0; color: var(--slate); }
+.bk-home .hs-tq__item.is-open .hs-tq__who small { display: none; }
