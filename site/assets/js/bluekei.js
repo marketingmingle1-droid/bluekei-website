@@ -172,7 +172,7 @@
       var c = chips[cur], row = getComputedStyle(list).flexDirection === "row";
       var off = row ? rail.clientWidth / 2 - (c.offsetLeft + c.offsetWidth / 2) : rail.clientHeight / 2 - (c.offsetTop + c.offsetHeight / 2);
       var box = row ? rail.clientWidth : rail.clientHeight, len = row ? list.scrollWidth : list.scrollHeight, pad = row ? 20 : 64;
-      off = Math.min(pad, Math.max(box - len - pad, off));
+      off = len + 2 * pad <= box ? (box - len) / 2 : Math.min(pad, Math.max(box - len - pad, off));
       list.style.transform = row ? "translateX(" + off + "px)" : "translateY(" + off + "px)";
     }
     function go(i) {

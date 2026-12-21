@@ -389,8 +389,6 @@ function related(p, page) {
   const ico = (k) => `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${RD_ICON[k]}</svg>`;
   const items = [
     ...IND.map(([slug, n]) => ({ g: "Industry", k: slug, title: n, line: RD_IND[slug][1], img: RD_IND[slug][0], href: p + indUrl(slug) })),
-    ...page.caps.map((c) => ({ g: "Capability", k: "cap", title: c, line: RD_CAP[c] || "", img: "", href: "" })),
-    ...page.next.map(([l, h]) => { const [t1, ...rest] = l.split(/, |: /); const r = rest.join(", "); return { g: page.nextLabel, k: "next", title: t1, line: r ? r[0].toUpperCase() + r.slice(1) + "." : "", img: RD_NEXT(h), href: /^#/.test(h) ? h : p + h }; }),
   ];
   const chips = items.map((it, i) => `<li><button type="button" class="bk-rd__chip" data-rd-i="${i}" aria-pressed="${i === 0}">${ico(it.k)}<span>${it.title.replace(/ \(MBSE\)/, "")}</span></button></li>`).join("\n          ");
   const cards = items.map((it, i) => `<li class="bk-rd__card${it.img ? "" : " bk-rd__card--text"}" data-rd-card="${i}">
@@ -400,10 +398,10 @@ function related(p, page) {
             ${it.img ? `<img class="bk-rd__img" src="${p}assets/img/stock/${it.img}" alt="" width="600" height="400" loading="lazy" decoding="async">` : ""}
             ${it.href ? `<a class="bk-rd__go" href="${it.href}">Open page <span aria-hidden="true">→</span></a>` : `<span class="bk-rd__soon">Page coming soon</span>`}
           </li>`).join("\n          ");
-  return sec(`${page.el} / Related`, "rel-h", "bk-rel-sec", `<div class="bk-head"><h2 class="bk-h2" id="rel-h">Related <b>pages</b></h2></div>
+  return sec(`${page.el} / Related`, "rel-h", "bk-rel-sec", `<div class="bk-head"><h2 class="bk-h2" id="rel-h">We <b>work with</b></h2></div>
     <div class="bk-rd" data-rd>
       <div class="bk-rd__rail">
-        <ul class="bk-rd__list" aria-label="Choose a related page">
+        <ul class="bk-rd__list" aria-label="Choose an industry">
           ${chips}
         </ul>
       </div>
