@@ -2106,3 +2106,10 @@ a.bk-relx__chip:focus-visible { outline: 2px solid var(--bk-accent); outline-off
 .bk-gacc.is-ready .bk-gacc__item:not(.is-open) .bk-gacc__in { visibility: hidden; transition: visibility 0s 500ms; }
 .bk-gets-sec .bk-h2 { max-width: none; } .bk-gets-sec .bk-h2 b { display: inline; }
 .bk-areas-cta { display: flex; justify-content: center; margin-top: 48px; } @media (max-width: 820px) { .bk-areas-cta { margin-top: 32px; } }
+/* Areas panel: all text centred */
+.bk-ast__panel { text-align: center; align-items: center; }
+.bk-ast__panel p { max-width: 380px; }
+.bk-ast__label { align-self: stretch; }
+.bk-ast__scope { justify-items: center; }
+.bk-ast__scope li { padding-left: 0; }
+.bk-ast__scope li::before { position: static; display: inline-block; vertical-align: middle; margin: -2px 8px 0 0; }
