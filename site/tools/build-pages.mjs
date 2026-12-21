@@ -589,7 +589,7 @@ const consulting = {
 };
 
 const implementation = {
-  key: "implementation", el: "Implementation", closeImg: "close-implementation.jpg", tag: "Implementation", noPath: true, leadBelow: true, bg: ["assets/img/stock/implementation-hero.jpg", 2400, 1600], credits: [["gafclickz", "gaf clickz"], ["hero92", "amin khorsand"], ["thisisengineering", "ThisisEngineering"], ["gorillaroi", "Gorilla ROI Data Connector"], ["mikehindle", "Mike Hindle"], ["noa69", "Yuriy Vertikov"], ["zvada_photo", "Marina Zvada"], ["mirandanef", "Pedro Miranda"], ["kierinsightarchives", "Kier in Sight Archives"], ["equalstock", "EqualStock"]], serviceName: "MBSE and Systems Engineering Implementation",
+  key: "implementation", el: "Implementation", bodyClass: "bk-bg-white", closeImg: "close-implementation.jpg", tag: "Implementation", noPath: true, leadBelow: true, bg: ["assets/img/stock/implementation-hero.jpg", 2400, 1600], credits: [["gafclickz", "gaf clickz"], ["hero92", "amin khorsand"], ["thisisengineering", "ThisisEngineering"], ["gorillaroi", "Gorilla ROI Data Connector"], ["mikehindle", "Mike Hindle"], ["noa69", "Yuriy Vertikov"], ["zvada_photo", "Marina Zvada"], ["mirandanef", "Pedro Miranda"], ["kierinsightarchives", "Kier in Sight Archives"], ["equalstock", "EqualStock"]], serviceName: "MBSE and Systems Engineering Implementation",
   metaTitle: "MBSE and Systems Engineering Implementation | BlueKei",
   metaDescription: "MBSE and Systems Engineering implementation on live programmes. Models, requirements, interfaces and tool links set up with your engineers, not for them.",
   crumbs: [["Home", "index.html"], ["Services", URL.services], ["Implementation"]],
@@ -673,7 +673,7 @@ const COURSES = [
 ];
 
 const training = {
-  key: "training", el: "Training", closeImg: "close-training.jpg", tag: "Training", noPath: true, leadBelow: true, bg: ["assets/img/stock/training-hero.jpg", 2400, 1600], credits: [["adhitya_2505", "Adhitya Sibikumar"], ["poddarcollegejpr", "Poddar Group of Institutions"], ["tiklu01", "Nanda Das"], ["cimthooghly", "CIMT Hooghly"], ["iamsupergilbert", "Gilbert Pagunaling"], ["equalstock", "EqualStock"]], serviceName: "Systems Engineering and MBSE Training",
+  key: "training", el: "Training", bodyClass: "bk-bg-white", closeImg: "close-training.jpg", tag: "Training", noPath: true, leadBelow: true, bg: ["assets/img/stock/training-hero.jpg", 2400, 1600], credits: [["adhitya_2505", "Adhitya Sibikumar"], ["poddarcollegejpr", "Poddar Group of Institutions"], ["tiklu01", "Nanda Das"], ["cimthooghly", "CIMT Hooghly"], ["iamsupergilbert", "Gilbert Pagunaling"], ["equalstock", "EqualStock"]], serviceName: "Systems Engineering and MBSE Training",
   metaTitle: "Systems Engineering and MBSE Training | BlueKei",
   metaDescription: "Systems Engineering and MBSE training in India for engineers and leaders. Hands-on courses, SysML, INCOSE SEP exam prep and in-house programmes.",
   crumbs: [["Home", "index.html"], ["Services", URL.services], ["Training"]],
