@@ -161,6 +161,12 @@
     render(0);
   }
 
+  /* Service pages: a click anywhere on an area card opens its popup */
+  document.querySelectorAll(".bk-area--pop").forEach(function (card) {
+    var b = card.querySelector(".bk-area__open");
+    card.addEventListener("click", function (e) { if (!b.contains(e.target) && !window.getSelection().toString()) b.click(); });
+  });
+
   /* About: cards that open a dialog (recognition, partners). Esc closes natively. */
   document.querySelectorAll("[data-dialog]").forEach(function (btn) {
     var dlg = document.getElementById(btn.dataset.dialog);

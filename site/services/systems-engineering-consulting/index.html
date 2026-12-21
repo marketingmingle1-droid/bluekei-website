@@ -102,7 +102,7 @@
     </div>
   </div>
 </section>
-<section class="bk-section" style="padding-top:0" data-el="Consulting / Areas of expertise" aria-labelledby="focus-h">
+<section class="bk-section bk-areas-sec" style="padding-top:0" data-el="Consulting / Areas of expertise" aria-labelledby="focus-h">
   <div class="bk-wrap">
     <div class="bk-head">
       <div class="bk-head__title">
@@ -110,36 +110,64 @@
       </div>
       <p class="bk-lead">Engineering strategy across systems, models, data and digital practices.</p>
     </div>
-    <div class="bk-areas">
-      <article class="bk-area">
+    <div class="bk-areas bk-areas--4">
+      <article class="bk-area bk-area--pop">
         <span class="bk-area__num">01</span>
         <h3 class="bk-area__title">Systems Engineering</h3>
         <p>The foundation for engineering complex systems through structured methodologies, processes and lifecycle thinking.</p>
-        <h4 class="bk-area__label">Consulting scope</h4>
-        <ul><li>Systems Engineering strategy and roadmap</li><li>Engineering process assessment and improvement</li><li>Requirements, architecture and verification approach</li></ul>
+        <button type="button" class="bk-area__open" data-dialog="dlg-area-consulting-1" aria-haspopup="dialog">Consulting scope<span class="bk-sr">: Systems Engineering</span> <span aria-hidden="true">+</span></button>
       </article>
-      <article class="bk-area">
+      <article class="bk-area bk-area--pop">
         <span class="bk-area__num">02</span>
         <h3 class="bk-area__title">Model-Based Systems Engineering (MBSE)</h3>
         <p>Help organisations transition from document-centric practices towards model-based approaches for representing, analysing and managing complex systems.</p>
-        <h4 class="bk-area__label">Consulting scope</h4>
-        <ul><li>MBSE adoption gap analysis and roadmap</li><li>Modelling method, framework and SysML guidance</li><li>MBSE tool evaluation and selection</li></ul>
+        <button type="button" class="bk-area__open" data-dialog="dlg-area-consulting-2" aria-haspopup="dialog">Consulting scope<span class="bk-sr">: Model-Based Systems Engineering (MBSE)</span> <span aria-hidden="true">+</span></button>
       </article>
-      <article class="bk-area">
+      <article class="bk-area bk-area--pop">
         <span class="bk-area__num">03</span>
         <h3 class="bk-area__title">Digital Engineering</h3>
         <p>Define how engineering processes, models, data, technology and organisational practices can work together to support connected engineering across the product lifecycle.</p>
-        <h4 class="bk-area__label">Consulting scope</h4>
-        <ul><li>Digital Engineering gap analysis and roadmap</li><li>Technology and infrastructure considerations</li><li>Capability and governance advice</li></ul>
+        <button type="button" class="bk-area__open" data-dialog="dlg-area-consulting-3" aria-haspopup="dialog">Consulting scope<span class="bk-sr">: Digital Engineering</span> <span aria-hidden="true">+</span></button>
       </article>
-      <article class="bk-area">
+      <article class="bk-area bk-area--pop">
         <span class="bk-area__num">04</span>
         <h3 class="bk-area__title">Digital Thread</h3>
         <p>Develop an approach to connecting engineering information, models and decisions across tools, disciplines, teams and lifecycle stages.</p>
-        <h4 class="bk-area__label">Consulting scope</h4>
-        <ul><li>Digital Thread strategy and roadmap</li><li>Requirements and lifecycle traceability strategy</li><li>Tool interoperability and data flow advice</li></ul>
+        <button type="button" class="bk-area__open" data-dialog="dlg-area-consulting-4" aria-haspopup="dialog">Consulting scope<span class="bk-sr">: Digital Thread</span> <span aria-hidden="true">+</span></button>
       </article>
     </div>
+    <dialog class="bk-dialog bk-area-dlg" id="dlg-area-consulting-1" aria-labelledby="dlg-area-consulting-1-h">
+      <div class="bk-dialog__head"><h3 id="dlg-area-consulting-1-h">Systems Engineering</h3><button type="button" class="bk-dialog__close" aria-label="Close"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="2" fill="none"/></svg></button></div>
+      <div class="bk-area-dlg__body">
+        <p>The foundation for engineering complex systems through structured methodologies, processes and lifecycle thinking.</p>
+        <h4 class="bk-area__label">Consulting scope</h4>
+        <ul><li>Systems Engineering strategy and roadmap</li><li>Engineering process assessment and improvement</li><li>Requirements, architecture and verification approach</li></ul>
+      </div>
+    </dialog>
+    <dialog class="bk-dialog bk-area-dlg" id="dlg-area-consulting-2" aria-labelledby="dlg-area-consulting-2-h">
+      <div class="bk-dialog__head"><h3 id="dlg-area-consulting-2-h">Model-Based Systems Engineering (MBSE)</h3><button type="button" class="bk-dialog__close" aria-label="Close"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="2" fill="none"/></svg></button></div>
+      <div class="bk-area-dlg__body">
+        <p>Help organisations transition from document-centric practices towards model-based approaches for representing, analysing and managing complex systems.</p>
+        <h4 class="bk-area__label">Consulting scope</h4>
+        <ul><li>MBSE adoption gap analysis and roadmap</li><li>Modelling method, framework and SysML guidance</li><li>MBSE tool evaluation and selection</li></ul>
+      </div>
+    </dialog>
+    <dialog class="bk-dialog bk-area-dlg" id="dlg-area-consulting-3" aria-labelledby="dlg-area-consulting-3-h">
+      <div class="bk-dialog__head"><h3 id="dlg-area-consulting-3-h">Digital Engineering</h3><button type="button" class="bk-dialog__close" aria-label="Close"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="2" fill="none"/></svg></button></div>
+      <div class="bk-area-dlg__body">
+        <p>Define how engineering processes, models, data, technology and organisational practices can work together to support connected engineering across the product lifecycle.</p>
+        <h4 class="bk-area__label">Consulting scope</h4>
+        <ul><li>Digital Engineering gap analysis and roadmap</li><li>Technology and infrastructure considerations</li><li>Capability and governance advice</li></ul>
+      </div>
+    </dialog>
+    <dialog class="bk-dialog bk-area-dlg" id="dlg-area-consulting-4" aria-labelledby="dlg-area-consulting-4-h">
+      <div class="bk-dialog__head"><h3 id="dlg-area-consulting-4-h">Digital Thread</h3><button type="button" class="bk-dialog__close" aria-label="Close"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="2" fill="none"/></svg></button></div>
+      <div class="bk-area-dlg__body">
+        <p>Develop an approach to connecting engineering information, models and decisions across tools, disciplines, teams and lifecycle stages.</p>
+        <h4 class="bk-area__label">Consulting scope</h4>
+        <ul><li>Digital Thread strategy and roadmap</li><li>Requirements and lifecycle traceability strategy</li><li>Tool interoperability and data flow advice</li></ul>
+      </div>
+    </dialog>
   </div>
 </section>
 <section class="bk-section bk-section--deep" data-el="Consulting / How it runs" aria-labelledby="runs-h">

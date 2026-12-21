@@ -270,17 +270,28 @@ function focus(page) {
 }
 
 function areas(page) {
-  const c = page.areas.map(([a, b, list], i) => `<article class="bk-area">
+  /* 4 cards in a row; each opens a popup (dialog) with the full scope list */
+  const X = '<svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="2" fill="none"/></svg>';
+  const id = (i) => `dlg-area-${page.key}-${i + 1}`;
+  const c = page.areas.map(([a, b], i) => `<article class="bk-area bk-area--pop">
         <span class="bk-area__num">${String(i + 1).padStart(2, "0")}</span>
         <h3 class="bk-area__title">${t(a)}</h3>
         <p>${t(b)}</p>
+        <button type="button" class="bk-area__open" data-dialog="${id(i)}" aria-haspopup="dialog">${page.areasLabel}<span class="bk-sr">: ${t(a)}</span> <span aria-hidden="true">+</span></button>
+      </article>`).join("\n      ");
+  const d = page.areas.map(([a, b, list], i) => `<dialog class="bk-dialog bk-area-dlg" id="${id(i)}" aria-labelledby="${id(i)}-h">
+      <div class="bk-dialog__head"><h3 id="${id(i)}-h">${t(a)}</h3><button type="button" class="bk-dialog__close" aria-label="Close">${X}</button></div>
+      <div class="bk-area-dlg__body">
+        <p>${t(b)}</p>
         <h4 class="bk-area__label">${page.areasLabel}</h4>
         <ul>${list.map((x) => `<li>${t(x)}</li>`).join("")}</ul>
-      </article>`).join("\n      ");
-  return sec(`${page.el} / Areas of expertise`, "focus-h", "", `${headRow("", page.areasH2, "focus-h", page.areasLead)}
-    <div class="bk-areas">
+      </div>
+    </dialog>`).join("\n    ");
+  return sec(`${page.el} / Areas of expertise`, "focus-h", "bk-areas-sec", `${headRow("", page.areasH2, "focus-h", page.areasLead)}
+    <div class="bk-areas bk-areas--4">
       ${c}
-    </div>`).replace('class="bk-section"', 'class="bk-section" style="padding-top:0"');
+    </div>
+    ${d}`).replace('class="bk-section bk-areas-sec"', 'class="bk-section bk-areas-sec" style="padding-top:0"');
 }
 
 function runs(page) {

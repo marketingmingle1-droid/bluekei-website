@@ -103,7 +103,7 @@
     </div>
   </div>
 </section>
-<section class="bk-section" style="padding-top:0" data-el="Implementation / Areas of expertise" aria-labelledby="focus-h">
+<section class="bk-section bk-areas-sec" style="padding-top:0" data-el="Implementation / Areas of expertise" aria-labelledby="focus-h">
   <div class="bk-wrap">
     <div class="bk-head">
       <div class="bk-head__title">
@@ -111,36 +111,64 @@
       </div>
       <p class="bk-lead">Applying Systems Engineering across processes, models, tools and data. BlueKei's implementation work covers four related areas. The actual scope depends on the programme, its engineering environment and your objectives.</p>
     </div>
-    <div class="bk-areas">
-      <article class="bk-area">
+    <div class="bk-areas bk-areas--4">
+      <article class="bk-area bk-area--pop">
         <span class="bk-area__num">01</span>
         <h3 class="bk-area__title">Systems Engineering Implementation</h3>
         <p>Apply structured Systems Engineering methodologies and processes across engineering activities and programme lifecycles.</p>
-        <h4 class="bk-area__label">Areas of implementation</h4>
-        <ul><li>Setting up Systems Engineering processes, roles and reviews</li><li>Requirements engineering and management</li><li>System integration, interface management and V&amp;V planning</li></ul>
+        <button type="button" class="bk-area__open" data-dialog="dlg-area-implementation-1" aria-haspopup="dialog">Areas of implementation<span class="bk-sr">: Systems Engineering Implementation</span> <span aria-hidden="true">+</span></button>
       </article>
-      <article class="bk-area">
+      <article class="bk-area bk-area--pop">
         <span class="bk-area__num">02</span>
         <h3 class="bk-area__title">MBSE Implementation</h3>
         <p>Apply model-based approaches to represent system structure, behaviour, requirements and relationships through engineering models.</p>
-        <h4 class="bk-area__label">Areas of implementation</h4>
-        <ul><li>System models in SysML or Capella, from context to physical architecture</li><li>Requirements-to-model traceability</li><li>Modelling guidelines and templates your team can reuse</li></ul>
+        <button type="button" class="bk-area__open" data-dialog="dlg-area-implementation-2" aria-haspopup="dialog">Areas of implementation<span class="bk-sr">: MBSE Implementation</span> <span aria-hidden="true">+</span></button>
       </article>
-      <article class="bk-area">
+      <article class="bk-area bk-area--pop">
         <span class="bk-area__num">03</span>
         <h3 class="bk-area__title">Digital Engineering Implementation</h3>
         <p>Apply digital engineering practices that connect models, engineering information, tools and processes to support lifecycle activities.</p>
-        <h4 class="bk-area__label">Areas of implementation</h4>
-        <ul><li>Connecting engineering models and data across the lifecycle</li><li>Engineering toolchain configuration</li></ul>
+        <button type="button" class="bk-area__open" data-dialog="dlg-area-implementation-3" aria-haspopup="dialog">Areas of implementation<span class="bk-sr">: Digital Engineering Implementation</span> <span aria-hidden="true">+</span></button>
       </article>
-      <article class="bk-area">
+      <article class="bk-area bk-area--pop">
         <span class="bk-area__num">04</span>
         <h3 class="bk-area__title">Digital Thread Implementation</h3>
         <p>Establish connections between engineering information and activities to improve continuity, traceability and information exchange across the product lifecycle.</p>
-        <h4 class="bk-area__label">Areas of implementation</h4>
-        <ul><li>Traceability from requirements to models and verification data</li><li>Tool interoperability and data exchange</li></ul>
+        <button type="button" class="bk-area__open" data-dialog="dlg-area-implementation-4" aria-haspopup="dialog">Areas of implementation<span class="bk-sr">: Digital Thread Implementation</span> <span aria-hidden="true">+</span></button>
       </article>
     </div>
+    <dialog class="bk-dialog bk-area-dlg" id="dlg-area-implementation-1" aria-labelledby="dlg-area-implementation-1-h">
+      <div class="bk-dialog__head"><h3 id="dlg-area-implementation-1-h">Systems Engineering Implementation</h3><button type="button" class="bk-dialog__close" aria-label="Close"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="2" fill="none"/></svg></button></div>
+      <div class="bk-area-dlg__body">
+        <p>Apply structured Systems Engineering methodologies and processes across engineering activities and programme lifecycles.</p>
+        <h4 class="bk-area__label">Areas of implementation</h4>
+        <ul><li>Setting up Systems Engineering processes, roles and reviews</li><li>Requirements engineering and management</li><li>System integration, interface management and V&amp;V planning</li></ul>
+      </div>
+    </dialog>
+    <dialog class="bk-dialog bk-area-dlg" id="dlg-area-implementation-2" aria-labelledby="dlg-area-implementation-2-h">
+      <div class="bk-dialog__head"><h3 id="dlg-area-implementation-2-h">MBSE Implementation</h3><button type="button" class="bk-dialog__close" aria-label="Close"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="2" fill="none"/></svg></button></div>
+      <div class="bk-area-dlg__body">
+        <p>Apply model-based approaches to represent system structure, behaviour, requirements and relationships through engineering models.</p>
+        <h4 class="bk-area__label">Areas of implementation</h4>
+        <ul><li>System models in SysML or Capella, from context to physical architecture</li><li>Requirements-to-model traceability</li><li>Modelling guidelines and templates your team can reuse</li></ul>
+      </div>
+    </dialog>
+    <dialog class="bk-dialog bk-area-dlg" id="dlg-area-implementation-3" aria-labelledby="dlg-area-implementation-3-h">
+      <div class="bk-dialog__head"><h3 id="dlg-area-implementation-3-h">Digital Engineering Implementation</h3><button type="button" class="bk-dialog__close" aria-label="Close"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="2" fill="none"/></svg></button></div>
+      <div class="bk-area-dlg__body">
+        <p>Apply digital engineering practices that connect models, engineering information, tools and processes to support lifecycle activities.</p>
+        <h4 class="bk-area__label">Areas of implementation</h4>
+        <ul><li>Connecting engineering models and data across the lifecycle</li><li>Engineering toolchain configuration</li></ul>
+      </div>
+    </dialog>
+    <dialog class="bk-dialog bk-area-dlg" id="dlg-area-implementation-4" aria-labelledby="dlg-area-implementation-4-h">
+      <div class="bk-dialog__head"><h3 id="dlg-area-implementation-4-h">Digital Thread Implementation</h3><button type="button" class="bk-dialog__close" aria-label="Close"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="2" fill="none"/></svg></button></div>
+      <div class="bk-area-dlg__body">
+        <p>Establish connections between engineering information and activities to improve continuity, traceability and information exchange across the product lifecycle.</p>
+        <h4 class="bk-area__label">Areas of implementation</h4>
+        <ul><li>Traceability from requirements to models and verification data</li><li>Tool interoperability and data exchange</li></ul>
+      </div>
+    </dialog>
   </div>
 </section>
 <section class="bk-section bk-section--deep" data-el="Implementation / How it runs" aria-labelledby="runs-h">
