@@ -1935,3 +1935,6 @@ a:hover .bk-link, .bk-link:hover { background-size: 0 1.5px; background-position
 /* Service page heroes with a photo: keep the paragraph to a readable width */
 .bk-hero--bg .bk-hero__lead { max-width: 760px; }
 .bk-hero--bg .bk-hero__lead .bk-line { display: inline; }
+/* Intro band under a photo hero: outline button in navy on the light background */
+.bk-intro .bk-btn--ghost { color: var(--bk-primary, #0F2A4E); box-shadow: inset 0 0 0 1.5px rgba(15,42,78,.35); }
+.bk-intro .bk-btn--ghost:hover { background: rgba(15,42,78,.05); box-shadow: inset 0 0 0 1.5px #0F2A4E; }

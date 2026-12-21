@@ -404,7 +404,7 @@ function write(key, url, html) {
 
 /* ---------------- page data ---------------- */
 const consulting = {
-  key: "consulting", el: "Consulting", tag: "Consulting", noPath: true, bg: ["assets/img/stock/consulting-hero.jpg", 2400, 1600], credits: [["theunmistakables", "The Unmistakables"]], serviceName: "Systems Engineering Consulting",
+  key: "consulting", el: "Consulting", tag: "Consulting", noPath: true, leadBelow: true, bg: ["assets/img/stock/consulting-hero.jpg", 2400, 1600], credits: [["theunmistakables", "The Unmistakables"]], serviceName: "Systems Engineering Consulting",
   metaTitle: "Systems Engineering Consulting | BlueKei",
   metaDescription: "Systems Engineering consulting for aerospace, defence, automotive, rail and MedTech teams. Gap analysis, SE strategy, roadmaps and MBSE advice.",
   crumbs: [["Home", "index.html"], ["Services", URL.services], ["Consulting"]],
@@ -461,7 +461,7 @@ const consulting = {
 };
 
 const implementation = {
-  key: "implementation", el: "Implementation", tag: "Implementation", noPath: true, bg: ["assets/img/stock/implementation-hero.jpg", 2400, 1600], credits: [["gafclickz", "gaf clickz"]], serviceName: "MBSE and Systems Engineering Implementation",
+  key: "implementation", el: "Implementation", tag: "Implementation", noPath: true, leadBelow: true, bg: ["assets/img/stock/implementation-hero.jpg", 2400, 1600], credits: [["gafclickz", "gaf clickz"]], serviceName: "MBSE and Systems Engineering Implementation",
   metaTitle: "MBSE and Systems Engineering Implementation | BlueKei",
   metaDescription: "MBSE and Systems Engineering implementation on live programmes. Models, requirements, interfaces and tool links set up with your engineers, not for them.",
   crumbs: [["Home", "index.html"], ["Services", URL.services], ["Implementation"]],
@@ -545,7 +545,7 @@ const COURSES = [
 ];
 
 const training = {
-  key: "training", el: "Training", tag: "Training", noPath: true, bg: ["assets/img/stock/training-hero.jpg", 2400, 1600], credits: [["adhitya_2505", "Adhitya Sibikumar"]], serviceName: "Systems Engineering and MBSE Training",
+  key: "training", el: "Training", tag: "Training", noPath: true, leadBelow: true, bg: ["assets/img/stock/training-hero.jpg", 2400, 1600], credits: [["adhitya_2505", "Adhitya Sibikumar"]], serviceName: "Systems Engineering and MBSE Training",
   metaTitle: "Systems Engineering and MBSE Training | BlueKei",
   metaDescription: "Systems Engineering and MBSE training in India for engineers and leaders. Hands-on courses, SysML, INCOSE SEP exam prep and in-house programmes.",
   crumbs: [["Home", "index.html"], ["Services", URL.services], ["Training"]],
@@ -1065,7 +1065,7 @@ const closeIcon = '<svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="
 function servicePage(page, url, extra = "") {
   const p = "../".repeat(url.split("/").length - 1);
   page.schema = schema(page, url);
-  return head(p, page) + hero(p, page) + `\n<main id="main">\n` + whoFor(page) + gets(page)
+  return head(p, page) + hero(p, page) + `\n<main id="main">\n` + (page.leadBelow ? introBelow(p, page) : "") + whoFor(page) + gets(page)
     + (page.areas ? areas(page) : page.focus ? focus(page) : "") + extra + (page.steps.length ? runs(page) : "")
     + proof(page) + related(p, page) + faqs(page) + closing(p, page) + `</main>\n\n` + footer(p, page.credits);
 }
