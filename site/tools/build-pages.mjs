@@ -843,15 +843,15 @@ function overviewBody(p) {
     <div class="bk-scards">
       ${cards}
     </div>`)
+  + sec("Services / Capabilities", "caps-h", "bk-caps-sec", `${headRow("Capabilities behind the services", "Capabilities behind <b>every service</b>", "caps-h", "Every service draws on three capabilities. Each has its own page with more detail.")}
+    <div class="bk-focus">${caps}</div>`)
   + sec("Services / Path", "path-h", "bk-path-sec", `<div class="bk-duo">
       <div class="bk-duo__head"><h2 class="bk-h2" id="path-h">How we <b>work</b></h2></div>
       <div>
         <p class="bk-lead" style="margin-bottom:48px">Most clients start with a Readiness Assessment or consulting, then move into implementation and training as the practice grows. You can start at any step.</p>
         <ol class="bk-flow bk-flow--pop" data-pop>${flow}</ol>
       </div>
-    </div>`)
-  + sec("Services / Capabilities", "caps-h", "bk-caps-sec", `${headRow("Capabilities behind the services", "Capabilities behind <b>every service</b>", "caps-h", "Every service draws on three capabilities. Each has its own page with more detail.")}
-    <div class="bk-focus">${caps}</div>`).replace('class="bk-section"', 'class="bk-section" style="padding-top:0"')
+    </div>`).replace('class="bk-section bk-path-sec"', 'class="bk-section bk-path-sec" style="padding-top:0"')
   + sec("Services / Industries", "where-h", "", `${headRow("Industries", "Where we <b>work</b>", "where-h", "")}
     <!-- Five industry cards in a curved carousel (bluekei.js "industry carousel"). Each links to its industry page. -->
     <div class="bk-wk" data-wk>
