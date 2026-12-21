@@ -2240,3 +2240,4 @@ a:hover .bk-link, .bk-link:hover { background-size: 0 1.5px; background-position
   @keyframes bk-fx-dot-y { 0% { top: 0; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { top: calc(100% - 8px); opacity: 0; } }
 }
 @media (prefers-reduced-motion: reduce) { .bk-fx__step, .bk-fx__link, .bk-fx__ico { transition: none !important; } .bk-fx__link i { display: none; } }
+.bk-close-bg .bk-close--center .bk-h2 b { display: block; } .bk-close-bg .bk-close--center .bk-lead { color: #DCE6F7; }
