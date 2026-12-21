@@ -162,23 +162,44 @@
   }
 
   /* Service pages: areas stack carousel. --d is each card's place: 0 = active, 1..n-1 = waiting in the stack on the left */
-  document.querySelectorAll("[data-gacc]").forEach(function (acc) {
-    var items = Array.prototype.slice.call(acc.querySelectorAll(".bk-gacc__item"));
-    var imgs = acc.querySelectorAll(".bk-gacc__media img");
-    function open(n) {
-      items.forEach(function (it, i) {
-        var on = i === n;
-        it.classList.toggle("is-open", on);
-        it.querySelector(".bk-gacc__btn").setAttribute("aria-expanded", on ? "true" : "false");
-        if (imgs[i]) imgs[i].classList.toggle("is-on", on);
-      });
+  document.querySelectorAll("[data-rd]").forEach(function (rd) {
+    var chips = Array.prototype.slice.call(rd.querySelectorAll("[data-rd-i]"));
+    var cards = Array.prototype.slice.call(rd.querySelectorAll("[data-rd-card]"));
+    var list = rd.querySelector(".bk-rd__list"), rail = rd.querySelector(".bk-rd__rail");
+    var n = cards.length, cur = 0, timer = null, paused = false;
+    var still = window.matchMedia("(prefers-reduced-motion: reduce)");
+    function place() {
+      var c = chips[cur], row = getComputedStyle(list).flexDirection === "row";
+      var off = row ? rail.clientWidth / 2 - (c.offsetLeft + c.offsetWidth / 2) : rail.clientHeight / 2 - (c.offsetTop + c.offsetHeight / 2);
+      var box = row ? rail.clientWidth : rail.clientHeight, len = row ? list.scrollWidth : list.scrollHeight, pad = row ? 20 : 64;
+      off = Math.min(pad, Math.max(box - len - pad, off));
+      list.style.transform = row ? "translateX(" + off + "px)" : "translateY(" + off + "px)";
     }
-    items.forEach(function (it, i) {
-      it.querySelector(".bk-gacc__btn").addEventListener("click", function () {
-        if (!it.classList.contains("is-open")) open(i);
+    function go(i) {
+      cur = (i + n) % n;
+      chips.forEach(function (c, k) { c.setAttribute("aria-pressed", k === cur ? "true" : "false"); });
+      cards.forEach(function (c, k) {
+        var d = (k - cur + n) % n;
+        c.classList.toggle("is-on", d === 0);
+        c.classList.toggle("is-side", d === 1 || d === n - 1);
+        c.classList.toggle("is-next", d === 1);
+        c.classList.toggle("is-prev", d === n - 1 && n > 2);
+        if (d === 0) { c.removeAttribute("aria-hidden"); c.inert = false; } else { c.setAttribute("aria-hidden", "true"); c.inert = true; }
       });
-    });
-    acc.classList.add("is-ready");
+      place();
+    }
+    function tick() { if (!paused && !document.hidden) go(cur + 1); }
+    function start() { stop(); if (!still.matches) timer = setInterval(tick, 3200); }
+    function stop() { if (timer) clearInterval(timer); timer = null; }
+    chips.forEach(function (c, k) { c.addEventListener("click", function () { go(k); start(); }); });
+    rd.addEventListener("mouseenter", function () { paused = true; });
+    rd.addEventListener("mouseleave", function () { paused = false; });
+    rd.addEventListener("focusin", function () { paused = true; });
+    rd.addEventListener("focusout", function (e) { if (!rd.contains(e.relatedTarget)) paused = false; });
+    rail.addEventListener("scroll", function () { rail.scrollTop = 0; rail.scrollLeft = 0; });
+    window.addEventListener("resize", place);
+    rd.classList.add("is-ready");
+    go(0); start();
   });
   document.querySelectorAll("[data-ast]").forEach(function (ast) {
     var items = Array.prototype.slice.call(ast.querySelectorAll(".bk-ast__item"));

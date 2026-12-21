@@ -257,24 +257,21 @@ const GET_IMG = {
   implementation: ["get-i1.jpg", "get-i2.jpg", "get-i3.jpg", "get-i4.jpg", "get-i5.jpg"],
   training: ["get-t1.jpg", "get-t2.jpg", "get-t3.jpg", "get-t4.jpg"],
 };
-const plus = `<svg class="bk-gacc__ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5v14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
 function gets(page) {
+  /* Image cards: photo with the heading; on hover or keyboard focus the text slides up. On touch screens the text always shows. */
   const imgs = GET_IMG[page.key] || [];
-  const src = (i) => `../../assets/img/stock/${imgs[i % imgs.length]}`;
-  const media = page.gets.map((g, i) => `<img src="${src(i)}" alt="" width="1100" height="1300" loading="lazy" decoding="async"${i === 0 ? ' class="is-on"' : ""}>`).join("\n        ");
-  const items = page.gets.map(([a, b], i) => `<div class="bk-gacc__item${i === 0 ? " is-open" : ""}">
-          <h3 class="bk-gacc__h"><button type="button" class="bk-gacc__btn" id="gacc-b${i}" aria-expanded="${i === 0}" aria-controls="gacc-p${i}"><span class="bk-gacc__num">${String(i + 1).padStart(2, "0")}</span><span class="bk-gacc__title">${t(a)}</span>${plus}</button></h3>
-          <div class="bk-gacc__body" id="gacc-p${i}" role="region" aria-labelledby="gacc-b${i}"><div class="bk-gacc__in">${b ? `<p>${t(b)}</p>` : ""}<img class="bk-gacc__thumb" src="${src(i)}" alt="" width="1100" height="1300" loading="lazy" decoding="async"></div></div>
-        </div>`).join("\n        ");
+  const cards = page.gets.map(([a, b], i) => `<li class="bk-gcard" tabindex="0">
+          <img src="../../assets/img/stock/${imgs[i % imgs.length]}" alt="" width="1100" height="1300" loading="lazy" decoding="async">
+          <div class="bk-gcard__body">
+            <span class="bk-gcard__num" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span>
+            <h3 class="bk-gcard__title">${t(a)}</h3>
+            ${b ? `<div class="bk-gcard__more"><p>${t(b)}</p></div>` : ""}
+          </div>
+        </li>`).join("\n        ");
   return sec(`${page.el} / What you get`, "get-h", "bk-gets-sec", `<div class="bk-head"><h2 class="bk-h2" id="get-h">${page.getsH2}</h2></div>
-    <div class="bk-gacc" data-gacc>
-      <div class="bk-gacc__media" aria-hidden="true">
-        ${media}
-      </div>
-      <div class="bk-gacc__list">
-        ${items}
-      </div>
-    </div>`).replace('class="bk-section', 'style="padding-top:0" class="bk-section');
+    <ul class="bk-gcards" style="--n:${page.gets.length}">
+        ${cards}
+    </ul>`).replace('class="bk-section', 'style="padding-top:0" class="bk-section');
 }
 
 function focus(page) {
@@ -364,23 +361,58 @@ function proof(page) {
     </div>`);
 }
 
+const RD_ICON = {
+  "aerospace-defence": '<path d="M2 16l20-6-20-6 4 6-4 6zM6 10h8"/>',
+  automotive: '<path d="M3 16v-4l2-5h14l2 5v4H3zM3 12h18"/><circle cx="7.5" cy="16.5" r="1.8"/><circle cx="16.5" cy="16.5" r="1.8"/>',
+  space: '<circle cx="12" cy="12" r="3.5"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-25 12 12)"/>',
+  "rail-metro": '<rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M8 21l2-4M16 21l-2-4"/>',
+  medtech: '<path d="M3 12h4l2-5 4 10 2-5h6"/>',
+  cap: '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3zM12 12l8-4.5M12 12v9M12 12L4 7.5"/>',
+  next: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+};
+const RD_IND = {
+  "aerospace-defence": ["ind-aero.jpg", "Systems Engineering for aircraft, defence platforms and their suppliers."],
+  automotive: ["ind-auto.jpg", "From requirements to verification for vehicle and E/E programmes."],
+  space: ["ind-space.jpg", "Mission, satellite and ground segment engineering, done with rigour."],
+  "rail-metro": ["ind-rail.jpg", "Rolling stock, signalling and metro systems that meet safety cases."],
+  medtech: ["ind-medtech.jpg", "Device development with traceability that stands up to regulators."],
+};
+const RD_CAP = {
+  "Digital Engineering": "Engineering data, models and tools that work as one.",
+  "Model-Based Systems Engineering (MBSE)": "Models in place of documents, from needs to verification.",
+  "Digital Thread and Interoperability": "Requirements, models and test data linked across tools.",
+};
+const RD_NEXT = (h) => /implementation/.test(h) ? "svc-implementation.jpg" : /training/.test(h) ? "svc-training.jpg" : /consulting/.test(h) ? "svc-consulting.jpg" : "news-training.jpg";
 function related(p, page) {
-  /* One strip of related links that scrolls sideways on its own (pauses on hover or keyboard focus).
-     The list is written twice so the loop has no gap; the copy is hidden from screen readers and keyboard. */
-  const groups = [
-    ["Industries", IND.map(([slug, n]) => [n, p + indUrl(slug)])],
-    ["Capabilities", page.caps.map((c) => [c, ""])],
-    [page.nextLabel, page.next.map(([l, h]) => [l, p + h])],
+  /* Related pages: a navy rail of icon chips (one lit at a time, it steps on its own and pauses on hover or focus)
+     beside a deck of cards that shows the lit item. Without JS the rail is hidden and all cards show in a grid. */
+  const ico = (k) => `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${RD_ICON[k]}</svg>`;
+  const items = [
+    ...IND.map(([slug, n]) => ({ g: "Industry", k: slug, title: n, line: RD_IND[slug][1], img: RD_IND[slug][0], href: p + indUrl(slug) })),
+    ...page.caps.map((c) => ({ g: "Capability", k: "cap", title: c, line: RD_CAP[c] || "", img: "", href: "" })),
+    ...page.next.map(([l, h]) => { const [t1, ...rest] = l.split(/, |: /); const r = rest.join(", "); return { g: page.nextLabel, k: "next", title: t1, line: r ? r[0].toUpperCase() + r.slice(1) + "." : "", img: RD_NEXT(h), href: /^#/.test(h) ? h : p + h }; }),
   ];
-  const run = (copy) => groups.map(([g, list]) => `<li class="bk-relx__lbl">${g}</li>` + list.map(([l, h]) =>
-    h ? `<li><a class="bk-relx__chip" href="${h}"${copy ? ' tabindex="-1"' : ""}>${l}</a></li>` : `<li><span class="bk-relx__chip bk-relx__chip--soon">${l}</span></li>`).join("")).join("");
-  return sec(`${page.el} / Related`, "rel-h", "bk-rel-sec", `<h2 class="bk-h2" id="rel-h">Related <b>pages</b></h2>
-    </div>
-    <div class="bk-relx">
-      <ul class="bk-relx__track" aria-label="Related pages">${run(false)}</ul>
-      <ul class="bk-relx__track bk-relx__track--copy" aria-hidden="true">${run(true)}</ul>
-    </div>
-    <div>`).replace('class="bk-section bk-rel-sec"', 'class="bk-section bk-rel-sec" style="padding-top:0"');
+  const chips = items.map((it, i) => `<li><button type="button" class="bk-rd__chip" data-rd-i="${i}" aria-pressed="${i === 0}">${ico(it.k)}<span>${it.title.replace(/ \(MBSE\)/, "")}</span></button></li>`).join("\n          ");
+  const cards = items.map((it, i) => `<li class="bk-rd__card${it.img ? "" : " bk-rd__card--text"}" data-rd-card="${i}">
+            <p class="bk-rd__kick">${ico(it.k)}${it.g}</p>
+            <h3 class="bk-rd__title">${it.title}</h3>
+            ${it.line ? `<p class="bk-rd__line">${it.line}</p>` : ""}
+            ${it.img ? `<img class="bk-rd__img" src="${p}assets/img/stock/${it.img}" alt="" width="600" height="400" loading="lazy" decoding="async">` : ""}
+            ${it.href ? `<a class="bk-rd__go" href="${it.href}">Open page <span aria-hidden="true">→</span></a>` : `<span class="bk-rd__soon">Page coming soon</span>`}
+          </li>`).join("\n          ");
+  return sec(`${page.el} / Related`, "rel-h", "bk-rel-sec", `<div class="bk-head"><h2 class="bk-h2" id="rel-h">Related <b>pages</b></h2></div>
+    <div class="bk-rd" data-rd>
+      <div class="bk-rd__rail">
+        <ul class="bk-rd__list" aria-label="Choose a related page">
+          ${chips}
+        </ul>
+      </div>
+      <div class="bk-rd__stage">
+        <ul class="bk-rd__deck">
+          ${cards}
+        </ul>
+      </div>
+    </div>`).replace('class="bk-section bk-rel-sec"', 'class="bk-section bk-rel-sec" style="padding-top:0"');
 }
 
 function faqs(page) {
