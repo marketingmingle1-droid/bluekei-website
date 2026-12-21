@@ -301,7 +301,6 @@ function areas(page, p = "../../") {
             <p>${t(b)}</p>
             <h4 class="bk-ast__label">${page.areasLabel}</h4>
             <ul class="bk-ast__scope">${list.map((x) => `<li>${t(x)}</li>`).join("")}</ul>
-            <span class="bk-ast__count" aria-hidden="true">${String(i + 1).padStart(2, "0")}<small>/${String(n).padStart(2, "0")}</small></span>
           </div>
         </li>`).join("\n        ");
   const arrowL = '<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l-8 8 8 8"/></svg>';

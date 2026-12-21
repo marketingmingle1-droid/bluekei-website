@@ -1993,14 +1993,12 @@ a:hover .bk-link, .bk-link:hover { background-size: 0 1.5px; background-position
   opacity: 0; transform: translate(60px, -50%); visibility: hidden;
   transition: opacity 400ms ease, transform 600ms cubic-bezier(.23,1,.32,1), visibility 0s 600ms; }
 .bk-ast.is-ready .bk-ast__item.is-active .bk-ast__panel { opacity: 1; transform: translate(0, -50%); visibility: visible; transition-delay: 300ms, 300ms, 0s; }
-.bk-ast__title { margin: 0; font-size: 24px; line-height: 1.2; font-weight: 600; color: #FFFFFF; padding-right: 64px; }
+.bk-ast__title { margin: 0; font-size: 24px; line-height: 1.2; font-weight: 600; color: #FFFFFF; }
 .bk-ast__panel p { margin: 0; font-size: 14.5px; line-height: 1.6; color: rgba(255,255,255,.9); }
 .bk-ast__label { margin: 6px 0 0; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.28); font-size: 12.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: #FFFFFF; }
 .bk-ast__scope { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .bk-ast__scope li { position: relative; padding-left: 16px; font-size: 14px; line-height: 1.45; color: #FFFFFF; }
 .bk-ast__scope li::before { content: ""; position: absolute; left: 0; top: .55em; width: 6px; height: 6px; background: #FFFFFF; }
-.bk-ast__count { position: absolute; top: 28px; right: 30px; font-size: 26px; font-weight: 600; line-height: 1; color: #FFFFFF; }
-.bk-ast__count small { font-size: 14px; color: #FFFFFF; margin-left: 2px; }
 .bk-ast__arrow { position: absolute; top: calc(40px + var(--ph) / 2); z-index: 30; transform: translateY(-50%); width: 52px; height: 52px; display: grid; place-items: center; border: 0; background: linear-gradient(135deg, #1B3F73 0%, #0F2A4E 55%, #081B3A 100%); color: #FFF; cursor: pointer; border-radius: 50%; box-shadow: 0 8px 20px -8px rgba(8,27,58,.55); transition: filter 200ms ease, transform 200ms ease; }
 .bk-ast__arrow--prev { left: 0; } .bk-ast__arrow--next { right: 0; }
 .bk-ast__arrow:hover { filter: brightness(1.25); transform: translateY(-50%) scale(1.05); }
