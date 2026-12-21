@@ -401,7 +401,7 @@ function runs(page) {
 const PROOF = {
   consulting: { img: "assets/img/stock/proof-consulting.jpg", alt: "Two engineers going through a printed system layout together", tint: "#14304F" },
   implementation: { img: "assets/img/stock/proof-implementation.jpg", alt: "Tractor assembly line in a large Indian factory", tint: "#1C4A4E" },
-  training: { img: "assets/img/stock/proof-training.jpg", alt: "Instructor guiding students at their computers", tint: "#3A2B4C" },
+  training: { img: "assets/img/stock/proof-training.jpg", alt: "Engineers following a presentation in a workshop room", tint: "#3A2B4C" },
 };
 /* Bold heading words that rise in letter by letter, then a light sweep runs across them (see "bk-aword" in bluekei.css / bluekei.js) */
 const animWord = (w) => { let k = 0; return `<b class="bk-aword"><span class="bk-sr">${w}</span><span aria-hidden="true">${w.split(" ").map((word) => `<span class="bk-aw">${[...word].map((c) => `<span style="--k:${k++}">${c}</span>`).join("")}</span>`).join(" ")}</span></b>`; };
@@ -631,7 +631,7 @@ const consulting = {
 };
 
 const implementation = {
-  key: "implementation", el: "Implementation", bodyClass: "bk-bg-white", closeImg: "close-implementation.jpg", tag: "Implementation", noPath: true, leadBelow: true, bg: ["assets/img/stock/implementation-hero.jpg", 2400, 1600], credits: [["gafclickz", "gaf clickz"], ["hero92", "amin khorsand"], ["thisisengineering", "ThisisEngineering"], ["gorillaroi", "Gorilla ROI Data Connector"], ["mikehindle", "Mike Hindle"], ["noa69", "Yuriy Vertikov"], ["zvada_photo", "Marina Zvada"], ["mirandanef", "Pedro Miranda"], ["kierinsightarchives", "Kier in Sight Archives"], ["equalstock", "EqualStock"]], serviceName: "MBSE and Systems Engineering Implementation",
+  key: "implementation", el: "Implementation", bodyClass: "bk-bg-white", closeImg: "close-implementation.jpg", tag: "Implementation", noPath: true, leadBelow: true, bg: ["assets/img/stock/implementation-hero.jpg", 2400, 1600], credits: [["gafclickz", "gaf clickz"], ["hero92", "amin khorsand"], ["thisisengineering", "ThisisEngineering"], ["gorillaroi", "Gorilla ROI Data Connector"], ["mikehindle", "Mike Hindle"], ["noa69", "Yuriy Vertikov"], ["zvada_photo", "Marina Zvada"], ["mirandanef", "Pedro Miranda"], ["kierinsightarchives", "Kier in Sight Archives"], ["lightsabercollection", "Lightsaber Collection"], ["kumpan_electric", "Kumpan Electric"], ["danielmiksha", "Daniel Miksha"], ["hubblespacetelescope", "NASA Hubble Space Telescope"]], serviceName: "MBSE and Systems Engineering Implementation",
   metaTitle: "MBSE and Systems Engineering Implementation | BlueKei",
   metaDescription: "MBSE and Systems Engineering implementation on live programmes. Models, requirements, interfaces and tool links set up with your engineers, not for them.",
   crumbs: [["Home", "index.html"], ["Services", URL.services], ["Implementation"]],
@@ -715,7 +715,7 @@ const COURSES = [
 ];
 
 const training = {
-  key: "training", el: "Training", bodyClass: "bk-bg-white", closeImg: "close-training.jpg", tag: "Training", noPath: true, leadBelow: true, bg: ["assets/img/stock/training-hero.jpg", 2400, 1600], credits: [["adhitya_2505", "Adhitya Sibikumar"], ["poddarcollegejpr", "Poddar Group of Institutions"], ["tiklu01", "Nanda Das"], ["cimthooghly", "CIMT Hooghly"], ["iamsupergilbert", "Gilbert Pagunaling"], ["equalstock", "EqualStock"], ["ofspace", "Ofspace LLC"], ["kelumchathu", "Kelum Chathuranga"], ["gauravtiwariweb", "Gaurav Tiwari"], ["poddarbschool12", "Poddar Business School"], ["fotospk", "Fotos"], ["anjanvij", "Anjan"], ["yogendras31", "Yogendra Singh"], ["prayagraj_meri_jaan_", "Faisal Qureshi"], ["aksangai", "Ashish Sangai"], ["theunmistakables", "The Unmistakables"]], serviceName: "Systems Engineering and MBSE Training",
+  key: "training", el: "Training", bodyClass: "bk-bg-white", closeImg: "close-training.jpg", tag: "Training", noPath: true, leadBelow: true, bg: ["assets/img/stock/training-hero.jpg", 2400, 1600], credits: [["smartworkscoworking", "Smartworks Coworking"], ["spliff_dj_joe", "Dwayne joe"], ["tiklu01", "Nanda Das"], ["fiqihalfarish", "Fiqih Alfarish"], ["iamsupergilbert", "Gilbert Pagunaling"], ["followtherabbit", "Evgeniy Surzhan"], ["encatapd", "EnCata PD"], ["hubblespacetelescope", "NASA Hubble Space Telescope"], ["ofspace", "Ofspace LLC"], ["kelumchathu", "Kelum Chathuranga"], ["gauravtiwariweb", "Gaurav Tiwari"], ["poddarbschool12", "Poddar Business School"], ["fotospk", "Fotos"], ["anjanvij", "Anjan"], ["yogendras31", "Yogendra Singh"], ["prayagraj_meri_jaan_", "Faisal Qureshi"], ["aksangai", "Ashish Sangai"], ["theunmistakables", "The Unmistakables"]], serviceName: "Systems Engineering and MBSE Training",
   metaTitle: "Systems Engineering and MBSE Training | BlueKei",
   metaDescription: "Systems Engineering and MBSE training in India for engineers and leaders. Hands-on courses, SysML, INCOSE SEP exam prep and in-house programmes.",
   crumbs: [["Home", "index.html"], ["Services", URL.services], ["Training"]],
@@ -875,7 +875,7 @@ function formatsSection() {
 }
 
 const overview = {
-  key: "overview", el: "Services", serviceName: "Systems Engineering Services", noPath: true, leadBelow: true, animateH1: true, bg: ["assets/img/stock/services-hero.jpg", 2400, 1601], credits: [["equalstock", "EqualStock"], ["ngital", "Ngital"], ["lz233", "鱼 鱼"], ["insideshehar", "Aditya Prakash"], ["spacex", "SpaceX"], ["snowscat", "Snowscat"], ["bhupathi_", "Bhupathi Srinu"], ["smartworkscoworking", "Smartworks Coworking"], ["aswintb", "Aswin Thomas Bony"], ["alwarsunrise", "sunrise University"], ["silverkblack", "Vitaly Gariev"], ["shoeibabhn", "Shoeib Abolhassani"], ["prayagraj_meri_jaan_", "Faisal Qureshi"]],
+  key: "overview", el: "Services", serviceName: "Systems Engineering Services", noPath: true, leadBelow: true, animateH1: true, bg: ["assets/img/stock/services-hero.jpg", 2400, 1601], credits: [["equalstock", "EqualStock"], ["ngital", "Ngital"], ["lz233", "鱼 鱼"], ["insideshehar", "Aditya Prakash"], ["spacex", "SpaceX"], ["snowscat", "Snowscat"], ["bhupathi_", "Bhupathi Srinu"], ["smartworkscoworking", "Smartworks Coworking"], ["aswintb", "Aswin Thomas Bony"], ["alwarsunrise", "sunrise University"], ["silverkblack", "Vitaly Gariev"], ["shoeibabhn", "Shoeib Abolhassani"], ["prayagraj_meri_jaan_", "Faisal Qureshi"], ["hubblespacetelescope", "NASA Hubble Space Telescope"]],
   metaTitle: "Systems Engineering Services in India | BlueKei",
   metaDescription: "Systems Engineering and MBSE services for aerospace, defence, automotive, space, rail and MedTech teams: consulting, implementation and training.",
   crumbs: [["Home", "index.html"], ["Services"]],
@@ -1014,7 +1014,7 @@ const about = {
   h1: "Engineering better systems begins <b>with better systems thinking.</b>",
   lead: "BlueKei is a Systems Engineering and technology consulting company in Pune, India. Through consulting, implementation and capability development, we help engineering teams put Systems Engineering, MBSE and Digital Engineering into practice.",
   cta: ["Book a discussion", "index.html#contact"],
-  photo: ["assets/img/stock/about-hero.jpg", "Two engineers discussing system sketches at a whiteboard", 1600, 1067],
+  photo: ["assets/img/stock/about-hero.jpg", "A team meeting where one engineer presents to colleagues", 1600, 1067],
   /* [year, short label on the arc, title, milestones as [icon, month, text], photo alt]. Icons: see ICONS. */
   timeline: [
     ["2020", "Founded", "Incorporated in Pune", [["office", "May", "Incorporated in Pune"], ["customer", "December", "First customer engagement"]], "Small team working together in an office"],
@@ -1026,7 +1026,7 @@ const about = {
     ["2026", "[To confirm]", "[Title from BlueKei]", [["clock", "", "[Milestones from BlueKei]"]], "Engineer sketching a plan on a whiteboard"],
   ],
   timelineStart: 4,
-  credits: [["kaleidico", "Kaleidico"], ["austindistel", "Austin Distel"], ["johnygoerend", "Johny Goerend"], ["simonkadula", "Simon Kadula"], ["jeremystraub", "Jeremy Straub"], ["nasa", "NASA"], ["minaslens", "Amina Atar"], ["slidebean", "Slidebean"], ["emrecob", "Emre ÇOBAN"], ["tonyluginsland", "Tony Luginsland"], ["itayverchik", "itay verchik"], ["dharma632", "Kamal Dharma Teja Dasari"], ["lovedisorder", "Andre Styles"], ["diegoesr", "Diego Suarez"], ["mdishakrahman", "Md Ishak Rahman"], ["realabhishekrai", "Abhishek Rai"], ["ernestflowerss", "Ernest Flowers"], ["studioclarity", "Studio Clarity"], ["miracletwentyone", "Joseph Gonzalez"]],
+  credits: [["smartworkscoworking", "Smartworks Coworking"], ["leiadakrozjhen", "Leiada Krözjhen"], ["kaleidico", "Kaleidico"], ["austindistel", "Austin Distel"], ["johnygoerend", "Johny Goerend"], ["simonkadula", "Simon Kadula"], ["jeremystraub", "Jeremy Straub"], ["nasa", "NASA"], ["minaslens", "Amina Atar"], ["slidebean", "Slidebean"], ["emrecob", "Emre ÇOBAN"], ["tonyluginsland", "Tony Luginsland"], ["itayverchik", "itay verchik"], ["dharma632", "Kamal Dharma Teja Dasari"], ["lovedisorder", "Andre Styles"], ["diegoesr", "Diego Suarez"], ["mdishakrahman", "Md Ishak Rahman"], ["realabhishekrai", "Abhishek Rai"], ["ernestflowerss", "Ernest Flowers"], ["studioclarity", "Studio Clarity"], ["miracletwentyone", "Joseph Gonzalez"]],
   leaders: [
     ["Stueti Gupta", "Business Director", "17+ years across industry and academia. Systems Engineering and MBSE implementation, System Dynamics modelling."],
     ["Ajit Mutalik", "Business Director", "21+ years in industry and a technology startup. Product development, system design, software architecture, control systems."],
