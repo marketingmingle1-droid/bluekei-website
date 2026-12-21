@@ -1364,7 +1364,7 @@ write("training", URL.training, servicePage(training, URL.training, coursesSecti
 }
 
 /* Unsplash credits for the stand-in photos on these pages (filled when photos are chosen) */
-const INDUSTRY_CREDITS = {"aerospace-defence": [["kasparseglitis", "Kaspars Eglitis"]], "automotive": [["mgrhotelmaangement", "MGR P"]], "space": [["spacex", "SpaceX"]], "rail-metro": [["bhataku", "Rushikesh Patil"]], "medtech": [["bhupathi_", "Bhupathi Srinu"]]};
+const INDUSTRY_CREDITS = {"aerospace-defence": [["kasparseglitis", "Kaspars Eglitis"]], "automotive": [["mgrhotelmaangement", "MGR P"], ["lennykuhne", "Lenny Kuhne"], ["bastroloog", "Bas Peperzak"], ["bharat05", "Bharat Vishawakarma"], ["nampoh", "Maxim Hopman"]], "space": [["spacex", "SpaceX"]], "rail-metro": [["bhataku", "Rushikesh Patil"]], "medtech": [["bhupathi_", "Bhupathi Srinu"]]};
 const CAREERS_CREDITS = [["garakta", "Gatot Adri"]];
 
 /* ======================================================================
@@ -1535,6 +1535,51 @@ const INDUSTRY_PAGES = [
       ["Can MBSE handle product variants?", "Yes. With model-based product line engineering, common parts of the system are modelled once and variants are defined as features, so a change is made in one place and flows to every variant affected."],
       ["Do you work with Tier-1 suppliers as well as OEMs?", "Yes. Many of our automotive clients are suppliers adopting Systems Engineering because an OEM asked them to."],
     ],
+    ix: {
+      numbers: [
+        ["1200", "+", "engineers and leaders trained, across 5 countries"],
+        ["70", "+", "engineering teams worked with"],
+        ["15", "", "engineering tools linked on one E/E programme"],
+        ["[X]", "", "[automotive programmes supported: confirm]"],
+      ],
+      thread: {
+        hub: "System model",
+        a: ["Without a shared model", "Requirements, architecture and test data sit in separate tools. Links are kept by hand, so they break when something changes."],
+        b: ["With a digital thread", "One system model sits in the middle. Every tool links to it, so a change shows up everywhere it matters."],
+        /* [name, scattered x, y, connected x, y] in % */
+        tools: [["Requirements (ALM)", 12, 22, 22, 18], ["Spreadsheets", 38, 12, 50, 8], ["E/E architecture", 70, 20, 78, 18], ["PLM", 88, 52, 88, 50], ["Test tools", 66, 84, 78, 82], ["Safety analysis", 30, 78, 22, 82], ["Email", 10, 54, 12, 50]],
+        broken: [[0, 1], [1, 2], [3, 4], [5, 6], [0, 6]],
+      },
+      explorer: [
+        ["ind-auto-variants.jpg", "Robots welding a car body on an assembly line", ["Model the common parts of the product once, with model-based product line engineering.", "Define each variant as a set of features, not a copy.", "Trace every change to each variant it touches."], "A change is made in one place and flows to every variant affected."],
+        ["ind-auto-oem.jpg", "Two engineers reviewing a checklist at a vehicle test track", ["Gap analysis against what your OEM asks for.", "A Systems Engineering approach and roadmap your team can run.", "Training for engineers and project managers, with automotive examples."], "You can walk your OEM through how requirements, design decisions and tests connect."],
+        ["ind-auto-assess.jpg", "Two engineers checking controls inside a test car", ["Gap analysis against ASPICE and functional safety expectations.", "An MBSE approach that supports ASPICE and ISO 26262.", "Traceable work products from stakeholder requirements down to tests."], "Traceability is kept as you work, not rebuilt by hand before each assessment."],
+        ["ind-auto-ee.jpg", "An engineer testing a car's fuse and relay box", ["System models for E/E architecture and vehicle features.", "Traceability across ALM, PLM, architecture and test tools.", "A digital thread linking requirements, models and test data."], "On one E/E programme, 15 engineering tools now share one traceable thread."],
+      ],
+      vee: {
+        h2: "Where we help, <b>from requirement to road.</b>",
+        lead: "Vehicle programmes follow a V: define and design down the left, integrate and test up the right. Pick a stage to see what we do there.",
+        /* [stage, side, what BlueKei does, tags] */
+        stages: [
+          ["Stakeholder requirements", "Define", "Turn OEM documents and RFQs into clear stakeholder requirements, with nothing lost between the customer and your engineers. HyperKube can draft these from the source documents.", ["ASPICE SYS.1", "Consulting", "HyperKube"]],
+          ["System requirements", "Define", "Write system requirements to INCOSE guidelines, each one testable and linked to the need it meets.", ["ASPICE SYS.2", "Implementation"]],
+          ["System architecture", "Design", "Model the functional and E/E architecture in SysML, with interfaces defined once and shared by every team.", ["ASPICE SYS.3", "ISO 26262", "Implementation"]],
+          ["Component design", "Design", "Allocate requirements to hardware and software, so software teams start from a clean, traced set.", ["ASPICE SWE.1", "Implementation"]],
+          ["Build", "Build", "Your teams build the hardware and software. The model and the code stay linked to the same requirements.", []],
+          ["Component testing", "Verify", "Each component test traces back to the requirement it proves.", ["ASPICE SWE.4 to SWE.6"]],
+          ["System integration", "Verify", "Plan integration tests from the interfaces in the model, so nothing is missed between teams.", ["ASPICE SYS.4", "Implementation"]],
+          ["System verification", "Verify", "Check the system against every system requirement, with coverage you can show an assessor.", ["ASPICE SYS.5", "ISO 26262"]],
+          ["Vehicle validation", "Validate", "Confirm the vehicle meets the stakeholder needs you started with, which closes the loop back to step 1.", ["ISO 21448 (SOTIF)", "Consulting"]],
+        ],
+      },
+      standards: [
+        ["Process", "Automotive SPICE (ASPICE)", "Automotive Software Process Improvement and Capability Determination", "An assessor checks your system and software processes and rates each one on a capability level. Many OEMs ask suppliers for level 2 or 3.", "Work products and the links between them live in one model, so the evidence is there when the assessor asks."],
+        ["Safety", "ISO 26262", "Functional safety of road vehicles", "Find hazards from electrical and electronic faults, rate them by risk (ASIL A to D), and trace safety requirements to design and tests.", "Safety requirements sit next to the architecture they constrain, so a design change shows which safety work to redo."],
+        ["Safety", "ISO 21448 (SOTIF)", "Safety of the intended functionality", "Safety when nothing is broken: limits of sensors and functions, such as a camera in heavy rain, and foreseeable misuse.", "Scenarios and their assumptions are recorded with the functions they affect, so gaps are easy to see."],
+        ["Security", "ISO/SAE 21434", "Road vehicles: cybersecurity engineering", "Threat analysis and risk assessment (TARA), then cybersecurity requirements kept up through the vehicle's life.", "Assets, threats and security requirements are linked to the architecture, so a new interface shows its risk at once."],
+        ["Systems Engineering", "ISO/IEC/IEEE 15288", "Systems and software engineering: system life cycle processes", "A common set of life cycle processes, from stakeholder needs to disposal, that the other standards fit into.", "The model follows the same life cycle, so one practice can serve all the standards above."],
+      ],
+    },
     closeH2: "Strengthen your <b>automotive engineering practices.</b>",
     closeBody: "Whether you are responding to an OEM's Systems Engineering requirements, introducing MBSE or improving traceability across product development, speak with BlueKei about your engineering challenges.",
   },
@@ -1666,6 +1711,133 @@ const INDUSTRY_PAGES = [
   },
 ];
 
+/* ---------------- Industry widgets (Automotive template; other industries opt in by adding P.ix) ----------------
+   Numbers strip, digital thread toggle, challenge explorer, lifecycle V, standards map.
+   Behaviour lives in bluekei.js ("Industry widgets"); styles in bluekei.css (bk-ix-). */
+const ixCheck = lineIcon('<path d="M5 12.5l4.5 4.5L19 7.5"/>', 18);
+
+function ixNumbers(el, X) {
+  return `<section class="bk-section bk-ix-nums-sec" data-el="${el} / Numbers" aria-label="BlueKei in numbers">
+  <div class="bk-wrap">
+    <ul class="bk-ix-nums bk-ix-rv">
+      ${X.numbers.map(([n, suf, label], i) => {
+        const num = /^\d+$/.test(n);
+        return `<li style="--i:${i}"><b${num ? ` data-ix-count="${n}"` : ""}>${num ? `${n}${suf}` : t(n)}</b><span>${t(label)}</span></li>`;
+      }).join("\n      ")}
+    </ul>
+  </div>
+</section>
+`;
+}
+
+function ixThread(el, P, X) {
+  const T = X.thread;
+  const chips = T.tools.map(([name, ax, ay, bx, by], i) => `<span class="bk-ix-th__tool" style="--ax:${ax}%;--ay:${ay}%;--bx:${bx}%;--by:${by}%;--i:${i}">${name}</span>`).join("");
+  const lines = T.tools.map(([, , , bx, by], i) => `<line x1="50" y1="50" x2="${bx}" y2="${by}" style="--i:${i}"/>`).join("");
+  const broken = T.broken.map(([a, b]) => { const A = T.tools[a], B = T.tools[b]; return `<line x1="${A[1]}" y1="${A[2]}" x2="${B[1]}" y2="${B[2]}"/>`; }).join("");
+  return sec(`${el} / Context`, "ctx-h", "", `<div class="bk-head">
+      <div class="bk-head__title"><h2 class="bk-h2" id="ctx-h">${P.ctxH2}</h2></div>
+      <p class="bk-lead">${t(P.ctx)}</p>
+    </div>
+    <div class="bk-ix-th bk-ix-rv" data-ix-thread data-state="a">
+      <div class="bk-ix-th__switch" role="group" aria-label="Compare">
+        <button type="button" aria-pressed="true" data-v="a">${T.a[0]}</button>
+        <button type="button" aria-pressed="false" data-v="b">${T.b[0]}</button>
+      </div>
+      <div class="bk-ix-th__stage" aria-hidden="true">
+        <svg class="bk-ix-th__broken" viewBox="0 0 100 100" preserveAspectRatio="none">${broken}</svg>
+        <svg class="bk-ix-th__lines" viewBox="0 0 100 100" preserveAspectRatio="none">${lines}</svg>
+        <span class="bk-ix-th__hub">${T.hub}</span>
+        ${chips}
+      </div>
+      <p class="bk-ix-th__cap" data-cap-a>${t(T.a[1])}</p>
+      <p class="bk-ix-th__cap" data-cap-b hidden>${t(T.b[1])}</p>
+    </div>`).replace('class="bk-section"', 'class="bk-section bk-ix-ctx"');
+}
+
+function ixExplorer(p, el, P, X) {
+  const tabs = P.challenges.map(([a], i) => `<button type="button" role="tab" id="ixc-t${i}" aria-controls="ixc-p${i}" aria-selected="${i ? "false" : "true"}"${i ? ' tabindex="-1"' : ""}><span class="bk-ix-ex__n">${pad(i)}</span><span>${t(a)}</span></button>`).join("\n        ");
+  const panels = P.challenges.map(([a, b], i) => {
+    const [img, alt, todo, change] = X.explorer[i];
+    return `<div class="bk-ix-ex__panel" role="tabpanel" id="ixc-p${i}" aria-labelledby="ixc-t${i}"${i ? " hidden" : ""}>
+          <figure class="bk-ix-ex__media"><img src="${p}assets/img/stock/${img}" alt="${esc(alt)}" width="1200" height="800" loading="lazy" decoding="async"></figure>
+          <div class="bk-ix-ex__copy">
+            <h3>${t(a)}</h3>
+            <p>${t(b)}</p>
+            <p class="bk-ix-ex__k">What we do</p>
+            <ul class="bk-ix-ex__do">${todo.map((x) => `<li>${ixCheck}<span>${t(x)}</span></li>`).join("")}</ul>
+            <p class="bk-ix-ex__change"><b>What changes</b>${t(change)}</p>
+          </div>
+        </div>`;
+  }).join("\n        ");
+  return sec(`${el} / Challenges`, "ch-h", "bk-section--paper", `${headRow("", P.chH2, "ch-h", "Pick a challenge to see what we do about it.")}
+    <div class="bk-ix-ex bk-ix-rv" data-ix-tabs>
+      <div class="bk-ix-ex__tabs" role="tablist" aria-label="Challenges" aria-orientation="vertical">
+        ${tabs}
+      </div>
+      <div class="bk-ix-ex__panels">
+        ${panels}
+      </div>
+    </div>`);
+}
+
+function ixVee(p, el, X) {
+  const V = X.vee;
+  /* positions in % of the stage: 4 down the left arm, 1 at the base, 4 up the right arm */
+  const pos = [[20, 10], [27.5, 32], [35, 54], [42.5, 76], [50, 92], [57.5, 76], [65, 54], [72.5, 32], [80, 10]];
+  const sx = (x) => +(x * 1.6).toFixed(1), sy = (y) => +(y * 0.9).toFixed(1);
+  const nodes = V.stages.map(([name], i) => `<button type="button" class="bk-ix-v__node${i < 4 ? " is-left" : i > 4 ? " is-right" : " is-base"}" style="--x:${pos[i][0]}%;--y:${pos[i][1]}%;--i:${i}" aria-pressed="${i ? "false" : "true"}" data-k="${i}"><i aria-hidden="true">${i + 1}</i><span>${name}</span></button>`).join("\n          ");
+  const panels = V.stages.map(([name, side, text, tags], i) => `<div class="bk-ix-v__panel" data-k="${i}"${i ? " hidden" : ""}>
+          <p class="bk-ix-v__side">${side}</p>
+          <h3>${name}</h3>
+          <p>${t(text)}</p>
+          ${tags.length ? `<ul class="bk-ix-v__tags">${tags.map((x) => `<li>${t(x)}</li>`).join("")}</ul>` : ""}
+        </div>`).join("\n        ");
+  const pairs = [[0, 8], [1, 7], [2, 6], [3, 5]].map(([a, b]) => `<line x1="${sx(pos[a][0])}" y1="${sy(pos[a][1])}" x2="${sx(pos[b][0])}" y2="${sy(pos[b][1])}"/>`).join("");
+  return sec(`${el} / Lifecycle`, "v-h", "", `${headRow("", V.h2, "v-h", V.lead)}
+    <div class="bk-ix-v bk-ix-rv" data-ix-vee>
+      <div class="bk-ix-v__stage">
+        <svg class="bk-ix-v__svg" viewBox="0 0 160 90" aria-hidden="true">
+          <g class="bk-ix-v__pairs">${pairs}</g>
+          <polyline class="bk-ix-v__arm" points="${pos.map(([x, y]) => `${sx(x)},${sy(y)}`).join(" ")}" pathLength="1"/>
+        </svg>
+        <div class="bk-ix-v__nodes" role="group" aria-label="Lifecycle stages">
+          ${nodes}
+        </div>
+      </div>
+      <div class="bk-ix-v__panels" aria-live="polite">
+        ${panels}
+      </div>
+    </div>
+    <p class="bk-ix-v__legend"><span class="is-pair">Each dashed line links a test stage back to the stage it checks.</span></p>`).replace('class="bk-section"', 'class="bk-section" style="padding-top:0"');
+}
+
+function ixStandards(el, P, X) {
+  const S = X.standards;
+  const groups = [...new Set(S.map((s) => s[0]))];
+  let k = 0;
+  const tabs = groups.map((g) => `<div class="bk-ix-sm__group"><p>${g}</p>${S.filter((s) => s[0] === g).map(([, short]) => { const i = k++; return `<button type="button" role="tab" id="ixs-t${i}" aria-controls="ixs-p${i}" aria-selected="${i ? "false" : "true"}"${i ? ' tabindex="-1"' : ""}>${t(short)}</button>`; }).join("")}</div>`).join("\n        ");
+  const panels = S.map(([g, short, full, asks, model], i) => `<div class="bk-ix-sm__panel" role="tabpanel" id="ixs-p${i}" aria-labelledby="ixs-t${i}"${i ? " hidden" : ""}>
+          <p class="bk-ix-sm__g">${g}</p>
+          <h3>${t(short)}</h3>
+          <p class="bk-ix-sm__full">${t(full)}</p>
+          <dl>
+            <div><dt>What it asks for</dt><dd>${t(asks)}</dd></div>
+            <div><dt>Where a model helps</dt><dd>${t(model)}</dd></div>
+          </dl>
+        </div>`).join("\n        ");
+  return sec(`${el} / Methods and standards`, "std-h", "bk-section--paper", `${headRow("", P.stdH2, "std-h", "Pick a standard for a plain-language summary.")}
+    <div class="bk-ix-sm bk-ix-rv" data-ix-tabs>
+      <div class="bk-ix-sm__tabs" role="tablist" aria-label="Standards">
+        ${tabs}
+      </div>
+      <div class="bk-ix-sm__panels">
+        ${panels}
+      </div>
+    </div>
+    <p class="bk-note" style="text-align:center">${t("[Confirm with BlueKei: keep only the standards BlueKei has delivered against.]")}</p>`);
+}
+
 function industryBody(p, P) {
   const el = P.name;
   const clients = P.clients ? `<section class="bk-section bk-clients-sec" data-el="${el} / Who we've worked with" aria-label="Who we've worked with">
@@ -1730,6 +1902,11 @@ function industryBody(p, P) {
     </div>
     <p style="margin-top:28px"><a class="bk-link" href="${p}${URL.articles}">All articles</a></p>`).replace('class="bk-section"', 'class="bk-section" style="padding-top:0"');
 
+  if (P.ix) {
+    const X = P.ix;
+    const csx = cs.replace(/<dt>(\d+)(\+?)<\/dt>/g, '<dt data-ix-count="$1">$1$2</dt>');
+    return clients + ixNumbers(el, X) + ixThread(el, P, X) + ixExplorer(p, el, P, X) + ixVee(p, el, X) + help + ixStandards(el, P, X) + talks + csx + insights;
+  }
   return clients + ctx + ch + help + std + talks + cs + insights;
 }
 

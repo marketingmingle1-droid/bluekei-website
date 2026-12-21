@@ -765,4 +765,86 @@
     dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
     dlg.addEventListener("close", function () { if (dlg._opener) dlg._opener.focus(); });
   });
+  /* Industry widgets: reveal on scroll, count-up numbers, digital thread toggle,
+     tabbed explorers (challenges, standards), lifecycle V. */
+  (function () {
+    var io = "IntersectionObserver" in window;
+    function onView(el, fn, th) {
+      if (!io) { fn(); return; }
+      new IntersectionObserver(function (en, o) { if (en[0].isIntersecting) { o.disconnect(); fn(); } }, { threshold: th || 0.25 }).observe(el);
+    }
+    /* Reveal: each block rises in once */
+    document.querySelectorAll(".bk-ix-rv").forEach(function (el) {
+      if (reduce || !io) { el.classList.add("is-in"); return; }
+      el.classList.add("is-pre");
+      onView(el, function () { el.classList.add("is-in"); }, 0.15);
+    });
+    /* Count-up: numbers run once from 0 to their value */
+    document.querySelectorAll("[data-ix-count]").forEach(function (el) {
+      var end = +el.dataset.ixCount, suffix = el.textContent.replace(/^\d+/, "");
+      if (reduce || !end) return;
+      el.textContent = "0" + suffix;
+      onView(el, function () {
+        var t0 = performance.now(), dur = 1400;
+        (function step(now) {
+          var k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+          el.textContent = Math.round(end * e) + suffix;
+          if (k < 1) requestAnimationFrame(step);
+        })(t0);
+      }, 0.6);
+    });
+    /* Digital thread: switch between scattered tools and one linked model; plays once on view */
+    document.querySelectorAll("[data-ix-thread]").forEach(function (box) {
+      var btns = box.querySelectorAll(".bk-ix-th__switch button"), touched = false;
+      function set(v) {
+        box.dataset.state = v;
+        btns.forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.v === v ? "true" : "false"); });
+        box.querySelector("[data-cap-a]").hidden = v !== "a";
+        box.querySelector("[data-cap-b]").hidden = v !== "b";
+      }
+      btns.forEach(function (b) { b.addEventListener("click", function () { touched = true; set(b.dataset.v); }); });
+      if (reduce) return;
+      onView(box, function () { setTimeout(function () { if (!touched) set("b"); }, 1600); }, 0.5);
+    });
+    /* Tabs (challenge explorer, standards map): click or arrow keys */
+    document.querySelectorAll("[data-ix-tabs]").forEach(function (box) {
+      var tabs = [].slice.call(box.querySelectorAll('[role="tab"]'));
+      function pick(i, focus) {
+        tabs.forEach(function (t, k) {
+          var on = k === i, panel = document.getElementById(t.getAttribute("aria-controls"));
+          t.setAttribute("aria-selected", on ? "true" : "false");
+          t.tabIndex = on ? 0 : -1;
+          if (panel.hidden === on) {
+            panel.hidden = !on;
+            if (on && !reduce) { panel.classList.remove("is-swap"); void panel.offsetWidth; panel.classList.add("is-swap"); }
+          }
+        });
+        if (focus) tabs[i].focus();
+        if (tabs[i].scrollIntoView && tabs[i].parentElement.scrollWidth > tabs[i].parentElement.clientWidth) tabs[i].scrollIntoView({ block: "nearest", inline: "nearest", behavior: reduce ? "auto" : "smooth" });
+      }
+      tabs.forEach(function (t, i) {
+        t.addEventListener("click", function () { pick(i, false); });
+        t.addEventListener("keydown", function (e) {
+          var n = tabs.length, j = { ArrowDown: i + 1, ArrowRight: i + 1, ArrowUp: i - 1, ArrowLeft: i - 1, Home: 0, End: n - 1 }[e.key];
+          if (j === undefined) return;
+          e.preventDefault(); pick((j + n) % n, true);
+        });
+      });
+    });
+    /* Lifecycle V: draw on view, pick a stage */
+    document.querySelectorAll("[data-ix-vee]").forEach(function (box) {
+      var nodes = box.querySelectorAll(".bk-ix-v__node"), panels = box.querySelectorAll(".bk-ix-v__panel");
+      if (reduce) box.classList.add("is-in"); else onView(box, function () { box.classList.add("is-in"); }, 0.35);
+      nodes.forEach(function (n) {
+        n.addEventListener("click", function () {
+          nodes.forEach(function (m) { m.setAttribute("aria-pressed", m === n ? "true" : "false"); });
+          panels.forEach(function (p) {
+            var on = p.dataset.k === n.dataset.k;
+            p.hidden = !on;
+            if (on && !reduce) { p.classList.remove("is-swap"); void p.offsetWidth; p.classList.add("is-swap"); }
+          });
+        });
+      });
+    });
+  })();
 })();
