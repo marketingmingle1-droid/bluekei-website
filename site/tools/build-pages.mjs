@@ -316,10 +316,13 @@ const PROOF = {
   implementation: { img: "assets/img/stock/proof-implementation.jpg", alt: "Tractor assembly line in a large Indian factory", tint: "#1C4A4E" },
   training: { img: "assets/img/stock/proof-training.jpg", alt: "Instructor guiding students at their computers", tint: "#3A2B4C" },
 };
+/* Bold heading words that rise in letter by letter, then a light sweep runs across them (see "bk-aword" in bluekei.css / bluekei.js) */
+const animWord = (w) => `<b class="bk-aword"><span class="bk-sr">${w}</span><span aria-hidden="true">${[...w].map((c, k) => `<span style="--k:${k}">${c === " " ? "&nbsp;" : c}</span>`).join("")}</span></b>`;
 function proof(page) {
   const P = PROOF[page.key] || PROOF.consulting;
   const p = "../../";
-  return sec(`${page.el} / Proof`, "proof-h", "", `${headRow("Proof", page.proofH2, "proof-h", "")}
+  const h2 = page.proofH2.replace(/<b>(.*?)<\/b>/, (m, w) => animWord(w));
+  return sec(`${page.el} / Proof`, "proof-h", "bk-proof-sec", `${headRow("Proof", h2, "proof-h", "")}
     <!-- Placeholders until BlueKei confirms a case study and a named testimonial for this service.
          In WordPress, pull both automatically by the "${page.tag}" service tag (Loop Grid with a taxonomy query). -->
     <div class="bk-proof bk-pcs">
@@ -342,7 +345,7 @@ function proof(page) {
           <a class="bk-pc__btn" href="${p}${URL.cases}">More client stories</a>
         </div>
       </article>
-    </div>`).replace('class="bk-section"', 'class="bk-section" style="padding-top:0"');
+    </div>`).replace('class="bk-section bk-proof-sec"', 'class="bk-section bk-proof-sec" style="padding-top:0"');
 }
 
 function related(p, page) {

@@ -2040,3 +2040,12 @@ a:hover .bk-link, .bk-link:hover { background-size: 0 1.5px; background-position
 }
 @media (max-width: 640px) { .bk-gets { grid-template-columns: 1fr; } .bk-gets li { padding: 22px; } }
 @media (prefers-reduced-motion: reduce) { .bk-gets li, .bk-gets li::before { transition: none; } .bk-gets li:hover { transform: none; } }
+/* Proof: heading centred on one line; the bold words rise in letter by letter, then a light sweep runs across them */
+.bk-proof-sec .bk-head { display: flex; justify-content: center; text-align: center; }
+.bk-proof-sec .bk-h2 b { display: inline; }
+.bk-aword { display: inline-block !important; }
+.bk-aword > span[aria-hidden] { display: inline-block; background: linear-gradient(100deg, var(--bk-text) 0%, var(--bk-text) 40%, #2B67FF 50%, var(--bk-text) 60%, var(--bk-text) 100%) 0 0 / 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: bk-sweep 5s ease-in-out 1.6s infinite; }
+.bk-aword > span[aria-hidden] > span { display: inline-block; }
+.bk-aword.is-armed > span[aria-hidden] > span { opacity: 0; transform: translateY(.45em); }
+.bk-aword.is-in > span[aria-hidden] > span { opacity: 1; transform: none; transition: opacity 500ms ease, transform 700ms var(--bk-ease-out); transition-delay: calc(var(--k) * 45ms); }
+@media (prefers-reduced-motion: reduce) { .bk-aword > span[aria-hidden] { animation: none; } .bk-aword.is-armed > span[aria-hidden] > span { opacity: 1; transform: none; } }

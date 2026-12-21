@@ -603,12 +603,12 @@
       else new IntersectionObserver(function (en, o) { if (en[0].isIntersecting) { fig.classList.add("is-in"); o.disconnect(); } }, { threshold: 0.35 }).observe(fig);
     }
   })();
-  /* Services overview: "Our services" word animates in when the section is in view */
+  /* Animated heading words ("Our services", "in practice"): letters rise in when in view */
   (function () {
-    var w = document.querySelector(".bk-ours__word");
-    if (!w) return;
-    if (!("IntersectionObserver" in window)) { w.classList.add("is-in"); return; }
-    w.classList.add("is-armed");
-    new IntersectionObserver(function (en, o) { if (en[0].isIntersecting) { w.classList.add("is-in"); o.disconnect(); } }, { threshold: 0.6 }).observe(w);
+    document.querySelectorAll(".bk-ours__word, .bk-aword").forEach(function (w) {
+      if (!("IntersectionObserver" in window)) { w.classList.add("is-in"); return; }
+      w.classList.add("is-armed");
+      new IntersectionObserver(function (en, o) { if (en[0].isIntersecting) { w.classList.add("is-in"); o.disconnect(); } }, { threshold: 0.6 }).observe(w);
+    });
   })();
 })();
