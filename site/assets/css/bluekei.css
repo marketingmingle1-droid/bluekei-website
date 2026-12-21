@@ -2425,7 +2425,7 @@ body.bk-bg-white { background: #FFFFFF; }
 
 /* Line length: body text stops at about 72 characters a line, so the eye finds the next line easily */
 main p, main li, main dd, main blockquote { max-width: 72ch; }
-main p[style*="text-align:center"], main .bk-lead, main .bk-hero__lead { margin-inline: auto; }
+main p[style*="text-align:center"] { margin-inline: auto; }
 main .bk-facts li, main .bk-crumbs li { max-width: none; }
 .bk-intro .bk-hero__lead, .bk-hero__lead:has(.bk-line) { max-width: 66ch; }
 .bk-arc__panel h3 { color: #1F55E0; }
