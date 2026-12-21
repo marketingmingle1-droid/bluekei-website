@@ -1103,7 +1103,7 @@ const standin = '<span class="bk-standin">Stand-in photo</span>';
 /* Directors: one large profile at a time, avatar strip to switch (bluekei.js) */
 function spotlight(p, people) {
   const n = people.length;
-  const slides = people.map(([name, role, line], k) => `<article class="bk-spot__slide" id="spot-${k}" role="tabpanel" aria-labelledby="spot-tab-${k}"${k ? " hidden" : ""}>
+  const slides = people.map(([name, role, line], k) => `<div class="bk-spot__slide" id="spot-${k}" role="tabpanel" aria-labelledby="spot-tab-${k}"${k ? " hidden" : ""}>
           <div class="bk-spot__copy">
             <p class="bk-spot__count">${String(k + 1).padStart(2, "0")} <span>/ ${String(n).padStart(2, "0")}</span></p>
             <h4 class="bk-spot__name">${esc(name)}</h4>
@@ -1113,7 +1113,7 @@ function spotlight(p, people) {
             <p class="bk-spot__links"><span class="bk-todo">[LinkedIn]</span></p>
           </div>
           <figure class="bk-spot__photo"><img src="${p}${teamPhoto(k + 1)}" alt="" width="900" height="1125"${k ? ' loading="lazy"' : ""}>${standin}</figure>
-        </article>`).join("\n        ");
+        </div>`).join("\n        ");
   const tabs = people.map(([name, role], k) => `<button class="bk-spot__tab" id="spot-tab-${k}" type="button" role="tab" aria-controls="spot-${k}" aria-selected="${k ? "false" : "true"}"${k ? ' tabindex="-1"' : ""}>
           <img src="${p}${teamPhoto(k + 1)}" alt="" width="900" height="1125" loading="lazy">
           <span><strong>${esc(name)}</strong><small>${esc(role)}</small></span>
@@ -1186,7 +1186,7 @@ function aboutBody(p) {
 
   /* Arc timeline: the ring turns so the chosen year sits at the top (bluekei.js). */
   const T = P.timeline, at = P.timelineStart;
-  const pts = T.map(([y, tag], k) => `<button class="bk-arc__pt${k === at ? " is-on" : ""}" type="button" style="--k:${k}" data-k="${k}" aria-label="${y}"${k === at ? ' aria-current="true"' : ""}><i aria-hidden="true"></i><span class="bk-arc__lbl"><b>${y}</b><small>${t(tag)}</small></span></button>`).join("\n          ");
+  const pts = T.map(([y, tag], k) => `<button class="bk-arc__pt${k === at ? " is-on" : ""}" type="button" style="--k:${k}" data-k="${k}"${k === at ? ' aria-current="true"' : ""}><i aria-hidden="true"></i><span class="bk-arc__lbl"><b>${y}</b><small>${t(tag)}</small></span></button>`).join("\n          ");
   const panels = T.map(([y, tag, title, items], k) => `<div class="bk-arc__panel" data-k="${k}"${k === at ? "" : " hidden"}>
           <h3>${t(title)}</h3>
           <ul class="bk-arc__ms${items.length > 2 ? " bk-arc__ms--2" : ""}">${items.map(([ic, m, x]) => `<li><span class="bk-arc__ic">${icon(ic)}</span><span class="bk-arc__mt">${m ? `<small>${t(m)}</small>` : ""}${t(x)}</span></li>`).join("")}</ul>
@@ -2403,7 +2403,7 @@ ${header(p, "Resources")}
       <p>Here is a side-by-side breakdown:</p>
       <div class="bk-table-wrap" tabindex="0" role="region" aria-label="Systems Engineering and MBSE compared">
         <table class="bk-table">
-          <thead><tr><th scope="col"></th><th scope="col">Systems Engineering</th><th scope="col">MBSE</th></tr></thead>
+          <thead><tr><th scope="col"><span class="bk-sr">Aspect</span></th><th scope="col">Systems Engineering</th><th scope="col">MBSE</th></tr></thead>
           <tbody>${diff.map(([k, a, b]) => `<tr><th scope="row">${k}</th><td>${a}</td><td>${b}</td></tr>`).join("")}</tbody>
         </table>
       </div>

@@ -152,6 +152,10 @@ Build it in Astra's header builder with a WordPress menu (Appearance › Menus, 
 
 ### Screen sizes
 
+- Focus ring (keyboard users): one style everywhere. A 2 px white ring on the element edge, then a 3 px Signal Blue `#2B67FF` outline 2 px out, so it shows on white, tint and navy. In Site Settings › Custom CSS: `:focus-visible { outline: 3px solid #2B67FF !important; outline-offset: 2px !important; box-shadow: 0 0 0 2px #FFFFFF !important; }`. Hidden radio/checkbox inputs pass the ring to the visible pill next to them.
+- Smallest text is 13 px (labels, tags, credits, meta lines). The only smaller text is inside the product mock-up screens (HyperKube, the app pictures, the case study diagram), which are pictures of a screen.
+- Body text stops at about 72 characters a line (`max-width: 72ch` on paragraphs, list items and quotes). Centred leads also get auto side margins. The big intro lead under each hero stops at 66ch.
+- Our journey (About): the open year's heading is deep blue `#1F55E0`, not Signal Blue, for contrast on the tint background.
 - Tap targets are at least 44 px on touch screens and below 1024 px (logo, breadcrumbs, footer links, step links, dots). The challenge dots are 12 px dots inside 24 px buttons on every screen.
 - Large screens scale the whole layout up so it does not look tiny: a light zoom: 1.1 from 2200 px, 1.15 from 2560, 1.3 from 3000, 1.45 from 3400 (end of both stylesheets). Kept light on purpose: most 4K screens already run at 150 to 200% display scaling, so a stronger zoom looks blown up. In Elementor, set the same with custom CSS on the site, or raise the container width and type sizes per breakpoint (add a "Widescreen" breakpoint at 2200 px).
 - Some stand-in photos are 1200 to 1600 px wide and look soft on 4K screens. Use 2400 px wide versions of the final photos.
