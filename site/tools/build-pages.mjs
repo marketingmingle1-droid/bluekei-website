@@ -346,7 +346,7 @@ function proof(page) {
           <a class="bk-pc__btn" href="${p}${URL.cases}">More client stories</a>
         </div>
       </article>
-    </div>`).replace('class="bk-section bk-proof-sec"', 'class="bk-section bk-proof-sec" style="padding-top:0"');
+    </div>`);
 }
 
 function related(p, page) {
