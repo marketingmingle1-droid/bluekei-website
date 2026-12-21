@@ -64,10 +64,10 @@
     });
     render(0);
 
-    /* Autoplay: slide to the next industry every 6 s. Pauses while hovering the cards, on keyboard focus,
+    /* Autoplay: slide to the next industry every 3 s. Pauses while hovering the cards, on keyboard focus,
        when off screen or the tab is hidden, and with the pause button. Off with reduced motion. */
     var play = indx.querySelector(".bk-indx__play");
-    var STEP = 6000, timer = null, hovered = false, focused = false, onscreen = false, stopped = false;
+    var STEP = 3000, timer = null, hovered = false, focused = false, onscreen = false, stopped = false;
     if (reduce) { play.hidden = true; }
     else {
       var schedule = function () {

@@ -268,29 +268,72 @@
   </div>
 </section>
 
-<!-- ============ Clients (container "Home / Clients"; orbit that breaks into a list) ============ -->
-<section class="hs-section hs-clientsx" data-el="Home / Clients" aria-labelledby="cl-h">
+<!-- ============ Clients (container "Home / Clients"; scrolling logo strip) ============ -->
+<!-- Logos: put each client's logo file in an <img> inside .hs-cls__logo (height 40px, greyscale until hover). Until then the names show as plain wordmarks. -->
+<section class="hs-section hs-hk" id="hyperkube" data-el="Home / HyperKube" aria-labelledby="hk-h">
   <div class="hs-wrap">
-    <div class="hs-orb">
-      <span class="hs-orb__deco hs-orb__deco--tl" aria-hidden="true"></span>
-      <span class="hs-orb__deco hs-orb__deco--br" aria-hidden="true"></span>
-      <span class="hs-orb__ring hs-orb__ring--1" aria-hidden="true"><i></i><i></i><i></i></span>
-      <span class="hs-orb__ring hs-orb__ring--2" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-      <div class="hs-orb__center">
-        <h2 class="hs-h2" id="cl-h">70+ engineering teams <b>trust <em>BlueKei</em></b></h2>
-        <p>Programmes we have worked on</p>
-      </div>
-      <ul class="hs-orb__list">
-        <li class="hs-orb__item hs-orb__item--sky" data-k="0" style="--k:0"><span class="hs-orb__badge" aria-hidden="true">ADA</span><span class="hs-orb__txt"><strong>Aeronautical Development Agency</strong><small>Aerospace and Defence</small></span></li>
-        <li class="hs-orb__item hs-orb__item--red" data-k="1" style="--k:1"><span class="hs-orb__badge" aria-hidden="true">CABS</span><span class="hs-orb__txt"><strong>CABS, DRDO</strong><small>Defence research</small></span></li>
-        <li class="hs-orb__item hs-orb__item--blue" data-k="2" style="--k:2"><span class="hs-orb__badge" aria-hidden="true">TASL</span><span class="hs-orb__txt"><strong>Tata Advanced Systems</strong><small>Aerospace and Defence</small></span></li>
-        <li class="hs-orb__item hs-orb__item--sky" data-k="3" style="--k:3"><span class="hs-orb__badge" aria-hidden="true">TM</span><span class="hs-orb__txt"><strong>Tata Motors</strong><small>Automotive</small></span></li>
-        <li class="hs-orb__item hs-orb__item--red" data-k="4" style="--k:4"><span class="hs-orb__badge" aria-hidden="true">B</span><span class="hs-orb__txt"><strong>Bosch</strong><small>Automotive</small></span></li>
-        <li class="hs-orb__item hs-orb__item--blue" data-k="5" style="--k:5"><span class="hs-orb__badge" aria-hidden="true">GM</span><span class="hs-orb__txt"><strong>Garrett Motion</strong><small>Automotive</small></span></li>
-        <li class="hs-orb__item hs-orb__item--navy" data-k="6" style="--k:6"><span class="hs-orb__badge" aria-hidden="true">SJ</span><span class="hs-orb__txt"><strong>SyberJet</strong><small>Business aviation</small></span></li>
-        <li class="hs-orb__item hs-orb__item--sky" data-k="7" style="--k:7"><span class="hs-orb__badge" aria-hidden="true">R</span><span class="hs-orb__txt"><strong>Radiometer</strong><small>MedTech</small></span></li>
-      </ul>
+    <div class="hs-head hs-head--center">
+      <h2 class="hs-h2 hs-hk__title" id="hk-h">Introducing HyperKube™ <b>Systems Engineering for all.</b></h2>
     </div>
+    <div class="hs-hk__grid">
+      <div class="hs-hk__copy">
+        <p class="hs-hk__intro">An AI-first platform that makes Systems Engineering more accessible, connected and efficient.</p>
+        <p>Engineering teams work with complex requirements, scattered documents and disconnected tools. HyperKube brings them together, and uses AI to speed up requirement analysis, improve quality and keep traceability across the product lifecycle.</p>
+        <ul class="hs-hk__list hs-hk__list--grid">
+          <li style="--i:0"><span class="hs-hk__ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span><span>Analyse customer documents and generate structured requirements.</span></li>
+          <li style="--i:1"><span class="hs-hk__ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M11 8v3.5"/><path d="M11 14h.01"/></svg></span><span>Identify gaps, conflicts and compliance issues.</span></li>
+          <li style="--i:2"><span class="hs-hk__ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg></span><span>Maintain end-to-end requirement traceability.</span></li>
+          <li style="--i:3"><span class="hs-hk__ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="12" cy="18" r="2"/><circle cx="12" cy="10" r="2"/><path d="M6.7 7.1 10.3 9M17.3 7.1 13.7 9M12 12v4"/></svg></span><span>Connect engineering data across tools and lifecycle stages.</span></li>
+        </ul>
+        <a class="hs-btn" href="hyperkube/index.html">Explore HyperKube <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="hs-hk__laptop">
+        <div class="hs-hk__lid">
+          <div class="hs-hk__screen">
+            <div class="hs-hk__bar" aria-hidden="true"><i></i><i></i><i></i><span>HyperKube · Requirements</span></div>
+              <div class="hs-hk__table" role="img" aria-label="HyperKube requirement list with traced, conflicting and unverifiable items">
+                <div class="hs-hk__row hs-hk__row--head"><span>ID</span><span>Requirement from Customer spec v3</span><span>Status</span></div>
+                <div class="hs-hk__row"><span>SYS-012</span><span>Keep power to mission systems for 30 minutes after main bus loss.</span><span class="ok">Traced</span></div>
+                <div class="hs-hk__row"><span>SYS-019</span><span>Operating temperature range −40 °C to +55 °C.</span><span class="bad">Conflict, ICD 4.2</span></div>
+                <div class="hs-hk__row"><span>SYS-023</span><span>The system shall log all fault events.</span><span class="warn">Not verifiable</span></div>
+                <div class="hs-hk__row"><span>SYS-031</span><span>Crew display shall refresh at 30 Hz or faster.</span><span class="ok">Traced</span></div>
+                <div class="hs-hk__row"><span>SYS-044</span><span>Interfaces shall follow the agreed ICD revision.</span><span class="ok">Traced</span></div>
+                <p class="hs-hk__note">48 requirements extracted · 3 to review · Stand-in for the HyperKube screen</p>
+              </div>
+          </div>
+        </div>
+        <div class="hs-hk__base" aria-hidden="true"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="hs-section hs-clientsx hs-cls" data-el="Home / Clients" aria-labelledby="cl-h">
+  <div class="hs-wrap">
+    <div class="hs-head hs-head--center">
+      <h2 class="hs-h2" id="cl-h">70+ engineering teams <b>trust <em>BlueKei</em></b></h2>
+      <p class="hs-head__lead">Programmes we have worked on</p>
+    </div>
+  </div>
+  <div class="hs-cls__strip">
+    <ul class="hs-cls__track" aria-label="Clients">
+          <li class="hs-cls__item"><span class="hs-cls__logo" aria-hidden="true" title="Aeronautical Development Agency">ADA</span><span class="hs-sr">Aeronautical Development Agency</span></li>
+          <li class="hs-cls__item"><span class="hs-cls__logo" aria-hidden="true" title="CABS, DRDO">CABS · DRDO</span><span class="hs-sr">CABS, DRDO</span></li>
+          <li class="hs-cls__item"><span class="hs-cls__logo" aria-hidden="true" title="Tata Advanced Systems">TATA ADVANCED SYSTEMS</span><span class="hs-sr">Tata Advanced Systems</span></li>
+          <li class="hs-cls__item"><span class="hs-cls__logo" aria-hidden="true" title="Tata Motors">TATA MOTORS</span><span class="hs-sr">Tata Motors</span></li>
+          <li class="hs-cls__item"><span class="hs-cls__logo" aria-hidden="true" title="Bosch">BOSCH</span><span class="hs-sr">Bosch</span></li>
+          <li class="hs-cls__item"><span class="hs-cls__logo" aria-hidden="true" title="Garrett Motion">GARRETT</span><span class="hs-sr">Garrett Motion</span></li>
+          <li class="hs-cls__item"><span class="hs-cls__logo" aria-hidden="true" title="SyberJet">SYBERJET</span><span class="hs-sr">SyberJet</span></li>
+          <li class="hs-cls__item"><span class="hs-cls__logo" aria-hidden="true" title="Radiometer">RADIOMETER</span><span class="hs-sr">Radiometer</span></li>
+          <li class="hs-cls__item" aria-hidden="true"><span class="hs-cls__logo" title="Aeronautical Development Agency">ADA</span></li>
+          <li class="hs-cls__item" aria-hidden="true"><span class="hs-cls__logo" title="CABS, DRDO">CABS · DRDO</span></li>
+          <li class="hs-cls__item" aria-hidden="true"><span class="hs-cls__logo" title="Tata Advanced Systems">TATA ADVANCED SYSTEMS</span></li>
+          <li class="hs-cls__item" aria-hidden="true"><span class="hs-cls__logo" title="Tata Motors">TATA MOTORS</span></li>
+          <li class="hs-cls__item" aria-hidden="true"><span class="hs-cls__logo" title="Bosch">BOSCH</span></li>
+          <li class="hs-cls__item" aria-hidden="true"><span class="hs-cls__logo" title="Garrett Motion">GARRETT</span></li>
+          <li class="hs-cls__item" aria-hidden="true"><span class="hs-cls__logo" title="SyberJet">SYBERJET</span></li>
+          <li class="hs-cls__item" aria-hidden="true"><span class="hs-cls__logo" title="Radiometer">RADIOMETER</span></li>
+    </ul>
   </div>
 </section>
 
@@ -506,6 +549,7 @@
         <span class="hs-case__body"><small>Aerospace</small><strong>Systems Engineering process improvement</strong><span>SE process tailored to ARP guidelines for a client facing certification problems.</span></span>
       </a>
     </div>
+    <div class="hs-cases__more"><a class="hs-btn" href="case-studies/index.html">Read all case studies</a></div>
   </div>
 </section>
 
@@ -530,44 +574,6 @@
 </section>
 
 <!-- ============ HyperKube ============ -->
-<section class="hs-section hs-hk" id="hyperkube" data-el="Home / HyperKube" aria-labelledby="hk-h">
-  <div class="hs-wrap">
-    <div class="hs-head hs-head--center">
-      <h2 class="hs-h2 hs-hk__title" id="hk-h">Introducing HyperKube™ <b>Systems Engineering for all.</b></h2>
-    </div>
-    <div class="hs-hk__grid">
-      <div class="hs-hk__copy">
-        <p class="hs-hk__intro">An AI-first platform that makes Systems Engineering more accessible, connected and efficient.</p>
-        <p>Engineering teams work with complex requirements, scattered documents and disconnected tools. HyperKube brings them together, and uses AI to speed up requirement analysis, improve quality and keep traceability across the product lifecycle.</p>
-        <ul class="hs-hk__list hs-hk__list--grid">
-          <li style="--i:0"><span class="hs-hk__ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span><span>Analyse customer documents and generate structured requirements.</span></li>
-          <li style="--i:1"><span class="hs-hk__ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M11 8v3.5"/><path d="M11 14h.01"/></svg></span><span>Identify gaps, conflicts and compliance issues.</span></li>
-          <li style="--i:2"><span class="hs-hk__ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg></span><span>Maintain end-to-end requirement traceability.</span></li>
-          <li style="--i:3"><span class="hs-hk__ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="12" cy="18" r="2"/><circle cx="12" cy="10" r="2"/><path d="M6.7 7.1 10.3 9M17.3 7.1 13.7 9M12 12v4"/></svg></span><span>Connect engineering data across tools and lifecycle stages.</span></li>
-        </ul>
-        <a class="hs-btn" href="hyperkube/index.html">Explore HyperKube <span aria-hidden="true">→</span></a>
-      </div>
-      <div class="hs-hk__laptop">
-        <div class="hs-hk__lid">
-          <div class="hs-hk__screen">
-            <div class="hs-hk__bar" aria-hidden="true"><i></i><i></i><i></i><span>HyperKube · Requirements</span></div>
-              <div class="hs-hk__table" role="img" aria-label="HyperKube requirement list with traced, conflicting and unverifiable items">
-                <div class="hs-hk__row hs-hk__row--head"><span>ID</span><span>Requirement from Customer spec v3</span><span>Status</span></div>
-                <div class="hs-hk__row"><span>SYS-012</span><span>Keep power to mission systems for 30 minutes after main bus loss.</span><span class="ok">Traced</span></div>
-                <div class="hs-hk__row"><span>SYS-019</span><span>Operating temperature range −40 °C to +55 °C.</span><span class="bad">Conflict, ICD 4.2</span></div>
-                <div class="hs-hk__row"><span>SYS-023</span><span>The system shall log all fault events.</span><span class="warn">Not verifiable</span></div>
-                <div class="hs-hk__row"><span>SYS-031</span><span>Crew display shall refresh at 30 Hz or faster.</span><span class="ok">Traced</span></div>
-                <div class="hs-hk__row"><span>SYS-044</span><span>Interfaces shall follow the agreed ICD revision.</span><span class="ok">Traced</span></div>
-                <p class="hs-hk__note">48 requirements extracted · 3 to review · Stand-in for the HyperKube screen</p>
-              </div>
-          </div>
-        </div>
-        <div class="hs-hk__base" aria-hidden="true"></div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- ============ FAQ ============ -->
 <!-- ============ Testimonials and FAQs, side by side ============ -->
 <section class="hs-section hs-faq hs-fq hs-tf" data-el="Home / Testimonials and FAQs" aria-label="Testimonials and FAQs">
