@@ -731,6 +731,7 @@ const CX_ALT = [
 ];
 const cxSlug = (x) => x.toLowerCase().replace(/[^a-z]+/g, "-").replace(/^-|-$/g, "");
 const cxPlay = `<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>`;
+const REQ_TOPICS = ["Interface Management", "System Behavioural Modelling and Analysis", "Integration, Verification and Validation", "System Safety, Security, Risk, Reliability and Resilience", "Systems Thinking", "System Dynamics Modelling", "System of Systems Engineering", "Mission Engineering"];
 function coursesSection(P = "../../") {
   let k = 0;
   const groups = COURSES.map(([name, line, list]) => {
@@ -787,6 +788,20 @@ function coursesSection(P = "../../") {
       </div>
       <p class="bk-empty" data-cx-empty hidden>No course matches that search. Try another word, or <a href="${P}index.html#contact">ask us about a course</a>.</p>
     </div>
+    <dialog class="bk-dialog" id="dlg-request" aria-labelledby="dlg-request-h">
+      <div class="bk-dialog__head"><h3 id="dlg-request-h">Request a course</h3><button type="button" class="bk-dialog__close" aria-label="Close">${closeIcon}</button></div>
+      <form class="bk-form bk-form--flat" novalidate>
+        <label class="bk-field">Name<input name="name" autocomplete="name" required><span class="bk-err">Please fill this in.</span></label>
+        <label class="bk-field">Work email<input name="email" type="email" autocomplete="email" required><span class="bk-err">Please enter a valid email address, like name@example.com.</span></label>
+        <label class="bk-field">Phone<input name="phone" type="tel" autocomplete="tel"></label>
+        <label class="bk-field">Company<input name="company" autocomplete="organization" required><span class="bk-err">Please fill this in.</span></label>
+        <label class="bk-field">Course<select name="course" data-topic-select>${REQ_TOPICS.map((o) => `<option>${o}</option>`).join("")}<option>Something else</option></select></label>
+        <label class="bk-field">Number of people<select name="size"><option>1 to 5</option><option>6 to 12</option><option>13 to 20</option><option>More than 20</option></select></label>
+        <label class="bk-field full">Anything we should know? (optional)<textarea name="message" rows="3" placeholder="Team level, preferred dates, online or in person"></textarea></label>
+        <div class="bk-form__foot full"><button class="bk-btn" type="submit">Send request ${arrow}</button><small>We reply within one working day.</small></div>
+        <p class="bk-form__done" role="status">Thanks. We'll get back to you within one working day.</p>
+      </form>
+    </dialog>
     <dialog class="bk-dialog bk-cx__dlg" id="dlg-course" aria-labelledby="dlg-course-h">
       <div class="bk-dialog__head"><h3 id="dlg-course-h">Course</h3><button type="button" class="bk-dialog__close" aria-label="Close">${closeIcon}</button></div>
       <div class="bk-cx__dbody">
@@ -797,7 +812,7 @@ function coursesSection(P = "../../") {
     </dialog>
     <p class="bk-extra"><strong>MBSE add-on modules</strong> (4 hours each, on request): model management and reuse at scale, parametric analysis, and customising SysML with stereotypes and value types.</p>
     <div class="bk-related" style="margin-top:40px">
-      <div class="bk-related__col" style="grid-column:span 2"><h3>Also available on request</h3><div class="bk-chiplinks">${["Interface Management", "System Behavioural Modelling and Analysis", "Integration, Verification and Validation", "System Safety, Security, Risk, Reliability and Resilience", "Systems Thinking", "System Dynamics Modelling", "System of Systems Engineering", "Mission Engineering"].map((c) => `<span>${c}</span>`).join("")}</div></div>
+      <div class="bk-related__col" style="grid-column:span 2"><h3>Also available on request</h3><div class="bk-chiplinks bk-chiplinks--req">${REQ_TOPICS.map((c) => `<button type="button" data-dialog="dlg-request" data-topic="${esc(c)}">${c}<span class="bk-sr">: request this course</span><i aria-hidden="true">+</i></button>`).join("")}</div></div>
       <div class="bk-related__col"><h3>Assessment workshops</h3><p class="bk-p" style="font-size:15px">Moderated SE Capability Assessment Workshop and Moderated MBSE Maturity Assessment Workshop. ${t("[If these are the Readiness Assessment, show them as 'Delivered as part of the Readiness Assessment' with a link.]")}</p></div>
     </div>
   </div>

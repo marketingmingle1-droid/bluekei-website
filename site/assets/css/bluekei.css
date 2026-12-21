@@ -2323,3 +2323,11 @@ body.bk-bg-white { background: #FFFFFF; }
   .bk-cx__group.is-shut .bk-cx__grid { display: none; }
   .bk-cx__dbody { padding: 20px; }
 }
+
+/* Training: "Also available on request" chips open the request form */
+.bk-chiplinks--req button { font: inherit; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 8px 0 14px; border-radius: var(--bk-radius-s); border: 1.5px solid #C4CDDA; background: #FFFFFF; font-size: 15px; font-weight: 600; color: #33405A; cursor: pointer; transition: border-color var(--bk-fast) ease, color var(--bk-fast) ease, background-color var(--bk-fast) ease, transform var(--bk-fast) var(--bk-ease-out); }
+.bk-chiplinks--req button i { font-style: normal; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--bk-tint); color: var(--bk-accent); font-size: 17px; font-weight: 700; line-height: 1; transition: background-color var(--bk-fast) ease, color var(--bk-fast) ease; }
+.bk-chiplinks--req button:hover { border-color: var(--bk-accent); color: var(--bk-accent); }
+.bk-chiplinks--req button:hover i { background: var(--bk-accent); color: #FFFFFF; }
+.bk-chiplinks--req button:active { transform: scale(.97); }
+.bk-chiplinks--req button:focus-visible { outline: 3px solid var(--bk-accent); outline-offset: 2px; }
