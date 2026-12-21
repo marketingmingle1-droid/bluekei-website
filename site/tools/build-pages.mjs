@@ -74,7 +74,6 @@ function navData(p, home) {
       ["Systems Engineering Consulting", h(URL.consulting), "Understand your position. Define the way forward."],
       ["Implementation", h(URL.implementation), "Move from strategy to practical application."],
       ["Training &amp; Capability Development", h(URL.training), "Build engineering capabilities that last."],
-      ["Readiness Assessment", h("index.html#readiness"), "Find out where you stand and where to start."],
     ]],
     ["Industries", h("index.html#industries"), IND.map(([slug, n]) => [n, h(indUrl(slug))])],
     ["HyperKube", h(URL.hyperkube)],

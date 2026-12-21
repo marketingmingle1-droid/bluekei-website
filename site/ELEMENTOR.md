@@ -129,7 +129,7 @@ All four pages reuse the homepage header, footer, buttons and FAQ. Save these as
 
 The main nav has dropdowns on Services, Industries, Resources and About. HyperKube and Careers stay plain links.
 
-- **Services:** Services overview, Systems Engineering Consulting, Implementation, Training & Capability Development, Readiness Assessment. Each with a one-line description under the name.
+- **Services:** Services overview, Systems Engineering Consulting, Implementation, Training & Capability Development. Each with a one-line description under the name.
 - **Industries:** Aerospace and Defence, Automotive, Space, Rail and Metro, MedTech (one page each).
 - **Resources:** Case studies, Articles, News and Events, Training calendar, BlueKei in Action.
 - **About:** About BlueKei, Our journey, Our team, Recognition and partners, Contact (anchors on the About page).
