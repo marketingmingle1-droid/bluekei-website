@@ -192,6 +192,26 @@ function leadBlock(p, page) {
 `;
 }
 // Intro text and button in their own band right under the hero (Services overview)
+const CLIENTS = [["Aeronautical Development Agency", "ADA"], ["CABS, DRDO", "CABS · DRDO"], ["Tata Advanced Systems", "TATA ADVANCED SYSTEMS"], ["Tata Motors", "TATA MOTORS"], ["Bosch", "BOSCH"], ["Garrett Motion", "GARRETT"], ["SyberJet", "SYBERJET"], ["Radiometer", "RADIOMETER"]];
+function clients(page) {
+  /* Client logos: one strip that scrolls slowly (pauses on hover). The list is written twice for a seamless loop; the copy is hidden from screen readers.
+     Text wordmarks stand in until BlueKei sends the logo files: put an <img> inside each .bk-cls__logo. */
+  const one = (copy) => CLIENTS.map(([n, m]) => copy
+    ? `<li class="bk-cls__item" aria-hidden="true"><span class="bk-cls__logo" title="${n}">${m}</span></li>`
+    : `<li class="bk-cls__item"><span class="bk-cls__logo" aria-hidden="true" title="${n}">${m}</span><span class="bk-sr">${n}</span></li>`).join("\n          ");
+  return `<section class="bk-section bk-cls-sec" data-el="${page.el} / Clients" aria-labelledby="cls-h">
+  <div class="bk-wrap">
+    <div class="bk-head"><h2 class="bk-h2" id="cls-h">Trusted by <b>engineering teams</b></h2></div>
+  </div>
+  <div class="bk-cls__strip">
+    <ul class="bk-cls__track" aria-label="Clients">
+          ${one(false)}
+          ${one(true)}
+    </ul>
+  </div>
+</section>
+`;
+}
 const introBelow = (p, page) => `<section class="bk-section bk-intro" data-el="${page.el} / Intro" aria-label="About our services">
   <div class="bk-wrap bk-intro__inner">
 ${leadBlock(p, page)}  </div>
@@ -1154,7 +1174,7 @@ const closeIcon = '<svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="
 function servicePage(page, url, extra = "") {
   const p = "../".repeat(url.split("/").length - 1);
   page.schema = schema(page, url);
-  return head(p, page) + hero(p, page) + `\n<main id="main">\n` + (page.leadBelow ? introBelow(p, page) : "") + whoFor(page) + gets(page)
+  return head(p, page) + hero(p, page) + `\n<main id="main">\n` + (page.leadBelow ? introBelow(p, page) : "") + clients(page) + whoFor(page) + gets(page)
     + (page.areas ? areas(page, p) : page.focus ? focus(page) : "") + extra + (page.steps.length ? runs(page) : "")
     + proof(page) + related(p, page) + faqs(page) + closing(p, page) + `</main>\n\n` + footer(p, page.credits);
 }

@@ -2139,3 +2139,22 @@ a:hover .bk-link, .bk-link:hover { background-size: 0 1.5px; background-position
 .bk-ast__scope { justify-items: center; }
 .bk-ast__scope li { padding-left: 0; }
 .bk-ast__scope li::before { position: static; display: inline-block; vertical-align: middle; margin: -2px 8px 0 0; }
+/* Client logos strip (service pages), same as the home page strip */
+.bk-cls-sec .bk-head { display: flex; justify-content: center; text-align: center; margin-bottom: 40px; }
+.bk-cls-sec .bk-h2 b { display: inline; }
+.bk-cls__strip { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+.bk-cls__track { list-style: none; margin: 0; padding: 8px 0; display: flex; width: max-content; gap: 20px; animation: bk-cls-scroll 40s linear infinite; }
+.bk-cls__strip:hover .bk-cls__track { animation-play-state: paused; }
+.bk-cls__item { flex: none; }
+.bk-cls__logo { display: grid; place-items: center; min-width: 220px; height: 96px; padding: 0 32px; border-radius: 16px; background: #FFFFFF; border: 1px solid #D5DDE9; font-weight: 800; font-size: 18px; letter-spacing: .06em; color: #4A5568; white-space: nowrap; transition: color 250ms ease, border-color 250ms ease, box-shadow 250ms ease; }
+.bk-cls__logo img { max-height: 40px; width: auto; filter: grayscale(1); opacity: .75; transition: filter 250ms ease, opacity 250ms ease; }
+.bk-cls__item:hover .bk-cls__logo { color: #0F2A4E; border-color: #2B67FF; box-shadow: 0 16px 30px -20px rgba(15,42,78,.45); }
+.bk-cls__item:hover .bk-cls__logo img { filter: none; opacity: 1; }
+@keyframes bk-cls-scroll { to { transform: translateX(calc(-50% - 10px)); } }
+@media (max-width: 767px) { .bk-cls__logo { min-width: 170px; height: 76px; font-size: 15px; padding: 0 22px; } .bk-cls__track { animation-duration: 30s; } }
+@media (prefers-reduced-motion: reduce) {
+  .bk-cls__strip { -webkit-mask-image: none; mask-image: none; }
+  .bk-cls__track { animation: none; flex-wrap: wrap; justify-content: center; width: auto; padding: 8px 24px; }
+  .bk-cls__item[aria-hidden] { display: none; }
+}
+.bk-section.bk-cls-sec { padding-top: 80px; } @media (max-width: 767px) { .bk-section.bk-cls-sec { padding-top: 56px; } .bk-cls-sec .bk-head { margin-bottom: 28px; } }
