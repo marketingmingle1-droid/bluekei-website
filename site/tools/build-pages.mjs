@@ -245,7 +245,8 @@ const sec = (el, id, cls, inner) =>
 /* ---------------- section builders ---------------- */
 function whoFor(page) {
   const q = page.who.map((s) => `<div class="bk-quote">${chev}<div><strong>${t(s)}</strong></div></div>`).join("\n      ");
-  return sec(`${page.el} / Who it's for`, "who-h", "", `${headRow("Who it's for", page.whoH2, "who-h", page.whoLead)}
+  const h2 = page.whoH2.replace(/<b>(.*?)<\/b>/, (m, w) => animWord(w));
+  return sec(`${page.el} / Who it's for`, "who-h", "bk-who-sec", `${headRow("Who it's for", h2, "who-h", page.whoLead)}
     <div class="bk-quotes">
       ${q}
     </div>`);

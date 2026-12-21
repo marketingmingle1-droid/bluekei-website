@@ -2049,3 +2049,7 @@ a:hover .bk-link, .bk-link:hover { background-size: 0 1.5px; background-position
 .bk-aword.is-armed > span[aria-hidden] > span { opacity: 0; transform: translateY(.45em); }
 .bk-aword.is-in > span[aria-hidden] > span { opacity: 1; transform: none; transition: opacity 500ms ease, transform 700ms var(--bk-ease-out); transition-delay: calc(var(--k) * 45ms); }
 @media (prefers-reduced-motion: reduce) { .bk-aword > span[aria-hidden] { animation: none; } .bk-aword.is-armed > span[aria-hidden] > span { opacity: 1; transform: none; } }
+/* Who it's for: heading centred on one line (animated bold words), lead below */
+.bk-who-sec .bk-head { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; }
+.bk-who-sec .bk-h2 b { display: inline; }
+.bk-who-sec .bk-head .bk-lead { max-width: 640px; margin: 0; text-wrap: balance; }
