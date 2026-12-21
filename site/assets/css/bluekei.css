@@ -2027,3 +2027,16 @@ a:hover .bk-link, .bk-link:hover { background-size: 0 1.5px; background-position
 /* Areas of expertise: heading centred, lead below it */
 .bk-areas-sec .bk-head { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; }
 .bk-areas-sec .bk-head .bk-lead { max-width: 640px; margin: 0; text-wrap: balance; }
+/* What you leave with: cards in a 2 x 2 grid that lift on hover */
+.bk-gets { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; border-top: 0; }
+.bk-gets li { position: relative; display: flex; flex-direction: column; gap: 10px; padding: 28px; border: 1px solid var(--bk-line); border-radius: 16px; background: #FFFFFF;
+  transition: transform 350ms var(--bk-ease-out), box-shadow 350ms ease, border-color 350ms ease; }
+.bk-gets li::before { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border-radius: 12px; background: #EAF0FF; color: #1F55E0; font-size: 15px; margin-bottom: 6px; transition: background 300ms ease, color 300ms ease; }
+.bk-gets strong { font-size: 19px; }
+.bk-gets p { font-size: 15px; }
+@media (hover: hover) {
+  .bk-gets li:hover { transform: translateY(-6px); border-color: transparent; box-shadow: 0 28px 50px -24px rgba(15,42,78,.35), 0 0 0 1px rgba(43,103,255,.18); }
+  .bk-gets li:hover::before { background: #2B67FF; color: #FFFFFF; }
+}
+@media (max-width: 640px) { .bk-gets { grid-template-columns: 1fr; } .bk-gets li { padding: 22px; } }
+@media (prefers-reduced-motion: reduce) { .bk-gets li, .bk-gets li::before { transition: none; } .bk-gets li:hover { transform: none; } }
