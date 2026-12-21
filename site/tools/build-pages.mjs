@@ -1277,12 +1277,36 @@ const icon = (k) => `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden
 const closeIcon = '<svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="2" fill="none"/></svg>';
 
 /* ---------------- write pages ---------------- */
+/* Service pages: "Your path with BlueKei" map near the end, the line filled up to this service. */
+const PM_LINE = { consulting: "Understand where you stand and plan the way forward.", implementation: "Put the methods and tools to work on a live programme.", training: "Build skills in your team so the practice lasts." };
+const PM_ICON = {
+  consulting: '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="m15.5 8.5-2 5-5 2 2-5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
+  implementation: '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+  training: '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M6 11v5c2 2 10 2 12 0v-5M22 9v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+};
+function pathMap(p, page) {
+  const at = SVC_CHIPS.findIndex(([k]) => k === page.key);
+  if (at < 0) return "";
+  const stops = SVC_CHIPS.map(([k, name, href], i) => {
+    const state = i < at ? "done" : i === at ? "here" : "next";
+    const tag = i === at ? "You are here" : i === at - 1 ? "Before this" : i === at + 1 ? "Next step" : i < at ? `Step ${i + 1}` : "After that";
+    return `<li class="bk-pm__stop is-${state}"><span class="bk-pm__node">${PM_ICON[k]}</span><small class="bk-pm__tag">${tag}</small><h3>${name}</h3><p>${PM_LINE[k]}</p>${i === at ? "" : `<a class="bk-link" href="${p}${href}">See ${name} <span aria-hidden="true">→</span></a>`}</li>`;
+  }).join("\n        ");
+  return sec(`${page.el} / Your path`, "pm-h", "bk-pm-sec", `<div class="bk-pm">
+      <h2 class="bk-h2" id="pm-h">Your path with <b>BlueKei</b></h2>
+      <p class="bk-pm__lead">Most teams move through all three. You are on step ${at + 1} of 3.</p>
+      <ol class="bk-pm__line" style="--fill:${at * 50}%">
+        ${stops}
+      </ol>
+    </div>`);
+}
+
 function servicePage(page, url, extra = "") {
   const p = "../".repeat(url.split("/").length - 1);
   page.schema = schema(page, url);
   return head(p, page) + hero(p, page) + `\n<main id="main">\n` + (page.leadBelow ? introBelow(p, page) : "") + clients(page) + whoFor(page) + gets(page)
     + (page.areas ? areas(page, p) : page.focus ? focus(page) : "") + extra + (page.steps.length ? runs(page) : "")
-    + proof(page) + related(p, page) + faqs(page) + closing(p, page) + `</main>\n\n` + footer(p, page.credits);
+    + proof(page) + related(p, page) + faqs(page) + pathMap(p, page) + closing(p, page) + `</main>\n\n` + footer(p, page.credits);
 }
 
 write("consulting", URL.consulting, servicePage(consulting, URL.consulting));
