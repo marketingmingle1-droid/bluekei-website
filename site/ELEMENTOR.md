@@ -184,7 +184,7 @@ Five pages from one template: Aerospace and Defence, Automotive, Space, Rail and
 
 | # | Container | Elementor build |
 |---|---|---|
-| I1 | Hero | Full-width photo with a dark overlay, copy centred: breadcrumbs (Home › Industries › name), H1 (industry name), bold subline, one paragraph, one blue button ("Talk to a … Specialist"). Same as the Services overview hero |
+| I1 | Hero | Full-width photo with a dark overlay, copy centred: breadcrumbs (Home › Industries › name), H1 (industry name), bold subline. The paragraph and the blue button ("Talk to a … Specialist") sit in their own centred band right below the hero (`<Industry> / Intro`), as on the Services overview |
 | I2 | Who we've worked with | Thin band, 36 px padding: small grey line ("Trusted by … at") and client names in bold navy. Swap names for a Logo Carousel once logos and permission arrive. Hidden on Rail and Metro until there is a client |
 | I3 | Context | 2 columns 5:7, heading left, one larger paragraph right |
 | I4 | Challenges | Heading, then a 2 × 2 grid of white cards (number, title, text). Rail has 5: the last card spans both columns. Aerospace and Defence uses quote cards instead ("What teams tell us") |

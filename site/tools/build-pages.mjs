@@ -2056,7 +2056,7 @@ function actionBody(p) {
 function simplePage(url, page, body, credits) {
   const p = "../".repeat(url.split("/").length - 1);
   page.schema = page.schema || { "@context": "https://schema.org", "@graph": page.faqs && page.faqs.length ? [{ "@type": "FAQPage", mainEntity: page.faqs.map(([q, a]) => ({ "@type": "Question", name: q.replace(/\[|\]/g, ""), acceptedAnswer: { "@type": "Answer", text: a.replace(/\[|\]/g, "") } })) }] : [{ "@type": "WebPage", name: page.metaTitle }] };
-  write(page.key, url, head(p, page) + hero(p, page) + `\n<main id="main">\n` + body(p) + (page.faqs && page.faqs.length ? faqs(page) : "") + closing(p, page) + `</main>\n\n` + footer(p, credits));
+  write(page.key, url, head(p, page) + hero(p, page) + `\n<main id="main">\n` + (page.leadBelow ? introBelow(p, page) : "") + body(p) + (page.faqs && page.faqs.length ? faqs(page) : "") + closing(p, page) + `</main>\n\n` + footer(p, credits));
 }
 
 for (const P of INDUSTRY_PAGES) {
@@ -2064,7 +2064,7 @@ for (const P of INDUSTRY_PAGES) {
   const page = {
     key: P.slug, el: P.name, nav: "Industries", metaTitle: P.metaTitle, metaDescription: P.metaDescription,
     crumbs: [["Home", "index.html"], ["Industries", "index.html#industries"], [P.name]],
-    h1: P.h1, sub: P.sub, lead: P.lead, cta: [P.cta, "index.html#contact"], noPath: true,
+    h1: P.h1, sub: P.sub, lead: P.lead, cta: [P.cta, "index.html#contact"], noPath: true, leadBelow: true,
     bg: [`assets/img/stock/${P.bg}`, 2400, 1600],
     faqs: P.faqs, closeH2: P.closeH2, closeBody: P.closeBody, closeButtons: [[P.cta, "index.html#contact"]],
   };
