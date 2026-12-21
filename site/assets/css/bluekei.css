@@ -2107,3 +2107,4 @@ a.bk-relx__chip:focus-visible { outline: 2px solid var(--bk-accent); outline-off
 @media (prefers-reduced-motion: reduce) { .bk-gacc__media img, .bk-gacc.is-ready .bk-gacc__body, .bk-gacc__item::before, .bk-gacc__ico { transition: none; } }
 .bk-gacc.is-ready .bk-gacc__item:not(.is-open) .bk-gacc__in { visibility: hidden; transition: visibility 0s 500ms; }
 .bk-gets-sec .bk-h2 { max-width: none; } .bk-gets-sec .bk-h2 b { display: inline; }
+.bk-areas-cta { display: flex; justify-content: center; margin-top: 48px; } @media (max-width: 820px) { .bk-areas-cta { margin-top: 32px; } }

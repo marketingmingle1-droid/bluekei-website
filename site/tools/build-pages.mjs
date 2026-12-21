@@ -289,7 +289,7 @@ const AREA_IMG = {
   consulting: [["area-c1.jpg", "An engine on a workbench in front of wall-mounted technical drawings"], ["area-c2.jpg", "Laptop showing a 3D model under a desk lamp"], ["area-c3.jpg", "Tablet and 3D printer on a workshop bench"], ["area-c4.jpg", "Glowing ends of optical fibres"]],
   implementation: [["area-i1.jpg", "Hand marking up a printed engineering layout"], ["area-i2.jpg", "Two monitors with design software on a studio desk"], ["area-i3.jpg", "3D render of a machined part"], ["area-i4.jpg", "Server rack with neatly routed network cables"]],
 };
-function areas(page) {
+function areas(page, p = "../../") {
   /* Stack carousel: the active area is a photo card with a blue detail panel beside it;
      the other areas wait in a blurred stack on the left. Prev/next buttons, click a stacked card, arrow keys, swipe. */
   const imgs = AREA_IMG[page.key] || AREA_IMG.consulting;
@@ -314,7 +314,8 @@ function areas(page) {
       </ul>
       <button type="button" class="bk-ast__arrow bk-ast__arrow--next" data-ast-next aria-label="Next area">${arrowR}</button>
       <p class="bk-sr" aria-live="polite" data-ast-status></p>
-    </div>`).replace('class="bk-section bk-areas-sec"', 'class="bk-section bk-areas-sec" style="padding-top:0"');
+    </div>
+    <div class="bk-areas-cta"><a class="bk-btn" href="${p}${URL.about}">Know more about us ${arrow}</a></div>`).replace('class="bk-section bk-areas-sec"', 'class="bk-section bk-areas-sec" style="padding-top:0"');
 }
 
 function runs(page) {
@@ -1125,7 +1126,7 @@ function servicePage(page, url, extra = "") {
   const p = "../".repeat(url.split("/").length - 1);
   page.schema = schema(page, url);
   return head(p, page) + hero(p, page) + `\n<main id="main">\n` + (page.leadBelow ? introBelow(p, page) : "") + whoFor(page) + gets(page)
-    + (page.areas ? areas(page) : page.focus ? focus(page) : "") + extra + (page.steps.length ? runs(page) : "")
+    + (page.areas ? areas(page, p) : page.focus ? focus(page) : "") + extra + (page.steps.length ? runs(page) : "")
     + proof(page) + related(p, page) + faqs(page) + closing(p, page) + `</main>\n\n` + footer(p, page.credits);
 }
 
