@@ -350,15 +350,22 @@ function proof(page) {
 }
 
 function related(p, page) {
-  const ind = IND.map(([slug, n]) => `<a href="${p}${indUrl(slug)}">${n}</a>`).join("");
-  const caps = page.caps.map((c) => `<span>${c}</span>`).join("");
-  const next = page.next.map(([l, h]) => `<a href="${p}${h}">${l}</a>`).join("");
-  return sec(`${page.el} / Related`, "rel-h", "", `<h2 class="bk-h2" id="rel-h" style="margin-bottom:40px">Related <b>pages</b></h2>
-    <div class="bk-related">
-      <div class="bk-related__col"><h3>Industries</h3><div class="bk-chiplinks">${ind}</div></div>
-      <div class="bk-related__col"><h3>Capabilities</h3><div class="bk-chiplinks">${caps}</div></div>
-      <div class="bk-related__col"><h3>${page.nextLabel}</h3><div class="bk-chiplinks">${next}</div></div>
-    </div>`).replace('class="bk-section"', 'class="bk-section" style="padding-top:0"');
+  /* One strip of related links that scrolls sideways on its own (pauses on hover or keyboard focus).
+     The list is written twice so the loop has no gap; the copy is hidden from screen readers and keyboard. */
+  const groups = [
+    ["Industries", IND.map(([slug, n]) => [n, p + indUrl(slug)])],
+    ["Capabilities", page.caps.map((c) => [c, ""])],
+    [page.nextLabel, page.next.map(([l, h]) => [l, p + h])],
+  ];
+  const run = (copy) => groups.map(([g, list]) => `<li class="bk-relx__lbl">${g}</li>` + list.map(([l, h]) =>
+    h ? `<li><a class="bk-relx__chip" href="${h}"${copy ? ' tabindex="-1"' : ""}>${l}</a></li>` : `<li><span class="bk-relx__chip bk-relx__chip--soon">${l}</span></li>`).join("")).join("");
+  return sec(`${page.el} / Related`, "rel-h", "bk-rel-sec", `<h2 class="bk-h2" id="rel-h">Related <b>pages</b></h2>
+    </div>
+    <div class="bk-relx">
+      <ul class="bk-relx__track" aria-label="Related pages">${run(false)}</ul>
+      <ul class="bk-relx__track bk-relx__track--copy" aria-hidden="true">${run(true)}</ul>
+    </div>
+    <div>`).replace('class="bk-section bk-rel-sec"', 'class="bk-section bk-rel-sec" style="padding-top:0"');
 }
 
 function faqs(page) {

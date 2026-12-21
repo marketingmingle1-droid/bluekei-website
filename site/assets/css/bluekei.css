@@ -2053,3 +2053,21 @@ a:hover .bk-link, .bk-link:hover { background-size: 0 1.5px; background-position
 .bk-who-sec .bk-head { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; }
 .bk-who-sec .bk-h2 b { display: inline; }
 .bk-who-sec .bk-head .bk-lead { max-width: 640px; margin: 0; text-wrap: balance; }
+/* Related pages: one strip of link chips that scrolls sideways on its own; pauses on hover or keyboard focus */
+.bk-rel-sec .bk-h2 { text-align: center; margin-bottom: 36px; }
+.bk-rel-sec .bk-h2 b { display: inline; }
+.bk-relx { --gap: 10px; display: flex; gap: var(--gap); overflow: hidden; padding: 8px 0;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.bk-relx__track { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: var(--gap); flex: none; animation: bk-relx 45s linear infinite; }
+.bk-relx:hover .bk-relx__track, .bk-relx:focus-within .bk-relx__track { animation-play-state: paused; }
+@keyframes bk-relx { to { transform: translateX(calc(-100% - var(--gap))); } }
+.bk-relx__lbl { margin-left: 18px; padding: 0 4px; font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--bk-secondary); white-space: nowrap; }
+.bk-relx__chip { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border: 1px solid var(--bk-line); border-radius: 999px; background: #FFFFFF; color: var(--bk-text); font-size: 15px; font-weight: 600; white-space: nowrap; text-decoration: none; transition: border-color 200ms ease, color 200ms ease, box-shadow 200ms ease; }
+a.bk-relx__chip:hover { border-color: var(--bk-accent); color: #1F55E0; box-shadow: 0 10px 20px -12px rgba(15,42,78,.35); }
+a.bk-relx__chip:focus-visible { outline: 2px solid var(--bk-accent); outline-offset: 2px; }
+.bk-relx__chip--soon { border-style: dashed; font-weight: 500; background: transparent; }
+@media (prefers-reduced-motion: reduce) {
+  .bk-relx { -webkit-mask-image: none; mask-image: none; }
+  .bk-relx__track { animation: none; flex-wrap: wrap; flex: 1; justify-content: center; }
+  .bk-relx__track--copy { display: none; }
+}
