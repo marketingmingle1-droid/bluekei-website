@@ -379,7 +379,7 @@ const PROOF = {
   training: { img: "assets/img/stock/proof-training.jpg", alt: "Instructor guiding students at their computers", tint: "#3A2B4C" },
 };
 /* Bold heading words that rise in letter by letter, then a light sweep runs across them (see "bk-aword" in bluekei.css / bluekei.js) */
-const animWord = (w) => `<b class="bk-aword"><span class="bk-sr">${w}</span><span aria-hidden="true">${[...w].map((c, k) => `<span style="--k:${k}">${c === " " ? "&nbsp;" : c}</span>`).join("")}</span></b>`;
+const animWord = (w) => { let k = 0; return `<b class="bk-aword"><span class="bk-sr">${w}</span><span aria-hidden="true">${w.split(" ").map((word) => `<span class="bk-aw">${[...word].map((c) => `<span style="--k:${k++}">${c}</span>`).join("")}</span>`).join(" ")}</span></b>`; };
 function proof(page) {
   const P = PROOF[page.key] || PROOF.consulting;
   const p = "../../";
@@ -534,7 +534,13 @@ function schema(page, url) {
   return { "@context": "https://schema.org", "@graph": graph };
 }
 
+/* Site-wide: the bold words of every section heading (h2.bk-h2) rise in and get the pink sweep, like "Who it's for". */
+function animateHeadings(html) {
+  return html.replace(/(<h2 class="bk-h2[^"]*"[^>]*>)([\s\S]*?)(<\/h2>)/g, (m, open, inner, close) =>
+    inner.includes("bk-aword") ? m : open + inner.replace(/<b>([^<]+)<\/b>/, (mm, w) => animWord(w).replace('class="bk-aword"', 'class="bk-aword bk-aword--blk"')) + close);
+}
 function write(key, url, html) {
+  html = animateHeadings(html);
   const out = url;
   mkdirSync(dirname(out), { recursive: true });
   writeFileSync(out, html);
@@ -1348,12 +1354,18 @@ const CASES = [
   ["MBSE and a digital thread for vehicle development", "Automotive", "Implementation", "[Result]", "[One measurable result]", "Tata Motors. [Confirm permission.]"],
 ];
 
-const helpCol = (p, [label, name, tag, list, url, link], i) => `<article class="bk-help__card">
-        <span class="bk-help__num">${label}</span>
-        <h3 class="bk-help__name">${name}</h3>
-        <p class="bk-help__tag">${t(tag)}</p>
-        <ul>${list.map((x) => `<li>${t(x)}</li>`).join("")}</ul>
-        <a class="bk-link" href="${p}${url}">${link}</a>
+const HELP_IMG = ["svc-consulting.jpg", "svc-implementation.jpg", "svc-training.jpg"];
+const helpCol = (p, [label, name, tag, list, url, link], i) => `<article class="bk-help__card bk-hcard">
+        <img class="bk-hcard__img" src="${p}assets/img/stock/${HELP_IMG[i % 3]}" alt="" width="1200" height="800" loading="lazy" decoding="async">
+        <div class="bk-hcard__body">
+          <span class="bk-help__num">${label}</span>
+          <h3 class="bk-help__name">${name}</h3>
+          <p class="bk-help__tag">${t(tag)}</p>
+          <div class="bk-hcard__more"><div>
+            <ul>${list.map((x) => `<li>${t(x)}</li>`).join("")}</ul>
+            <a class="bk-link" href="${p}${url}">${link}</a>
+          </div></div>
+        </div>
       </article>`;
 
 function articleCard(p, [title, topic, ind, type], i, opts = {}) {
@@ -1607,7 +1619,7 @@ function industryBody(p, P) {
 </section>
 ` : `<!-- Who we've worked with: hidden until BlueKei confirms at least one rail or metro client. -->\n`;
 
-  const ctx = sec(`${el} / Context`, "ctx-h", "", `<div class="bk-duo">
+  const ctx = sec(`${el} / Context`, "ctx-h", "", `<div class="bk-duo bk-duo--stack">
       <div class="bk-duo__head"><h2 class="bk-h2" id="ctx-h">${P.ctxH2}</h2></div>
       <p class="bk-lead bk-ctx">${t(P.ctx)}</p>
     </div>`);
