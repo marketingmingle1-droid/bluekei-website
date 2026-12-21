@@ -337,7 +337,7 @@ function areas(page, p = "../../") {
 function runs(page) {
   const li = page.steps.map(([a, b], i) => `<li><i aria-hidden="true"></i><small>Stage ${i + 1}</small><strong>${t(a)}</strong><p>${t(b)}</p></li>`).join("\n      ");
   const notes = (page.runNotes || []).map(([a, b]) => `<p class="bk-note">${a ? `<strong>${a}</strong> ` : ""}${t(b)}</p>`).join("\n    ");
-  return sec(`${page.el} / How it runs`, "runs-h", "bk-section--deep", `${headRow("How it runs", page.runsH2, "runs-h", page.runsLead)}
+  return sec(`${page.el} / How it runs`, "runs-h", "bk-section--deep bk-runs-sec", `${headRow("How it runs", page.runsH2, "runs-h", page.runsLead)}
     <ol class="bk-steps4${page.steps.length === 5 ? " bk-steps4--5" : ""}">
       ${li}
     </ol>

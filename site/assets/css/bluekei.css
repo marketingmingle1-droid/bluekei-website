@@ -2160,3 +2160,7 @@ a:hover .bk-link, .bk-link:hover { background-size: 0 1.5px; background-position
 .bk-section.bk-cls-sec { padding-top: 80px; } @media (max-width: 767px) { .bk-section.bk-cls-sec { padding-top: 56px; } .bk-cls-sec .bk-head { margin-bottom: 28px; } }
 .bk-hero.bk-hero--bg .bk-h1 { font-size: clamp(36px, 4.2vw, 62px); max-width: 20ch; } @media (max-width: 767px) { .bk-hero.bk-hero--bg .bk-h1 { font-size: clamp(32px, 9vw, 44px); } }
 .bk-hero--bg .bk-hero__sub { font-size: clamp(21px, 2vw, 28px); line-height: 1.4; margin-bottom: 24px; max-width: 1040px; text-wrap: balance; }
+/* How it runs: heading and lead centred, one below the other */
+.bk-runs-sec .bk-head { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; }
+.bk-runs-sec .bk-head .bk-h2 { max-width: 22ch; text-wrap: balance; margin-left: auto; margin-right: auto; }
+.bk-runs-sec .bk-head .bk-lead { max-width: 720px; margin: 0 auto; text-wrap: balance; }
