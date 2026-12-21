@@ -1258,7 +1258,7 @@ a:hover .bk-link, .bk-link:hover { background-size: 0 1.5px; background-position
 .bk-sel__opt::after { content: "→"; color: var(--bk-accent); font-weight: 600; opacity: 0; transform: translateX(-8px); transition: opacity 200ms ease, transform 300ms cubic-bezier(.23,1,.32,1); }
 .bk-sel__opt q { font-size: clamp(17px, 1.45vw, 20px); line-height: 1.4; font-weight: 500; quotes: "“" "”"; transition: transform 300ms cubic-bezier(.23,1,.32,1); }
 .bk-sel__ico { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 12px; color: #1F55E0; background: #E8EEF9;
-  transition: background-color 300ms ease, color 300ms ease, transform 400ms cubic-bezier(.34,1.56,.64,1), box-shadow 300ms ease; }
+  transition: background-color 300ms ease, color 300ms ease, transform 400ms var(--bk-ease-out), box-shadow 300ms ease; }
 .bk-sel__ico svg [pathLength] { stroke-dasharray: 1; stroke-dashoffset: 0; }
 .bk-sel__opt:focus-visible { outline: 2px solid var(--bk-accent); outline-offset: 2px; }
 .bk-sel__opt:hover, .bk-sel__opt[aria-pressed="true"] { color: var(--bk-text); }
@@ -1332,7 +1332,7 @@ a:hover .bk-link, .bk-link:hover { background-size: 0 1.5px; background-position
 .bk-flow--pop.is-armed li .bk-flow__dot { transform: scale(.4); }
 .bk-flow--pop.is-armed li::before { transform: scaleX(0); }
 .bk-flow--pop.is-in li { animation: bk-pop-in 600ms cubic-bezier(.23,1,.32,1) calc(var(--i) * 260ms) both; }
-.bk-flow--pop.is-in li .bk-flow__dot { animation: bk-pop-dot 650ms cubic-bezier(.34,1.56,.64,1) calc(var(--i) * 260ms) both; }
+.bk-flow--pop.is-in li .bk-flow__dot { animation: bk-pop-dot 650ms var(--bk-ease-out) calc(var(--i) * 260ms) both; }
 .bk-flow--pop.is-in li .bk-flow__dot svg [pathLength] { stroke-dasharray: 1; animation: bk-ico-draw 800ms cubic-bezier(.45,0,.2,1) calc(var(--i) * 260ms + 200ms) both; }
 .bk-flow--pop.is-in li::before { animation: bk-pop-line 500ms cubic-bezier(.45,0,.2,1) calc(var(--i) * 260ms + 220ms) both; }
 @keyframes bk-pop-in { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
@@ -1391,7 +1391,7 @@ a:hover .bk-link, .bk-link:hover { background-size: 0 1.5px; background-position
 .bk-scard__title { font-size: 22px; line-height: 1.2; font-stretch: 108%; font-weight: 700; }
 .bk-scard__text { font-size: 15px; line-height: 1.5; color: var(--bk-body); }
 .bk-scard__go { margin-top: auto; width: 46px; height: 46px; display: grid; place-items: center; border-radius: 50%; background: var(--bk-primary); color: #FFFFFF;
-  transition: background-color 300ms ease, transform 400ms cubic-bezier(.34,1.56,.64,1); }
+  transition: background-color 300ms ease, transform 400ms var(--bk-ease-out); }
 @media (hover: hover) { .bk-scard:hover { transform: translateY(-6px) scale(1.04); z-index: 2; box-shadow: 0 40px 60px -30px rgba(15,42,78,.6); } }
 .bk-scard:active { transform: scale(.99); }
 .bk-scard:hover .bk-scard__img img { transform: scale(1.05); }
@@ -1610,7 +1610,7 @@ a:hover .bk-link, .bk-link:hover { background-size: 0 1.5px; background-position
 .bk-facts { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 0; }
 .bk-facts li { font-size: 16px; font-weight: 600; color: var(--bk-primary); }
 .bk-facts li + li::before { content: "·"; margin: 0 14px; color: var(--bk-accent); }
-.bk-pull { margin: 48px 0 0; padding: 36px 40px; border-left: 3px solid var(--bk-accent); background: var(--bk-paper); border-radius: 0 16px 16px 0; }
+.bk-pull { margin: 48px 0 0; padding: 36px 40px; border: 1px solid var(--bk-line); background: var(--bk-paper); border-radius: 16px; }
 .bk-pull blockquote { margin: 0 0 10px; font-size: clamp(20px, 2vw, 26px); line-height: 1.35; font-weight: 600; color: var(--bk-primary); }
 .bk-pull figcaption { font-size: 15px; color: var(--bk-body); }
 .bk-show { display: grid; grid-template-columns: 5fr 4fr 3fr; gap: 40px; }
@@ -1870,14 +1870,13 @@ a:hover .bk-link, .bk-link:hover { background-size: 0 1.5px; background-position
 .bk-caps-sec .bk-head .bk-lead { max-width: 620px; margin: 0; }
 .bk-caps-sec .bk-head .bk-lead { text-wrap: balance; } .bk-capcard__icon svg { width: 30px; height: 30px; }
 
-/* Our services: heading on one line; "services" letters rise in, then a slow light sweep */
+/* Our services: heading on one line; "services" letters rise in */
 .bk-ours .bk-h2 b.bk-ours__word { display: inline-block; }
-.bk-ours__word > span[aria-hidden] { display: inline-block; background: linear-gradient(100deg, var(--bk-sky) 0%, var(--bk-sky) 40%, #FFFFFF 50%, var(--bk-sky) 60%, var(--bk-sky) 100%) 0 0 / 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: bk-sweep 5s ease-in-out 1.6s infinite; }
+.bk-ours__word > span[aria-hidden] { display: inline-block; }
 .bk-ours__word > span[aria-hidden] > span { display: inline-block; }
 .bk-ours__word.is-armed > span[aria-hidden] > span { opacity: 0; transform: translateY(.45em); }
 .bk-ours__word.is-in > span[aria-hidden] > span { opacity: 1; transform: none; transition: opacity 500ms ease, transform 700ms var(--bk-ease-out); transition-delay: calc(var(--k) * 55ms); }
-@keyframes bk-sweep { 0% { background-position: 100% 0; } 60%, 100% { background-position: 0 0; } }
-@media (prefers-reduced-motion: reduce) { .bk-ours__word > span[aria-hidden] { animation: none; } .bk-ours__word.is-armed > span[aria-hidden] > span { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .bk-ours__word.is-armed > span[aria-hidden] > span { opacity: 1; transform: none; } }
 
 /* Closing CTA with a background photo, centred (Services overview) */
 .bk-close-bg { position: relative; isolation: isolate; overflow: hidden; padding: 140px 0; }
@@ -2038,16 +2037,16 @@ a:hover .bk-link, .bk-link:hover { background-size: 0 1.5px; background-position
 }
 @media (max-width: 640px) { .bk-gets { grid-template-columns: 1fr; } .bk-gets li { padding: 22px; } }
 @media (prefers-reduced-motion: reduce) { .bk-gets li, .bk-gets li::before { transition: none; } .bk-gets li:hover { transform: none; } }
-/* Proof: heading centred on one line; the bold words rise in letter by letter, then a light sweep runs across them */
+/* Proof: heading centred on one line; the bold words rise in letter by letter */
 .bk-proof-sec .bk-head { display: flex; justify-content: center; text-align: center; }
 .bk-proof-sec .bk-h2 b { display: inline; }
 .bk-aword { display: inline-block !important; }
-.bk-aword > span[aria-hidden] { display: inline-block; background: linear-gradient(100deg, var(--bk-text) 0%, var(--bk-text) 40%, #FF3D7F 50%, var(--bk-text) 60%, var(--bk-text) 100%) 0 0 / 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: bk-sweep 5s ease-in-out 1.6s infinite; }
+.bk-aword > span[aria-hidden] { display: inline-block; }
 .bk-aword > span[aria-hidden] .bk-aw { display: inline-block; white-space: nowrap; }
 .bk-aword > span[aria-hidden] .bk-aw > span { display: inline-block; }
 .bk-aword.is-armed > span[aria-hidden] .bk-aw > span { opacity: 0; transform: translateY(.45em); }
 .bk-aword.is-in > span[aria-hidden] .bk-aw > span { opacity: 1; transform: none; transition: opacity 500ms ease, transform 700ms var(--bk-ease-out); transition-delay: calc(min(var(--k), 24) * 45ms); }
-@media (prefers-reduced-motion: reduce) { .bk-aword > span[aria-hidden] { animation: none; } .bk-aword.is-armed > span[aria-hidden] .bk-aw > span { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .bk-aword.is-armed > span[aria-hidden] .bk-aw > span { opacity: 1; transform: none; } }
 /* Who it's for: heading centred on one line (animated bold words), lead below */
 .bk-who-sec .bk-head { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; }
 .bk-who-sec .bk-h2 b { display: inline; }
@@ -2361,8 +2360,6 @@ body.bk-bg-white { background: #FFFFFF; }
 .bk-head .bk-h2 { margin-left: auto; margin-right: auto; }
 .bk-head .bk-lead { max-width: 760px; margin: 0 auto; text-wrap: balance; }
 .bk-aword.bk-aword--blk { display: block !important; }
-.bk-aword > span[aria-hidden] { background-image: linear-gradient(100deg, var(--aw, var(--bk-text)) 0%, var(--aw, var(--bk-text)) 40%, #FF3D7F 50%, var(--aw, var(--bk-text)) 60%, var(--aw, var(--bk-text)) 100%); }
-.bk-section--navy, .bk-section--deep, .bk-section--ink, .bk-hero { --aw: #FFFFFF; }
 /* Industry context: heading and paragraph one below the other, centred */
 .bk-duo.bk-duo--stack { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 20px; }
 .bk-duo--stack .bk-duo__head { max-width: 900px; }
@@ -2383,3 +2380,18 @@ body.bk-bg-white { background: #FFFFFF; }
 .bk-hcard .bk-help__tag { text-wrap: pretty; }
 @media (hover: none) { .bk-hcard__more { grid-template-rows: 1fr; opacity: 1; } .bk-hcard::after { background-color: rgba(7,22,49,.45); } }
 @media (prefers-reduced-motion: reduce) { .bk-hcard__img, .bk-hcard__more { transition: none; } }
+
+/* ---------- Quieter headings: one weight for section headings; the two-weight style stays on the hero and closing section ---------- */
+.bk-h2 { font-weight: 600; }
+.bk-h2 b { font-weight: inherit; }
+[aria-labelledby="close-h"] .bk-h2 { font-weight: 300; }
+[aria-labelledby="close-h"] .bk-h2 b { font-weight: 750; }
+
+/* ---------- Client strip: plain names on one line, no boxes (still scrolls) ---------- */
+.bk-cls__track { gap: 0; animation-name: bk-cls-line; }
+.bk-cls__item { position: relative; padding-right: 56px; }
+.bk-cls__item::after { content: ""; position: absolute; right: 26px; top: 50%; width: 4px; height: 4px; margin-top: -2px; border-radius: 50%; background: #B4C0D3; }
+.bk-cls__logo { display: flex; align-items: center; min-width: 0; height: 56px; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; font-weight: 700; font-size: 18px; letter-spacing: .04em; color: #4A5568; }
+.bk-cls__item:hover .bk-cls__logo { color: #0F2A4E; border-color: transparent; box-shadow: none; }
+@keyframes bk-cls-line { to { transform: translateX(-50%); } }
+@media (max-width: 767px) { .bk-cls__logo { min-width: 0; height: 48px; padding: 0; font-size: 16px; } .bk-cls__item { padding-right: 44px; } .bk-cls__item::after { right: 20px; } }
