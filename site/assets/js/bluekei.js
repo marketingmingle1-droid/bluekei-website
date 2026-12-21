@@ -162,6 +162,25 @@
   }
 
   /* Service pages: areas stack carousel. --d is each card's place: 0 = active, 1..n-1 = waiting in the stack on the left */
+  /* Flow steps: after the entrance, a highlight walks from step to step (pauses on hover, off with reduced motion) */
+  document.querySelectorAll("[data-fx]").forEach(function (fx) {
+    var steps = fx.querySelectorAll(".bk-fx__step"), n = steps.length, cur = -1, timer = null, hover = false;
+    var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!("IntersectionObserver" in window) || still) return;
+    fx.classList.add("is-armed");
+    function go() { if (hover || document.hidden) return; if (cur > -1) steps[cur].classList.remove("is-on"); cur = (cur + 1) % n; steps[cur].classList.add("is-on"); }
+    fx.addEventListener("mouseenter", function () { hover = true; });
+    fx.addEventListener("mouseleave", function () { hover = false; });
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting) {
+          if (!fx.classList.contains("is-in")) { fx.classList.add("is-in"); setTimeout(function () { go(); timer = setInterval(go, 2400); }, n * 160 + 700); }
+          else if (!timer) timer = setInterval(go, 2400);
+        } else if (timer) { clearInterval(timer); timer = null; }
+      });
+    }, { threshold: 0.3 });
+    io.observe(fx);
+  });
   document.querySelectorAll("[data-rd]").forEach(function (rd) {
     var chips = Array.prototype.slice.call(rd.querySelectorAll("[data-rd-i]"));
     var cards = Array.prototype.slice.call(rd.querySelectorAll("[data-rd-card]"));

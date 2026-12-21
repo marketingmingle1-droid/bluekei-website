@@ -342,21 +342,21 @@ const ZZ_ICON = [
   '<path d="M5 19l4-4M14 4c3 0 6 3 6 6l-7 7-6-6 7-7zM15.5 8.5h.01"/>',
 ];
 const ZZ_TONE = ["white", "sky", "blue", "mist", "pink"];
+const FX_TINT = [["#EAF0FF", "#2B67FF"], ["#F0EBFF", "#6A4CFF"], ["#E3F3FF", "#1A7FC1"], ["#FFF3DD", "#B86E00"], ["#E5F6EC", "#1E8E54"]];
 function runs(page) {
-  /* How it runs: numbered cards in a zig-zag (every second card sits lower), joined by curved arrows. Cards pop in one by one. */
+  /* How it runs: a row of step cards joined by arrows. Cards rise in one by one, the links draw in,
+     then a highlight moves from step to step (bluekei.js "flow steps"). */
   const n = page.steps.length;
-  const arrowDown = `<svg class="bk-zz__arrow bk-zz__arrow--down" viewBox="0 0 140 70" aria-hidden="true" focusable="false"><path d="M4 6 C 40 10, 80 30, 128 58" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M116 60 L130 59 L124 46" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-  const arrowUp = `<svg class="bk-zz__arrow bk-zz__arrow--up" viewBox="0 0 140 70" aria-hidden="true" focusable="false"><path d="M4 64 C 40 60, 80 40, 128 12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M116 10 L130 11 L124 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-  const li = page.steps.map(([a, b], i) => `<li class="bk-zz__item bk-zz__item--${ZZ_TONE[i % ZZ_TONE.length]}" style="--i:${i}">
-        <span class="bk-zz__num" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span>
-        <strong><span class="bk-sr">Stage ${i + 1}: </span>${t(a)}</strong>
+  const li = page.steps.map(([a, b], i) => `<li class="bk-fx__step" style="--i:${i};--tint:${FX_TINT[i % 5][0]};--ink:${FX_TINT[i % 5][1]}">
+        <span class="bk-fx__tag">Step ${String(i + 1).padStart(2, "0")}</span>
+        <span class="bk-fx__ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${ZZ_ICON[i % ZZ_ICON.length]}</svg></span>
+        <strong>${t(a)}</strong>
         <p>${t(b)}</p>
-        <svg class="bk-zz__ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${ZZ_ICON[i % ZZ_ICON.length]}</svg>
-        ${i < n - 1 ? (i % 2 === 0 ? arrowDown : arrowUp) : ""}
+        ${i < n - 1 ? `<span class="bk-fx__link" aria-hidden="true"><i></i></span>` : ""}
       </li>`).join("\n      ");
-  const notes = (page.runNotes || []).map(([a, b]) => `<p class="bk-note">${a ? `<strong>${a}</strong> ` : ""}${t(b)}</p>`).join("\n    ");
-  return sec(`${page.el} / How it runs`, "runs-h", "bk-section--deep bk-runs-sec", `${headRow("How it runs", page.runsH2, "runs-h", page.runsLead)}
-    <ol class="bk-zz" style="--n:${n}" data-pop>
+  const notes = (page.runNotes || []).map(([a, b]) => `<p class="bk-note bk-fx__note">${a ? `<strong>${a}</strong> ` : ""}${t(b)}</p>`).join("\n    ");
+  return sec(`${page.el} / How it runs`, "runs-h", "bk-runs-sec bk-fx-sec", `${headRow("How it runs", page.runsH2, "runs-h", page.runsLead)}
+    <ol class="bk-fx" style="--n:${n}" data-fx>
       ${li}
     </ol>
     ${notes}`);
