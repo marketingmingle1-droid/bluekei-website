@@ -2001,9 +2001,9 @@ a:hover .bk-link, .bk-link:hover { background-size: 0 1.5px; background-position
 .bk-ast__scope li::before { content: ""; position: absolute; left: 0; top: .55em; width: 6px; height: 6px; background: #FFFFFF; }
 .bk-ast__count { position: absolute; top: 28px; right: 30px; font-size: 26px; font-weight: 600; line-height: 1; color: #FFFFFF; }
 .bk-ast__count small { font-size: 14px; color: #FFFFFF; margin-left: 2px; }
-.bk-ast__arrow { position: absolute; top: calc(40px + var(--ph) / 2); z-index: 30; transform: translateY(-50%); width: 52px; height: 52px; display: grid; place-items: center; border: 0; background: transparent; color: #1F55E0; cursor: pointer; border-radius: 50%; transition: background 200ms ease, transform 200ms ease; }
+.bk-ast__arrow { position: absolute; top: calc(40px + var(--ph) / 2); z-index: 30; transform: translateY(-50%); width: 52px; height: 52px; display: grid; place-items: center; border: 0; background: linear-gradient(135deg, #1B3F73 0%, #0F2A4E 55%, #081B3A 100%); color: #FFF; cursor: pointer; border-radius: 50%; box-shadow: 0 8px 20px -8px rgba(8,27,58,.55); transition: filter 200ms ease, transform 200ms ease; }
 .bk-ast__arrow--prev { left: 0; } .bk-ast__arrow--next { right: 0; }
-.bk-ast__arrow:hover { background: #EAF0FF; }
+.bk-ast__arrow:hover { filter: brightness(1.25); transform: translateY(-50%) scale(1.05); }
 .bk-ast__arrow:focus-visible { outline: 2px solid #2B67FF; outline-offset: 2px; }
 .bk-ast:not(.is-ready) .bk-ast__arrow { display: none; }
 .bk-ast:not(.is-ready) .bk-ast__list { display: grid; gap: 24px; }
@@ -2019,7 +2019,7 @@ a:hover .bk-link, .bk-link:hover { background-size: 0 1.5px; background-position
   .bk-ast.is-ready .bk-ast__poster, .bk-ast__poster { position: relative; left: 0; width: 100%; height: var(--ph); transform: none; filter: none; opacity: 1; border-radius: 6px 6px 0 0; }
   .bk-ast.is-ready .bk-ast__panel, .bk-ast.is-ready .bk-ast__item.is-active .bk-ast__panel { position: relative; top: 0; left: 0; width: auto; opacity: 1; visibility: visible; transform: none; transition: none; }
   .bk-ast__panel { padding: 24px 20px; }
-  .bk-ast__arrow { top: calc(var(--ph) / 2); background: rgba(255,255,255,.9); box-shadow: 0 6px 16px -6px rgba(8,27,58,.4); width: 44px; height: 44px; }
+  .bk-ast__arrow { top: calc(var(--ph) / 2); width: 44px; height: 44px; }
   .bk-ast__arrow--prev { left: 10px; } .bk-ast__arrow--next { right: 10px; }
   .bk-ast:not(.is-ready) .bk-ast__item { grid-template-columns: 1fr; }
 }
@@ -2044,7 +2044,7 @@ a:hover .bk-link, .bk-link:hover { background-size: 0 1.5px; background-position
 .bk-proof-sec .bk-head { display: flex; justify-content: center; text-align: center; }
 .bk-proof-sec .bk-h2 b { display: inline; }
 .bk-aword { display: inline-block !important; }
-.bk-aword > span[aria-hidden] { display: inline-block; background: linear-gradient(100deg, var(--bk-text) 0%, var(--bk-text) 40%, #2B67FF 50%, var(--bk-text) 60%, var(--bk-text) 100%) 0 0 / 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: bk-sweep 5s ease-in-out 1.6s infinite; }
+.bk-aword > span[aria-hidden] { display: inline-block; background: linear-gradient(100deg, var(--bk-text) 0%, var(--bk-text) 40%, #FF3D7F 50%, var(--bk-text) 60%, var(--bk-text) 100%) 0 0 / 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: bk-sweep 5s ease-in-out 1.6s infinite; }
 .bk-aword > span[aria-hidden] > span { display: inline-block; }
 .bk-aword.is-armed > span[aria-hidden] > span { opacity: 0; transform: translateY(.45em); }
 .bk-aword.is-in > span[aria-hidden] > span { opacity: 1; transform: none; transition: opacity 500ms ease, transform 700ms var(--bk-ease-out); transition-delay: calc(var(--k) * 45ms); }
