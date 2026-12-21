@@ -334,11 +334,29 @@ function areas(page, p = "../../") {
     <div class="bk-areas-cta"><a class="bk-btn" href="${p}${URL.about}">Know more about us ${arrow}</a></div>`).replace('class="bk-section bk-areas-sec"', 'class="bk-section bk-areas-sec" style="padding-top:0"');
 }
 
+const ZZ_ICON = [
+  '<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>',
+  '<rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4h6v3H9zM9 13l2 2 4-4"/>',
+  '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>',
+  '<path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/>',
+  '<path d="M5 19l4-4M14 4c3 0 6 3 6 6l-7 7-6-6 7-7zM15.5 8.5h.01"/>',
+];
+const ZZ_TONE = ["white", "sky", "blue", "mist", "pink"];
 function runs(page) {
-  const li = page.steps.map(([a, b], i) => `<li><i aria-hidden="true"></i><small>Stage ${i + 1}</small><strong>${t(a)}</strong><p>${t(b)}</p></li>`).join("\n      ");
+  /* How it runs: numbered cards in a zig-zag (every second card sits lower), joined by curved arrows. Cards pop in one by one. */
+  const n = page.steps.length;
+  const arrowDown = `<svg class="bk-zz__arrow bk-zz__arrow--down" viewBox="0 0 140 70" aria-hidden="true" focusable="false"><path d="M4 6 C 40 10, 80 30, 128 58" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M116 60 L130 59 L124 46" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  const arrowUp = `<svg class="bk-zz__arrow bk-zz__arrow--up" viewBox="0 0 140 70" aria-hidden="true" focusable="false"><path d="M4 64 C 40 60, 80 40, 128 12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M116 10 L130 11 L124 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  const li = page.steps.map(([a, b], i) => `<li class="bk-zz__item bk-zz__item--${ZZ_TONE[i % ZZ_TONE.length]}" style="--i:${i}">
+        <span class="bk-zz__num" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span>
+        <strong><span class="bk-sr">Stage ${i + 1}: </span>${t(a)}</strong>
+        <p>${t(b)}</p>
+        <svg class="bk-zz__ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${ZZ_ICON[i % ZZ_ICON.length]}</svg>
+        ${i < n - 1 ? (i % 2 === 0 ? arrowDown : arrowUp) : ""}
+      </li>`).join("\n      ");
   const notes = (page.runNotes || []).map(([a, b]) => `<p class="bk-note">${a ? `<strong>${a}</strong> ` : ""}${t(b)}</p>`).join("\n    ");
   return sec(`${page.el} / How it runs`, "runs-h", "bk-section--deep bk-runs-sec", `${headRow("How it runs", page.runsH2, "runs-h", page.runsLead)}
-    <ol class="bk-steps4${page.steps.length === 5 ? " bk-steps4--5" : ""}">
+    <ol class="bk-zz" style="--n:${n}" data-pop>
       ${li}
     </ol>
     ${notes}`);
