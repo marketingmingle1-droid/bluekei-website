@@ -1973,7 +1973,7 @@ a:hover .bk-link, .bk-link:hover { background-size: 0 1.5px; background-position
 .bk-ast { --pw: 280px; --ph: 400px; --panel: 440px; position: relative; margin-top: 8px; }
 .bk-ast__list { list-style: none; margin: 0; padding: 0; }
 .bk-ast.is-ready .bk-ast__list { position: relative; height: calc(var(--ph) + 80px); }
-.bk-ast.is-ready .bk-ast__item { --x: calc(50% - (var(--pw) + var(--panel)) / 2 + 90px); position: absolute; top: 40px; left: 0; right: 0; height: var(--ph); pointer-events: none; }
+.bk-ast.is-ready .bk-ast__item { --x: calc(50% - (var(--pw) + var(--panel)) / 2 - 90px + var(--panel)); position: absolute; top: 40px; left: 0; right: 0; height: var(--ph); pointer-events: none; }
 .bk-ast__poster { position: relative; width: var(--pw); height: var(--ph); border-radius: 6px; overflow: hidden; background: #0F2A4E; box-shadow: 0 30px 50px -20px rgba(8,27,58,.55); }
 .bk-ast__poster img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .bk-ast__poster::after { content: ""; position: absolute; inset: 45% 0 0; background: linear-gradient(180deg, transparent, rgba(7,22,49,.88)); }
@@ -1984,13 +1984,13 @@ a:hover .bk-link, .bk-link:hover { background-size: 0 1.5px; background-position
 .bk-ast.is-ready .bk-ast__item.is-active .bk-ast__poster::after { opacity: 0; }
 .bk-ast__poster::after { transition: opacity 400ms ease; }
 .bk-ast.is-ready .bk-ast__poster { position: absolute; top: 0; left: var(--x); z-index: calc(20 - var(--d, 0)); pointer-events: auto; cursor: pointer;
-  transform: translateX(calc(var(--d, 0) * -90px)) scale(calc(1 - var(--d, 0) * .1)); transform-origin: 0 50%;
+  transform: translateX(calc(var(--d, 0) * 90px)) scale(calc(1 - var(--d, 0) * .1)); transform-origin: 100% 50%;
   filter: blur(calc(var(--d, 0) * 2.2px)) saturate(calc(1 - var(--d, 0) * .2)); opacity: calc(1 - var(--d, 0) * .22);
   transition: transform 700ms cubic-bezier(.65,0,.35,1), filter 700ms ease, opacity 700ms ease; }
 .bk-ast.is-ready .bk-ast__item.is-active .bk-ast__poster { cursor: default; box-shadow: 0 40px 60px -22px rgba(8,27,58,.6); }
 .bk-ast__panel { position: relative; background: #1F55E0; color: #FFFFFF; padding: 30px 32px 28px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 30px 50px -20px rgba(31,85,224,.6); }
-.bk-ast.is-ready .bk-ast__panel { position: absolute; top: 50%; left: calc(var(--x) + var(--pw)); width: var(--panel); z-index: 19; pointer-events: auto;
-  opacity: 0; transform: translate(-60px, -50%); visibility: hidden;
+.bk-ast.is-ready .bk-ast__panel { position: absolute; top: 50%; left: calc(var(--x) - var(--panel)); width: var(--panel); z-index: 19; pointer-events: auto;
+  opacity: 0; transform: translate(60px, -50%); visibility: hidden;
   transition: opacity 400ms ease, transform 600ms cubic-bezier(.23,1,.32,1), visibility 0s 600ms; }
 .bk-ast.is-ready .bk-ast__item.is-active .bk-ast__panel { opacity: 1; transform: translate(0, -50%); visibility: visible; transition-delay: 300ms, 300ms, 0s; }
 .bk-ast__title { margin: 0; font-size: 24px; line-height: 1.2; font-weight: 600; color: #FFFFFF; padding-right: 64px; }
