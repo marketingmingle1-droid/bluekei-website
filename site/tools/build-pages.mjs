@@ -729,7 +729,7 @@ function overviewBody(p) {
         ${selPanels}
       </div>
     </div>
-    <p class="bk-p" style="margin-top:24px">Not sure? <a href="${p}index.html#contact" style="color:#1F55E0;font-weight:600">Book a discussion</a> and we'll point you to the right starting place, even if it isn't us.</p>`)
+    <p class="bk-p" style="margin-top:24px;text-align:center">Not sure? <a href="${p}index.html#contact" style="color:#1F55E0;font-weight:600">Book a discussion</a> and we'll point you to the right starting place, even if it isn't us.</p>`)
   + sec("Services / Our services", "ours-h", "bk-section--deep bk-ours", `${headRow("Our services", `Our <b class="bk-ours__word"><span class="bk-sr">services</span><span aria-hidden="true"><span style="--k:0">s</span><span style="--k:1">e</span><span style="--k:2">r</span><span style="--k:3">v</span><span style="--k:4">i</span><span style="--k:5">c</span><span style="--k:6">e</span><span style="--k:7">s</span></span></b>`, "ours-h", "")}
     <div class="bk-scards">
       ${cards}
