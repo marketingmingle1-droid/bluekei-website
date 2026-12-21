@@ -304,22 +304,37 @@ function runs(page) {
     ${notes}`);
 }
 
+const PROOF = {
+  consulting: { img: "assets/img/stock/proof-consulting.jpg", alt: "Two engineers going through a printed system layout together", tint: "#14304F" },
+  implementation: { img: "assets/img/stock/proof-implementation.jpg", alt: "Tractor assembly line in a large Indian factory", tint: "#1C4A4E" },
+  training: { img: "assets/img/stock/proof-training.jpg", alt: "Instructor guiding students at their computers", tint: "#3A2B4C" },
+};
 function proof(page) {
+  const P = PROOF[page.key] || PROOF.consulting;
+  const p = "../../";
   return sec(`${page.el} / Proof`, "proof-h", "", `${headRow("Proof", page.proofH2, "proof-h", "")}
     <!-- Placeholders until BlueKei confirms a case study and a named testimonial for this service.
          In WordPress, pull both automatically by the "${page.tag}" service tag (Loop Grid with a taxonomy query). -->
-    <div class="bk-proof">
-      <div class="bk-slot">
-        <span class="bk-tag">Case study · ${page.tag}</span>
-        <strong><span class="bk-todo">[Featured case study: client and programme]</span></strong>
-        <p><span class="bk-todo">[The challenge, what BlueKei did, and one result with a number.]</span></p>
-        ${page.proofHint ? `<p>${t(page.proofHint)}</p>` : ""}
-      </div>
-      <div class="bk-slot">
-        <span class="bk-tag">Testimonial · ${page.tag}</span>
-        <blockquote><span class="bk-todo">[Quote from a named client about ${page.tag.toLowerCase()} work.]</span></blockquote>
-        <cite><span class="bk-todo">[Name, role, company]</span></cite>
-      </div>
+    <div class="bk-proof bk-pcs">
+      <article class="bk-pc" style="--tint:${P.tint}">
+        <div class="bk-pc__media"><img src="${p}${P.img}" alt="${esc(P.alt)}" width="1400" height="1000" loading="lazy"></div>
+        <div class="bk-pc__body">
+          <div class="bk-pc__top"><h3 class="bk-pc__title"><span class="bk-todo">[Featured case study: client and programme]</span></h3><span class="bk-pc__chip">Case study</span></div>
+          <p class="bk-pc__text"><span class="bk-todo">[The challenge, what BlueKei did, and one result with a number.]</span></p>
+          ${page.proofHint ? `<p class="bk-pc__text bk-pc__hint">${t(page.proofHint)}</p>` : ""}
+          <ul class="bk-pc__tags" aria-label="Tags"><li>${page.tag}</li><li><span class="bk-todo">[Industry]</span></li></ul>
+          <a class="bk-pc__btn" href="${p}${URL.cases}">Read the case study</a>
+        </div>
+      </article>
+      <article class="bk-pc bk-pc--quote" style="--tint:#0F2A4E">
+        <div class="bk-pc__body">
+          <div class="bk-pc__top"><span class="bk-pc__mark" aria-hidden="true">&ldquo;</span><span class="bk-pc__chip">Testimonial</span></div>
+          <blockquote class="bk-pc__quote"><span class="bk-todo">[Quote from a named client about ${page.tag.toLowerCase()} work.]</span></blockquote>
+          <p class="bk-pc__cite"><span class="bk-todo">[Name, role, company]</span></p>
+          <ul class="bk-pc__tags" aria-label="Tags"><li>${page.tag}</li><li><span class="bk-todo">[Industry]</span></li></ul>
+          <a class="bk-pc__btn" href="${p}${URL.cases}">More client stories</a>
+        </div>
+      </article>
     </div>`).replace('class="bk-section"', 'class="bk-section" style="padding-top:0"');
 }
 
@@ -415,7 +430,7 @@ function write(key, url, html) {
 
 /* ---------------- page data ---------------- */
 const consulting = {
-  key: "consulting", el: "Consulting", tag: "Consulting", noPath: true, leadBelow: true, bg: ["assets/img/stock/consulting-hero.jpg", 2400, 1600], credits: [["theunmistakables", "The Unmistakables"]], serviceName: "Systems Engineering Consulting",
+  key: "consulting", el: "Consulting", tag: "Consulting", noPath: true, leadBelow: true, bg: ["assets/img/stock/consulting-hero.jpg", 2400, 1600], credits: [["theunmistakables", "The Unmistakables"], ["thisisengineering", "ThisisEngineering"]], serviceName: "Systems Engineering Consulting",
   metaTitle: "Systems Engineering Consulting | BlueKei",
   metaDescription: "Systems Engineering consulting for aerospace, defence, automotive, rail and MedTech teams. Gap analysis, SE strategy, roadmaps and MBSE advice.",
   crumbs: [["Home", "index.html"], ["Services", URL.services], ["Consulting"]],
@@ -472,7 +487,7 @@ const consulting = {
 };
 
 const implementation = {
-  key: "implementation", el: "Implementation", tag: "Implementation", noPath: true, leadBelow: true, bg: ["assets/img/stock/implementation-hero.jpg", 2400, 1600], credits: [["gafclickz", "gaf clickz"]], serviceName: "MBSE and Systems Engineering Implementation",
+  key: "implementation", el: "Implementation", tag: "Implementation", noPath: true, leadBelow: true, bg: ["assets/img/stock/implementation-hero.jpg", 2400, 1600], credits: [["gafclickz", "gaf clickz"], ["hero92", "amin khorsand"]], serviceName: "MBSE and Systems Engineering Implementation",
   metaTitle: "MBSE and Systems Engineering Implementation | BlueKei",
   metaDescription: "MBSE and Systems Engineering implementation on live programmes. Models, requirements, interfaces and tool links set up with your engineers, not for them.",
   crumbs: [["Home", "index.html"], ["Services", URL.services], ["Implementation"]],
@@ -556,7 +571,7 @@ const COURSES = [
 ];
 
 const training = {
-  key: "training", el: "Training", tag: "Training", noPath: true, leadBelow: true, bg: ["assets/img/stock/training-hero.jpg", 2400, 1600], credits: [["adhitya_2505", "Adhitya Sibikumar"]], serviceName: "Systems Engineering and MBSE Training",
+  key: "training", el: "Training", tag: "Training", noPath: true, leadBelow: true, bg: ["assets/img/stock/training-hero.jpg", 2400, 1600], credits: [["adhitya_2505", "Adhitya Sibikumar"], ["poddarcollegejpr", "Poddar Group of Institutions"]], serviceName: "Systems Engineering and MBSE Training",
   metaTitle: "Systems Engineering and MBSE Training | BlueKei",
   metaDescription: "Systems Engineering and MBSE training in India for engineers and leaders. Hands-on courses, SysML, INCOSE SEP exam prep and in-house programmes.",
   crumbs: [["Home", "index.html"], ["Services", URL.services], ["Training"]],
