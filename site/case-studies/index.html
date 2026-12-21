@@ -154,6 +154,23 @@
   </div>
 </footer>
 
+<dialog class="bk-dialog" id="dlg-contact" aria-labelledby="dlg-contact-h">
+  <div class="bk-dialog__head"><h3 id="dlg-contact-h">Book a discussion</h3><button type="button" class="bk-dialog__close" aria-label="Close"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="2" fill="none"/></svg></button></div>
+  <form class="bk-form bk-form--flat" novalidate>
+    <p class="bk-p full" style="margin:0">Tell us about your programme. A senior systems engineer replies within <span class="bk-todo">[1 working day]</span>.</p>
+    <label class="bk-field">Name<input name="name" autocomplete="name" required><span class="bk-err">Please enter your name.</span></label>
+    <label class="bk-field">Work email<input name="email" type="email" autocomplete="email" required><span class="bk-err">Please enter a valid email address, like name@company.com.</span></label>
+    <label class="bk-field">Company<input name="company" autocomplete="organization" required><span class="bk-err">Please enter your company name.</span></label>
+    <label class="bk-field">Phone (optional)<input name="phone" type="tel" autocomplete="tel"></label>
+    <label class="bk-field">Service<select name="service" data-ct-service><option value="">Not sure yet</option><option>Consulting</option><option>Implementation</option><option>Training</option><option>Readiness Assessment</option><option>HyperKube</option></select></label>
+    <label class="bk-field">Industry<select name="industry" data-ct-industry><option value="">Select an industry</option><option>Aerospace and Defence</option><option>Automotive</option><option>Space</option><option>Rail and Metro</option><option>MedTech</option><option>Other</option></select></label>
+    <label class="bk-field full">What would you like to talk about? (optional)<textarea name="message" rows="3"></textarea></label>
+    <input type="hidden" name="page" data-ct-page>
+    <div class="bk-form__foot full"><button class="bk-btn" type="submit">Send request</button><small>Your details stay with BlueKei.</small></div>
+    <p class="bk-form__done" role="status">Thanks. Your request reached BlueKei. We will reply within <span class="bk-todo">[1 working day]</span>.</p>
+  </form>
+</dialog>
+
 <script src="../assets/js/bluekei.js" defer></script>
 </body>
 </html>

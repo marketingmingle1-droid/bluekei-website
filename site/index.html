@@ -496,7 +496,7 @@
             <p class="hs-rk__tip" data-rk-tip>Your first priority will show here.</p>
           </div>
         </div>
-        <p class="hs-rk__note">A quick self-check, not the full assessment. BlueKei's Readiness Assessment looks at your processes, methods, tools and team in depth. It takes <span class="hs-todo">[X weeks]</span> and ends with a ranked, costed list for leadership sign-off.</p>
+        <p class="hs-rk__note">A quick self-check, not the full assessment. BlueKei's <a href="services/readiness-assessment/index.html" style="color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px">Readiness Assessment</a> looks at your processes, methods, tools and team in depth. It takes <span class="hs-todo">[X weeks]</span> and ends with a ranked, costed list for leadership sign-off.</p>
         <a class="hs-btn" href="#contact">Book a Readiness Assessment <span aria-hidden="true">→</span></a>
       </div>
       <form class="hs-ready__list hs-rk__form" aria-label="Readiness self-check">
@@ -666,11 +666,11 @@
       <button type="button" class="hs-cdlg__x" data-close-form aria-label="Close form"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
     </div>
         <form class="hs-form" novalidate>
-          <label>Name<input name="name" autocomplete="name" placeholder="Your full name"></label>
-          <label>Work email<input name="email" type="email" autocomplete="email" placeholder="name@company.com"></label>
-          <label class="full">Company<input name="company" autocomplete="organization" placeholder="Company name"></label>
+          <label>Name<input name="name" autocomplete="name" placeholder="Your full name" required><span class="hs-err">Please enter your name.</span></label>
+          <label>Work email<input name="email" type="email" autocomplete="email" placeholder="name@company.com" required><span class="hs-err">Please enter a valid email address, like name@company.com.</span></label>
+          <label class="full">Company<input name="company" autocomplete="organization" placeholder="Company name" required><span class="hs-err">Please enter your company name.</span></label>
           <label>Service
-            <select name="service"><option value="">Select a service</option><option>Consulting</option><option>Implementation</option><option>Training</option><option>Readiness Assessment</option><option>Not sure yet</option></select>
+            <select name="service"><option value="">Not sure yet</option><option>Consulting</option><option>Implementation</option><option>Training</option><option>Readiness Assessment</option><option>HyperKube</option></select>
           </label>
           <label>Industry
             <select name="industry"><option value="">Select an industry</option><option>Aerospace and Defence</option><option>Automotive</option><option>Space</option><option>Rail and Metro</option><option>MedTech</option><option>Other</option></select>
@@ -680,7 +680,7 @@
             <button type="submit" class="hs-btn">Book a discussion <span aria-hidden="true">→</span></button>
             <small>We reply to every genuine enquiry. Your details stay with BlueKei.</small>
           </div>
-          <p class="hs-form__done full" role="status" hidden>Thanks. Your request reached BlueKei, and the team will reply soon.</p>
+          <p class="hs-form__done full" role="status"></p>
         </form>
   </dialog>
 </section>

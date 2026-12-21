@@ -113,7 +113,18 @@
   var form = document.querySelector(".hs-form");
   if (form) form.addEventListener("submit", function (e) {
     e.preventDefault();
-    form.querySelector(".hs-form__done").hidden = false;
+    var ok = true;
+    form.querySelectorAll("label").forEach(function (l) {
+      var el = l.querySelector("input, select, textarea");
+      var bad = el && !el.checkValidity();
+      l.classList.toggle("is-invalid", !!bad);
+      if (el) el.setAttribute("aria-invalid", bad ? "true" : "false");
+      if (bad && ok) { el.focus(); ok = false; }
+    });
+    if (!ok) return;
+    /* Only after a valid submit: wire the real send in Elementor (Actions After Submit: Email). */
+    form.querySelector(".hs-form__done").textContent = "Thanks. Your request reached BlueKei. We will reply within one working day.";
+    form.querySelector("button[type=submit]").disabled = true;
   });
 
   /* Header: darker glass once the page scrolls past the top */

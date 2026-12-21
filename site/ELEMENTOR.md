@@ -64,7 +64,7 @@ Elementor's font picker can't set width. Copy the whole `:root` block and the `@
 | 11 | Home / Case studies | Boxed. Centred heading on one line on desktop with the lead text below it (no eyebrow), then grid: 1 big card + 2 small, then a centred button "Read all case studies" linking to the Case studies page | Call to Action cards with photo, industry and client line, title. Anchor id `cases` |
 | 13 | Home / Perspectives | White, boxed. Heading centred on 2 lines, then 2 columns, then the "Read the blog" outline button centred below all posts | Left: featured post (big image, tag, title). Right: list of 4 posts with small image, tag and title. Loop Grid with 2 templates, or Posts widget |
 | 15 | Home / Testimonials and FAQs | Light blue gradient background, boxed, 2 equal columns, 48 px gap (stacked under 1024 px) | Left: Heading "What our / **partners say.**", then the 4 client quotes as a stacked accordion (Tata Motors, Tata Advanced Systems, Saint-Gobain Research India, NewSpace; key sentences from BlueKei's testimonials doc). Open quote on a navy gradient with a pink quote mark, the others as white rows; auto-advances every 12 s and pauses on hover. Use the **Accordion** widget with custom styling, or Nested Accordion. Right: Heading "Questions we hear / **most often.**", then one white card (24 px radius, soft shadow) with topic pills on top (General; MBSE and Systems Engineering; Working with us) and the questions below. Use **Tabs** (horizontal) with an **Accordion** in each tab, + / − icons. Also add FAQ schema (Rank Math or Yoast) |
-| 16 | Home / Contact | Full width, min height 560 px (480 px phone), content centred. Background image `contact-team.jpg` (an Indian team around a conference table) with a navy overlay, darker toward the bottom | Heading centred on 2 lines ("Let's solve your" / "engineering challenges."), one line of text, and a "Book a discussion" button. The button opens the form in a pop-up: build an Elementor **Popup** template (Pro) holding the **Form** widget (Name, Work email, Company, Service, Industry, Message; 720 px wide, 18 px radius, blurred navy backdrop, close button top right). Set every "Book a discussion" button on the page (header, hero, this band) to open that popup with a Dynamic Tag › Actions › Popup |
+| 16 | Home / Contact | Full width, min height 560 px (480 px phone), content centred. Background image `contact-team.jpg` (an Indian team around a conference table) with a navy overlay, darker toward the bottom | Heading centred on 2 lines ("Let's solve your" / "engineering challenges."), one line of text, and a "Book a discussion" button. The button opens the form in a pop-up: build an Elementor **Popup** template (Pro) holding the **Form** widget (Name, Work email and Company required, each with its own error line under the field in `#C8102E`; Service with "Not sure yet" first; Industry; Message optional. The thank-you line shows only after a valid submit. 720 px wide, 18 px radius, blurred navy backdrop, close button top right). Set every "Book a discussion" button on the page (header, hero, this band) to open that popup with a Dynamic Tag › Actions › Popup |
 | 17 | Footer | Night `#071631` | Astra footer builder or an Elementor footer template: logo, line, address, link columns, legal links, photo credits |
 
 Section numbers (`.hs-num`) are in the HTML but hidden. Leave them out in Elementor.
@@ -130,6 +130,10 @@ All four pages reuse the homepage header, footer, buttons and FAQ. Save these as
 
 Every section heading block (heading plus its intro line) is centred, with the intro line below the heading (max width about 760 px). The bold part of each heading animates: its letters rise in one after another when the heading scrolls into view (45 ms apart, capped so long headings finish within about a second), then stay still in the normal text colour. No colour sweep. Weight: section headings use one weight (600) for the whole heading; only the closing call-to-action heading keeps the two-weight style (300 with the bold part at 750), like the page hero. Off with reduced motion. In Elementor: the Animated Headline widget (highlighted or rotating text off, use a "Typing"-style or custom entrance) or a Heading with Motion Effects.
 
+### Book a discussion pop-up (all inner pages)
+
+Every "Book a discussion" and "Contact" link on the inner pages opens one shared pop-up form in place (it no longer jumps to the home page). Build it once as an Elementor **Popup** with the **Form** widget and set it to open from every such button (Dynamic Tag › Actions › Popup). Fields: Name, Work email, Company (all required, error line under each field), Phone (optional), Service, Industry, Message (optional), plus a hidden field with the page title. Pre-fill: Service and Industry are set from the page the visitor came from (for example the Space page selects Industry "Space", the Implementation page selects Service "Implementation"). In Elementor use the Form widget's default values with dynamic tags, or one popup per page type. The thank-you line shows only after a valid submit. Button label "Send request".
+
 ### Header submenus (all pages)
 
 The main nav has dropdowns on Services, Industries, Resources and About. HyperKube and Careers stay plain links.
@@ -149,6 +153,22 @@ Build it in Astra's header builder with a WordPress menu (Appearance › Menus, 
 - Some stand-in photos are 1200 to 1600 px wide and look soft on 4K screens. Use 2400 px wide versions of the final photos.
 
 Service schema and FAQ schema are in each page's `<head>` as JSON-LD. In WordPress, let Rank Math or Yoast output these instead, and confirm the domain (`https://bluekei.com/` is a guess).
+
+### Readiness Assessment page (`services/readiness-assessment/`)
+
+The recommended first step now has its own page. It is linked from the service map chips, the industry pages and the home page self-check note. It is not in the Services menu (removed earlier on request).
+
+| Section | Layout | Content |
+|---|---|---|
+| Hero | Same as other service pages, photo `ready.jpg` | "Readiness / **Assessment**", sub line "Find out where you stand, and where to start." |
+| Intro | Intro band below the hero, centred | Lead line and "Book a discussion" button |
+| Facts | One centred line, dots between items | Takes [X weeks] · [On site or remote] · Fixed fee: [on request] · Ends with a leadership read-out |
+| What we look at | Light grey, centred heading, 2-column cards (last card full width) | The 5 self-check areas: Process, Traceability, Tools and method, Models (MBSE), Skills. Link to the home page self-check below |
+| How it runs | White, 4 numbered steps on a line joined by a thin Line rule (stacked with a vertical rule under 900 px); 44 px white circles with a 1 px border | Kick-off and document review, Interviews and workshops, Analysis, Read-out to leadership |
+| What you get | Heading left, pill list right | 4 deliverables, then links to Consulting, Implementation, Training |
+| FAQs, closing | Same as other pages | 5 questions |
+
+Everything in [brackets] waits for BlueKei to confirm (length, format, fee, who takes part).
 
 ## 6. About page
 

@@ -2395,3 +2395,18 @@ body.bk-bg-white { background: #FFFFFF; }
 .bk-cls__item:hover .bk-cls__logo { color: #0F2A4E; border-color: transparent; box-shadow: none; }
 @keyframes bk-cls-line { to { transform: translateX(-50%); } }
 @media (max-width: 767px) { .bk-cls__logo { min-width: 0; height: 48px; padding: 0; font-size: 16px; } .bk-cls__item { padding-right: 44px; } .bk-cls__item::after { right: 20px; } }
+
+/* ---------- Readiness Assessment: how it runs (4 numbered steps on a line) ---------- */
+.bk-rsteps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; position: relative; }
+.bk-rsteps li:not(:last-child)::before { content: ""; position: absolute; left: 44px; right: -32px; top: 22px; height: 1px; background: var(--bk-line); }
+.bk-rsteps li { position: relative; display: flex; flex-direction: column; gap: 10px; }
+.bk-rsteps__num { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #FFFFFF; border: 1px solid var(--bk-line); color: var(--bk-primary); font-weight: 700; font-size: 17px; margin-bottom: 8px; }
+.bk-rsteps strong { font-size: 19px; line-height: 1.3; color: var(--bk-text); }
+.bk-rsteps p { margin: 0; font-size: 16px; line-height: 1.6; color: var(--bk-body); }
+@media (max-width: 900px) {
+  .bk-rsteps { grid-template-columns: 1fr; gap: 28px; }
+  .bk-rsteps li:not(:last-child)::before { left: 22px; right: auto; top: 44px; bottom: -28px; width: 1px; height: auto; }
+  .bk-rsteps li { padding-left: 64px; }
+  .bk-rsteps__num { position: absolute; left: 0; top: 0; margin: 0; }
+}
+.bk-facts--center { justify-content: center; text-align: center; }

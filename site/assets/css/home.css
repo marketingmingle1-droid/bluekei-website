@@ -1430,3 +1430,9 @@ html.bk-home { scroll-padding-top: 88px; }
 .bk-home .hs-cls__item:hover .hs-cls__logo { color: #0F2A4E; border-color: transparent; box-shadow: none; }
 @keyframes hs-cls-line { to { transform: translateX(-50%); } }
 @media (max-width: 767px) { .bk-home .hs-cls__logo { min-width: 0; height: 48px; padding: 0; font-size: 16px; } .bk-home .hs-cls__item { padding-right: 44px; } .bk-home .hs-cls__item::after { right: 20px; } }
+
+/* ---------- Contact form: errors show only after a submit attempt ---------- */
+.hs-form .hs-err { display: none; font-size: 13px; font-weight: 500; letter-spacing: 0; text-transform: none; color: #C8102E; }
+.hs-form label.is-invalid .hs-err { display: block; }
+.bk-home .hs-form label.is-invalid input { border-color: #C8102E; }
+.hs-form__done:empty { display: none; }

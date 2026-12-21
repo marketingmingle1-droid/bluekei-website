@@ -270,6 +270,34 @@
     dlg.addEventListener("close", function () { if (dlg._opener) dlg._opener.focus(); });
   });
 
+  /* "Book a discussion" and Contact links open the shared form in place,
+     pre-filled with the service or industry of the page they came from.
+     Without JavaScript the link still goes to the home page form. */
+  var ct = document.getElementById("dlg-contact");
+  if (ct && ct.showModal) {
+    var path = location.pathname;
+    var SVC = { "systems-engineering-consulting": "Consulting", "/implementation/": "Implementation", "/training/": "Training", "readiness-assessment": "Readiness Assessment", "/hyperkube/": "HyperKube" };
+    var IND = { "aerospace-defence": "Aerospace and Defence", "/automotive/": "Automotive", "/space/": "Space", "rail-metro": "Rail and Metro", "/medtech/": "MedTech" };
+    var pick = function (map) { for (var k in map) if (path.indexOf(k) > -1) return map[k]; return ""; };
+    var ctOpener = null;
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest('a[href$="index.html#contact"]');
+      if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      ctOpener = a;
+      var f = ct.querySelector("form");
+      if (f.classList.contains("is-sent")) { f.reset(); f.classList.remove("is-sent"); f.querySelector("button[type=submit]").disabled = false; }
+      ct.querySelector("[data-ct-service]").value = a.dataset.service || pick(SVC);
+      ct.querySelector("[data-ct-industry]").value = pick(IND);
+      ct.querySelector("[data-ct-page]").value = document.title;
+      ct.showModal();
+      ct.querySelector("input[name=name]").focus();
+    });
+    ct.querySelector(".bk-dialog__close").addEventListener("click", function () { ct.close(); });
+    ct.addEventListener("click", function (e) { if (e.target === ct) ct.close(); });
+    ct.addEventListener("close", function () { if (ctOpener) ctOpener.focus(); });
+  }
+
   /* About: arc timeline. Setting --i turns the ring (CSS animates it). */
   var arc = document.querySelector(".bk-arc");
   if (arc) {

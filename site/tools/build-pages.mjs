@@ -23,6 +23,7 @@ const URL = {
   news: "news/index.html",
   calendar: "services/training/calendar/index.html",
   action: "in-action/index.html",
+  readiness: "services/readiness-assessment/index.html",
 };
 /* Industry pages: [slug, name used in links, name in headings] */
 const IND = [
@@ -164,6 +165,23 @@ function footer(p, credits) {
   </div>
 </footer>
 
+<dialog class="bk-dialog" id="dlg-contact" aria-labelledby="dlg-contact-h">
+  <div class="bk-dialog__head"><h3 id="dlg-contact-h">Book a discussion</h3><button type="button" class="bk-dialog__close" aria-label="Close"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="2" fill="none"/></svg></button></div>
+  <form class="bk-form bk-form--flat" novalidate>
+    <p class="bk-p full" style="margin:0">Tell us about your programme. A senior systems engineer replies within <span class="bk-todo">[1 working day]</span>.</p>
+    <label class="bk-field">Name<input name="name" autocomplete="name" required><span class="bk-err">Please enter your name.</span></label>
+    <label class="bk-field">Work email<input name="email" type="email" autocomplete="email" required><span class="bk-err">Please enter a valid email address, like name@company.com.</span></label>
+    <label class="bk-field">Company<input name="company" autocomplete="organization" required><span class="bk-err">Please enter your company name.</span></label>
+    <label class="bk-field">Phone (optional)<input name="phone" type="tel" autocomplete="tel"></label>
+    <label class="bk-field">Service<select name="service" data-ct-service><option value="">Not sure yet</option>${["Consulting", "Implementation", "Training", "Readiness Assessment", "HyperKube"].map((o) => `<option>${o}</option>`).join("")}</select></label>
+    <label class="bk-field">Industry<select name="industry" data-ct-industry><option value="">Select an industry</option>${IND.map(([, n]) => `<option>${n}</option>`).join("")}<option>Other</option></select></label>
+    <label class="bk-field full">What would you like to talk about? (optional)<textarea name="message" rows="3"></textarea></label>
+    <input type="hidden" name="page" data-ct-page>
+    <div class="bk-form__foot full"><button class="bk-btn" type="submit">Send request</button><small>Your details stay with BlueKei.</small></div>
+    <p class="bk-form__done" role="status">Thanks. Your request reached BlueKei. We will reply within <span class="bk-todo">[1 working day]</span>.</p>
+  </form>
+</dialog>
+
 <script src="${p}assets/js/bluekei.js" defer></script>
 </body>
 </html>
@@ -172,7 +190,7 @@ function footer(p, credits) {
 
 /* Hero, with the service path as its visual */
 const PATH = [
-  ["readiness", "Readiness Assessment", "Find out where you stand and where to start.", "index.html#readiness"],
+  ["readiness", "Readiness Assessment", "Find out where you stand and where to start.", URL.readiness],
   ["consulting", "Consulting", "Set the direction and a costed roadmap.", URL.consulting],
   ["implementation", "Implementation", "Make it work on a live programme.", URL.implementation],
   ["training", "Training", "Build skills that stay with your team.", URL.training],
@@ -2064,6 +2082,64 @@ function actionBody(p) {
     <p class="bk-note" style="margin-top:24px">Caption style: say what is happening, then who, where and when. Every photo needs the client's written approval, especially for defence and aerospace work.</p>`);
 }
 
+
+/* Readiness Assessment: the recommended first step. Specifics in [brackets] wait for BlueKei to confirm. */
+const readinessPage = {
+  key: "readiness", el: "Readiness Assessment", nav: "Services",
+  metaTitle: "Systems Engineering and MBSE Readiness Assessment | BlueKei",
+  metaDescription: "A short, fixed-scope assessment of your Systems Engineering process, traceability, tools, models and skills. It ends with a ranked, costed list of what to fix first.",
+  crumbs: [["Home", "index.html"], ["Services", URL.services], ["Readiness Assessment"]],
+  h1: "Readiness <b>Assessment</b>",
+  sub: "Find out where you stand, and where to start.",
+  lead: "Before you invest in tools, training or hires, BlueKei looks at your engineering practice as it is today. You get a ranked, costed list of what to fix first, ready for leadership sign-off.",
+  cta: ["Book a discussion", "index.html#contact"], noPath: true, leadBelow: true,
+  bg: ["assets/img/stock/ready.jpg", 1600, 1067],
+  faqs: [
+    ["How is this different from the quick self-check on the home page?", "The self-check is five questions you answer yourself, for a first read. The Readiness Assessment is done by BlueKei's systems engineers with your teams, looks at evidence, and ends with a costed plan."],
+    ["How is it different from a consulting gap analysis?", "The Readiness Assessment is a short first step that tells you whether you are ready and where to start. A gap analysis is part of a consulting engagement and goes into detail: it compares your current practice with a specific target and tells you exactly what must change."],
+    ["Do we need to use MBSE already?", "No. The assessment works for teams on documents and spreadsheets as well as teams already working with models."],
+    ["Which tools do you assess?", "The tools you already use for requirements, architecture, models and test. BlueKei resells no vendor tools, so the advice is independent."],
+    ["Who from our side takes part?", "[Typically a programme or engineering lead, two or three systems or design engineers, and someone from test or quality. Confirm with BlueKei.]"],
+  ],
+  closeH2: "Know where to start <b>before you invest.</b>",
+  closeBody: "Tell us about your programme and we will suggest the right scope for the assessment.",
+  closeButtons: [["Book a discussion", "index.html#contact"]],
+};
+const RA_AREAS = [
+  ["Process", "Is there a defined Systems Engineering process, and do teams follow it on real programmes?"],
+  ["Traceability", "Can you trace requirements through design to test, and keep that trace up to date as things change?"],
+  ["Tools and method", "Are your engineering tools used with an agreed method, or does each team work its own way?"],
+  ["Models (MBSE)", "Do teams work with system models, and do those models drive decisions or sit beside the documents?"],
+  ["Skills", "Do you have the in-house skills to run and improve the practice without outside help?"],
+];
+const RA_STEPS = [
+  ["Kick-off and document review", "We agree the scope, the programmes to look at and who takes part, and read the process and project documents you share."],
+  ["Interviews and workshops", "Short sessions with engineers, leads and test or quality staff, looking at real work, not only at the written process."],
+  ["Analysis", "We score each of the five areas against evidence and rank the gaps by risk and cost to the programme."],
+  ["Read-out to leadership", "A session with your leadership to walk through the findings and agree the first steps."],
+];
+function readinessBody(p) {
+  const facts = sec("Readiness Assessment / Facts", "ra-facts-h", "bk-intro", `<h2 class="bk-sr" id="ra-facts-h">At a glance</h2><ul class="bk-facts bk-facts--center">${["Takes [X weeks]", "[On site or remote]", "Fixed fee: [on request]", "Ends with a leadership read-out"].map((f) => `<li>${t(f)}</li>`).join("")}</ul>`);
+  const areas = sec("Readiness Assessment / What we look at", "ra-areas-h", "bk-section--paper", `${headRow("", "Five areas, <b>looked at with evidence.</b>", "ra-areas-h", "The same five areas as the quick self-check on our home page, assessed in depth with your teams.")}
+    <div class="bk-focus bk-focus--2 bk-focus--odd">
+      ${RA_AREAS.map(([a, b], i) => `<div class="bk-focus__card"><span class="bk-focus__num">${pad(i)}</span><strong>${a}</strong><p>${b}</p></div>`).join("\n      ")}
+    </div>
+    <p class="bk-p" style="margin-top:28px;text-align:center">Want a first read now? <a href="${p}index.html#readiness" style="color:#1F55E0;font-weight:600">Try the five-question self-check</a>.</p>`);
+  const steps = sec("Readiness Assessment / How it runs", "ra-steps-h", "", `${headRow("", "How the assessment <b>runs.</b>", "ra-steps-h", "")}
+    <ol class="bk-rsteps">
+      ${RA_STEPS.map(([a, b], i) => `<li><span class="bk-rsteps__num" aria-hidden="true">${i + 1}</span><strong>${a}</strong><p>${b}</p></li>`).join("\n      ")}
+    </ol>
+    <p class="bk-note" style="margin-top:24px">${t("[Confirm with BlueKei: step order, length of each step, and whether the work is on site or remote.]")}</p>`);
+  const get = sec("Readiness Assessment / What you get", "ra-get-h", "", `<div class="bk-duo">
+      <div class="bk-duo__head"><h2 class="bk-h2" id="ra-get-h">What you <b>get.</b></h2></div>
+      <div>
+        <ul class="bk-std">${["A score for each of the five areas, with the evidence behind it", "A ranked, costed list of what to fix first", "A first-steps plan that fits your current programmes", "A read-out your leadership can sign off"].map((x) => `<li>${x}</li>`).join("")}</ul>
+        <p class="bk-p" style="margin-top:20px">After the assessment you can take the plan forward on your own, or with BlueKei through <a href="${p}${URL.consulting}" style="color:#1F55E0;font-weight:600">Consulting</a>, <a href="${p}${URL.implementation}" style="color:#1F55E0;font-weight:600">Implementation</a> or <a href="${p}${URL.training}" style="color:#1F55E0;font-weight:600">Training</a>.</p>
+      </div>
+    </div>`).replace('class="bk-section"', 'class="bk-section" style="padding-top:0"');
+  return facts + areas + steps + get;
+}
+
 /* ---------------- write the new pages ---------------- */
 function simplePage(url, page, body, credits) {
   const p = "../".repeat(url.split("/").length - 1);
@@ -2092,6 +2168,7 @@ simplePage(URL.cases, casesPage, casesBody);
 simplePage(URL.articles, articlesPage, articlesBody);
 simplePage(URL.calendar, calendarPage, calendarBody);
 simplePage(URL.action, actionPage, actionBody);
+simplePage(URL.readiness, readinessPage, readinessBody);
 
 /* ======================================================================
    Case study and article page templates (one filled example of each)
@@ -2300,7 +2377,7 @@ ${header(p, "Resources")}
         <p class="bk-svcbox__label">Related service</p>
         <strong>Not sure if your team is ready for MBSE?</strong>
         <p>A Readiness Assessment shows where your requirements and traceability break down today, and what to fix first.</p>
-        <a class="bk-btn" href="${p}index.html#readiness">Explore the Readiness Assessment ${arrow}</a>
+        <a class="bk-btn" href="${p}${URL.readiness}">Explore the Readiness Assessment ${arrow}</a>
       </aside>
 
       <h2 id="bottom">The Bottom Line</h2>
