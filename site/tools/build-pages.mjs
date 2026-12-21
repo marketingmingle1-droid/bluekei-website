@@ -495,7 +495,7 @@ function write(key, url, html) {
 
 /* ---------------- page data ---------------- */
 const consulting = {
-  key: "consulting", el: "Consulting", tag: "Consulting", noPath: true, leadBelow: true, bg: ["assets/img/stock/consulting-hero.jpg", 2400, 1600], credits: [["theunmistakables", "The Unmistakables"], ["thisisengineering", "ThisisEngineering"], ["lucasyy", "Lucas Liang"], ["qiudexing", "QIU DEXING"], ["jakubzerdzicki", "Jakub Żerdzicki"], ["umby", "Umberto"], ["vooglam_official", "Vooglam Eyewear"], ["silverkblack", "Vitaly Gariev"]], serviceName: "Systems Engineering Consulting",
+  key: "consulting", el: "Consulting", tag: "Consulting", noPath: true, leadBelow: true, bg: ["assets/img/stock/consulting-hero.jpg", 2400, 1600], credits: [["theunmistakables", "The Unmistakables"], ["thisisengineering", "ThisisEngineering"], ["lucasyy", "Lucas Liang"], ["qiudexing", "QIU DEXING"], ["jakubzerdzicki", "Jakub Żerdzicki"], ["umby", "Umberto"], ["aswintb", "Aswin Thomas Bony"], ["ngital", "Ngital"], ["silverkblack", "Vitaly Gariev"], ["litoondev", "litoon dev"]], serviceName: "Systems Engineering Consulting",
   metaTitle: "Systems Engineering Consulting | BlueKei",
   metaDescription: "Systems Engineering consulting for aerospace, defence, automotive, rail and MedTech teams. Gap analysis, SE strategy, roadmaps and MBSE advice.",
   crumbs: [["Home", "index.html"], ["Services", URL.services], ["Consulting"]],
@@ -552,7 +552,7 @@ const consulting = {
 };
 
 const implementation = {
-  key: "implementation", el: "Implementation", tag: "Implementation", noPath: true, leadBelow: true, bg: ["assets/img/stock/implementation-hero.jpg", 2400, 1600], credits: [["gafclickz", "gaf clickz"], ["hero92", "amin khorsand"], ["thisisengineering", "ThisisEngineering"], ["gorillaroi", "Gorilla ROI Data Connector"], ["mikehindle", "Mike Hindle"], ["noa69", "Yuriy Vertikov"], ["pipesteel", "xing bowen"], ["zvada_photo", "Marina Zvada"], ["mirandanef", "Pedro Miranda"], ["kierinsightarchives", "Kier in Sight Archives"], ["equalstock", "EqualStock"]], serviceName: "MBSE and Systems Engineering Implementation",
+  key: "implementation", el: "Implementation", tag: "Implementation", noPath: true, leadBelow: true, bg: ["assets/img/stock/implementation-hero.jpg", 2400, 1600], credits: [["gafclickz", "gaf clickz"], ["hero92", "amin khorsand"], ["thisisengineering", "ThisisEngineering"], ["gorillaroi", "Gorilla ROI Data Connector"], ["mikehindle", "Mike Hindle"], ["noa69", "Yuriy Vertikov"], ["zvada_photo", "Marina Zvada"], ["mirandanef", "Pedro Miranda"], ["kierinsightarchives", "Kier in Sight Archives"], ["equalstock", "EqualStock"]], serviceName: "MBSE and Systems Engineering Implementation",
   metaTitle: "MBSE and Systems Engineering Implementation | BlueKei",
   metaDescription: "MBSE and Systems Engineering implementation on live programmes. Models, requirements, interfaces and tool links set up with your engineers, not for them.",
   crumbs: [["Home", "index.html"], ["Services", URL.services], ["Implementation"]],
@@ -636,7 +636,7 @@ const COURSES = [
 ];
 
 const training = {
-  key: "training", el: "Training", tag: "Training", noPath: true, leadBelow: true, bg: ["assets/img/stock/training-hero.jpg", 2400, 1600], credits: [["adhitya_2505", "Adhitya Sibikumar"], ["poddarcollegejpr", "Poddar Group of Institutions"], ["septian_s09", "Septian setiawan"], ["silverkblack", "Vitaly Gariev"], ["equalstock", "EqualStock"]], serviceName: "Systems Engineering and MBSE Training",
+  key: "training", el: "Training", tag: "Training", noPath: true, leadBelow: true, bg: ["assets/img/stock/training-hero.jpg", 2400, 1600], credits: [["adhitya_2505", "Adhitya Sibikumar"], ["poddarcollegejpr", "Poddar Group of Institutions"], ["tiklu01", "Nanda Das"], ["iamsupergilbert", "Gilbert Pagunaling"], ["equalstock", "EqualStock"]], serviceName: "Systems Engineering and MBSE Training",
   metaTitle: "Systems Engineering and MBSE Training | BlueKei",
   metaDescription: "Systems Engineering and MBSE training in India for engineers and leaders. Hands-on courses, SysML, INCOSE SEP exam prep and in-house programmes.",
   crumbs: [["Home", "index.html"], ["Services", URL.services], ["Training"]],
