@@ -673,7 +673,7 @@ const COURSES = [
 ];
 
 const training = {
-  key: "training", el: "Training", bodyClass: "bk-bg-white", closeImg: "close-training.jpg", tag: "Training", noPath: true, leadBelow: true, bg: ["assets/img/stock/training-hero.jpg", 2400, 1600], credits: [["adhitya_2505", "Adhitya Sibikumar"], ["poddarcollegejpr", "Poddar Group of Institutions"], ["tiklu01", "Nanda Das"], ["cimthooghly", "CIMT Hooghly"], ["iamsupergilbert", "Gilbert Pagunaling"], ["equalstock", "EqualStock"]], serviceName: "Systems Engineering and MBSE Training",
+  key: "training", el: "Training", bodyClass: "bk-bg-white", closeImg: "close-training.jpg", tag: "Training", noPath: true, leadBelow: true, bg: ["assets/img/stock/training-hero.jpg", 2400, 1600], credits: [["adhitya_2505", "Adhitya Sibikumar"], ["poddarcollegejpr", "Poddar Group of Institutions"], ["tiklu01", "Nanda Das"], ["cimthooghly", "CIMT Hooghly"], ["iamsupergilbert", "Gilbert Pagunaling"], ["equalstock", "EqualStock"], ["ofspace", "Ofspace LLC"], ["kelumchathu", "Kelum Chathuranga"], ["gauravtiwariweb", "Gaurav Tiwari"], ["poddarbschool12", "Poddar Business School"], ["fotospk", "Fotos"], ["anjanvij", "Anjan"], ["yogendras31", "Yogendra Singh"], ["prayagraj_meri_jaan_", "Faisal Qureshi"], ["aksangai", "Ashish Sangai"]], serviceName: "Systems Engineering and MBSE Training",
   metaTitle: "Systems Engineering and MBSE Training | BlueKei",
   metaDescription: "Systems Engineering and MBSE training in India for engineers and leaders. Hands-on courses, SysML, INCOSE SEP exam prep and in-house programmes.",
   crumbs: [["Home", "index.html"], ["Services", URL.services], ["Training"]],
@@ -711,29 +711,90 @@ const training = {
   closeButtons: [["See course dates", "#courses"], ["Plan an in-house programme", "index.html#contact"]],
 };
 
-function coursesSection() {
-  const tracks = COURSES.map(([name, line, list]) => {
-    const cards = list.map(([n, what, dur, who, group, format]) => `<article class="bk-course">
-          <strong>${t(n)}</strong>
-          <p>${t(what)}</p>
-          <dl>
-            <dt>Duration</dt><dd>${t(dur)}</dd>
-            <dt>For</dt><dd>${t(who)}</dd>
-            ${group ? `<dt>Group size</dt><dd>${t(group)}</dd>` : ""}${format ? `<dt>Format</dt><dd>${t(format)}</dd>` : ""}
-          </dl>
-        </article>`).join("\n        ");
-    return `<div class="bk-track">
-      <div class="bk-track__head"><h3>${name}</h3><span>${line}</span></div>
-      <div class="bk-courses">
-        ${cards}
-      </div>
-    </div>`;
-  }).join("\n    ");
+/* Training courses: photo cards (image, track, play-style arrow; title and length below),
+   track tabs on laptops, track accordions on phones, a search box and an audience filter.
+   Each card opens one shared dialog with the full course details. */
+const CX_AUD = [["students", "Students and graduates"], ["engineers", "Engineers"], ["senior", "Senior engineers"], ["leaders", "Managers and leaders"]];
+const CX_META = [
+  ["engineers", "2 days"], ["senior", "28 hours"], ["students", "16 hours"],
+  ["leaders", "12 hours"], ["leaders", "1 day"],
+  ["engineers", "3 days"], ["engineers", "2 days"], ["engineers", "20 hours"],
+  ["engineers", "4 days"], ["engineers", "4 days"], ["engineers", "24 hours"], ["engineers", "12 hours"], ["engineers", "24 hours"],
+  ["senior", "4 days"],
+];
+const CX_ALT = [
+  "Engineer working on a laptop at his desk", "Engineer working on a laptop in an office", "Students and a teacher in a computer classroom",
+  "Manager in a suit holding a laptop", "Manager in a suit holding a laptop", "Engineer writing notes at a table",
+  "Participants drawing on charts during a workshop", "Participants working on the floor during a workshop", "Engineer working on a laptop in an office",
+  "Students at desks in a classroom", "Engineer working on a laptop", "Engineer working at a desk with a laptop and a globe",
+  "Engineer working on a laptop in a bright room", "Two people writing at a table",
+];
+const cxSlug = (x) => x.toLowerCase().replace(/[^a-z]+/g, "-").replace(/^-|-$/g, "");
+const cxPlay = `<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>`;
+function coursesSection(P = "../../") {
+  let k = 0;
+  const groups = COURSES.map(([name, line, list]) => {
+    const tk = cxSlug(name);
+    const cards = list.map(([n, what, dur, who, group, format]) => {
+      const [aud, short] = CX_META[k];
+      const i = ++k;
+      const id = `crs-${String(i).padStart(2, "0")}`;
+      const find = [n, what, name, who].join(" ").replace(/\[[^\]]*\]/g, "").toLowerCase();
+      return `<li class="bk-cx__card" data-track="${tk}" data-aud="${aud}" data-find="${esc(find)}">
+            <button type="button" class="bk-cx__open" aria-haspopup="dialog" data-cx-open="${id}">
+              <span class="bk-cx__media">
+                <img src="${P}assets/img/stock/${id}.jpg" alt="${esc(CX_ALT[i - 1])}" width="800" height="560" loading="lazy" decoding="async">
+                <span class="bk-cx__ov"><small>${name === "Model-Based Systems Engineering" ? "MBSE" : name}</small><span>${t(short)}${group && !/\[/.test(group) ? ` · ${t(group)} people` : ""}</span></span>
+                <span class="bk-cx__play">${cxPlay}</span>
+              </span>
+              <span class="bk-cx__title">${t(n)}</span>
+              <span class="bk-cx__meta">Course, ${t(short)}</span>
+            </button>
+            <template id="${id}-d"><p>${t(what)}</p>
+              <dl>
+                <dt>Track</dt><dd>${name}</dd>
+                <dt>Duration</dt><dd>${t(dur)}</dd>
+                <dt>For</dt><dd>${t(who)}</dd>
+                ${group ? `<dt>Group size</dt><dd>${t(group)}</dd>` : ""}${format ? `<dt>Format</dt><dd>${t(format)}</dd>` : ""}
+              </dl></template>
+          </li>`;
+    }).join("\n          ");
+    return `<div class="bk-cx__group" data-group="${tk}">
+        <h3 class="bk-cx__gh"><button type="button" class="bk-cx__acc" aria-expanded="${k <= list.length ? "true" : "false"}" aria-controls="cx-${tk}"><span>${name}<small>${line}</small></span><i aria-hidden="true"></i></button></h3>
+        <ul class="bk-cx__grid" id="cx-${tk}">
+          ${cards}
+        </ul>
+      </div>`;
+  }).join("\n      ");
+  const tabs = [["all", "All"], ...COURSES.map(([n]) => [cxSlug(n), n === "Model-Based Systems Engineering" ? "MBSE" : n])];
   return `<section class="bk-section" id="courses" data-el="Training / Courses" aria-labelledby="courses-h" style="padding-top:0">
   <div class="bk-wrap">
-    ${headRow("Courses", "Courses", "courses-h", "[Each course card links to its own course page with full modules and dates, once those pages exist.]")}
-    <!-- In WordPress, make each course a post (custom post type "Course") and render this with a Loop Grid grouped by track. -->
-    ${tracks}
+    ${headRow("Courses", "Courses", "courses-h", "Search, filter by who it is for, or pick a track. Open a course to see its full details.")}
+    <!-- In WordPress, make each course a post (custom post type "Course") and render this with a Loop Grid plus a filter widget (JetSmartFilters or the Loop Grid's taxonomy filter). Tracks are a taxonomy; Audience is a second taxonomy. -->
+    <div class="bk-cx" data-cx>
+      <div class="bk-cx__bar">
+        <div class="bk-cx__tabs" role="group" aria-label="Course track">
+          ${tabs.map(([v, l], j) => `<button type="button" data-cx-tab="${v}" aria-pressed="${j ? "false" : "true"}">${l}</button>`).join("")}
+        </div>
+        <div class="bk-cx__tools">
+          <label class="bk-cx__search"><span class="bk-sr">Search courses</span><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" placeholder="Search courses" data-cx-q autocomplete="off"></label>
+          <label class="bk-cx__select"><span class="bk-sr">Who it is for</span><select data-cx-aud><option value="all">Everyone</option>${CX_AUD.map(([v, l]) => `<option value="${v}">${l}</option>`).join("")}</select></label>
+        </div>
+      </div>
+      <p class="bk-cx__count" role="status" data-cx-count></p>
+      <div class="bk-cx__list">
+      ${groups}
+      </div>
+      <p class="bk-empty" data-cx-empty hidden>No course matches that search. Try another word, or <a href="${P}index.html#contact">ask us about a course</a>.</p>
+    </div>
+    <dialog class="bk-dialog bk-cx__dlg" id="dlg-course" aria-labelledby="dlg-course-h">
+      <div class="bk-dialog__head"><h3 id="dlg-course-h">Course</h3><button type="button" class="bk-dialog__close" aria-label="Close">${closeIcon}</button></div>
+      <div class="bk-cx__dbody">
+        <img src="" alt="" width="800" height="560" data-cx-dimg>
+        <div data-cx-dtext></div>
+        <div class="bk-cx__dfoot"><a class="bk-btn" href="${P}${URL.calendar}">See course dates</a><a class="bk-btn bk-btn--line" href="${P}index.html#contact">Plan an in-house programme</a></div>
+      </div>
+    </dialog>
     <p class="bk-extra"><strong>MBSE add-on modules</strong> (4 hours each, on request): model management and reuse at scale, parametric analysis, and customising SysML with stereotypes and value types.</p>
     <div class="bk-related" style="margin-top:40px">
       <div class="bk-related__col" style="grid-column:span 2"><h3>Also available on request</h3><div class="bk-chiplinks">${["Interface Management", "System Behavioural Modelling and Analysis", "Integration, Verification and Validation", "System Safety, Security, Risk, Reliability and Resilience", "Systems Thinking", "System Dynamics Modelling", "System of Systems Engineering", "Mission Engineering"].map((c) => `<span>${c}</span>`).join("")}</div></div>

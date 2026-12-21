@@ -669,4 +669,72 @@
       new IntersectionObserver(function (en, o) { if (en[0].isIntersecting) { w.classList.add("is-in"); o.disconnect(); } }, { threshold: 0.6 }).observe(w);
     });
   })();
+  /* Training courses: track tabs, search, audience filter, phone accordions, details dialog */
+  document.querySelectorAll("[data-cx]").forEach(function (box) {
+    var cards = Array.prototype.slice.call(box.querySelectorAll(".bk-cx__card"));
+    var groups = Array.prototype.slice.call(box.querySelectorAll(".bk-cx__group"));
+    var tabs = box.querySelectorAll("[data-cx-tab]");
+    var q = box.querySelector("[data-cx-q]"), aud = box.querySelector("[data-cx-aud]");
+    var count = box.querySelector("[data-cx-count]"), empty = box.querySelector("[data-cx-empty]");
+    var phone = window.matchMedia("(max-width: 720px)");
+    var track = "all";
+    function apply() {
+      var words = (q.value || "").toLowerCase().trim().split(/\s+/).filter(Boolean);
+      var a = aud.value, shown = 0;
+      var useTrack = !phone.matches;
+      cards.forEach(function (c) {
+        var ok = (!useTrack || track === "all" || c.dataset.track === track) && (a === "all" || c.dataset.aud === a)
+          && words.every(function (w) { return c.dataset.find.indexOf(w) > -1; });
+        c.hidden = !ok;
+        if (ok) shown++;
+      });
+      var narrowed = words.length > 0 || a !== "all";
+      groups.forEach(function (g) {
+        var any = g.querySelector(".bk-cx__card:not([hidden])");
+        g.hidden = !any;
+        if (narrowed && any) setOpen(g, true);
+      });
+      empty.hidden = shown > 0;
+      count.textContent = shown === cards.length ? cards.length + " courses" : shown + " of " + cards.length + " courses";
+    }
+    function setOpen(g, on) {
+      var b = g.querySelector(".bk-cx__acc");
+      b.setAttribute("aria-expanded", on ? "true" : "false");
+      g.classList.toggle("is-shut", !on);
+    }
+    groups.forEach(function (g) {
+      var b = g.querySelector(".bk-cx__acc");
+      setOpen(g, b.getAttribute("aria-expanded") === "true");
+      b.addEventListener("click", function () { setOpen(g, b.getAttribute("aria-expanded") !== "true"); });
+    });
+    tabs.forEach(function (t) {
+      t.addEventListener("click", function () {
+        track = t.dataset.cxTab;
+        tabs.forEach(function (x) { x.setAttribute("aria-pressed", x === t ? "true" : "false"); });
+        apply();
+      });
+    });
+    q.addEventListener("input", apply);
+    aud.addEventListener("change", apply);
+    if (phone.addEventListener) phone.addEventListener("change", apply);
+    apply();
+
+    var dlg = document.getElementById("dlg-course");
+    if (!dlg || !dlg.showModal) return;
+    var dh = dlg.querySelector("#dlg-course-h"), dimg = dlg.querySelector("[data-cx-dimg]"), dtext = dlg.querySelector("[data-cx-dtext]");
+    box.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-cx-open]");
+      if (!b) return;
+      var tpl = document.getElementById(b.dataset.cxOpen + "-d");
+      var im = b.querySelector("img");
+      dh.textContent = b.querySelector(".bk-cx__title").textContent;
+      dimg.src = im.currentSrc || im.src; dimg.alt = im.alt;
+      dtext.replaceChildren(tpl.content.cloneNode(true));
+      dlg._opener = b;
+      dlg.showModal();
+    });
+    dlg.querySelector(".bk-dialog__close").addEventListener("click", function () { dlg.close(); });
+    dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener("close", function () { if (dlg._opener) dlg._opener.focus(); });
+  });
 })();

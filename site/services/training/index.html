@@ -161,160 +161,309 @@
       <div class="bk-head__title">
         <h2 class="bk-h2" id="courses-h">Courses</h2>
       </div>
-      <p class="bk-lead"><span class="bk-todo">[Each course card links to its own course page with full modules and dates, once those pages exist.]</span></p>
+      <p class="bk-lead">Search, filter by who it is for, or pick a track. Open a course to see its full details.</p>
     </div>
-    <!-- In WordPress, make each course a post (custom post type "Course") and render this with a Loop Grid grouped by track. -->
-    <div class="bk-track">
-      <div class="bk-track__head"><h3>Foundations</h3><span>For engineers building the basics</span></div>
-      <div class="bk-courses">
-        <article class="bk-course">
-          <strong>Systems Engineering Fundamentals: Basic</strong>
-          <p>The V-model, system context, requirements, architecture, verification and an introduction to MBSE, with hands-on exercises.</p>
-          <dl>
-            <dt>Duration</dt><dd>2 days (16 hours)</dd>
-            <dt>For</dt><dd>Engineers with 4 to 8 years' experience</dd>
-            <dt>Group size</dt><dd>12 to 15</dd>
-          </dl>
-        </article>
-        <article class="bk-course">
-          <strong>Systems Engineering Fundamentals: Advanced</strong>
-          <p>Everything in Basic, plus stakeholder value analysis, trade studies, MoEs and MoPs, configuration and risk management, MBSE and an SE management plan.</p>
-          <dl>
-            <dt>Duration</dt><dd>28 hours (virtual), plus an optional 12-hour capstone project on a real work problem</dd>
-            <dt>For</dt><dd>Senior practitioners and decision makers, 8 to 12 years' experience</dd>
-            <dt>Group size</dt><dd>12 to 15</dd>
-          </dl>
-        </article>
-        <article class="bk-course">
-          <strong>Systems Engineering Fundamentals for Students</strong>
-          <p>The full lifecycle from first principles, with hands-on exercises.</p>
-          <dl>
-            <dt>Duration</dt><dd>16 hours (4 hours a day)</dd>
-            <dt>For</dt><dd>Students and graduates with no work experience</dd>
-            <dt>Group size</dt><dd><span class="bk-todo">[To confirm]</span></dd>
-          </dl>
-        </article>
+    <!-- In WordPress, make each course a post (custom post type "Course") and render this with a Loop Grid plus a filter widget (JetSmartFilters or the Loop Grid's taxonomy filter). Tracks are a taxonomy; Audience is a second taxonomy. -->
+    <div class="bk-cx" data-cx>
+      <div class="bk-cx__bar">
+        <div class="bk-cx__tabs" role="group" aria-label="Course track">
+          <button type="button" data-cx-tab="all" aria-pressed="true">All</button><button type="button" data-cx-tab="foundations" aria-pressed="false">Foundations</button><button type="button" data-cx-tab="leadership" aria-pressed="false">Leadership</button><button type="button" data-cx-tab="masterclasses" aria-pressed="false">Masterclasses</button><button type="button" data-cx-tab="model-based-systems-engineering" aria-pressed="false">MBSE</button><button type="button" data-cx-tab="certification" aria-pressed="false">Certification</button>
+        </div>
+        <div class="bk-cx__tools">
+          <label class="bk-cx__search"><span class="bk-sr">Search courses</span><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" placeholder="Search courses" data-cx-q autocomplete="off"></label>
+          <label class="bk-cx__select"><span class="bk-sr">Who it is for</span><select data-cx-aud><option value="all">Everyone</option><option value="students">Students and graduates</option><option value="engineers">Engineers</option><option value="senior">Senior engineers</option><option value="leaders">Managers and leaders</option></select></label>
+        </div>
       </div>
-    </div>
-    <div class="bk-track">
-      <div class="bk-track__head"><h3>Leadership</h3><span>For managers who plan and govern the practice</span></div>
-      <div class="bk-courses">
-        <article class="bk-course">
-          <strong>Systems Engineering Overview for Leadership</strong>
-          <p>The value of SE, key artefacts across the lifecycle, and what it takes to adopt SE, including for legacy systems.</p>
-          <dl>
-            <dt>Duration</dt><dd>12 hours</dd>
-            <dt>For</dt><dd>Managers and leaders</dd>
-            <dt>Group size</dt><dd>Up to 12</dd>
-          </dl>
-        </article>
-        <article class="bk-course">
-          <strong>Systems Engineering Overview for Project Managers</strong>
-          <p>How SE activities change project outcomes, and how SE and project management work together.</p>
-          <dl>
-            <dt>Duration</dt><dd>1 day, in person</dd>
-            <dt>For</dt><dd>Project managers</dd>
-            <dt>Group size</dt><dd>Up to 16</dd>
-          </dl>
-        </article>
+      <p class="bk-cx__count" role="status" data-cx-count></p>
+      <div class="bk-cx__list">
+      <div class="bk-cx__group" data-group="foundations">
+        <h3 class="bk-cx__gh"><button type="button" class="bk-cx__acc" aria-expanded="true" aria-controls="cx-foundations"><span>Foundations<small>For engineers building the basics</small></span><i aria-hidden="true"></i></button></h3>
+        <ul class="bk-cx__grid" id="cx-foundations">
+          <li class="bk-cx__card" data-track="foundations" data-aud="engineers" data-find="systems engineering fundamentals: basic the v-model, system context, requirements, architecture, verification and an introduction to mbse, with hands-on exercises. foundations engineers with 4 to 8 years' experience">
+            <button type="button" class="bk-cx__open" aria-haspopup="dialog" data-cx-open="crs-01">
+              <span class="bk-cx__media">
+                <img src="../../assets/img/stock/crs-01.jpg" alt="Engineer working on a laptop at his desk" width="800" height="560" loading="lazy" decoding="async">
+                <span class="bk-cx__ov"><small>Foundations</small><span>2 days · 12 to 15 people</span></span>
+                <span class="bk-cx__play"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>
+              </span>
+              <span class="bk-cx__title">Systems Engineering Fundamentals: Basic</span>
+              <span class="bk-cx__meta">Course, 2 days</span>
+            </button>
+            <template id="crs-01-d"><p>The V-model, system context, requirements, architecture, verification and an introduction to MBSE, with hands-on exercises.</p>
+              <dl>
+                <dt>Track</dt><dd>Foundations</dd>
+                <dt>Duration</dt><dd>2 days (16 hours)</dd>
+                <dt>For</dt><dd>Engineers with 4 to 8 years' experience</dd>
+                <dt>Group size</dt><dd>12 to 15</dd>
+              </dl></template>
+          </li>
+          <li class="bk-cx__card" data-track="foundations" data-aud="senior" data-find="systems engineering fundamentals: advanced everything in basic, plus stakeholder value analysis, trade studies, moes and mops, configuration and risk management, mbse and an se management plan. foundations senior practitioners and decision makers, 8 to 12 years' experience">
+            <button type="button" class="bk-cx__open" aria-haspopup="dialog" data-cx-open="crs-02">
+              <span class="bk-cx__media">
+                <img src="../../assets/img/stock/crs-02.jpg" alt="Engineer working on a laptop in an office" width="800" height="560" loading="lazy" decoding="async">
+                <span class="bk-cx__ov"><small>Foundations</small><span>28 hours · 12 to 15 people</span></span>
+                <span class="bk-cx__play"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>
+              </span>
+              <span class="bk-cx__title">Systems Engineering Fundamentals: Advanced</span>
+              <span class="bk-cx__meta">Course, 28 hours</span>
+            </button>
+            <template id="crs-02-d"><p>Everything in Basic, plus stakeholder value analysis, trade studies, MoEs and MoPs, configuration and risk management, MBSE and an SE management plan.</p>
+              <dl>
+                <dt>Track</dt><dd>Foundations</dd>
+                <dt>Duration</dt><dd>28 hours (virtual), plus an optional 12-hour capstone project on a real work problem</dd>
+                <dt>For</dt><dd>Senior practitioners and decision makers, 8 to 12 years' experience</dd>
+                <dt>Group size</dt><dd>12 to 15</dd>
+              </dl></template>
+          </li>
+          <li class="bk-cx__card" data-track="foundations" data-aud="students" data-find="systems engineering fundamentals for students the full lifecycle from first principles, with hands-on exercises. foundations students and graduates with no work experience">
+            <button type="button" class="bk-cx__open" aria-haspopup="dialog" data-cx-open="crs-03">
+              <span class="bk-cx__media">
+                <img src="../../assets/img/stock/crs-03.jpg" alt="Students and a teacher in a computer classroom" width="800" height="560" loading="lazy" decoding="async">
+                <span class="bk-cx__ov"><small>Foundations</small><span>16 hours</span></span>
+                <span class="bk-cx__play"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>
+              </span>
+              <span class="bk-cx__title">Systems Engineering Fundamentals for Students</span>
+              <span class="bk-cx__meta">Course, 16 hours</span>
+            </button>
+            <template id="crs-03-d"><p>The full lifecycle from first principles, with hands-on exercises.</p>
+              <dl>
+                <dt>Track</dt><dd>Foundations</dd>
+                <dt>Duration</dt><dd>16 hours (4 hours a day)</dd>
+                <dt>For</dt><dd>Students and graduates with no work experience</dd>
+                <dt>Group size</dt><dd><span class="bk-todo">[To confirm]</span></dd>
+              </dl></template>
+          </li>
+        </ul>
       </div>
-    </div>
-    <div class="bk-track">
-      <div class="bk-track__head"><h3>Masterclasses</h3><span>For depth in one discipline</span></div>
-      <div class="bk-courses">
-        <article class="bk-course">
-          <strong>Requirements Engineering Masterclass</strong>
-          <p>Types of requirements, analysis and flow-down, verification, and managing requirements in documents and tools.</p>
-          <dl>
-            <dt>Duration</dt><dd>3 days (24 hours). Also as a 1-day (8-hour) version</dd>
-            <dt>For</dt><dd>Engineers who write or manage requirements</dd>
-            <dt>Group size</dt><dd>8 to 10</dd>
-          </dl>
-        </article>
-        <article class="bk-course">
-          <strong>Architecture Masterclass</strong>
-          <p>Platform architecture, functional, logical and physical architecture, dependency matrices, concept selection and trade studies.</p>
-          <dl>
-            <dt>Duration</dt><dd>2 days (16 hours)</dd>
-            <dt>For</dt><dd>Engineers moving into architecture roles</dd>
-            <dt>Group size</dt><dd>8 to 10</dd>
-          </dl>
-        </article>
-        <article class="bk-course">
-          <strong>Systems Engineering RFLP Workshop</strong>
-          <p>The Requirements, Functional, Logical and Physical method, applied step by step to a system from your domain.</p>
-          <dl>
-            <dt>Duration</dt><dd>20 hours</dd>
-            <dt>For</dt><dd>Engineering teams</dd>
-            <dt>Group size</dt><dd><span class="bk-todo">[To confirm]</span></dd>
-          </dl>
-        </article>
+      <div class="bk-cx__group" data-group="leadership">
+        <h3 class="bk-cx__gh"><button type="button" class="bk-cx__acc" aria-expanded="false" aria-controls="cx-leadership"><span>Leadership<small>For managers who plan and govern the practice</small></span><i aria-hidden="true"></i></button></h3>
+        <ul class="bk-cx__grid" id="cx-leadership">
+          <li class="bk-cx__card" data-track="leadership" data-aud="leaders" data-find="systems engineering overview for leadership the value of se, key artefacts across the lifecycle, and what it takes to adopt se, including for legacy systems. leadership managers and leaders">
+            <button type="button" class="bk-cx__open" aria-haspopup="dialog" data-cx-open="crs-04">
+              <span class="bk-cx__media">
+                <img src="../../assets/img/stock/crs-04.jpg" alt="Manager in a suit holding a laptop" width="800" height="560" loading="lazy" decoding="async">
+                <span class="bk-cx__ov"><small>Leadership</small><span>12 hours · Up to 12 people</span></span>
+                <span class="bk-cx__play"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>
+              </span>
+              <span class="bk-cx__title">Systems Engineering Overview for Leadership</span>
+              <span class="bk-cx__meta">Course, 12 hours</span>
+            </button>
+            <template id="crs-04-d"><p>The value of SE, key artefacts across the lifecycle, and what it takes to adopt SE, including for legacy systems.</p>
+              <dl>
+                <dt>Track</dt><dd>Leadership</dd>
+                <dt>Duration</dt><dd>12 hours</dd>
+                <dt>For</dt><dd>Managers and leaders</dd>
+                <dt>Group size</dt><dd>Up to 12</dd>
+              </dl></template>
+          </li>
+          <li class="bk-cx__card" data-track="leadership" data-aud="leaders" data-find="systems engineering overview for project managers how se activities change project outcomes, and how se and project management work together. leadership project managers">
+            <button type="button" class="bk-cx__open" aria-haspopup="dialog" data-cx-open="crs-05">
+              <span class="bk-cx__media">
+                <img src="../../assets/img/stock/crs-05.jpg" alt="Manager in a suit holding a laptop" width="800" height="560" loading="lazy" decoding="async">
+                <span class="bk-cx__ov"><small>Leadership</small><span>1 day · Up to 16 people</span></span>
+                <span class="bk-cx__play"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>
+              </span>
+              <span class="bk-cx__title">Systems Engineering Overview for Project Managers</span>
+              <span class="bk-cx__meta">Course, 1 day</span>
+            </button>
+            <template id="crs-05-d"><p>How SE activities change project outcomes, and how SE and project management work together.</p>
+              <dl>
+                <dt>Track</dt><dd>Leadership</dd>
+                <dt>Duration</dt><dd>1 day, in person</dd>
+                <dt>For</dt><dd>Project managers</dd>
+                <dt>Group size</dt><dd>Up to 16</dd>
+              </dl></template>
+          </li>
+        </ul>
       </div>
-    </div>
-    <div class="bk-track">
-      <div class="bk-track__head"><h3>Model-Based Systems Engineering</h3><span>Hands-on modelling in the tools teams use</span></div>
-      <div class="bk-courses">
-        <article class="bk-course">
-          <strong>MBSE with SysML</strong>
-          <p>Black-box and white-box analysis in SysML: requirements, use cases, structure, behaviour, parametrics and verification, with simulation exercises.</p>
-          <dl>
-            <dt>Duration</dt><dd>4 days. Also as a 3.5-day workshop</dd>
-            <dt>For</dt><dd>Engineers starting MBSE</dd>
-            <dt>Group size</dt><dd>10 to 12</dd>
-          </dl>
-        </article>
-        <article class="bk-course">
-          <strong>MBSE with Capella</strong>
-          <p>Operational analysis, system analysis, and logical and physical architecture in Capella, with end-to-end traceability.</p>
-          <dl>
-            <dt>Duration</dt><dd>4 days</dd>
-            <dt>For</dt><dd>Graduates and engineers new to Capella</dd>
-            <dt>Group size</dt><dd>Up to 12</dd>
-          </dl>
-        </article>
-        <article class="bk-course">
-          <strong>SysML and UML for Embedded Automotive Software</strong>
-          <p>SysML and UML for software-heavy vehicle systems, including variant management with model-based product line engineering.</p>
-          <dl>
-            <dt>Duration</dt><dd>24 hours</dd>
-            <dt>For</dt><dd>Automotive software and systems engineers</dd>
-            <dt>Group size</dt><dd>12 to 15</dd>
-          </dl>
-        </article>
-        <article class="bk-course">
-          <strong>Introduction to SysML with Enterprise Architect</strong>
-          <p>Reading and building SysML diagrams in Sparx Enterprise Architect, with discussion of participants' live projects.</p>
-          <dl>
-            <dt>Duration</dt><dd>12 hours</dd>
-            <dt>For</dt><dd>Engineers who need to read and contribute to models</dd>
-            <dt>Group size</dt><dd>12 to 15</dd>
-          </dl>
-        </article>
-        <article class="bk-course">
-          <strong>SysML with IBM Rhapsody</strong>
-          <p>The MBSE with SysML course, taught in Rhapsody.</p>
-          <dl>
-            <dt>Duration</dt><dd>24 hours (5 half days)</dd>
-            <dt>For</dt><dd>Teams working in Rhapsody</dd>
-            <dt>Group size</dt><dd>15 to 18</dd>
-          </dl>
-        </article>
+      <div class="bk-cx__group" data-group="masterclasses">
+        <h3 class="bk-cx__gh"><button type="button" class="bk-cx__acc" aria-expanded="false" aria-controls="cx-masterclasses"><span>Masterclasses<small>For depth in one discipline</small></span><i aria-hidden="true"></i></button></h3>
+        <ul class="bk-cx__grid" id="cx-masterclasses">
+          <li class="bk-cx__card" data-track="masterclasses" data-aud="engineers" data-find="requirements engineering masterclass types of requirements, analysis and flow-down, verification, and managing requirements in documents and tools. masterclasses engineers who write or manage requirements">
+            <button type="button" class="bk-cx__open" aria-haspopup="dialog" data-cx-open="crs-06">
+              <span class="bk-cx__media">
+                <img src="../../assets/img/stock/crs-06.jpg" alt="Engineer writing notes at a table" width="800" height="560" loading="lazy" decoding="async">
+                <span class="bk-cx__ov"><small>Masterclasses</small><span>3 days · 8 to 10 people</span></span>
+                <span class="bk-cx__play"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>
+              </span>
+              <span class="bk-cx__title">Requirements Engineering Masterclass</span>
+              <span class="bk-cx__meta">Course, 3 days</span>
+            </button>
+            <template id="crs-06-d"><p>Types of requirements, analysis and flow-down, verification, and managing requirements in documents and tools.</p>
+              <dl>
+                <dt>Track</dt><dd>Masterclasses</dd>
+                <dt>Duration</dt><dd>3 days (24 hours). Also as a 1-day (8-hour) version</dd>
+                <dt>For</dt><dd>Engineers who write or manage requirements</dd>
+                <dt>Group size</dt><dd>8 to 10</dd>
+              </dl></template>
+          </li>
+          <li class="bk-cx__card" data-track="masterclasses" data-aud="engineers" data-find="architecture masterclass platform architecture, functional, logical and physical architecture, dependency matrices, concept selection and trade studies. masterclasses engineers moving into architecture roles">
+            <button type="button" class="bk-cx__open" aria-haspopup="dialog" data-cx-open="crs-07">
+              <span class="bk-cx__media">
+                <img src="../../assets/img/stock/crs-07.jpg" alt="Participants drawing on charts during a workshop" width="800" height="560" loading="lazy" decoding="async">
+                <span class="bk-cx__ov"><small>Masterclasses</small><span>2 days · 8 to 10 people</span></span>
+                <span class="bk-cx__play"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>
+              </span>
+              <span class="bk-cx__title">Architecture Masterclass</span>
+              <span class="bk-cx__meta">Course, 2 days</span>
+            </button>
+            <template id="crs-07-d"><p>Platform architecture, functional, logical and physical architecture, dependency matrices, concept selection and trade studies.</p>
+              <dl>
+                <dt>Track</dt><dd>Masterclasses</dd>
+                <dt>Duration</dt><dd>2 days (16 hours)</dd>
+                <dt>For</dt><dd>Engineers moving into architecture roles</dd>
+                <dt>Group size</dt><dd>8 to 10</dd>
+              </dl></template>
+          </li>
+          <li class="bk-cx__card" data-track="masterclasses" data-aud="engineers" data-find="systems engineering rflp workshop the requirements, functional, logical and physical method, applied step by step to a system from your domain. masterclasses engineering teams">
+            <button type="button" class="bk-cx__open" aria-haspopup="dialog" data-cx-open="crs-08">
+              <span class="bk-cx__media">
+                <img src="../../assets/img/stock/crs-08.jpg" alt="Participants working on the floor during a workshop" width="800" height="560" loading="lazy" decoding="async">
+                <span class="bk-cx__ov"><small>Masterclasses</small><span>20 hours</span></span>
+                <span class="bk-cx__play"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>
+              </span>
+              <span class="bk-cx__title">Systems Engineering RFLP Workshop</span>
+              <span class="bk-cx__meta">Course, 20 hours</span>
+            </button>
+            <template id="crs-08-d"><p>The Requirements, Functional, Logical and Physical method, applied step by step to a system from your domain.</p>
+              <dl>
+                <dt>Track</dt><dd>Masterclasses</dd>
+                <dt>Duration</dt><dd>20 hours</dd>
+                <dt>For</dt><dd>Engineering teams</dd>
+                <dt>Group size</dt><dd><span class="bk-todo">[To confirm]</span></dd>
+              </dl></template>
+          </li>
+        </ul>
       </div>
-    </div>
-    <div class="bk-track">
-      <div class="bk-track__head"><h3>Certification</h3><span>With Certification Training International (CTI)</span></div>
-      <div class="bk-courses">
-        <article class="bk-course">
-          <strong>INCOSE SEP Exam Preparation</strong>
-          <p>The INCOSE Systems Engineering Handbook, with practice exams and Q&amp;A to prepare for the SEP knowledge exam. <span class="bk-todo">[Check the course uses the current Handbook edition.]</span></p>
-          <dl>
-            <dt>Duration</dt><dd>4 days, plus 1 bonus day</dd>
-            <dt>For</dt><dd>Professionals preparing for INCOSE certification</dd>
-            <dt>Format</dt><dd>Virtual</dd>
-          </dl>
-        </article>
+      <div class="bk-cx__group" data-group="model-based-systems-engineering">
+        <h3 class="bk-cx__gh"><button type="button" class="bk-cx__acc" aria-expanded="false" aria-controls="cx-model-based-systems-engineering"><span>Model-Based Systems Engineering<small>Hands-on modelling in the tools teams use</small></span><i aria-hidden="true"></i></button></h3>
+        <ul class="bk-cx__grid" id="cx-model-based-systems-engineering">
+          <li class="bk-cx__card" data-track="model-based-systems-engineering" data-aud="engineers" data-find="mbse with sysml black-box and white-box analysis in sysml: requirements, use cases, structure, behaviour, parametrics and verification, with simulation exercises. model-based systems engineering engineers starting mbse">
+            <button type="button" class="bk-cx__open" aria-haspopup="dialog" data-cx-open="crs-09">
+              <span class="bk-cx__media">
+                <img src="../../assets/img/stock/crs-09.jpg" alt="Engineer working on a laptop in an office" width="800" height="560" loading="lazy" decoding="async">
+                <span class="bk-cx__ov"><small>MBSE</small><span>4 days · 10 to 12 people</span></span>
+                <span class="bk-cx__play"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>
+              </span>
+              <span class="bk-cx__title">MBSE with SysML</span>
+              <span class="bk-cx__meta">Course, 4 days</span>
+            </button>
+            <template id="crs-09-d"><p>Black-box and white-box analysis in SysML: requirements, use cases, structure, behaviour, parametrics and verification, with simulation exercises.</p>
+              <dl>
+                <dt>Track</dt><dd>Model-Based Systems Engineering</dd>
+                <dt>Duration</dt><dd>4 days. Also as a 3.5-day workshop</dd>
+                <dt>For</dt><dd>Engineers starting MBSE</dd>
+                <dt>Group size</dt><dd>10 to 12</dd>
+              </dl></template>
+          </li>
+          <li class="bk-cx__card" data-track="model-based-systems-engineering" data-aud="engineers" data-find="mbse with capella operational analysis, system analysis, and logical and physical architecture in capella, with end-to-end traceability. model-based systems engineering graduates and engineers new to capella">
+            <button type="button" class="bk-cx__open" aria-haspopup="dialog" data-cx-open="crs-10">
+              <span class="bk-cx__media">
+                <img src="../../assets/img/stock/crs-10.jpg" alt="Students at desks in a classroom" width="800" height="560" loading="lazy" decoding="async">
+                <span class="bk-cx__ov"><small>MBSE</small><span>4 days · Up to 12 people</span></span>
+                <span class="bk-cx__play"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>
+              </span>
+              <span class="bk-cx__title">MBSE with Capella</span>
+              <span class="bk-cx__meta">Course, 4 days</span>
+            </button>
+            <template id="crs-10-d"><p>Operational analysis, system analysis, and logical and physical architecture in Capella, with end-to-end traceability.</p>
+              <dl>
+                <dt>Track</dt><dd>Model-Based Systems Engineering</dd>
+                <dt>Duration</dt><dd>4 days</dd>
+                <dt>For</dt><dd>Graduates and engineers new to Capella</dd>
+                <dt>Group size</dt><dd>Up to 12</dd>
+              </dl></template>
+          </li>
+          <li class="bk-cx__card" data-track="model-based-systems-engineering" data-aud="engineers" data-find="sysml and uml for embedded automotive software sysml and uml for software-heavy vehicle systems, including variant management with model-based product line engineering. model-based systems engineering automotive software and systems engineers">
+            <button type="button" class="bk-cx__open" aria-haspopup="dialog" data-cx-open="crs-11">
+              <span class="bk-cx__media">
+                <img src="../../assets/img/stock/crs-11.jpg" alt="Engineer working on a laptop" width="800" height="560" loading="lazy" decoding="async">
+                <span class="bk-cx__ov"><small>MBSE</small><span>24 hours · 12 to 15 people</span></span>
+                <span class="bk-cx__play"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>
+              </span>
+              <span class="bk-cx__title">SysML and UML for Embedded Automotive Software</span>
+              <span class="bk-cx__meta">Course, 24 hours</span>
+            </button>
+            <template id="crs-11-d"><p>SysML and UML for software-heavy vehicle systems, including variant management with model-based product line engineering.</p>
+              <dl>
+                <dt>Track</dt><dd>Model-Based Systems Engineering</dd>
+                <dt>Duration</dt><dd>24 hours</dd>
+                <dt>For</dt><dd>Automotive software and systems engineers</dd>
+                <dt>Group size</dt><dd>12 to 15</dd>
+              </dl></template>
+          </li>
+          <li class="bk-cx__card" data-track="model-based-systems-engineering" data-aud="engineers" data-find="introduction to sysml with enterprise architect reading and building sysml diagrams in sparx enterprise architect, with discussion of participants' live projects. model-based systems engineering engineers who need to read and contribute to models">
+            <button type="button" class="bk-cx__open" aria-haspopup="dialog" data-cx-open="crs-12">
+              <span class="bk-cx__media">
+                <img src="../../assets/img/stock/crs-12.jpg" alt="Engineer working at a desk with a laptop and a globe" width="800" height="560" loading="lazy" decoding="async">
+                <span class="bk-cx__ov"><small>MBSE</small><span>12 hours · 12 to 15 people</span></span>
+                <span class="bk-cx__play"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>
+              </span>
+              <span class="bk-cx__title">Introduction to SysML with Enterprise Architect</span>
+              <span class="bk-cx__meta">Course, 12 hours</span>
+            </button>
+            <template id="crs-12-d"><p>Reading and building SysML diagrams in Sparx Enterprise Architect, with discussion of participants' live projects.</p>
+              <dl>
+                <dt>Track</dt><dd>Model-Based Systems Engineering</dd>
+                <dt>Duration</dt><dd>12 hours</dd>
+                <dt>For</dt><dd>Engineers who need to read and contribute to models</dd>
+                <dt>Group size</dt><dd>12 to 15</dd>
+              </dl></template>
+          </li>
+          <li class="bk-cx__card" data-track="model-based-systems-engineering" data-aud="engineers" data-find="sysml with ibm rhapsody the mbse with sysml course, taught in rhapsody. model-based systems engineering teams working in rhapsody">
+            <button type="button" class="bk-cx__open" aria-haspopup="dialog" data-cx-open="crs-13">
+              <span class="bk-cx__media">
+                <img src="../../assets/img/stock/crs-13.jpg" alt="Engineer working on a laptop in a bright room" width="800" height="560" loading="lazy" decoding="async">
+                <span class="bk-cx__ov"><small>MBSE</small><span>24 hours · 15 to 18 people</span></span>
+                <span class="bk-cx__play"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>
+              </span>
+              <span class="bk-cx__title">SysML with IBM Rhapsody</span>
+              <span class="bk-cx__meta">Course, 24 hours</span>
+            </button>
+            <template id="crs-13-d"><p>The MBSE with SysML course, taught in Rhapsody.</p>
+              <dl>
+                <dt>Track</dt><dd>Model-Based Systems Engineering</dd>
+                <dt>Duration</dt><dd>24 hours (5 half days)</dd>
+                <dt>For</dt><dd>Teams working in Rhapsody</dd>
+                <dt>Group size</dt><dd>15 to 18</dd>
+              </dl></template>
+          </li>
+        </ul>
       </div>
+      <div class="bk-cx__group" data-group="certification">
+        <h3 class="bk-cx__gh"><button type="button" class="bk-cx__acc" aria-expanded="false" aria-controls="cx-certification"><span>Certification<small>With Certification Training International (CTI)</small></span><i aria-hidden="true"></i></button></h3>
+        <ul class="bk-cx__grid" id="cx-certification">
+          <li class="bk-cx__card" data-track="certification" data-aud="senior" data-find="incose sep exam preparation the incose systems engineering handbook, with practice exams and q&amp;a to prepare for the sep knowledge exam.  certification professionals preparing for incose certification">
+            <button type="button" class="bk-cx__open" aria-haspopup="dialog" data-cx-open="crs-14">
+              <span class="bk-cx__media">
+                <img src="../../assets/img/stock/crs-14.jpg" alt="Two people writing at a table" width="800" height="560" loading="lazy" decoding="async">
+                <span class="bk-cx__ov"><small>Certification</small><span>4 days</span></span>
+                <span class="bk-cx__play"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>
+              </span>
+              <span class="bk-cx__title">INCOSE SEP Exam Preparation</span>
+              <span class="bk-cx__meta">Course, 4 days</span>
+            </button>
+            <template id="crs-14-d"><p>The INCOSE Systems Engineering Handbook, with practice exams and Q&amp;A to prepare for the SEP knowledge exam. <span class="bk-todo">[Check the course uses the current Handbook edition.]</span></p>
+              <dl>
+                <dt>Track</dt><dd>Certification</dd>
+                <dt>Duration</dt><dd>4 days, plus 1 bonus day</dd>
+                <dt>For</dt><dd>Professionals preparing for INCOSE certification</dd>
+                <dt>Format</dt><dd>Virtual</dd>
+              </dl></template>
+          </li>
+        </ul>
+      </div>
+      </div>
+      <p class="bk-empty" data-cx-empty hidden>No course matches that search. Try another word, or <a href="../../index.html#contact">ask us about a course</a>.</p>
     </div>
+    <dialog class="bk-dialog bk-cx__dlg" id="dlg-course" aria-labelledby="dlg-course-h">
+      <div class="bk-dialog__head"><h3 id="dlg-course-h">Course</h3><button type="button" class="bk-dialog__close" aria-label="Close"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="2" fill="none"/></svg></button></div>
+      <div class="bk-cx__dbody">
+        <img src="" alt="" width="800" height="560" data-cx-dimg>
+        <div data-cx-dtext></div>
+        <div class="bk-cx__dfoot"><a class="bk-btn" href="../../services/training/calendar/index.html">See course dates</a><a class="bk-btn bk-btn--line" href="../../index.html#contact">Plan an in-house programme</a></div>
+      </div>
+    </dialog>
     <p class="bk-extra"><strong>MBSE add-on modules</strong> (4 hours each, on request): model management and reuse at scale, parametric analysis, and customising SysML with stereotypes and value types.</p>
     <div class="bk-related" style="margin-top:40px">
       <div class="bk-related__col" style="grid-column:span 2"><h3>Also available on request</h3><div class="bk-chiplinks"><span>Interface Management</span><span>System Behavioural Modelling and Analysis</span><span>Integration, Verification and Validation</span><span>System Safety, Security, Risk, Reliability and Resilience</span><span>Systems Thinking</span><span>System Dynamics Modelling</span><span>System of Systems Engineering</span><span>Mission Engineering</span></div></div>
@@ -465,7 +614,7 @@
       <span>© 2026 BlueKei Solutions</span>
       <nav aria-label="Legal"><a href="#">Privacy Policy</a><a href="#">Terms and Conditions</a><a href="#">Refund and Cancellation Policy</a></nav>
     </div>
-    <p class="bk-credit">Stand-in photos from <a href="https://unsplash.com/?utm_source=bluekei&amp;utm_medium=referral">Unsplash</a> by <a href="https://unsplash.com/@adhitya_2505?utm_source=bluekei&amp;utm_medium=referral">Adhitya Sibikumar</a>, <a href="https://unsplash.com/@poddarcollegejpr?utm_source=bluekei&amp;utm_medium=referral">Poddar Group of Institutions</a>, <a href="https://unsplash.com/@tiklu01?utm_source=bluekei&amp;utm_medium=referral">Nanda Das</a>, <a href="https://unsplash.com/@cimthooghly?utm_source=bluekei&amp;utm_medium=referral">CIMT Hooghly</a>, <a href="https://unsplash.com/@iamsupergilbert?utm_source=bluekei&amp;utm_medium=referral">Gilbert Pagunaling</a>, <a href="https://unsplash.com/@equalstock?utm_source=bluekei&amp;utm_medium=referral">EqualStock</a>.</p>
+    <p class="bk-credit">Stand-in photos from <a href="https://unsplash.com/?utm_source=bluekei&amp;utm_medium=referral">Unsplash</a> by <a href="https://unsplash.com/@adhitya_2505?utm_source=bluekei&amp;utm_medium=referral">Adhitya Sibikumar</a>, <a href="https://unsplash.com/@poddarcollegejpr?utm_source=bluekei&amp;utm_medium=referral">Poddar Group of Institutions</a>, <a href="https://unsplash.com/@tiklu01?utm_source=bluekei&amp;utm_medium=referral">Nanda Das</a>, <a href="https://unsplash.com/@cimthooghly?utm_source=bluekei&amp;utm_medium=referral">CIMT Hooghly</a>, <a href="https://unsplash.com/@iamsupergilbert?utm_source=bluekei&amp;utm_medium=referral">Gilbert Pagunaling</a>, <a href="https://unsplash.com/@equalstock?utm_source=bluekei&amp;utm_medium=referral">EqualStock</a>, <a href="https://unsplash.com/@ofspace?utm_source=bluekei&amp;utm_medium=referral">Ofspace LLC</a>, <a href="https://unsplash.com/@kelumchathu?utm_source=bluekei&amp;utm_medium=referral">Kelum Chathuranga</a>, <a href="https://unsplash.com/@gauravtiwariweb?utm_source=bluekei&amp;utm_medium=referral">Gaurav Tiwari</a>, <a href="https://unsplash.com/@poddarbschool12?utm_source=bluekei&amp;utm_medium=referral">Poddar Business School</a>, <a href="https://unsplash.com/@fotospk?utm_source=bluekei&amp;utm_medium=referral">Fotos</a>, <a href="https://unsplash.com/@anjanvij?utm_source=bluekei&amp;utm_medium=referral">Anjan</a>, <a href="https://unsplash.com/@yogendras31?utm_source=bluekei&amp;utm_medium=referral">Yogendra Singh</a>, <a href="https://unsplash.com/@prayagraj_meri_jaan_?utm_source=bluekei&amp;utm_medium=referral">Faisal Qureshi</a>, <a href="https://unsplash.com/@aksangai?utm_source=bluekei&amp;utm_medium=referral">Ashish Sangai</a>.</p>
   </div>
 </footer>
 
