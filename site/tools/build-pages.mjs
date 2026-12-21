@@ -673,7 +673,7 @@ const COURSES = [
 ];
 
 const training = {
-  key: "training", el: "Training", bodyClass: "bk-bg-white", closeImg: "close-training.jpg", tag: "Training", noPath: true, leadBelow: true, bg: ["assets/img/stock/training-hero.jpg", 2400, 1600], credits: [["adhitya_2505", "Adhitya Sibikumar"], ["poddarcollegejpr", "Poddar Group of Institutions"], ["tiklu01", "Nanda Das"], ["cimthooghly", "CIMT Hooghly"], ["iamsupergilbert", "Gilbert Pagunaling"], ["equalstock", "EqualStock"], ["ofspace", "Ofspace LLC"], ["kelumchathu", "Kelum Chathuranga"], ["gauravtiwariweb", "Gaurav Tiwari"], ["poddarbschool12", "Poddar Business School"], ["fotospk", "Fotos"], ["anjanvij", "Anjan"], ["yogendras31", "Yogendra Singh"], ["prayagraj_meri_jaan_", "Faisal Qureshi"], ["aksangai", "Ashish Sangai"]], serviceName: "Systems Engineering and MBSE Training",
+  key: "training", el: "Training", bodyClass: "bk-bg-white", closeImg: "close-training.jpg", tag: "Training", noPath: true, leadBelow: true, bg: ["assets/img/stock/training-hero.jpg", 2400, 1600], credits: [["adhitya_2505", "Adhitya Sibikumar"], ["poddarcollegejpr", "Poddar Group of Institutions"], ["tiklu01", "Nanda Das"], ["cimthooghly", "CIMT Hooghly"], ["iamsupergilbert", "Gilbert Pagunaling"], ["equalstock", "EqualStock"], ["ofspace", "Ofspace LLC"], ["kelumchathu", "Kelum Chathuranga"], ["gauravtiwariweb", "Gaurav Tiwari"], ["poddarbschool12", "Poddar Business School"], ["fotospk", "Fotos"], ["anjanvij", "Anjan"], ["yogendras31", "Yogendra Singh"], ["prayagraj_meri_jaan_", "Faisal Qureshi"], ["aksangai", "Ashish Sangai"], ["theunmistakables", "The Unmistakables"]], serviceName: "Systems Engineering and MBSE Training",
   metaTitle: "Systems Engineering and MBSE Training | BlueKei",
   metaDescription: "Systems Engineering and MBSE training in India for engineers and leaders. Hands-on courses, SysML, INCOSE SEP exam prep and in-house programmes.",
   crumbs: [["Home", "index.html"], ["Services", URL.services], ["Training"]],
@@ -727,7 +727,7 @@ const CX_ALT = [
   "Manager in a suit holding a laptop", "Manager in a suit holding a laptop", "Engineer writing notes at a table",
   "Participants drawing on charts during a workshop", "Participants working on the floor during a workshop", "Engineer working on a laptop in an office",
   "Students at desks in a classroom", "Engineer working on a laptop", "Engineer working at a desk with a laptop and a globe",
-  "Engineer working on a laptop in a bright room", "Two people writing at a table",
+  "Engineer working on a laptop in a bright room", "Professional with a laptop and notes, preparing at his desk",
 ];
 const cxSlug = (x) => x.toLowerCase().replace(/[^a-z]+/g, "-").replace(/^-|-$/g, "");
 const cxPlay = `<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>`;
