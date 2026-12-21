@@ -432,6 +432,19 @@
       if (hoverable) c.addEventListener('mouseenter', function () { pick(k); });
     });
     dots.forEach(function (d, k) { d.addEventListener('click', function () { pick(k); }); });
+    /* Loop: move to the next challenge every 3.5s while the section is on screen.
+       Pauses while the pointer is over the cards or a card has focus. */
+    if (!reduce) {
+      var held = false, inView = false;
+      var area = chx.closest('.hs-challenges') || chx;
+      area.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') held = true; });
+      area.addEventListener('pointerleave', function () { held = false; });
+      area.addEventListener('focusin', function () { held = true; });
+      area.addEventListener('focusout', function () { held = false; });
+      if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { inView = en[0].isIntersecting; }, { threshold: 0.35 }).observe(chx);
+      else inView = true;
+      setInterval(function () { if (inView && !held && !document.hidden) pick((cur + 1) % chCards.length); }, 3500);
+    }
   }
 })();
 
