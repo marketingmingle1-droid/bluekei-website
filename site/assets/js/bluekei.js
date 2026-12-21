@@ -162,6 +162,24 @@
   }
 
   /* Service pages: areas stack carousel. --d is each card's place: 0 = active, 1..n-1 = waiting in the stack on the left */
+  document.querySelectorAll("[data-gacc]").forEach(function (acc) {
+    var items = Array.prototype.slice.call(acc.querySelectorAll(".bk-gacc__item"));
+    var imgs = acc.querySelectorAll(".bk-gacc__media img");
+    function open(n) {
+      items.forEach(function (it, i) {
+        var on = i === n;
+        it.classList.toggle("is-open", on);
+        it.querySelector(".bk-gacc__btn").setAttribute("aria-expanded", on ? "true" : "false");
+        if (imgs[i]) imgs[i].classList.toggle("is-on", on);
+      });
+    }
+    items.forEach(function (it, i) {
+      it.querySelector(".bk-gacc__btn").addEventListener("click", function () {
+        if (!it.classList.contains("is-open")) open(i);
+      });
+    });
+    acc.classList.add("is-ready");
+  });
   document.querySelectorAll("[data-ast]").forEach(function (ast) {
     var items = Array.prototype.slice.call(ast.querySelectorAll(".bk-ast__item"));
     var n = items.length, cur = 0, status = ast.querySelector("[data-ast-status]");

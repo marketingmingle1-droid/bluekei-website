@@ -252,14 +252,29 @@ function whoFor(page) {
     </div>`);
 }
 
+const GET_IMG = {
+  consulting: ["get-c1.jpg", "get-c2.jpg", "get-c3.jpg", "get-c4.jpg"],
+  implementation: ["get-i1.jpg", "get-i2.jpg", "get-i3.jpg", "get-i4.jpg", "get-i5.jpg"],
+  training: ["get-t1.jpg", "get-t2.jpg", "get-t3.jpg", "get-t4.jpg"],
+};
+const plus = `<svg class="bk-gacc__ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5v14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
 function gets(page) {
-  const li = page.gets.map(([a, b]) => `<li><strong>${t(a)}</strong>${b ? `<p>${t(b)}</p>` : ""}</li>`).join("\n        ");
-  return sec(`${page.el} / What you get`, "get-h", "", `<div class="bk-duo">
-      <div class="bk-duo__head"><h2 class="bk-h2" id="get-h">${page.getsH2}</h2></div>
-      <ol class="bk-gets">
-        ${li}
-      </ol>
-    </div>`).replace('class="bk-section"', 'class="bk-section" style="padding-top:0"');
+  const imgs = GET_IMG[page.key] || [];
+  const src = (i) => `../../assets/img/stock/${imgs[i % imgs.length]}`;
+  const media = page.gets.map((g, i) => `<img src="${src(i)}" alt="" width="1100" height="1300" loading="lazy" decoding="async"${i === 0 ? ' class="is-on"' : ""}>`).join("\n        ");
+  const items = page.gets.map(([a, b], i) => `<div class="bk-gacc__item${i === 0 ? " is-open" : ""}">
+          <h3 class="bk-gacc__h"><button type="button" class="bk-gacc__btn" id="gacc-b${i}" aria-expanded="${i === 0}" aria-controls="gacc-p${i}"><span class="bk-gacc__num">${String(i + 1).padStart(2, "0")}</span><span class="bk-gacc__title">${t(a)}</span>${plus}</button></h3>
+          <div class="bk-gacc__body" id="gacc-p${i}" role="region" aria-labelledby="gacc-b${i}"><div class="bk-gacc__in">${b ? `<p>${t(b)}</p>` : ""}<img class="bk-gacc__thumb" src="${src(i)}" alt="" width="1100" height="1300" loading="lazy" decoding="async"></div></div>
+        </div>`).join("\n        ");
+  return sec(`${page.el} / What you get`, "get-h", "bk-gets-sec", `<div class="bk-head"><h2 class="bk-h2" id="get-h">${page.getsH2}</h2></div>
+    <div class="bk-gacc" data-gacc>
+      <div class="bk-gacc__media" aria-hidden="true">
+        ${media}
+      </div>
+      <div class="bk-gacc__list">
+        ${items}
+      </div>
+    </div>`).replace('class="bk-section', 'style="padding-top:0" class="bk-section');
 }
 
 function focus(page) {
@@ -448,7 +463,7 @@ function write(key, url, html) {
 
 /* ---------------- page data ---------------- */
 const consulting = {
-  key: "consulting", el: "Consulting", tag: "Consulting", noPath: true, leadBelow: true, bg: ["assets/img/stock/consulting-hero.jpg", 2400, 1600], credits: [["theunmistakables", "The Unmistakables"], ["thisisengineering", "ThisisEngineering"], ["lucasyy", "Lucas Liang"], ["qiudexing", "QIU DEXING"], ["jakubzerdzicki", "Jakub Żerdzicki"], ["umby", "Umberto"]], serviceName: "Systems Engineering Consulting",
+  key: "consulting", el: "Consulting", tag: "Consulting", noPath: true, leadBelow: true, bg: ["assets/img/stock/consulting-hero.jpg", 2400, 1600], credits: [["theunmistakables", "The Unmistakables"], ["thisisengineering", "ThisisEngineering"], ["lucasyy", "Lucas Liang"], ["qiudexing", "QIU DEXING"], ["jakubzerdzicki", "Jakub Żerdzicki"], ["umby", "Umberto"], ["vooglam_official", "Vooglam Eyewear"], ["silverkblack", "Vitaly Gariev"]], serviceName: "Systems Engineering Consulting",
   metaTitle: "Systems Engineering Consulting | BlueKei",
   metaDescription: "Systems Engineering consulting for aerospace, defence, automotive, rail and MedTech teams. Gap analysis, SE strategy, roadmaps and MBSE advice.",
   crumbs: [["Home", "index.html"], ["Services", URL.services], ["Consulting"]],
@@ -505,7 +520,7 @@ const consulting = {
 };
 
 const implementation = {
-  key: "implementation", el: "Implementation", tag: "Implementation", noPath: true, leadBelow: true, bg: ["assets/img/stock/implementation-hero.jpg", 2400, 1600], credits: [["gafclickz", "gaf clickz"], ["hero92", "amin khorsand"], ["thisisengineering", "ThisisEngineering"], ["gorillaroi", "Gorilla ROI Data Connector"], ["mikehindle", "Mike Hindle"], ["noa69", "Yuriy Vertikov"]], serviceName: "MBSE and Systems Engineering Implementation",
+  key: "implementation", el: "Implementation", tag: "Implementation", noPath: true, leadBelow: true, bg: ["assets/img/stock/implementation-hero.jpg", 2400, 1600], credits: [["gafclickz", "gaf clickz"], ["hero92", "amin khorsand"], ["thisisengineering", "ThisisEngineering"], ["gorillaroi", "Gorilla ROI Data Connector"], ["mikehindle", "Mike Hindle"], ["noa69", "Yuriy Vertikov"], ["pipesteel", "xing bowen"], ["zvada_photo", "Marina Zvada"], ["mirandanef", "Pedro Miranda"], ["kierinsightarchives", "Kier in Sight Archives"], ["equalstock", "EqualStock"]], serviceName: "MBSE and Systems Engineering Implementation",
   metaTitle: "MBSE and Systems Engineering Implementation | BlueKei",
   metaDescription: "MBSE and Systems Engineering implementation on live programmes. Models, requirements, interfaces and tool links set up with your engineers, not for them.",
   crumbs: [["Home", "index.html"], ["Services", URL.services], ["Implementation"]],
@@ -589,7 +604,7 @@ const COURSES = [
 ];
 
 const training = {
-  key: "training", el: "Training", tag: "Training", noPath: true, leadBelow: true, bg: ["assets/img/stock/training-hero.jpg", 2400, 1600], credits: [["adhitya_2505", "Adhitya Sibikumar"], ["poddarcollegejpr", "Poddar Group of Institutions"]], serviceName: "Systems Engineering and MBSE Training",
+  key: "training", el: "Training", tag: "Training", noPath: true, leadBelow: true, bg: ["assets/img/stock/training-hero.jpg", 2400, 1600], credits: [["adhitya_2505", "Adhitya Sibikumar"], ["poddarcollegejpr", "Poddar Group of Institutions"], ["septian_s09", "Septian setiawan"], ["silverkblack", "Vitaly Gariev"], ["equalstock", "EqualStock"]], serviceName: "Systems Engineering and MBSE Training",
   metaTitle: "Systems Engineering and MBSE Training | BlueKei",
   metaDescription: "Systems Engineering and MBSE training in India for engineers and leaders. Hands-on courses, SysML, INCOSE SEP exam prep and in-house programmes.",
   crumbs: [["Home", "index.html"], ["Services", URL.services], ["Training"]],
