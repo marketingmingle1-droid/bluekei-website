@@ -1932,3 +1932,6 @@ a:hover .bk-link, .bk-link:hover { background-size: 0 1.5px; background-position
   .bk-capcard:hover { background: #143562; border-color: #143562; box-shadow: 0 28px 50px -24px rgba(15,42,78,.6); }
   .bk-capcard:hover .bk-capcard__icon { background: #2B67FF; color: #FFFFFF; }
 }
+/* Service page heroes with a photo: keep the paragraph to a readable width */
+.bk-hero--bg .bk-hero__lead { max-width: 760px; }
+.bk-hero--bg .bk-hero__lead .bk-line { display: inline; }
