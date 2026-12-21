@@ -216,6 +216,18 @@ const introBelow = (p, page) => `<section class="bk-section bk-intro" data-el="$
 ${leadBlock(p, page)}  </div>
 </section>
 `;
+/* Service pages: frosted pill in the hero showing where this service sits (Consulting, Implementation, Training). */
+const SVC_CHIPS = [["consulting", "Consulting", URL.consulting], ["implementation", "Implementation", URL.implementation], ["training", "Training", URL.training]];
+function svcChips(p, page) {
+  if (!SVC_CHIPS.some(([k]) => k === page.key)) return "";
+  const items = SVC_CHIPS.map(([k, name, href], i) => {
+    const here = k === page.key;
+    return `<li><a href="${p}${href}"${here ? ' aria-current="page"' : ""}><img src="${p}assets/img/stock/svc-${k}.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"><span><b>${name}</b><small>${here ? "You are here" : `Step ${i + 1}`}</small></span></a></li>`;
+  }).join('<li class="bk-svcmap__sep" aria-hidden="true">→</li>');
+  return `      <nav class="bk-svcmap" aria-label="Our services"><ol>${items}</ol></nav>
+`;
+}
+
 function hero(p, page) {
   const crumbs = page.crumbs.map(([l, h]) => (h ? `<li><a href="${p}${h}">${l}</a></li>` : `<li aria-current="page">${l}</li>`)).join("");
   const path = PATH.map(([k, name, line, href]) =>
@@ -229,7 +241,7 @@ ${page.bg ? `<img class="bk-hero__bgimg" src="${p}${page.bg[0]}" alt="" width="$
       <ol class="bk-crumbs" aria-label="Breadcrumb">${crumbs}</ol>
       ${page.label ? `<p class="bk-hero__label">${page.label}</p>
       ` : ""}<h1 class="bk-h1${page.animateH1 ? " bk-h1--words" : ""}">${page.animateH1 ? splitWords(page.h1) : page.h1}</h1>${page.sub ? `\n      <p class="bk-hero__sub">${t(page.sub)}</p>` : ""}
-${page.leadBelow ? "" : leadBlock(p, page)}      ${second}
+${svcChips(p, page)}${page.leadBelow ? "" : leadBlock(p, page)}      ${second}
     </div>
     ${page.visual ? page.visual : page.noPath ? "" : page.photo ? `<div class="bk-enter-visual bk-hero__photo"><div class="bk-photo"><img src="${p}${page.photo[0]}" alt="${esc(page.photo[1])}" width="${page.photo[2]}" height="${page.photo[3]}" fetchpriority="high"></div></div>` : `<div class="bk-enter-visual bk-stack" style="max-width:none">
       <div class="bk-path">

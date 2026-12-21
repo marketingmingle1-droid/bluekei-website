@@ -2331,3 +2331,24 @@ body.bk-bg-white { background: #FFFFFF; }
 .bk-chiplinks--req button:hover i { background: var(--bk-accent); color: #FFFFFF; }
 .bk-chiplinks--req button:active { transform: scale(.97); }
 .bk-chiplinks--req button:focus-visible { outline: 3px solid var(--bk-accent); outline-offset: 2px; }
+
+/* ---------- Service pages: service map chips in the hero ---------- */
+.bk-svcmap { margin-top: 32px; display: flex; justify-content: center; }
+.bk-svcmap ol { list-style: none; margin: 0; display: flex; align-items: center; gap: 6px; padding: 6px; border-radius: 999px; background: rgba(255,255,255,.16); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,.25); }
+.bk-svcmap a { display: flex; align-items: center; gap: 12px; padding: 6px 18px 6px 6px; border-radius: 999px; color: #FFFFFF; text-decoration: none; text-align: left; transition: background-color var(--bk-fast) ease; }
+.bk-svcmap a:hover { background: rgba(255,255,255,.14); }
+.bk-svcmap a:focus-visible { outline: 3px solid #FFFFFF; outline-offset: 2px; }
+.bk-svcmap img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 2px solid rgba(255,255,255,.6); flex: none; }
+.bk-svcmap b { display: block; font-size: 15px; font-weight: 700; line-height: 1.2; }
+.bk-svcmap small { display: block; font-size: 12px; color: #E4EBF7; margin-top: 2px; }
+.bk-svcmap a[aria-current] { background: #FFFFFF; color: var(--bk-primary); }
+.bk-svcmap a[aria-current] img { border-color: var(--bk-accent); }
+.bk-svcmap a[aria-current] small { color: #C2185B; font-weight: 700; }
+.bk-svcmap__sep { color: rgba(255,255,255,.75); font-size: 15px; }
+@media (max-width: 640px) {
+  .bk-svcmap ol { gap: 2px; padding: 4px; border-radius: 24px; }
+  .bk-svcmap a { flex-direction: column; gap: 4px; padding: 6px 10px; border-radius: 18px; text-align: center; }
+  .bk-svcmap img { width: 40px; height: 40px; }
+  .bk-svcmap b { font-size: 13px; } .bk-svcmap small { font-size: 11px; }
+  .bk-svcmap__sep { display: none; }
+}
