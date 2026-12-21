@@ -269,29 +269,36 @@ function focus(page) {
     </div>`).replace('class="bk-section"', 'class="bk-section" style="padding-top:0"');
 }
 
+const AREA_IMG = {
+  consulting: [["area-c1.jpg", "An engine on a workbench in front of wall-mounted technical drawings"], ["area-c2.jpg", "Laptop showing a 3D model under a desk lamp"], ["area-c3.jpg", "Tablet and 3D printer on a workshop bench"], ["area-c4.jpg", "Glowing ends of optical fibres"]],
+  implementation: [["area-i1.jpg", "Hand marking up a printed engineering layout"], ["area-i2.jpg", "Two monitors with design software on a studio desk"], ["area-i3.jpg", "3D render of a machined part"], ["area-i4.jpg", "Server rack with neatly routed network cables"]],
+};
 function areas(page) {
-  /* 4 cards in a row; each opens a popup (dialog) with the full scope list */
-  const X = '<svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="2" fill="none"/></svg>';
-  const id = (i) => `dlg-area-${page.key}-${i + 1}`;
-  const c = page.areas.map(([a, b], i) => `<article class="bk-area bk-area--pop">
-        <span class="bk-area__num">${String(i + 1).padStart(2, "0")}</span>
-        <h3 class="bk-area__title">${t(a)}</h3>
-        <p>${t(b)}</p>
-        <button type="button" class="bk-area__open" data-dialog="${id(i)}" aria-haspopup="dialog">${page.areasLabel}<span class="bk-sr">: ${t(a)}</span> <span aria-hidden="true">+</span></button>
-      </article>`).join("\n      ");
-  const d = page.areas.map(([a, b, list], i) => `<dialog class="bk-dialog bk-area-dlg" id="${id(i)}" aria-labelledby="${id(i)}-h">
-      <div class="bk-dialog__head"><h3 id="${id(i)}-h">${t(a)}</h3><button type="button" class="bk-dialog__close" aria-label="Close">${X}</button></div>
-      <div class="bk-area-dlg__body">
-        <p>${t(b)}</p>
-        <h4 class="bk-area__label">${page.areasLabel}</h4>
-        <ul>${list.map((x) => `<li>${t(x)}</li>`).join("")}</ul>
-      </div>
-    </dialog>`).join("\n    ");
+  /* Stack carousel: the active area is a photo card with a blue detail panel beside it;
+     the other areas wait in a blurred stack on the left. Prev/next buttons, click a stacked card, arrow keys, swipe. */
+  const imgs = AREA_IMG[page.key] || AREA_IMG.consulting;
+  const n = page.areas.length;
+  const items = page.areas.map(([a, b, list], i) => `<li class="bk-ast__item" data-i="${i}">
+          <div class="bk-ast__poster"><img src="../../assets/img/stock/${imgs[i][0]}" alt="${esc(imgs[i][1])}" width="900" height="1200" loading="lazy"><span class="bk-ast__cap" aria-hidden="true"><small>${String(i + 1).padStart(2, "0")}</small>${t(a)}</span></div>
+          <div class="bk-ast__panel">
+            <h3 class="bk-ast__title">${t(a)}</h3>
+            <p>${t(b)}</p>
+            <h4 class="bk-ast__label">${page.areasLabel}</h4>
+            <ul class="bk-ast__scope">${list.map((x) => `<li>${t(x)}</li>`).join("")}</ul>
+            <span class="bk-ast__count" aria-hidden="true">${String(i + 1).padStart(2, "0")}<small>/${String(n).padStart(2, "0")}</small></span>
+          </div>
+        </li>`).join("\n        ");
+  const arrowL = '<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l-8 8 8 8"/></svg>';
+  const arrowR = '<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4l8 8-8 8"/></svg>';
   return sec(`${page.el} / Areas of expertise`, "focus-h", "bk-areas-sec", `${headRow("", page.areasH2, "focus-h", page.areasLead)}
-    <div class="bk-areas bk-areas--4">
-      ${c}
-    </div>
-    ${d}`).replace('class="bk-section bk-areas-sec"', 'class="bk-section bk-areas-sec" style="padding-top:0"');
+    <div class="bk-ast" data-ast aria-roledescription="carousel" aria-label="${esc(page.areasH2.replace(/<[^>]+>/g, ""))}">
+      <button type="button" class="bk-ast__arrow bk-ast__arrow--prev" data-ast-prev aria-label="Previous area">${arrowL}</button>
+      <ul class="bk-ast__list">
+        ${items}
+      </ul>
+      <button type="button" class="bk-ast__arrow bk-ast__arrow--next" data-ast-next aria-label="Next area">${arrowR}</button>
+      <p class="bk-sr" aria-live="polite" data-ast-status></p>
+    </div>`).replace('class="bk-section bk-areas-sec"', 'class="bk-section bk-areas-sec" style="padding-top:0"');
 }
 
 function runs(page) {
@@ -430,7 +437,7 @@ function write(key, url, html) {
 
 /* ---------------- page data ---------------- */
 const consulting = {
-  key: "consulting", el: "Consulting", tag: "Consulting", noPath: true, leadBelow: true, bg: ["assets/img/stock/consulting-hero.jpg", 2400, 1600], credits: [["theunmistakables", "The Unmistakables"], ["thisisengineering", "ThisisEngineering"]], serviceName: "Systems Engineering Consulting",
+  key: "consulting", el: "Consulting", tag: "Consulting", noPath: true, leadBelow: true, bg: ["assets/img/stock/consulting-hero.jpg", 2400, 1600], credits: [["theunmistakables", "The Unmistakables"], ["thisisengineering", "ThisisEngineering"], ["lucasyy", "Lucas Liang"], ["qiudexing", "QIU DEXING"], ["jakubzerdzicki", "Jakub Żerdzicki"], ["umby", "Umberto"]], serviceName: "Systems Engineering Consulting",
   metaTitle: "Systems Engineering Consulting | BlueKei",
   metaDescription: "Systems Engineering consulting for aerospace, defence, automotive, rail and MedTech teams. Gap analysis, SE strategy, roadmaps and MBSE advice.",
   crumbs: [["Home", "index.html"], ["Services", URL.services], ["Consulting"]],
@@ -487,7 +494,7 @@ const consulting = {
 };
 
 const implementation = {
-  key: "implementation", el: "Implementation", tag: "Implementation", noPath: true, leadBelow: true, bg: ["assets/img/stock/implementation-hero.jpg", 2400, 1600], credits: [["gafclickz", "gaf clickz"], ["hero92", "amin khorsand"]], serviceName: "MBSE and Systems Engineering Implementation",
+  key: "implementation", el: "Implementation", tag: "Implementation", noPath: true, leadBelow: true, bg: ["assets/img/stock/implementation-hero.jpg", 2400, 1600], credits: [["gafclickz", "gaf clickz"], ["hero92", "amin khorsand"], ["thisisengineering", "ThisisEngineering"], ["gorillaroi", "Gorilla ROI Data Connector"], ["mikehindle", "Mike Hindle"], ["noa69", "Yuriy Vertikov"]], serviceName: "MBSE and Systems Engineering Implementation",
   metaTitle: "MBSE and Systems Engineering Implementation | BlueKei",
   metaDescription: "MBSE and Systems Engineering implementation on live programmes. Models, requirements, interfaces and tool links set up with your engineers, not for them.",
   crumbs: [["Home", "index.html"], ["Services", URL.services], ["Implementation"]],

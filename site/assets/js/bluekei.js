@@ -161,10 +161,38 @@
     render(0);
   }
 
-  /* Service pages: a click anywhere on an area card opens its popup */
-  document.querySelectorAll(".bk-area--pop").forEach(function (card) {
-    var b = card.querySelector(".bk-area__open");
-    card.addEventListener("click", function (e) { if (!b.contains(e.target) && !window.getSelection().toString()) b.click(); });
+  /* Service pages: areas stack carousel. --d is each card's place: 0 = active, 1..n-1 = waiting in the stack on the left */
+  document.querySelectorAll("[data-ast]").forEach(function (ast) {
+    var items = Array.prototype.slice.call(ast.querySelectorAll(".bk-ast__item"));
+    var n = items.length, cur = 0, status = ast.querySelector("[data-ast-status]");
+    ast.classList.add("is-ready");
+    function go(k, announce) {
+      cur = (k + n) % n;
+      items.forEach(function (it, i) {
+        var d = (i - cur + n) % n;
+        it.style.setProperty("--d", d);
+        it.classList.toggle("is-active", d === 0);
+        it.setAttribute("aria-hidden", d === 0 ? "false" : "true");
+      });
+      if (announce && status) status.textContent = "Area " + (cur + 1) + " of " + n + ": " + items[cur].querySelector(".bk-ast__title").textContent;
+    }
+    ast.querySelector("[data-ast-prev]").addEventListener("click", function () { go(cur - 1, true); });
+    ast.querySelector("[data-ast-next]").addEventListener("click", function () { go(cur + 1, true); });
+    items.forEach(function (it, i) {
+      it.querySelector(".bk-ast__poster").addEventListener("click", function () { if (i !== cur) go(i, true); });
+    });
+    ast.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") { e.preventDefault(); go(cur + 1, true); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); go(cur - 1, true); }
+    });
+    var x0 = null;
+    ast.addEventListener("pointerdown", function (e) { if (e.pointerType !== "mouse") x0 = e.clientX; });
+    ast.addEventListener("pointerup", function (e) {
+      if (x0 === null) return;
+      var dx = e.clientX - x0; x0 = null;
+      if (Math.abs(dx) > 40) go(cur + (dx < 0 ? 1 : -1), true);
+    });
+    go(0, false);
   });
 
   /* About: cards that open a dialog (recognition, partners). Esc closes natively. */
