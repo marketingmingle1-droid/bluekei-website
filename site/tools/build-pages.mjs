@@ -75,6 +75,7 @@ function navData(p, home) {
       ["Systems Engineering Consulting", h(URL.consulting), "Understand your position. Define the way forward."],
       ["Implementation", h(URL.implementation), "Move from strategy to practical application."],
       ["Training &amp; Capability Development", h(URL.training), "Build engineering capabilities that last."],
+      ["Course dates", h(URL.calendar), "Public courses, online and in person."],
     ]],
     ["Industries", h("index.html#industries"), IND.map(([slug, n]) => [n, h(indUrl(slug))])],
     ["HyperKube", h(URL.hyperkube)],
@@ -82,7 +83,6 @@ function navData(p, home) {
       ["Case studies", h(URL.cases)],
       ["Articles", h(URL.articles)],
       ["News and Events", h(URL.news)],
-      ["Training calendar", h(URL.calendar)],
       ["BlueKei in Action", h(URL.action)],
     ]],
     ["About", h(URL.about), [
@@ -142,6 +142,10 @@ function header(p, current) {
 }
 
 function footer(p, credits) {
+  return footerBlock(p, credits) + footerTail(p);
+}
+/* One footer for every page, homepage and News included (they get it patched in below). */
+function footerBlock(p, credits, creditHtml) {
   const ind = IND.map(([slug, n]) => `<a href="${p}${indUrl(slug)}">${n}</a>`).join("");
   return `<footer class="bk-footer" data-el="Footer">
   <div class="bk-wrap">
@@ -161,10 +165,13 @@ function footer(p, credits) {
       <span>© 2026 BlueKei Solutions</span>
       <nav aria-label="Legal"><a href="#">Privacy Policy</a><a href="#">Terms and Conditions</a><a href="#">Refund and Cancellation Policy</a></nav>
     </div>
-    ${credits ? `<p class="bk-credit">Stand-in photos from <a href="https://unsplash.com/?utm_source=bluekei&amp;utm_medium=referral">Unsplash</a> by ${credits.map(([u, n]) => `<a href="https://unsplash.com/@${u}?utm_source=bluekei&amp;utm_medium=referral">${esc(n)}</a>`).join(", ")}.</p>` : ""}
+    ${credits ? `<p class="bk-credit">Stand-in photos from <a href="https://unsplash.com/?utm_source=bluekei&amp;utm_medium=referral">Unsplash</a> by ${credits.map(([u, n]) => `<a href="https://unsplash.com/@${u}?utm_source=bluekei&amp;utm_medium=referral">${esc(n)}</a>`).join(", ")}.</p>` : creditHtml || ""}
   </div>
 </footer>
-
+`;
+}
+function footerTail(p) {
+  return `
 <dialog class="bk-dialog" id="dlg-contact" aria-labelledby="dlg-contact-h">
   <div class="bk-dialog__head"><h3 id="dlg-contact-h">Book a discussion</h3><button type="button" class="bk-dialog__close" aria-label="Close"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="2" fill="none"/></svg></button></div>
   <form class="bk-form bk-form--flat" novalidate>
@@ -534,7 +541,7 @@ function closingPopup(p, page) {
       <label class="bk-field">Company<input name="company" autocomplete="organization" required><span class="bk-err">Please fill this in.</span></label>
       <label class="bk-field full">What would you like to talk about?<select name="topic" data-topic-select>${topics.map((o) => `<option>${o}</option>`).join("")}</select></label>
       <label class="bk-field full">Tell us a little about your programme<textarea name="message" rows="4"></textarea></label>
-      <div class="bk-form__foot full"><button class="bk-btn" type="submit">Send ${arrow}</button><small>We reply within one working day.</small></div>
+      <div class="bk-form__foot full"><button class="bk-btn" type="submit">Send request</button><small>We reply within one working day.</small></div>
       <p class="bk-form__done" role="status">Thanks. We'll get back to you within one working day.</p>
     </form>
   </dialog>
@@ -716,7 +723,7 @@ const training = {
   sub: "Develop the engineering capabilities your organisation needs to move forward.",
   lead: ["Equip your engineering teams with the methods and hands-on skills to apply Systems Engineering and MBSE on real programmes.", "BlueKei delivers focused engineering training and capability development programmes designed around organisational requirements, technical objectives and real-world engineering applications."],
   cta: ["See course dates", "#courses"],
-  cta2: ["Plan an in-house programme", "index.html#contact"],
+  cta2: ["Book a discussion", "index.html#contact"],
   whoH2: "Training for every level <b>of the team</b>",
   who: [
     "Engineers new to Systems Engineering who need the foundations: the V-model, requirements, architecture and verification.",
@@ -743,7 +750,7 @@ const training = {
     ["Can you train a team on our own projects?", "Yes. In-house programmes use your systems where possible, and coaching can continue on live work after the course."],
   ],
   closeH2: "Build skills that stay <b>with your team.</b>",
-  closeButtons: [["See course dates", "#courses"], ["Plan an in-house programme", "index.html#contact"]],
+  closeButtons: [["See course dates", "#courses"], ["Book a discussion", "index.html#contact"]],
 };
 
 /* Training courses: photo cards (image, track, play-style arrow; title and length below),
@@ -842,7 +849,7 @@ function coursesSection(P = "../../") {
       <div class="bk-cx__dbody">
         <img src="" alt="" width="800" height="560" data-cx-dimg>
         <div data-cx-dtext></div>
-        <div class="bk-cx__dfoot"><a class="bk-btn" href="${P}${URL.calendar}">See course dates</a><a class="bk-btn bk-btn--line" href="${P}index.html#contact">Plan an in-house programme</a></div>
+        <div class="bk-cx__dfoot"><a class="bk-btn" href="${P}${URL.calendar}">See course dates</a><a class="bk-btn bk-btn--line" href="${P}index.html#contact" data-service="Training">Book a discussion</a></div>
       </div>
     </dialog>
     <p class="bk-extra"><strong>MBSE add-on modules</strong> (4 hours each, on request): model management and reuse at scale, parametric analysis, and customising SysML with stereotypes and value types.</p>
@@ -883,7 +890,7 @@ const overview = {
   ],
   closeH2: "Not sure <b>where to start?</b>",
   closeBody: "Tell us about your programme. A senior systems engineer will reply within [1 working day] and suggest the right first step.",
-  closeButtons: [["Book a discussion", "A general discussion"], ["Book a Readiness Assessment", "Readiness Assessment"]],
+  closeButtons: [["Book a discussion", "A general discussion"]],
   closePopup: { img: "assets/img/stock/services-close.jpg" },
 };
 
@@ -1421,7 +1428,7 @@ const INDUSTRY_PAGES = [
     h1: "Aerospace &amp; <b>Defence</b>",
     sub: "Bringing structure, traceability and integration to complex aerospace and defence programmes.",
     lead: "Long programmes, many suppliers and reviews that leave no room for gaps. We help aerospace, defence and UAV teams keep requirements, interfaces and certification evidence under control, from concept to qualification.",
-    cta: "Talk to an Aerospace & Defence Systems Engineering Specialist",
+    cta: "Book a discussion",
     bg: "ind-hero-aerospace-defence.jpg", bgAlt: "",
     clientsLine: "Trusted on programmes at",
     clients: ["Aeronautical Development Agency (ADA)", "CABS, DRDO", "Tata Advanced Systems", "Rangsons Aerospace", "SyberJet", "Anadrone"],
@@ -1461,7 +1468,7 @@ const INDUSTRY_PAGES = [
     h1: "<b>Automotive</b>",
     sub: "Engineering increasingly complex vehicles requires a connected systems approach.",
     lead: "Your OEM wants MBSE, your next ASPICE assessment is coming, and every product has a dozen variants. We help OEMs and Tier-1 suppliers build one traceable practice that meets all three, without audits driving rework.",
-    cta: "Talk to an Automotive Systems Engineering Specialist",
+    cta: "Book a discussion",
     bg: "ind-hero-automotive.jpg",
     clientsLine: "Trusted by automotive teams at",
     clients: ["Tata Motors", "Bosch", "Garrett Motion"],
@@ -1505,7 +1512,7 @@ const INDUSTRY_PAGES = [
     h1: "<b>Space</b>",
     sub: "Complex space missions demand clear engineering decisions from the start.",
     lead: "Space missions need full Systems Engineering rigour, but NewSpace teams don't have the time or headcount for a heavyweight process. We tailor the process to your team and use MBSE to keep mission requirements, interfaces and verification aligned across partners.",
-    cta: "Talk to a Space Systems Engineering Specialist",
+    cta: "Book a discussion",
     bg: "ind-hero-space.jpg",
     clientsLine: "Space work presented with",
     clients: ["[Pixxel, with permission]", "[Other space clients, to confirm]"],
@@ -1550,7 +1557,7 @@ const INDUSTRY_PAGES = [
     h1: "Rail and <b>Metro</b>",
     sub: "Connected rail systems need connected engineering.",
     lead: "Rail systems must be proven safe before they carry a single passenger, and they stay in service for decades. We help rail and metro teams build the system architecture, safety traceability and interface control that RAMS assessments expect.",
-    cta: "Talk to our team about your rail or metro project",
+    cta: "Book a discussion",
     bg: "ind-hero-rail-metro.jpg",
     clients: null,
     ctxH2: "A railway is more than <b>the sum of its components.</b>",
@@ -1590,7 +1597,7 @@ const INDUSTRY_PAGES = [
     h1: "<b>MedTech</b>",
     sub: "Connecting requirements, risk and engineering decisions in medical technology.",
     lead: "Medical devices now combine hardware, software and connectivity, and regulators expect every requirement and risk to be traced. We help MedTech teams build the requirements and risk traceability that design controls and regulatory submissions depend on.",
-    cta: "Talk to a MedTech Systems Engineering Specialist",
+    cta: "Book a discussion",
     bg: "ind-hero-medtech.jpg",
     clientsLine: "Trusted by MedTech teams at",
     clients: ["Radiometer", "[Other MedTech clients, to confirm]"],
@@ -2000,7 +2007,7 @@ function articlesBody(p) {
 
 /* ---------------- Resources: Training calendar ---------------- */
 const calendarPage = {
-  key: "calendar", el: "Training calendar", nav: "Resources",
+  key: "calendar", el: "Training calendar", nav: "Services",
   metaTitle: "Systems Engineering and MBSE Course Dates | BlueKei",
   metaDescription: "Upcoming Systems Engineering and MBSE course dates in India and online. Check formats and fees, and register online.",
   crumbs: [["Home", "index.html"], ["Services", URL.services], ["Training", URL.training], ["Course dates"]],
@@ -2009,7 +2016,7 @@ const calendarPage = {
   cta: ["See all courses", URL.training + "#courses"], noPath: true,
   closeH2: "Need this course <b>for your team?</b>",
   closeBody: "In-house programmes can be tailored to your products and tools.",
-  closeButtons: [["Plan an in-house programme", "index.html#contact"]],
+  closeButtons: [["Book a discussion", "index.html#contact"]],
 };
 function calendarBody(p) {
   const all = COURSES.flatMap(([, , list]) => list.map((c) => c[0]));
@@ -2186,7 +2193,7 @@ const caseStudy = {
   label: "Case study · Automotive [confirm] · Consulting and Implementation",
   h1: "Traceability across <b>15 engineering tools</b> for E/E product development",
   lead: "An engineering team's product data sat in fifteen separate tools. We set up the process, the models and the tool links to connect them in one digital thread.",
-  cta: ["Talk to us about a similar challenge", "index.html#contact"], noPath: true,
+  cta: ["Book a discussion", "index.html#contact"], noPath: true,
   closeH2: "Talk to us about <b>a similar challenge.</b>", closeBody: "",
   closeButtons: [["Book a discussion", "index.html#contact"], ["See all case studies", URL.cases]],
 };
@@ -2432,6 +2439,11 @@ for (const [file, p, home, current] of [["index.html", "", true, ""], ["news/ind
   html = html.replace(/<nav aria-label="Company"><strong>Company<\/strong>[\s\S]*?<\/nav>/, `<nav aria-label="Company"><strong>Company</strong><a href="${r(URL.about)}">About us</a><a href="${r(URL.careers)}">Careers</a><a href="${home ? "#contact" : p + "index.html#contact"}">Contact</a></nav>`);
   html = html.replace(/href="[^"]*">Explore HyperKube /, `href="${r(URL.hyperkube)}">Explore HyperKube `);
   for (const [slug, n] of IND) html = html.replace(new RegExp(`href="[^"]*">Explore ${n}</a>`), `href="${r(indUrl(slug))}">Explore ${n}</a>`);
+  // Same footer as the inner pages; keep this page's own photo credit line
+  html = html.replace(/<footer class="(?:hs|bk)-footer"[\s\S]*?<\/footer>\n/, (m) => {
+    const cr = (m.match(/<p class="(?:hs|bk)-credit">[\s\S]*?<\/p>/) || [""])[0].replace('class="hs-credit"', 'class="bk-credit"');
+    return footerBlock(p, null, cr);
+  });
   writeFileSync(file, html);
   console.log("patched nav in", file);
 }

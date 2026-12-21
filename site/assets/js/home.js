@@ -529,7 +529,10 @@
   };
   document.addEventListener('click', function (e) {
     var t = e.target.closest('[data-open-form], a[href="#contact"], a[href$="index.html#contact"]');
-    if (t) open(e);
+    if (!t) return;
+    var sel = dlg.querySelector('select[name="service"]');
+    if (sel) sel.value = t.getAttribute('data-service') || '';
+    open(e);
   });
   dlg.querySelector('[data-close-form]').addEventListener('click', function () { dlg.close(); });
   dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
