@@ -993,7 +993,7 @@ function overviewBody(p) {
     <!-- Five industry cards in a curved carousel (bluekei.js "industry carousel"). Each links to its industry page. -->
     <div class="bk-wk" data-wk>
       <ul class="bk-wk__track" aria-label="Industries we work in">
-        ${WORK.map(([n, line, img, alt, slug], i) => `<li class="bk-wk__item" style="--i:${i}"><a class="bk-wk__card" href="${p}${indUrl(slug)}" aria-label="${esc(n)}"><img src="${p}assets/img/stock/${img}" alt="${esc(alt)}" width="1200" height="800" loading="lazy"><span class="bk-wk__name">${n}</span><span class="bk-wk__line"><span>${line}</span></span></a></li>`).join("\n        ")}
+        ${WORK.map(([n, line, img, alt, slug], i) => `<li class="bk-wk__item" style="--i:${i}"><a class="bk-wk__card" href="${p}${indUrl(slug)}"><img src="${p}assets/img/stock/${img}" alt="" width="1200" height="800" loading="lazy"><span class="bk-wk__name">${n}</span><span class="bk-wk__line"><span>${line}</span></span></a></li>`).join("\n        ")}
       </ul>
       <div class="bk-wk__nav">
         <button type="button" class="bk-wk__btn" data-wk-prev aria-label="Previous industry"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>

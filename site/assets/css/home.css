@@ -1463,3 +1463,32 @@ html.bk-home { scroll-padding-top: 88px; }
 .bk-home .hs-header .hs-logo img { height: 26px; }
 .bk-home .hs-header .hs-nav { font-size: 15px; gap: 34px; }
 .bk-home .hs-header .hs-header__cta { min-height: 44px; padding: 0 18px; font-size: 15px; border-radius: 4px; }
+
+/* ---------- Service flip cards: summary on the front; hint wording follows the device ---------- */
+.bk-home .hs-flip__sum { margin: 0; font-size: 16px; line-height: 1.4; color: var(--mist); }
+.hs-on-touch { display: none; }
+@media (hover: none) { .hs-on-hover { display: none; } .hs-on-touch { display: inline; } }
+
+/* ---------- Self-check: one selected style for every answer ---------- */
+.bk-home .hs-rq__opts label:nth-child(1) input:checked + span,
+.bk-home .hs-rq__opts label:nth-child(3) input:checked + span { background: var(--navy); border-color: var(--navy); color: #FFF; }
+/* When the two columns stack, the questions come first and the result card follows them */
+@media (max-width: 1024px) {
+  .bk-home .hs-rk .hs-ready__copy { display: contents; }
+  .bk-home .hs-rk .hs-ready__copy > p:first-child { order: 1; margin: 0; }
+  .bk-home .hs-rk .hs-rk__form { order: 2; }
+  .bk-home .hs-rk .hs-rk__card { order: 3; margin: 0; }
+  .bk-home .hs-rk .hs-rk__note { order: 4; margin: 0; }
+  .bk-home .hs-rk .hs-ready__copy > .hs-btn { order: 5; justify-self: start; }
+  .bk-home .hs-rk { gap: 24px; }
+}
+
+/* ---------- Challenge dots: 24 px tap area around each 12 px dot ---------- */
+.hs-chx__dots { gap: 4px; }
+.hs-chx__dots button, .hs-chx__dots button.is-active { position: relative; width: 24px; height: 24px; border-radius: 12px; background: none; transition: width 300ms var(--ease-out); }
+.hs-chx__dots button.is-active { width: 40px; }
+.hs-chx__dots button::before { content: ""; position: absolute; left: 6px; right: 6px; top: 6px; bottom: 6px; border-radius: 6px; background: rgba(43,103,255,.25); transition: background-color 300ms; }
+.hs-chx__dots button.is-active::before { background: var(--blue); }
+.hs-chx__dots button:hover::before { background: rgba(43,103,255,.5); }
+.hs-chx__dots button.is-active:hover::before { background: var(--blue); }
+@media (pointer: coarse), (max-width: 1024px) { .hs-chx__dots { gap: 18px; } }
