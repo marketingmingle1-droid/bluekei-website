@@ -528,7 +528,7 @@
     var first = dlg.querySelector('input'); if (first) first.focus();
   };
   document.addEventListener('click', function (e) {
-    var t = e.target.closest('[data-open-form], a[href="#contact"]');
+    var t = e.target.closest('[data-open-form], a[href="#contact"], a[href$="index.html#contact"]');
     if (t) open(e);
   });
   dlg.querySelector('[data-close-form]').addEventListener('click', function () { dlg.close(); });
