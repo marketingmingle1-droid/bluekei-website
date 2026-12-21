@@ -355,7 +355,7 @@ function runs(page) {
         ${i < n - 1 ? `<span class="bk-fx__link" aria-hidden="true"><i></i></span>` : ""}
       </li>`).join("\n      ");
   const notes = (page.runNotes || []).map(([a, b]) => `<p class="bk-note bk-fx__note">${a ? `<strong>${a}</strong> ` : ""}${t(b)}</p>`).join("\n    ");
-  return sec(`${page.el} / How it runs`, "runs-h", "bk-runs-sec bk-fx-sec", `${headRow("How it runs", page.runsH2, "runs-h", page.runsLead)}
+  return sec(`${page.el} / How it runs`, "runs-h", "bk-section--deep bk-runs-sec bk-fx-sec", `${headRow("How it runs", page.runsH2, "runs-h", page.runsLead)}
     <ol class="bk-fx" style="--n:${n}" data-fx>
       ${li}
     </ol>

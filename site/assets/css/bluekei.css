@@ -2245,3 +2245,13 @@ a:hover .bk-link, .bk-link:hover { background-size: 0 1.5px; background-position
 body.bk-bg-white { background: #FFFFFF; }
 .bk-bg-white .bk-fx-sec { background: #FFFFFF; }
 .bk-fx { align-items: stretch; } @media (max-width: 1100px) { .bk-fx { align-items: start; } }
+/* How it runs: dark navy background, white cards */
+.bk-fx-sec.bk-section--deep, .bk-bg-white .bk-fx-sec.bk-section--deep { background: linear-gradient(180deg, #0F2A4E 0%, #0B2242 100%); }
+.bk-fx-sec .bk-fx__step { border-color: transparent; box-shadow: 0 24px 44px -24px rgba(0,0,0,.6); }
+.bk-fx-sec .bk-fx__step.is-on { box-shadow: 0 0 0 4px rgba(143,176,255,.35), 0 30px 50px -24px rgba(0,0,0,.7); }
+.bk-fx-sec .bk-fx__link { background: rgba(143,176,255,.45); }
+.bk-fx-sec .bk-fx__link::after { border-left-color: #8FB0FF; }
+.bk-fx-sec .bk-fx__link i { background: #8FB0FF; }
+.bk-fx-sec .bk-fx__note { color: #C3D0E6; }
+@media (max-width: 1100px) { .bk-fx-sec .bk-fx__link::after { border-left-color: transparent; border-top-color: #8FB0FF; } }
+.bk-fx-sec .bk-fx__tag { background: #8FB0FF; color: #0F2A4E; } .bk-fx-sec .bk-fx__step.is-on .bk-fx__tag { background: #2B67FF; color: #FFFFFF; }
