@@ -1918,3 +1918,7 @@ a:hover .bk-link, .bk-link:hover { background-size: 0 1.5px; background-position
 .bk-sel-sec .bk-head { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; }
 .bk-sel-sec .bk-h2 b { display: inline; }
 .bk-sel-sec .bk-head .bk-lead { max-width: none; margin: 0; }
+/* Which service: photo panel stays inside the page width, rounded on all corners */
+.bk-sel__stage { margin-right: 0; margin-left: 0; }
+.bk-sel__panel { border-radius: var(--bk-radius-m); }
+@media (max-width: 1024px) { .bk-sel__stage { margin: 0; } .bk-sel__panel { border-radius: var(--bk-radius-m); } }
