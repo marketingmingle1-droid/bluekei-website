@@ -1922,3 +1922,13 @@ a:hover .bk-link, .bk-link:hover { background-size: 0 1.5px; background-position
 .bk-sel__stage { margin-right: 0; margin-left: 0; }
 .bk-sel__panel { border-radius: var(--bk-radius-m); }
 @media (max-width: 1024px) { .bk-sel__stage { margin: 0; } .bk-sel__panel { border-radius: var(--bk-radius-m); } }
+/* Capability cards: dark blue */
+.bk-capcard { background: #0F2A4E; border-color: #0F2A4E; color: #FFFFFF; }
+.bk-capcard strong { color: #FFFFFF; }
+.bk-capcard p { color: #C3D0E6; }
+.bk-capcard .bk-capcard__icon { background: #FFFFFF; color: #1F55E0; box-shadow: none; }
+.bk-capcard .bk-cap-link { color: #8FB0FF; }
+@media (hover: hover) {
+  .bk-capcard:hover { background: #143562; border-color: #143562; box-shadow: 0 28px 50px -24px rgba(15,42,78,.6); }
+  .bk-capcard:hover .bk-capcard__icon { background: #2B67FF; color: #FFFFFF; }
+}

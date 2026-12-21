@@ -440,7 +440,7 @@
     if (!wk) return;
     var items = Array.prototype.slice.call(wk.querySelectorAll(".bk-wk__item"));
     var prev = wk.querySelector("[data-wk-prev]"), next = wk.querySelector("[data-wk-next]");
-    var cur = 0;
+    var cur = Math.floor(items.length / 2);
     wk.classList.add("is-ready");
     function go(n) {
       cur = Math.max(0, Math.min(items.length - 1, n));
@@ -476,7 +476,7 @@
       if (e.key === "ArrowLeft") { e.preventDefault(); go(cur - 1); items[cur].querySelector("a").focus(); }
     });
     go(cur);
-    /* Slow auto-scroll from the first card; pauses on hover, focus or when off screen, loops back to the start */
+    /* Slow auto-scroll from the middle card; pauses on hover, focus or when off screen, loops back to the start */
     if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       var hold = false, seen = false, timer = null;
       var tick = function () {
