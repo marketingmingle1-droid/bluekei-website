@@ -1505,3 +1505,5 @@ html.bk-home { scroll-padding-top: 88px; }
 .bk-home .hs-rq__opts input:focus-visible { outline: none !important; box-shadow: none !important; }
 .bk-home .hs-rq__opts input:focus-visible + span { outline: 3px solid #2B67FF; outline-offset: 2px; box-shadow: 0 0 0 2px #FFFFFF; }
 .bk-home .hs-head__lead, .bk-home .hs-rk__note { max-width: 72ch; }
+/* Homepage contact band: neutral black veil instead of the navy gradient, only as dark as the white text needs */
+.hs-cband__media::after { background: rgba(0,0,0,.58); }
