@@ -2793,3 +2793,13 @@ main .bk-ast__item, main .bk-wp__item, main .bk-pp__item, main .bk-voice { max-w
   [data-el="Services / Hero"] .bk-h1 { max-width: none !important; white-space: nowrap; font-size: clamp(34px, 3.3vw, 48px) !important; }
   [data-el="Services / Hero"] .bk-h1 b { display: inline !important; }
 }
+/* All inner pages: section headings run on one line (the bold part no longer drops to its own line); balanced wrap where a heading is too long */
+main .bk-h2 .bk-aword.bk-aword--blk, main .bk-h2 > b { display: inline !important; }
+main .bk-h2 { text-wrap: balance; }
+.bk-close--center .bk-close__copy, .bk-close--center .bk-close__copy .bk-h2 { max-width: 1240px !important; width: 100%; }
+/* Page intros below the hero: two lines on desktop */
+@media (min-width: 1200px) {
+  .bk-intro .bk-hero__lead { max-width: none !important; font-size: clamp(16px, 1.2vw, 18px); line-height: 1.6; text-wrap: balance; }
+  .bk-intro .bk-hero__lead .bk-line { display: inline !important; }
+}
+/* Service pages client strip: boxed to the content width, not full bleed */ .bk-cls__strip { max-width: 1080px; margin-inline: auto; } @media (max-width: 1140px) { .bk-cls__strip { margin-inline: 24px; } }

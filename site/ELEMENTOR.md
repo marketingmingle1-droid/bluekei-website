@@ -347,3 +347,9 @@ Centred heading, line and two buttons over a full-width photo (`services-close.j
 - **Featured case study:** photo fills the right column (`ind-*.jpg`); "[Key result]" sits on the photo until real numbers exist. A primary "Read full case study" button plus the "See all case studies" link. Automotive links to its case study page; the others link to the case studies index until their pages exist. If stats exist, they sit in a row under the copy.
 - **Related insights:** blog cards with a 3:2 photo on top (`news-blog-1..3.jpg`), slight zoom on hover. In WordPress use the post featured image in the Loop Grid card.
 - **Closing call to action:** stacked and centred (heading, text, button) on a photo (`wk-*.jpg`) under a dark veil, the same build as the service pages.
+
+### Headings and intros (all inner pages)
+- Section headings (H2) run on one line: the bold part stays inline, it does not drop to its own line. Headings too long for the width wrap with balanced lines (`text-wrap: balance`). Headings in narrow side columns (FAQ, About, Careers) still wrap.
+- The intro paragraph under each hero sits on two lines from 1200 px (16 to 18 px, full content width); Implementation and Training have longer intros and take three.
+- Centred closing banners allow the heading the full 1240 px width.
+- The service pages' client strip is boxed to 1080 px, not full bleed.
