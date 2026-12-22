@@ -622,7 +622,7 @@ function write(key, url, html) {
 
 /* ---------------- page data ---------------- */
 const consulting = {
-  key: "consulting", el: "Consulting", bodyClass: "bk-bg-white", closeImg: "close-consulting.jpg", tag: "Consulting", noPath: true, leadBelow: true, bg: ["assets/img/stock/consulting-hero.jpg", 2400, 1600], credits: [["filipgrobgaard", "Filip Rankovic Grobgaard"], ["thisisengineering", "ThisisEngineering"], ["litoondev", "litoon dev"], ["christoshiet", "Christopher De los ríos"], ["theunmistakables", "The Unmistakables"], ["thisisengineering", "ThisisEngineering"], ["lucasyy", "Lucas Liang"], ["qiudexing", "QIU DEXING"], ["jakubzerdzicki", "Jakub Żerdzicki"], ["umby", "Umberto"], ["prayagraj_meri_jaan_", "Faisal Qureshi"], ["aswintb", "Aswin Thomas Bony"], ["ngital", "Ngital"], ["silverkblack", "Vitaly Gariev"], ["litoondev", "litoon dev"]], serviceName: "Systems Engineering Consulting",
+  key: "consulting", el: "Consulting", bodyClass: "bk-bg-white", closeImg: "close-consulting.jpg", tag: "Consulting", noPath: true, leadBelow: true, bg: ["assets/img/stock/consulting-hero.jpg", 2400, 1600], credits: [["ofspace", "Ofspace LLC"], ["filipgrobgaard", "Filip Rankovic Grobgaard"], ["thisisengineering", "ThisisEngineering"], ["litoondev", "litoon dev"], ["christoshiet", "Christopher De los ríos"], ["theunmistakables", "The Unmistakables"], ["thisisengineering", "ThisisEngineering"], ["lucasyy", "Lucas Liang"], ["qiudexing", "QIU DEXING"], ["jakubzerdzicki", "Jakub Żerdzicki"], ["umby", "Umberto"], ["prayagraj_meri_jaan_", "Faisal Qureshi"], ["aswintb", "Aswin Thomas Bony"], ["ngital", "Ngital"], ["silverkblack", "Vitaly Gariev"], ["litoondev", "litoon dev"]], serviceName: "Systems Engineering Consulting",
   metaTitle: "Systems Engineering Consulting | BlueKei",
   metaDescription: "Systems Engineering consulting for aerospace, defence, automotive, rail and MedTech teams. Gap analysis, SE strategy, roadmaps and MBSE advice.",
   crumbs: [["Home", "index.html"], ["Services", URL.services], ["Consulting"]],
@@ -631,7 +631,7 @@ const consulting = {
   lead: "Get the direction right before you commit budget. We find where your engineering practice falls short, design the approach that fits your programmes, and give you a roadmap your leadership can sign off.",
   cta: ["Book a discussion", "index.html#contact"],
   whoH2: "When teams call us <b>for consulting</b>",
-  whoPeople: [["Programme manager", "voice-pm-cut.webp", "Programme manager in an office"], ["Engineering manager", "voice-sil-cut.webp", "Engineering manager at a screen"], ["Chief systems engineer", "voice-cse-cut.webp", "Systems engineer in a test hall"], ["Quality and process lead", "voice-qcl-cut.webp", "Quality lead in a laboratory"]],
+  whoPeople: [["Programme manager", "voice-pm-cut.webp", "Programme manager in an office"], ["Engineering manager", "voice-em-cut.webp", "Engineering manager"], ["Chief systems engineer", "voice-cse-cut.webp", "Systems engineer in a test hall"], ["Quality and process lead", "voice-qcl-cut.webp", "Quality lead in a laboratory"]],
   who: [
     "An OEM or customer now requires Systems Engineering or MBSE, and you need a plan that meets the requirement without stalling delivery.",
     "You have bought tools, but there is no agreed method, so every team uses them differently.",
