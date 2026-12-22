@@ -748,7 +748,7 @@ const COURSES = [
 ];
 
 const training = {
-  key: "training", el: "Training", bodyClass: "bk-bg-white", closeImg: "close-training.jpg", tag: "Training", noPath: true, leadBelow: true, bg: ["assets/img/stock/training-hero.jpg", 2400, 1600], credits: [["smartworkscoworking", "Smartworks Coworking"], ["spliff_dj_joe", "Dwayne joe"], ["tiklu01", "Nanda Das"], ["fiqihalfarish", "Fiqih Alfarish"], ["iamsupergilbert", "Gilbert Pagunaling"], ["followtherabbit", "Evgeniy Surzhan"], ["encatapd", "EnCata PD"], ["hubblespacetelescope", "NASA Hubble Space Telescope"], ["ofspace", "Ofspace LLC"], ["kelumchathu", "Kelum Chathuranga"], ["gauravtiwariweb", "Gaurav Tiwari"], ["poddarbschool12", "Poddar Business School"], ["fotospk", "Fotos"], ["anjanvij", "Anjan"], ["yogendras31", "Yogendra Singh"], ["prayagraj_meri_jaan_", "Faisal Qureshi"], ["aksangai", "Ashish Sangai"], ["theunmistakables", "The Unmistakables"]], serviceName: "Systems Engineering and MBSE Training",
+  key: "training", el: "Training", bodyClass: "bk-bg-white", closeImg: "close-training.jpg", tag: "Training", noPath: true, leadBelow: true, bg: ["assets/img/stock/training-hero.jpg", 2400, 1600], credits: [["adhitya_2505", "Adhitya Sibikumar"], ["smartworkscoworking", "Smartworks Coworking"], ["spliff_dj_joe", "Dwayne joe"], ["tiklu01", "Nanda Das"], ["fiqihalfarish", "Fiqih Alfarish"], ["iamsupergilbert", "Gilbert Pagunaling"], ["followtherabbit", "Evgeniy Surzhan"], ["encatapd", "EnCata PD"], ["hubblespacetelescope", "NASA Hubble Space Telescope"], ["ofspace", "Ofspace LLC"], ["kelumchathu", "Kelum Chathuranga"], ["gauravtiwariweb", "Gaurav Tiwari"], ["poddarbschool12", "Poddar Business School"], ["fotospk", "Fotos"], ["anjanvij", "Anjan"], ["yogendras31", "Yogendra Singh"], ["prayagraj_meri_jaan_", "Faisal Qureshi"], ["aksangai", "Ashish Sangai"], ["theunmistakables", "The Unmistakables"]], serviceName: "Systems Engineering and MBSE Training",
   metaTitle: "Systems Engineering and MBSE Training | BlueKei",
   metaDescription: "Systems Engineering and MBSE training in India for engineers and leaders. Hands-on courses, SysML, INCOSE SEP exam prep and in-house programmes.",
   crumbs: [["Home", "index.html"], ["Services", URL.services], ["Training"]],
@@ -906,7 +906,7 @@ function formatsSection() {
       '<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0M14.5 15.5a4.5 4.5 0 0 1 6 3.5"/>',
       '<circle cx="8" cy="7" r="3"/><path d="M3 20a5 5 0 0 1 10 0"/><path d="M14 17l3-4 2.5 2.5L22 11"/>',
     ][i], 28)}</span><small>${t(b)}</small><strong>${a}</strong><p>${t(c)}</p></div>`).join("\n      ");
-  return sec("Training / Ways to train", "ways-h", "bk-section--deep", `${headRow("How it runs", "Ways to train <b>with us</b>", "ways-h", "Every course can be tailored. Tell us your team's level and goals, and we will shape the programme around them.")}
+  return sec("Training / Ways to train", "ways-h", "bk-section--deep bk-ways-sec", `${headRow("How it runs", "Ways to train <b>with us</b>", "ways-h", "Every course can be tailored. Tell us your team's level and goals, and we will shape the programme around them.")}
     <div class="bk-formats">
       ${f}
     </div>`);

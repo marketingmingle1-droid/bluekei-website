@@ -2608,3 +2608,8 @@ main .bk-facts li, main .bk-crumbs li { max-width: none; }
 .bk-format--ico { align-items: center; text-align: center; padding: 36px 28px; }
 .bk-format__ico { display: grid; place-items: center; width: 60px; height: 60px; margin-bottom: 8px; border-radius: 50%; background: rgba(143,176,255,.14); border: 1px solid rgba(143,176,255,.35); color: var(--bk-sky); }
 .bk-format--ico p { max-width: 32ch; }
+.bk-gets-sec #get-h .bk-aword.bk-aword--blk { display: inline !important; }
+#ways-h .bk-aword.bk-aword--blk, .bk-rel-sec #rel-h .bk-aword.bk-aword--blk { display: inline !important; }
+/* Training, "Ways to train": photo background under a navy veil, so the cards stay readable */
+.bk-ways-sec { position: relative; isolation: isolate; background: linear-gradient(180deg, rgba(11,35,71,.92) 0%, rgba(11,35,71,.82) 45%, rgba(11,35,71,.94) 100%), url("../img/stock/ways-training.jpg") center / cover no-repeat, #0B2347; }
+.bk-ways-sec .bk-format { background: rgba(19,48,92,.78); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
