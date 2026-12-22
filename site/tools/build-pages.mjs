@@ -306,13 +306,16 @@ function whoFor(page) {
     const arrow = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
     const items = page.who.map((s, i) => { const [role, img, alt] = page.whoPeople[i]; return `<li class="bk-wp__item${i === 0 ? " is-open" : ""}" style="--i:${i}">
         <span class="bk-wp__photo"><img src="../../assets/img/stock/${img}" alt="${alt}" width="480" height="480" loading="lazy" decoding="async"></span>
+        <div class="bk-wp__body">
         <button type="button" class="bk-wp__btn" id="wp-b${i}" aria-controls="wp-p${i}" aria-expanded="${i === 0}"><b>${role}</b><span class="bk-wp__ico">${arrow}</span></button>
         <div class="bk-wp__panel" id="wp-p${i}" role="region" aria-labelledby="wp-b${i}"><div><p>${t(s)}</p></div></div>
-      </li>`; }).join("\n      ");
+        </div>
+      </li>`; });
     return sec(`${page.el} / Who it's for`, "who-h", "bk-who-sec", `${headRow("Who it's for", h2, "who-h", page.whoLead)}
-    <ul class="bk-wp" data-wp>
-      ${items}
-    </ul>`);
+    <div class="bk-wp" data-wp>
+      <ul class="bk-wp__row">${items.slice(0, 2).join("\n      ")}</ul>
+      <ul class="bk-wp__row">${items.slice(2).join("\n      ")}</ul>
+    </div>`);
   }
   return sec(`${page.el} / Who it's for`, "who-h", "bk-who-sec", `${headRow("Who it's for", h2, "who-h", page.whoLead)}
     <div class="bk-quotes">

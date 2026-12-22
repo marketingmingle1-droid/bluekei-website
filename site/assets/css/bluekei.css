@@ -1973,7 +1973,7 @@ a:hover .bk-link, .bk-link:hover { background-size: 0 1.5px; background-position
 .bk-ast { --pw: 280px; --ph: 400px; --panel: 440px; position: relative; margin-top: 8px; }
 .bk-ast__list { list-style: none; margin: 0; padding: 0; }
 .bk-ast.is-ready .bk-ast__list { position: relative; height: calc(var(--ph) + 80px); }
-.bk-ast.is-ready .bk-ast__item { --x: calc(50% - (var(--pw) + var(--panel)) / 2 - 90px + var(--panel)); position: absolute; top: 40px; left: 0; right: 0; height: var(--ph); pointer-events: none; }
+.bk-ast.is-ready .bk-ast__item { --x: calc(50% - (var(--pw) + var(--panel)) / 2 - 135px + var(--panel)); position: absolute; top: 40px; left: 0; right: 0; height: var(--ph); pointer-events: none; }
 .bk-ast__poster { position: relative; width: var(--pw); height: var(--ph); border-radius: 6px; overflow: hidden; background: #0F2A4E; box-shadow: 0 30px 50px -20px rgba(8,27,58,.55); }
 .bk-ast__poster img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .bk-ast__poster::after { content: ""; position: absolute; inset: 45% 0 0; background: linear-gradient(180deg, transparent, rgba(7,22,49,.88)); }
@@ -2709,7 +2709,7 @@ main .bk-facts li, main .bk-crumbs li { max-width: none; }
 @media (max-width: 1024px) { .bk-wp { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) {
   .bk-wp { grid-template-columns: 1fr; gap: 8px; }
-  .bk-wp__item { display: grid; grid-template-columns: 72px 1fr; column-gap: 16px; align-items: center; padding: 14px 16px; }
+  .bk-wp__item { display: flex; gap: 14px; align-items: flex-start; padding: 14px 16px; } .bk-wp__body { flex: 1; min-width: 0; }
   .bk-wp__photo { width: 72px; margin: 0; }
   .bk-wp__panel { grid-column: 1 / -1; }
 }
@@ -2739,4 +2739,27 @@ main .bk-facts li, main .bk-crumbs li { max-width: none; }
 @media (min-width: 1025px) {
   .bk-feature:has(.bk-feature__media) .bk-feature__media { grid-column: 2; grid-row: 1 / span 2; }
   .bk-feature:has(.bk-feature__media) .bk-feature__stats { grid-column: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 24px; align-content: center; }
+}
+/* Consulting people picker v2: 2 x 2, plain photos (no crescent). In each row the open card grows sideways and shows its text; the other shrinks */
+.bk-wp { display: flex; flex-direction: column; gap: 20px; }
+.bk-wp__row { list-style: none; margin: 0; padding: 0; display: flex; gap: 20px; }
+.bk-wp__photo::before { display: none; }
+@media (min-width: 601px) {
+  .bk-wp__item { flex: 1 1 0; min-width: 0; display: flex; align-items: center; gap: 26px; padding: 24px 26px; border-color: #E3E9F2; background: #FFFFFF; transition: flex-grow 650ms cubic-bezier(.2,.8,.2,1), border-color 300ms ease, background-color 300ms ease, box-shadow 300ms ease; }
+  .bk-wp__item.is-open { flex-grow: 2.6; }
+  .bk-wp__photo { flex: none; width: 140px; margin: 0; }
+  .bk-wp__body { flex: 1; min-width: 0; }
+  .bk-wp__btn { min-height: 0; padding-bottom: 14px; }
+  .bk-wp__panel p { padding-top: 14px; font-size: 17px; min-width: 300px; }
+  .bk-wp__item.is-open .bk-wp__ico { transform: none; }
+}
+@media (min-width: 601px) and (max-width: 900px) { .bk-wp__photo { width: 96px; } .bk-wp__item { gap: 18px; padding: 20px; } }
+@media (max-width: 600px) { .bk-wp__row { flex-direction: column; gap: 8px; } .bk-wp { gap: 8px; } }
+.bk-focus-sec #focus-h .bk-aword.bk-aword--blk, #focus-h .bk-aword.bk-aword--blk { display: inline !important; }
+main .bk-ast__item, main .bk-wp__item, main .bk-pp__item, main .bk-voice { max-width: none; }
+@media (min-width: 601px) {
+  .bk-wp__item.is-open { flex-grow: 2.2; }
+  .bk-wp__row:has(.is-open) .bk-wp__item:not(.is-open) .bk-wp__photo { width: 104px; }
+  .bk-wp__row:has(.is-open) .bk-wp__item:not(.is-open) { gap: 20px; }
+  .bk-wp__photo { transition: width 650ms cubic-bezier(.2,.8,.2,1); }
 }
