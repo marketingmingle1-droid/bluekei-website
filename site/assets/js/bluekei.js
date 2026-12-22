@@ -860,4 +860,18 @@
       if (e.key === "Escape") { it.classList.remove("is-open"); it.blur(); }
     });
   });
+  /* Consulting people picker: one open at a time; hover opens on desktop, click or tap anywhere */
+  document.querySelectorAll("[data-wp]").forEach(function (box) {
+    var items = box.querySelectorAll(".bk-wp__item"), fine = window.matchMedia("(hover: hover) and (pointer: fine)");
+    function open(it, toggle) {
+      var was = it.classList.contains("is-open");
+      items.forEach(function (o) { o.classList.remove("is-open"); o.querySelector(".bk-wp__btn").setAttribute("aria-expanded", "false"); });
+      if (toggle && was && !fine.matches) return;
+      it.classList.add("is-open"); it.querySelector(".bk-wp__btn").setAttribute("aria-expanded", "true");
+    }
+    items.forEach(function (it) {
+      it.querySelector(".bk-wp__btn").addEventListener("click", function () { open(it, true); });
+      it.addEventListener("mouseenter", function () { if (fine.matches) open(it); });
+    });
+  });
 })();

@@ -302,6 +302,18 @@ const sec = (el, id, cls, inner) =>
 function whoFor(page) {
   const q = page.who.map((s) => `<div class="bk-quote">${chev}<div><strong>${t(s)}</strong></div></div>`).join("\n      ");
   const h2 = page.whoH2.replace(/<b>(.*?)<\/b>/, (m, w) => animWord(w));
+  if (page.whoPeople) {
+    const arrow = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+    const items = page.who.map((s, i) => { const [role, img, alt] = page.whoPeople[i]; return `<li class="bk-wp__item${i === 0 ? " is-open" : ""}" style="--i:${i}">
+        <span class="bk-wp__photo"><img src="../../assets/img/stock/${img}" alt="${alt}" width="480" height="480" loading="lazy" decoding="async"></span>
+        <button type="button" class="bk-wp__btn" id="wp-b${i}" aria-controls="wp-p${i}" aria-expanded="${i === 0}"><b>${role}</b><span class="bk-wp__ico">${arrow}</span></button>
+        <div class="bk-wp__panel" id="wp-p${i}" role="region" aria-labelledby="wp-b${i}"><div><p>${t(s)}</p></div></div>
+      </li>`; }).join("\n      ");
+    return sec(`${page.el} / Who it's for`, "who-h", "bk-who-sec", `${headRow("Who it's for", h2, "who-h", page.whoLead)}
+    <ul class="bk-wp" data-wp>
+      ${items}
+    </ul>`);
+  }
   return sec(`${page.el} / Who it's for`, "who-h", "bk-who-sec", `${headRow("Who it's for", h2, "who-h", page.whoLead)}
     <div class="bk-quotes">
       ${q}
@@ -607,7 +619,7 @@ function write(key, url, html) {
 
 /* ---------------- page data ---------------- */
 const consulting = {
-  key: "consulting", el: "Consulting", bodyClass: "bk-bg-white", closeImg: "close-consulting.jpg", tag: "Consulting", noPath: true, leadBelow: true, bg: ["assets/img/stock/consulting-hero.jpg", 2400, 1600], credits: [["theunmistakables", "The Unmistakables"], ["thisisengineering", "ThisisEngineering"], ["lucasyy", "Lucas Liang"], ["qiudexing", "QIU DEXING"], ["jakubzerdzicki", "Jakub Żerdzicki"], ["umby", "Umberto"], ["prayagraj_meri_jaan_", "Faisal Qureshi"], ["aswintb", "Aswin Thomas Bony"], ["ngital", "Ngital"], ["silverkblack", "Vitaly Gariev"], ["litoondev", "litoon dev"]], serviceName: "Systems Engineering Consulting",
+  key: "consulting", el: "Consulting", bodyClass: "bk-bg-white", closeImg: "close-consulting.jpg", tag: "Consulting", noPath: true, leadBelow: true, bg: ["assets/img/stock/consulting-hero.jpg", 2400, 1600], credits: [["filipgrobgaard", "Filip Rankovic Grobgaard"], ["thisisengineering", "ThisisEngineering"], ["litoondev", "litoon dev"], ["christoshiet", "Christopher De los ríos"], ["theunmistakables", "The Unmistakables"], ["thisisengineering", "ThisisEngineering"], ["lucasyy", "Lucas Liang"], ["qiudexing", "QIU DEXING"], ["jakubzerdzicki", "Jakub Żerdzicki"], ["umby", "Umberto"], ["prayagraj_meri_jaan_", "Faisal Qureshi"], ["aswintb", "Aswin Thomas Bony"], ["ngital", "Ngital"], ["silverkblack", "Vitaly Gariev"], ["litoondev", "litoon dev"]], serviceName: "Systems Engineering Consulting",
   metaTitle: "Systems Engineering Consulting | BlueKei",
   metaDescription: "Systems Engineering consulting for aerospace, defence, automotive, rail and MedTech teams. Gap analysis, SE strategy, roadmaps and MBSE advice.",
   crumbs: [["Home", "index.html"], ["Services", URL.services], ["Consulting"]],
@@ -616,6 +628,7 @@ const consulting = {
   lead: "Get the direction right before you commit budget. We find where your engineering practice falls short, design the approach that fits your programmes, and give you a roadmap your leadership can sign off.",
   cta: ["Book a discussion", "index.html#contact"],
   whoH2: "When teams call us <b>for consulting</b>",
+  whoPeople: [["Programme manager", "voice-pm.jpg", "Programme manager in an office"], ["Engineering manager", "voice-sil.jpg", "Engineering manager at a screen"], ["Chief systems engineer", "voice-cse.jpg", "Systems engineer in a test hall"], ["Quality and process lead", "voice-qcl.jpg", "Quality lead in a laboratory"]],
   who: [
     "An OEM or customer now requires Systems Engineering or MBSE, and you need a plan that meets the requirement without stalling delivery.",
     "You have bought tools, but there is no agreed method, so every team uses them differently.",
