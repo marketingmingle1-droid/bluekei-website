@@ -2777,3 +2777,10 @@ main .bk-ast__item, main .bk-wp__item, main .bk-pp__item, main .bk-voice { max-w
 .bk-wp__item.is-open .bk-wp__ico { border-color: #8FB0FF; color: #FFFFFF; }
 .bk-wp__item.is-open .bk-wp__panel p { color: #DCE5F5; }
 .bk-wp__item.is-open .bk-wp__panel p::before { color: #8FB0FF; }
+/* Services overview intro: two lines on wide screens */
+@media (min-width: 1200px) {
+  .bk-intro .bk-hero__lead:has(.bk-line) { max-width: none !important; font-size: clamp(16px, 1.2vw, 18px); line-height: 1.6; text-wrap: balance; }
+  .bk-intro .bk-hero__lead:has(.bk-line) .bk-line { display: inline !important; }
+}
+#which-h .bk-aword.bk-aword--blk { display: inline !important; }
+#which-h { text-wrap: balance; }
