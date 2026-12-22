@@ -680,7 +680,7 @@ const consulting = {
 };
 
 const implementation = {
-  key: "implementation", el: "Implementation", bodyClass: "bk-bg-white", closeImg: "close-implementation.jpg", tag: "Implementation", noPath: true, leadBelow: true, bg: ["assets/img/stock/implementation-hero.jpg", 2400, 1600], credits: [["gafclickz", "gaf clickz"], ["hero92", "amin khorsand"], ["thisisengineering", "ThisisEngineering"], ["gorillaroi", "Gorilla ROI Data Connector"], ["mikehindle", "Mike Hindle"], ["noa69", "Yuriy Vertikov"], ["zvada_photo", "Marina Zvada"], ["mirandanef", "Pedro Miranda"], ["kierinsightarchives", "Kier in Sight Archives"], ["lightsabercollection", "Lightsaber Collection"], ["kumpan_electric", "Kumpan Electric"], ["danielmiksha", "Daniel Miksha"], ["hubblespacetelescope", "NASA Hubble Space Telescope"]], serviceName: "MBSE and Systems Engineering Implementation",
+  key: "implementation", el: "Implementation", bodyClass: "bk-bg-white", closeImg: "close-implementation.jpg", tag: "Implementation", noPath: true, leadBelow: true, bg: ["assets/img/stock/implementation-hero.jpg", 2400, 1600], credits: [["fotospk", "Fotos"], ["soybrenofotografia", "SoyBreno"], ["silverkblack", "Vitaly Gariev"], ["gafclickz", "gaf clickz"], ["hero92", "amin khorsand"], ["thisisengineering", "ThisisEngineering"], ["gorillaroi", "Gorilla ROI Data Connector"], ["mikehindle", "Mike Hindle"], ["noa69", "Yuriy Vertikov"], ["zvada_photo", "Marina Zvada"], ["mirandanef", "Pedro Miranda"], ["kierinsightarchives", "Kier in Sight Archives"], ["lightsabercollection", "Lightsaber Collection"], ["kumpan_electric", "Kumpan Electric"], ["danielmiksha", "Daniel Miksha"], ["hubblespacetelescope", "NASA Hubble Space Telescope"]], serviceName: "MBSE and Systems Engineering Implementation",
   metaTitle: "MBSE and Systems Engineering Implementation | BlueKei",
   metaDescription: "MBSE and Systems Engineering implementation on live programmes. Models, requirements, interfaces and tool links set up with your engineers, not for them.",
   crumbs: [["Home", "index.html"], ["Services", URL.services], ["Implementation"]],
@@ -689,6 +689,7 @@ const implementation = {
   lead: ["BlueKei supports engineering organisations in applying Systems Engineering, Model-Based Systems Engineering (MBSE), Digital Engineering and Digital Thread practices across real engineering programmes.", "We work alongside your engineers on live programmes, build the models, requirements and tool links with them, and stay until your team can run the practice without us."],
   cta: ["Book a discussion", "index.html#contact"],
   whoH2: "When teams call us <b>for implementation</b>",
+  whoPeople: [["Head of engineering", "impl-hoe-cut.webp", "Head of engineering"], ["MBSE lead", "impl-mbse-cut.webp", "MBSE lead"], ["Verification and test lead", "impl-vt-cut.webp", "Verification and test lead"], ["Programme director", "impl-pd-cut.webp", "Programme director"]],
   who: [
     "You have a plan or a customer requirement for MBSE, but no one in-house has done it on a live programme.",
     "A model was started, then stalled, because the team had no time or no agreed method.",
