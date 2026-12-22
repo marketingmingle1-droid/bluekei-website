@@ -847,4 +847,17 @@
       });
     });
   })();
+  /* Industry people cards: tap toggles the bubble and flip on touch screens; Escape closes */
+  document.querySelectorAll("[data-pp] .bk-pp__item").forEach(function (it, _, all) {
+    it.addEventListener("click", function () {
+      var open = !it.classList.contains("is-open");
+      all.forEach(function (o) { o.classList.remove("is-open"); });
+      if (open) it.classList.add("is-open");
+    });
+    it.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") it.classList.remove("is-open"); });
+    it.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); it.click(); }
+      if (e.key === "Escape") { it.classList.remove("is-open"); it.blur(); }
+    });
+  });
 })();

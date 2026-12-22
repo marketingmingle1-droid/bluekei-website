@@ -1369,7 +1369,7 @@ write("training", URL.training, servicePage(training, URL.training, coursesSecti
 }
 
 /* Unsplash credits for the stand-in photos on these pages (filled when photos are chosen) */
-const INDUSTRY_CREDITS = {"aerospace-defence": [["kasparseglitis", "Kaspars Eglitis"]], "automotive": [["mgrhotelmaangement", "MGR P"], ["lennykuhne", "Lenny Kuhne"], ["bastroloog", "Bas Peperzak"], ["bharat05", "Bharat Vishawakarma"], ["nampoh", "Maxim Hopman"]], "space": [["spacex", "SpaceX"]], "rail-metro": [["bhataku", "Rushikesh Patil"]], "medtech": [["bhupathi_", "Bhupathi Srinu"]]};
+const INDUSTRY_CREDITS = {"aerospace-defence": [["filipgrobgaard", "Filip Rankovic Grobgaard"], ["thisisengineering", "ThisisEngineering"], ["litoondev", "litoon dev"], ["christoshiet", "Christopher De los ríos"], ["kasparseglitis", "Kaspars Eglitis"]], "automotive": [["mgrhotelmaangement", "MGR P"], ["lennykuhne", "Lenny Kuhne"], ["bastroloog", "Bas Peperzak"], ["bharat05", "Bharat Vishawakarma"], ["nampoh", "Maxim Hopman"]], "space": [["spacex", "SpaceX"]], "rail-metro": [["bhataku", "Rushikesh Patil"]], "medtech": [["bhupathi_", "Bhupathi Srinu"]]};
 const CAREERS_CREDITS = [["garakta", "Gatot Adri"]];
 
 /* ======================================================================
@@ -1473,10 +1473,10 @@ const INDUSTRY_PAGES = [
     ctx: "Aerospace and defence programmes bring together many disciplines, suppliers and stakeholders over many years, and every requirement has to hold up in design reviews and certification.",
     chH2: "What aerospace and defence <b>teams tell us</b>",
     quotes: [
-      ["The customer now requires MBSE on the programme.", "Defence and aerospace customers increasingly ask for model-based evidence, and the team has to deliver it without slowing the schedule.", "Programme manager", "brief"],
-      ["Requirements keep changing over a ten-year programme.", "Changes ripple across subsystems and suppliers, and nobody can see the full impact until integration.", "Chief systems engineer", "gear"],
-      ["Interfaces with suppliers are where things break.", "Interface definitions sit in documents that drift out of date, so problems appear at integration or test.", "Supplier and interface lead", "link"],
-      ["Certification evidence takes too long to pull together.", "Traceability is rebuilt by hand before every design review and audit.", "Quality and certification lead", "shield"],
+      ["The customer now requires MBSE on the programme.", "Defence and aerospace customers increasingly ask for model-based evidence, and the team has to deliver it without slowing the schedule.", "Programme manager", "brief", "voice-pm.jpg", "Programme manager in an office"],
+      ["Requirements keep changing over a ten-year programme.", "Changes ripple across subsystems and suppliers, and nobody can see the full impact until integration.", "Chief systems engineer", "gear", "voice-cse.jpg", "Systems engineer in a spacecraft test hall"],
+      ["Interfaces with suppliers are where things break.", "Interface definitions sit in documents that drift out of date, so problems appear at integration or test.", "Supplier and interface lead", "link", "voice-sil.jpg", "Engineer reviewing interfaces at a screen"],
+      ["Certification evidence takes too long to pull together.", "Traceability is rebuilt by hand before every design review and audit.", "Quality and certification lead", "shield", "voice-qcl.jpg", "Quality lead in a laboratory"],
     ],
     helpH2: "How <b class=\"bk-in\">we help</b>", helpLead: "",
     help: SVC(
@@ -1870,15 +1870,26 @@ function industryBody(p, P) {
 
   const ch = P.quotes
     ? sec(`${el} / Challenges`, "ch-h", "", `${headRow("", P.chH2, "ch-h", "")}
-    ${P.quotes[0][2] ? `<ul class="bk-voices bk-ix-rv">
-      ${P.quotes.map(([q, b, role, ic], i) => `<li class="bk-voice" style="--i:${i}">
-        <figure>
-          <blockquote class="bk-voice__bubble"><p>“${t(q)}”</p></blockquote>
-          <figcaption class="bk-voice__who"><span class="bk-voice__ico">${lineIcon(VOICE_ICONS[ic], 28)}</span><b>${role}</b></figcaption>
-        </figure>
-        <p class="bk-voice__why">${t(b)}</p>
+    ${P.quotes[0][2] ? `<div class="bk-pp" data-pp>
+      <p class="bk-pp__hint" aria-hidden="true">Hover or tap a profile to hear their challenge</p>
+      <svg class="bk-pp__arc" viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 194 Q500 34 1000 194"/></svg>
+      <ul class="bk-pp__list">
+      ${P.quotes.map(([q, b, role, ic, img, alt], i) => `<li class="bk-pp__item" style="--i:${i}" tabindex="0">
+        <blockquote class="bk-pp__bubble"><p>“${t(q)}”</p></blockquote>
+        <div class="bk-pp__card">
+          <div class="bk-pp__face bk-pp__front">
+            <span class="bk-pp__photo"><img src="../../assets/img/stock/${img}" alt="${alt}" width="480" height="480" loading="lazy"></span>
+            <b class="bk-pp__role">${role}</b>
+            <span class="bk-pp__flip" aria-hidden="true">${lineIcon(VOICE_ICONS[ic], 18)}</span>
+          </div>
+          <div class="bk-pp__face bk-pp__back">
+            <span class="bk-pp__brole">${role}</span>
+            <p>${t(b)}</p>
+          </div>
+        </div>
       </li>`).join("\n      ")}
-    </ul>` : `<div class="bk-quotes bk-quotes--cards">
+      </ul>
+    </div>` : `<div class="bk-quotes bk-quotes--cards">
       ${P.quotes.map(([q, b]) => `<figure class="bk-qcard"><blockquote>“${t(q)}”</blockquote><figcaption>${t(b)}</figcaption></figure>`).join("\n      ")}
     </div>`}`).replace('class="bk-section"', 'class="bk-section" style="padding-top:0"')
     : sec(`${el} / Challenges`, "ch-h", "", `${headRow("", P.chH2, "ch-h", "")}
