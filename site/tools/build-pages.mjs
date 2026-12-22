@@ -1961,7 +1961,7 @@ function industryBody(p, P) {
     <div class="bk-acards bk-acards--img">
       ${[...mine, ...fill].map((a, i) => articleCard(p, a, i, { img: INS_IMG[i] })).join("\n      ")}
     </div>
-    <p style="margin-top:28px"><a class="bk-link" href="${p}${URL.articles}">All articles</a></p>`).replace('class="bk-section"', 'class="bk-section" style="padding-top:0"');
+    <p class="bk-ins-all"><a class="bk-btn" href="${p}${URL.articles}">See all articles</a></p>`).replace('class="bk-section"', 'class="bk-section" style="padding-top:0"');
 
   if (P.ix) {
     const X = P.ix;

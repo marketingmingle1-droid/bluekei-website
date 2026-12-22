@@ -2818,3 +2818,5 @@ main .bk-h2 { text-wrap: balance; }
 @media (min-width: 1024px) { .bk-wp__row:has(> :nth-child(3)) .bk-wp__item.is-open { flex-grow: 1.9; } }
 @media (min-width: 1024px) and (max-width: 1279px) { .bk-wp__row:has(> :nth-child(3)) .bk-wp__item.is-open { flex-grow: 1.4; } .bk-wp__row:has(> :nth-child(3)) .bk-wp__item:not(.is-open) .bk-wp__photo { width: 80px !important; } }
 @media (min-width: 1024px) and (max-width: 1279px) { .bk-wp__row:has(> :nth-child(3)) .bk-wp__item.is-open { flex-grow: 2.4; } .bk-wp__row:has(> :nth-child(3)) .bk-wp__item:not(.is-open) .bk-wp__photo { width: 0 !important; opacity: 0; } .bk-wp__row:has(> :nth-child(3)) .bk-wp__item:not(.is-open) { gap: 0; } }
+/* Industry pages: "See all articles" as a centred button */ .bk-ins-all { margin: 40px 0 0; text-align: center; }
+main p.bk-ins-all { max-width: none; margin-inline: 0; }
