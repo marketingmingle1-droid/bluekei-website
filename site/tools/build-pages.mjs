@@ -1387,7 +1387,7 @@ write("training", URL.training, servicePage(training, URL.training, coursesSecti
 }
 
 /* Unsplash credits for the stand-in photos on these pages (filled when photos are chosen) */
-const INDUSTRY_CREDITS = {"aerospace-defence": [["filipgrobgaard", "Filip Rankovic Grobgaard"], ["thisisengineering", "ThisisEngineering"], ["litoondev", "litoon dev"], ["christoshiet", "Christopher De los ríos"], ["kasparseglitis", "Kaspars Eglitis"]], "automotive": [["mgrhotelmaangement", "MGR P"], ["lennykuhne", "Lenny Kuhne"], ["bastroloog", "Bas Peperzak"], ["bharat05", "Bharat Vishawakarma"], ["nampoh", "Maxim Hopman"]], "space": [["jeswinthomas", "Jeswin Thomas"], ["hubblespacetelescope", "NASA Hubble Space Telescope"], ["kaleidico", "Kaleidico"], ["paymo", "Paymo"], ["spacex", "SpaceX"]], "rail-metro": [["bhataku", "Rushikesh Patil"]], "medtech": [["bhupathi_", "Bhupathi Srinu"]]};
+const INDUSTRY_CREDITS = {"aerospace-defence": [["filipgrobgaard", "Filip Rankovic Grobgaard"], ["thisisengineering", "ThisisEngineering"], ["litoondev", "litoon dev"], ["christoshiet", "Christopher De los ríos"], ["kasparseglitis", "Kaspars Eglitis"]], "automotive": [["mgrhotelmaangement", "MGR P"], ["lennykuhne", "Lenny Kuhne"], ["bastroloog", "Bas Peperzak"], ["bharat05", "Bharat Vishawakarma"], ["nampoh", "Maxim Hopman"]], "space": [["jeswinthomas", "Jeswin Thomas"], ["hubblespacetelescope", "NASA Hubble Space Telescope"], ["kaleidico", "Kaleidico"], ["paymo", "Paymo"], ["spacex", "SpaceX"]], "rail-metro": [["s1winner", "Viacheslav Bublyk"], ["zoshuacolah", "Zoshua Colah"], ["javad_esmaeili", "Javad Esmaeili"], ["nico_ruge", "Nico Ruge"], ["rgaleriacom", "Ricardo Gomez Angel"], ["bhataku", "Rushikesh Patil"]], "medtech": [["thisisengineering", "ThisisEngineering"], ["nmelchorh", "Natanael Melchor"], ["blogcious", "Irwan"], ["silverkblack", "Vitaly Gariev"], ["bhupathi_", "Bhupathi Srinu"]]};
 const CAREERS_CREDITS = [["garakta", "Gatot Adri"]];
 
 /* ======================================================================
@@ -1652,7 +1652,7 @@ const INDUSTRY_PAGES = [
     closeBody: "From mission requirements to system architecture and integration, explore how BlueKei's Systems Engineering expertise can support your engineering objectives.",
   },
   {
-    slug: "rail-metro", name: "Rail and Metro",
+    slug: "rail-metro", name: "Rail and Metro", chImgs: ["ch-rail-1.jpg", "ch-rail-2.jpg", "ch-rail-3.jpg", "ch-rail-4.jpg", "ch-rail-5.jpg"],
     metaTitle: "Rail and Metro Systems Engineering | BlueKei",
     metaDescription: "Systems Engineering and MBSE for rail and metro programmes. RAMS and safety traceability, interface control across suppliers, and lifecycle-long requirements.",
     h1: "Rail and <b>Metro</b>",
@@ -1692,7 +1692,7 @@ const INDUSTRY_PAGES = [
     closeBody: "From requirements and system architecture to interfaces and integration, explore how BlueKei's Systems Engineering expertise can support your engineering objectives.",
   },
   {
-    slug: "medtech", name: "MedTech",
+    slug: "medtech", name: "MedTech", chImgs: ["ch-medtech-1.jpg", "ch-medtech-2.jpg", "ch-medtech-3.jpg", "ch-medtech-4.jpg"],
     metaTitle: "Medical Device Systems Engineering | BlueKei",
     metaDescription: "Systems Engineering and MBSE for medical device teams. Requirements and risk traceability that design controls and regulatory submissions depend on.",
     h1: "<b>MedTech</b>",

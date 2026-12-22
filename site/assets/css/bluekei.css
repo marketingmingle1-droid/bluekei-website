@@ -2830,3 +2830,11 @@ main p.bk-ins-all { max-width: none; margin-inline: 0; }
   .bk-focus--img .bk-focus__card:hover .bk-focus__img img { transform: scale(1.05); }
 }
 @media (prefers-reduced-motion: reduce) { .bk-focus--img .bk-focus__card, .bk-focus__img img { transition: none; } .bk-focus--img .bk-focus__card:hover { transform: none; } }
+/* Odd last challenge card with photo: photo left, text right, instead of a full-width banner */
+@media (min-width: 768px) {
+  .bk-focus--img.bk-focus--odd .bk-focus__card:last-child { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto 1fr; column-gap: 28px; padding: 0; }
+  .bk-focus--img.bk-focus--odd .bk-focus__card:last-child .bk-focus__img { grid-row: 1 / -1; aspect-ratio: auto; min-height: 100%; margin: 0; }
+  .bk-focus--img.bk-focus--odd .bk-focus__card:last-child > :not(.bk-focus__img) { grid-column: 2; margin: 0 28px 0 0; }
+  .bk-focus--img.bk-focus--odd .bk-focus__card:last-child .bk-focus__num { margin-top: 32px; }
+  .bk-focus--img.bk-focus--odd .bk-focus__card:last-child p { margin-bottom: 32px; }
+}
