@@ -2770,3 +2770,10 @@ main .bk-ast__item, main .bk-wp__item, main .bk-pp__item, main .bk-voice { max-w
 .bk-wp__row:has(.is-open) .bk-wp__item:not(.is-open) .bk-wp__photo { width: 120px !important; }
 @media (max-width: 600px) { .bk-wp__photo { height: 96px; width: 80px !important; margin-bottom: -14px !important; } }
 @media (max-width: 600px) { .bk-wp__row:has(.is-open) .bk-wp__item:not(.is-open) .bk-wp__photo, .bk-wp__photo { width: 80px !important; height: 96px; } .bk-wp__item { overflow: hidden; } }
+/* People picker: the open (hovered) card turns dark navy with light text */
+.bk-wp__item.is-open { background: #0F2A4E !important; border-color: #0F2A4E !important; box-shadow: 0 30px 50px -30px rgba(8,27,58,.7); }
+.bk-wp__item.is-open .bk-wp__btn { border-bottom-color: rgba(255,255,255,.22); }
+.bk-wp__item.is-open .bk-wp__btn b { color: #FFFFFF; }
+.bk-wp__item.is-open .bk-wp__ico { border-color: #8FB0FF; color: #FFFFFF; }
+.bk-wp__item.is-open .bk-wp__panel p { color: #DCE5F5; }
+.bk-wp__item.is-open .bk-wp__panel p::before { color: #8FB0FF; }
