@@ -305,7 +305,7 @@ function whoFor(page) {
   if (page.whoPeople) {
     const arrow = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
     const items = page.who.map((s, i) => { const [role, img, alt] = page.whoPeople[i]; return `<li class="bk-wp__item${i === 0 ? " is-open" : ""}" style="--i:${i}">
-        <span class="bk-wp__photo"><img src="../../assets/img/stock/${img}" alt="${alt}" width="480" height="480" loading="lazy" decoding="async"></span>
+        <span class="bk-wp__photo"><img src="../../assets/img/stock/${img}" alt="${alt.replace(/ in an? .*$/, "")}" width="640" height="720" loading="lazy" decoding="async"></span>
         <div class="bk-wp__body">
         <button type="button" class="bk-wp__btn" id="wp-b${i}" aria-controls="wp-p${i}" aria-expanded="${i === 0}"><b>${role}</b><span class="bk-wp__ico">${arrow}</span></button>
         <div class="bk-wp__panel" id="wp-p${i}" role="region" aria-labelledby="wp-b${i}"><div><p>${t(s)}</p></div></div>
@@ -631,7 +631,7 @@ const consulting = {
   lead: "Get the direction right before you commit budget. We find where your engineering practice falls short, design the approach that fits your programmes, and give you a roadmap your leadership can sign off.",
   cta: ["Book a discussion", "index.html#contact"],
   whoH2: "When teams call us <b>for consulting</b>",
-  whoPeople: [["Programme manager", "voice-pm.jpg", "Programme manager in an office"], ["Engineering manager", "voice-sil.jpg", "Engineering manager at a screen"], ["Chief systems engineer", "voice-cse.jpg", "Systems engineer in a test hall"], ["Quality and process lead", "voice-qcl.jpg", "Quality lead in a laboratory"]],
+  whoPeople: [["Programme manager", "voice-pm-cut.webp", "Programme manager in an office"], ["Engineering manager", "voice-sil-cut.webp", "Engineering manager at a screen"], ["Chief systems engineer", "voice-cse-cut.webp", "Systems engineer in a test hall"], ["Quality and process lead", "voice-qcl-cut.webp", "Quality lead in a laboratory"]],
   who: [
     "An OEM or customer now requires Systems Engineering or MBSE, and you need a plan that meets the requirement without stalling delivery.",
     "You have bought tools, but there is no agreed method, so every team uses them differently.",

@@ -2763,3 +2763,10 @@ main .bk-ast__item, main .bk-wp__item, main .bk-pp__item, main .bk-voice { max-w
   .bk-wp__row:has(.is-open) .bk-wp__item:not(.is-open) { gap: 20px; }
   .bk-wp__photo { transition: width 650ms cubic-bezier(.2,.8,.2,1); }
 }
+/* People picker: cut-out people, no circle and no background, standing on the card's bottom edge */
+.bk-wp__item { overflow: hidden; }
+.bk-wp__photo { aspect-ratio: auto; align-self: flex-end !important; margin-bottom: -24px !important; height: 190px; width: 160px !important; }
+.bk-wp__photo img { border-radius: 0; object-fit: contain; object-position: 50% 100%; }
+.bk-wp__row:has(.is-open) .bk-wp__item:not(.is-open) .bk-wp__photo { width: 120px !important; }
+@media (max-width: 600px) { .bk-wp__photo { height: 96px; width: 80px !important; margin-bottom: -14px !important; } }
+@media (max-width: 600px) { .bk-wp__row:has(.is-open) .bk-wp__item:not(.is-open) .bk-wp__photo, .bk-wp__photo { width: 80px !important; height: 96px; } .bk-wp__item { overflow: hidden; } }
