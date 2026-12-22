@@ -2803,3 +2803,11 @@ main .bk-h2 { text-wrap: balance; }
   .bk-intro .bk-hero__lead .bk-line { display: inline !important; }
 }
 /* Service pages client strip: boxed to the content width, not full bleed */ .bk-cls__strip { max-width: 1080px; margin-inline: auto; } @media (max-width: 1140px) { .bk-cls__strip { margin-inline: 24px; } }
+/* People picker rows of three (Training): tighter closed cards so the arrow never clips */
+@media (min-width: 1024px) {
+  .bk-wp__row:has(> :nth-child(3)) .bk-wp__item { gap: 16px; padding-inline: 20px; }
+  .bk-wp__row:has(> :nth-child(3)) .bk-wp__item:not(.is-open) .bk-wp__photo { width: 96px; }
+  .bk-wp__row:has(> :nth-child(3)) .bk-wp__body { min-width: 0; flex: 1; }
+  .bk-wp__row:has(> :nth-child(3)) .bk-wp__item:not(.is-open) .bk-wp__btn b { font-size: 16px; }
+  .bk-wp__ico { flex: none; }
+}
