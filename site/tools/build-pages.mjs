@@ -895,12 +895,17 @@ function coursesSection(P = "../../") {
 `;
 }
 
+const lineIcon = (d, size = 24) => `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 function formatsSection() {
   const f = [
     ["Public courses", "Individuals and small teams", "Scheduled dates on the training calendar. Register and pay online."],
     ["In-house programmes", "Teams of [8 or more]", "Tailored to your products, tools and level, at your site or online."],
     ["Coaching on live work", "Teams applying what they learned", "Our trainers work alongside your engineers on a real programme."],
-  ].map(([a, b, c]) => `<div class="bk-format"><small>${t(b)}</small><strong>${a}</strong><p>${t(c)}</p></div>`).join("\n      ");
+  ].map(([a, b, c], i) => `<div class="bk-format bk-format--ico"><span class="bk-format__ico">${lineIcon([
+      '<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h2M14 14h2M8 17h2"/>',
+      '<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0M14.5 15.5a4.5 4.5 0 0 1 6 3.5"/>',
+      '<circle cx="8" cy="7" r="3"/><path d="M3 20a5 5 0 0 1 10 0"/><path d="M14 17l3-4 2.5 2.5L22 11"/>',
+    ][i], 28)}</span><small>${t(b)}</small><strong>${a}</strong><p>${t(c)}</p></div>`).join("\n      ");
   return sec("Training / Ways to train", "ways-h", "bk-section--deep", `${headRow("How it runs", "Ways to train <b>with us</b>", "ways-h", "Every course can be tailored. Tell us your team's level and goals, and we will shape the programme around them.")}
     <div class="bk-formats">
       ${f}
@@ -1373,7 +1378,6 @@ const CAREERS_CREDITS = [["garakta", "Gatot Adri"]];
    "BlueKei_HyperKube Page", "BlueKei-Careers", "BlueKei_Resources".
    ====================================================================== */
 const ARROW_SVG = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
-const lineIcon = (d, size = 24) => `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const pad = (i) => String(i + 1).padStart(2, "0");
 const href = (p, h) => (h.startsWith("#") || h.startsWith("http") ? h : p + h);
 
