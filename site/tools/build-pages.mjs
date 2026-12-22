@@ -1474,7 +1474,7 @@ const INDUSTRY_PAGES = [
       ["Interfaces with suppliers are where things break.", "Interface definitions sit in documents that drift out of date, so problems appear at integration or test."],
       ["Certification evidence takes too long to pull together.", "Traceability is rebuilt by hand before every design review and audit."],
     ],
-    helpH2: "How <b>we help</b>", helpLead: "",
+    helpH2: "How <b class=\"bk-in\">we help</b>", helpLead: "",
     help: SVC(
       ["Establish the right Systems Engineering approach.", "Gap analysis against programme and certification requirements.", "SE process tailored to aerospace guidelines such as ARP4754A.", "MBSE adoption roadmap for the programme."],
       ["Apply engineering practices across complex programmes.", "System models and requirements traceability on the live programme.", "Interface management across suppliers.", "Verification planning and certification evidence."],
@@ -1841,10 +1841,14 @@ function ixStandards(el, P, X) {
 function industryBody(p, P) {
   const el = P.name;
   const clients = P.clients ? `<section class="bk-section bk-clients-sec" data-el="${el} / Who we've worked with" aria-label="Who we've worked with">
-  <div class="bk-wrap bk-clients">
-    <p class="bk-clients__line">${P.clientsLine}</p>
-    <ul class="bk-clients__list">${P.clients.map((c) => `<li>${t(c)}</li>`).join("")}</ul>
-    ${P.clientsNote ? `<p class="bk-note">${t(P.clientsNote)}</p>` : ""}
+  <div class="bk-wrap">
+    <div class="bk-clients bk-clients--run">
+      <p class="bk-clients__line">${P.clientsLine}</p>
+      <div class="bk-clients__strip">
+        <ul class="bk-clients__list" style="--n:${P.clients.length}">${(() => { const reps = Math.max(2, Math.ceil(8 / P.clients.length) * 2); return Array.from({ length: reps }, (_, r) => P.clients.map((c) => `<li${r ? ' aria-hidden="true"' : ""}>${t(c)}</li>`).join("")).join(""); })()}</ul>
+      </div>
+    </div>
+    ${P.clientsNote ? `<p class="bk-note bk-clients__note">${t(P.clientsNote)}</p>` : ""}
   </div>
 </section>
 ` : `<!-- Who we've worked with: hidden until BlueKei confirms at least one rail or metro client. -->\n`;

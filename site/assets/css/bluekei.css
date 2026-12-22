@@ -2579,3 +2579,28 @@ main .bk-facts li, main .bk-crumbs li { max-width: none; }
   .bk-ix-ex__panel.is-swap *, .bk-ix-v__panel.is-swap, .bk-ix-sm__panel.is-swap { animation: none !important; }
 }
 .bk-ix-v__legend, .bk-ix-th__cap { margin-inline: auto; text-wrap: balance; }
+
+/* Industry pages, "Who we've worked with": a boxed card, label left, client names running sideways */
+.bk-section.bk-clients-sec { padding: 40px 0; border-bottom: 0; }
+.bk-clients--run { display: flex; flex-wrap: nowrap; align-items: center; gap: 32px; max-width: 1080px; margin: 0 auto; padding: 18px 28px; border: 1px solid var(--bk-line); border-radius: 16px; background: #FFFFFF; }
+.bk-clients--run .bk-clients__line { flex: none; max-width: 15ch; line-height: 1.4; }
+.bk-clients__strip { flex: 1; min-width: 0; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.bk-clients--run .bk-clients__list { flex-wrap: nowrap; width: max-content; gap: 0; animation: bk-clients-run 30s linear infinite; }
+.bk-clients--run .bk-clients__list li { position: relative; flex: none; padding-right: 48px; white-space: nowrap; max-width: none; }
+.bk-clients--run .bk-clients__list li::after { content: ""; position: absolute; right: 22px; top: 50%; width: 4px; height: 4px; margin-top: -2px; border-radius: 50%; background: #B4C0D3; }
+.bk-clients__strip:hover .bk-clients__list { animation-play-state: paused; }
+@keyframes bk-clients-run { to { transform: translateX(-50%); } }
+.bk-clients__note { max-width: 1080px; margin: 12px auto 0 !important; text-align: center; }
+@media (max-width: 767px) {
+  .bk-clients--run { flex-direction: column; align-items: stretch; gap: 10px; padding: 16px 0; }
+  .bk-clients--run .bk-clients__line { max-width: none; text-align: center; padding: 0 16px; }
+  .bk-clients--run .bk-clients__list li { font-size: 16px; padding-right: 40px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bk-clients--run .bk-clients__list { animation: none; flex-wrap: wrap; width: auto; row-gap: 8px; }
+  .bk-clients--run .bk-clients__list li[aria-hidden] { display: none; }
+  .bk-clients__strip { -webkit-mask-image: none; mask-image: none; }
+}
+.bk-clients--run .bk-clients__line { max-width: 22ch; }
+.bk-clients__note { border-top: 0 !important; padding-top: 0 !important; }
+.bk-h2 b.bk-in { display: inline; }
