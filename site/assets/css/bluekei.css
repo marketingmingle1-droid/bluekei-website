@@ -2614,3 +2614,26 @@ main .bk-facts li, main .bk-crumbs li { max-width: none; }
 .bk-ways-sec { position: relative; isolation: isolate; background: linear-gradient(180deg, rgba(11,35,71,.92) 0%, rgba(11,35,71,.82) 45%, rgba(11,35,71,.94) 100%), url("../img/stock/ways-training.jpg") center / cover no-repeat, #0B2347; }
 .bk-ways-sec .bk-format { background: rgba(19,48,92,.78); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 .bk-cls-sec #cls-h .bk-aword.bk-aword--blk { display: inline !important; }
+
+/* Industry challenges as voices: 4 customer roles, each with a speech bubble that pops up once on scroll */
+.bk-voices { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+.bk-voices.bk-ix-rv.is-pre { opacity: 1; transform: none; }
+.bk-voice { display: flex; flex-direction: column; }
+.bk-voice figure { margin: 0; display: flex; flex-direction: column; align-items: center; }
+.bk-voice__bubble { position: relative; margin: 0 0 22px; padding: 22px 22px 24px; width: 100%; min-height: 136px; display: grid; place-items: center; border-radius: 20px; background: #FFFFFF; border: 1px solid var(--bk-line); box-shadow: 0 22px 40px -30px rgba(15,42,78,.55); transform-origin: 50% 100%; }
+.bk-voice__bubble::after { content: ""; position: absolute; left: 50%; bottom: -9px; width: 16px; height: 16px; margin-left: -8px; background: #FFFFFF; border-right: 1px solid var(--bk-line); border-bottom: 1px solid var(--bk-line); transform: rotate(45deg); border-bottom-right-radius: 3px; }
+.bk-voice__bubble p { margin: 0; text-align: center; font-size: 18px; line-height: 1.4; font-weight: 600; color: var(--bk-primary); }
+.bk-voice:nth-child(even) .bk-voice__bubble { background: var(--bk-primary); border-color: var(--bk-primary); }
+.bk-voice:nth-child(even) .bk-voice__bubble::after { background: var(--bk-primary); border-color: var(--bk-primary); }
+.bk-voice:nth-child(even) .bk-voice__bubble p { color: #FFFFFF; }
+.bk-voice__who { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+.bk-voice__ico { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: var(--bk-tint); border: 1px solid #C9D7F5; color: var(--bk-accent-hover); }
+.bk-voice__who b { font-size: 15px; font-weight: 700; color: var(--bk-text); }
+.bk-voice__why { margin: 14px 0 0; padding-top: 14px; border-top: 1px solid var(--bk-line); text-align: center; font-size: 15px; line-height: 1.6; color: var(--bk-body); }
+.bk-voices.is-pre .bk-voice__ico, .bk-voices.is-pre .bk-voice__who b, .bk-voices.is-pre .bk-voice__why { opacity: 0; transform: translateY(10px); }
+.bk-voices.is-pre .bk-voice__bubble { opacity: 0; transform: translateY(12px) scale(.6); }
+.bk-voices.is-pre.is-in .bk-voice__ico, .bk-voices.is-pre.is-in .bk-voice__who b, .bk-voices.is-pre.is-in .bk-voice__why { opacity: 1; transform: none; transition: opacity 500ms ease calc(var(--i) * 260ms), transform 600ms var(--bk-ease-out) calc(var(--i) * 260ms); }
+.bk-voices.is-pre.is-in .bk-voice__bubble { opacity: 1; transform: none; transition: opacity 300ms ease calc(var(--i) * 260ms + 250ms), transform 550ms cubic-bezier(.34,1.45,.64,1) calc(var(--i) * 260ms + 250ms); }
+@media (hover: hover) and (pointer: fine) { .bk-voice:hover .bk-voice__bubble { transform: translateY(-4px); transition: transform var(--bk-base) var(--bk-ease-out); } }
+@media (max-width: 1024px) { .bk-voices { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 40px; } }
+@media (max-width: 600px) { .bk-voices { grid-template-columns: 1fr; } .bk-voice__bubble { min-height: 0; } }

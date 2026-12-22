@@ -1473,10 +1473,10 @@ const INDUSTRY_PAGES = [
     ctx: "Aerospace and defence programmes bring together many disciplines, suppliers and stakeholders over many years, and every requirement has to hold up in design reviews and certification.",
     chH2: "What aerospace and defence <b>teams tell us</b>",
     quotes: [
-      ["The customer now requires MBSE on the programme.", "Defence and aerospace customers increasingly ask for model-based evidence, and the team has to deliver it without slowing the schedule."],
-      ["Requirements keep changing over a ten-year programme.", "Changes ripple across subsystems and suppliers, and nobody can see the full impact until integration."],
-      ["Interfaces with suppliers are where things break.", "Interface definitions sit in documents that drift out of date, so problems appear at integration or test."],
-      ["Certification evidence takes too long to pull together.", "Traceability is rebuilt by hand before every design review and audit."],
+      ["The customer now requires MBSE on the programme.", "Defence and aerospace customers increasingly ask for model-based evidence, and the team has to deliver it without slowing the schedule.", "Programme manager", "brief"],
+      ["Requirements keep changing over a ten-year programme.", "Changes ripple across subsystems and suppliers, and nobody can see the full impact until integration.", "Chief systems engineer", "gear"],
+      ["Interfaces with suppliers are where things break.", "Interface definitions sit in documents that drift out of date, so problems appear at integration or test.", "Supplier and interface lead", "link"],
+      ["Certification evidence takes too long to pull together.", "Traceability is rebuilt by hand before every design review and audit.", "Quality and certification lead", "shield"],
     ],
     helpH2: "How <b class=\"bk-in\">we help</b>", helpLead: "",
     help: SVC(
@@ -1842,6 +1842,12 @@ function ixStandards(el, P, X) {
     <p class="bk-note" style="text-align:center">${t("[Confirm with BlueKei: keep only the standards BlueKei has delivered against.]")}</p>`);
 }
 
+const VOICE_ICONS = {
+  brief: '<rect x="3.5" y="7.5" width="17" height="12" rx="2"/><path d="M9 7.5V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.5M3.5 12.5h17M11 12.5v2h2v-2"/>',
+  gear: '<circle cx="12" cy="5.5" r="2.5"/><circle cx="5.5" cy="18" r="2.5"/><circle cx="18.5" cy="18" r="2.5"/><path d="M10.8 7.7l-4 8M13.2 7.7l4 8M8 18h8"/>',
+  link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+  shield: '<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/>',
+};
 function industryBody(p, P) {
   const el = P.name;
   const clients = P.clients ? `<section class="bk-section bk-clients-sec" data-el="${el} / Who we've worked with" aria-label="Who we've worked with">
@@ -1864,9 +1870,17 @@ function industryBody(p, P) {
 
   const ch = P.quotes
     ? sec(`${el} / Challenges`, "ch-h", "", `${headRow("", P.chH2, "ch-h", "")}
-    <div class="bk-quotes bk-quotes--cards">
+    ${P.quotes[0][2] ? `<ul class="bk-voices bk-ix-rv">
+      ${P.quotes.map(([q, b, role, ic], i) => `<li class="bk-voice" style="--i:${i}">
+        <figure>
+          <blockquote class="bk-voice__bubble"><p>“${t(q)}”</p></blockquote>
+          <figcaption class="bk-voice__who"><span class="bk-voice__ico">${lineIcon(VOICE_ICONS[ic], 28)}</span><b>${role}</b></figcaption>
+        </figure>
+        <p class="bk-voice__why">${t(b)}</p>
+      </li>`).join("\n      ")}
+    </ul>` : `<div class="bk-quotes bk-quotes--cards">
       ${P.quotes.map(([q, b]) => `<figure class="bk-qcard"><blockquote>“${t(q)}”</blockquote><figcaption>${t(b)}</figcaption></figure>`).join("\n      ")}
-    </div>`).replace('class="bk-section"', 'class="bk-section" style="padding-top:0"')
+    </div>`}`).replace('class="bk-section"', 'class="bk-section" style="padding-top:0"')
     : sec(`${el} / Challenges`, "ch-h", "", `${headRow("", P.chH2, "ch-h", "")}
     <div class="bk-focus bk-focus--2${P.challenges.length === 5 ? " bk-focus--odd" : ""}">
       ${P.challenges.map(([a, b], i) => `<div class="bk-focus__card"><span class="bk-focus__num">${pad(i)}</span><strong>${t(a)}</strong><p>${t(b)}</p></div>`).join("\n      ")}
