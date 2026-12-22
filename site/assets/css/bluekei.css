@@ -2715,3 +2715,28 @@ main .bk-facts li, main .bk-crumbs li { max-width: none; }
 }
 @media (prefers-reduced-motion: reduce) { .bk-wp__item, .bk-wp__photo::before, .bk-wp__ico, .bk-wp__panel, .bk-wp__panel p { transition: none; } }
 .bk-wp__btn { min-height: 66px; } @media (max-width: 600px) { .bk-wp__btn { min-height: 0; } }
+/* Industry "Methods and standards": heading full width, centred, on one line on desktop */
+.bk-std-sec .bk-duo { grid-template-columns: 1fr; gap: 40px; }
+.bk-std-sec .bk-duo__head { position: static; align-items: center; text-align: center; }
+.bk-std-sec #std-h .bk-aword.bk-aword--blk { display: inline !important; }
+@media (min-width: 1200px) { .bk-std-sec #std-h { white-space: nowrap; font-size: clamp(26px, 2.2vw, 34px); } }
+.bk-std-sec .bk-duo > div:last-child { max-width: 920px; margin-inline: auto; width: 100%; }
+.bk-std-sec .bk-std { justify-content: center; } .bk-std-sec .bk-duo > div:last-child { text-align: center; } .bk-std-sec .bk-duo > div:last-child > * { margin-inline: auto; }
+/* Industry case study: photo on the right, key result as a chip on the photo, primary button */
+.bk-feature__media { position: relative; margin: 0; min-height: 360px; }
+.bk-feature__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.bk-feature__result { position: absolute; left: 20px; bottom: 20px; padding: 10px 14px; border-radius: 12px; background: rgba(255,255,255,.94); font-size: 14px; }
+.bk-feature__btns { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-top: 10px; }
+.bk-feature__btns .bk-link { margin-top: 0 !important; }
+@media (max-width: 1024px) { .bk-feature__media { min-height: 0; aspect-ratio: 16 / 9; } }
+/* Industry insights: blog cards with a photo on top */
+.bk-acards--img .bk-acard { padding: 0 0 26px; overflow: hidden; }
+.bk-acards--img .bk-acard > :not(.bk-acard__img) { margin-inline: 24px; }
+.bk-acard__img { display: block; aspect-ratio: 3 / 2; overflow: hidden; margin-bottom: 8px; }
+.bk-acard__img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 600ms var(--bk-ease-out); }
+@media (hover: hover) and (pointer: fine) { .bk-acard:hover .bk-acard__img img { transform: scale(1.04); } }
+.bk-feature__btns .bk-link { color: #0F2A4E; } .bk-feature__result { background: transparent; padding: 0; }
+@media (min-width: 1025px) {
+  .bk-feature:has(.bk-feature__media) .bk-feature__media { grid-column: 2; grid-row: 1 / span 2; }
+  .bk-feature:has(.bk-feature__media) .bk-feature__stats { grid-column: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 24px; align-content: center; }
+}

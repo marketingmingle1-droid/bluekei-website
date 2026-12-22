@@ -1445,7 +1445,8 @@ const helpCol = (p, [label, name, tag, list, url, link], i) => `<article class="
 
 function articleCard(p, [title, topic, ind, type], i, opts = {}) {
   const tagStr = [type === "Article" ? topic : type, ind].filter(Boolean).join(" · ");
-  return `<article class="bk-acard" data-topic="${esc(topic)}" data-industry="${esc(ind || "none")}" data-type="${esc(type)}">
+  return `<article class="bk-acard" data-topic="${esc(topic)}" data-industry="${esc(ind || "none")}" data-type="${esc(type)}">${opts.img ? `
+        <span class="bk-acard__img"><img src="${p}assets/img/stock/${opts.img}" alt="" width="800" height="533" loading="lazy" decoding="async"></span>` : ""}
         <span class="bk-acard__tag">${esc(tagStr)}</span>
         <h3 class="bk-acard__title">${t(title)}</h3>
         <p class="bk-acard__meta"><span class="bk-todo">[Author]</span> · <span class="bk-todo">[X min read]</span></p>
@@ -1542,7 +1543,7 @@ const INDUSTRY_PAGES = [
     stdLead: "We work to the standards your OEM and programme require.",
     standards: ["Automotive SPICE (ASPICE)", "ISO 26262 (functional safety)", "ISO/SAE 21434 (cybersecurity)", "ISO 21448 (SOTIF)", "ISO/IEC/IEEE 15288"],
     caseH2: "Systems Engineering <b>in practice.</b>",
-    caseTitle: "MBSE for E/E Product Development",
+    caseHref: "case-studies/mbse-ee-product-development/index.html", caseTitle: "MBSE for E/E Product Development",
     caseText: "Traceability set up across 15 ALM, PLM, architecture, design and V&V tools; 25+ MBSE artefacts and 70+ new requirements written to INCOSE guidelines; a digital thread with 3 use cases.",
     caseStats: [["15", "tools connected"], ["25+", "MBSE artefacts"], ["70+", "new requirements"]],
     caseAlso: "Also strong: Tata Motors, MBSE and Digital Thread. [Confirm client, industry and permission.]",
@@ -1861,6 +1862,14 @@ const VOICE_ICONS = {
   link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
   shield: '<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/>',
 };
+const CASE_IMG = {
+  "aerospace-defence": ["ind-aero.jpg", "Jet engine on an aircraft assembly line"],
+  automotive: ["ind-auto.jpg", "Car body on an automated assembly line"],
+  medtech: ["ind-medtech.jpg", "Medical device lab under blue light"],
+  "rail-metro": ["ind-rail.jpg", "High-speed train in motion"],
+  space: ["ind-space.jpg", "Engineers in clean-room suits working on spacecraft hardware"],
+};
+const INS_IMG = ["news-blog-1.jpg", "news-blog-2.jpg", "news-blog-3.jpg"];
 function industryBody(p, P) {
   const el = P.name;
   const clients = P.clients ? `<section class="bk-section bk-clients-sec" data-el="${el} / Who we've worked with" aria-label="Who we've worked with">
@@ -1915,7 +1924,7 @@ function industryBody(p, P) {
       ${P.help.map((c, i) => helpCol(p, c, i)).join("\n      ")}
     </div>`);
 
-  const std = sec(`${el} / Methods and standards`, "std-h", "", `<div class="bk-duo">
+  const std = sec(`${el} / Methods and standards`, "std-h", "bk-std-sec", `<div class="bk-duo">
       <div class="bk-duo__head"><h2 class="bk-h2" id="std-h">${P.stdH2}</h2></div>
       <div>
         ${P.stdLead ? `<p class="bk-lead" style="margin-bottom:24px">${t(P.stdLead)}</p>` : ""}
@@ -1934,17 +1943,18 @@ function industryBody(p, P) {
         <h3 class="bk-feature__title">${t(P.caseTitle)}</h3>
         <p>${t(P.caseText)}</p>
         ${P.caseAlso ? `<p class="bk-feature__also">${t(P.caseAlso)}</p>` : ""}
-        <a class="bk-link" href="${p}${URL.cases}">See all case studies</a>
+        <div class="bk-feature__btns"><a class="bk-btn" href="${p}${P.caseHref || URL.cases}">Read full case study ${arrow}</a><a class="bk-link" href="${p}${URL.cases}">See all case studies</a></div>
       </div>
-      ${P.caseStats ? `<dl class="bk-feature__stats">${P.caseStats.map(([n, l]) => `<div><dt>${n}</dt><dd>${l}</dd></div>`).join("")}</dl>` : `<div class="bk-feature__stats bk-feature__stats--empty"><span class="bk-todo">[Key result]</span></div>`}
+      ${CASE_IMG[P.slug] ? `<figure class="bk-feature__media"><img src="../../assets/img/stock/${CASE_IMG[P.slug][0]}" alt="${CASE_IMG[P.slug][1]}" width="1600" height="1067" loading="lazy" decoding="async">${P.caseStats ? "" : `<figcaption class="bk-feature__result"><span class="bk-todo">[Key result]</span></figcaption>`}</figure>` : ""}
+      ${CASE_IMG[P.slug] && !P.caseStats ? "" : P.caseStats ? `<dl class="bk-feature__stats">${P.caseStats.map(([n, l]) => `<div><dt>${n}</dt><dd>${l}</dd></div>`).join("")}</dl>` : `<div class="bk-feature__stats bk-feature__stats--empty"><span class="bk-todo">[Key result]</span></div>`}
     </article>`).replace('class="bk-section"', 'class="bk-section" style="padding-top:0"');
 
   const mine = ARTICLES.filter((a) => a[2] === P.name).slice(0, 3);
   const fill = ARTICLES.filter((a) => !a[2] && a[1] !== "Industry Perspectives").slice(0, 3 - mine.length);
   const insights = sec(`${el} / Related insights`, "ins-h", "", `${headRow("", P.insightsH2, "ins-h", "")}
     <!-- In WordPress, pull these automatically by the "${P.name}" industry tag (Loop Grid). -->
-    <div class="bk-acards">
-      ${[...mine, ...fill].map((a, i) => articleCard(p, a, i)).join("\n      ")}
+    <div class="bk-acards bk-acards--img">
+      ${[...mine, ...fill].map((a, i) => articleCard(p, a, i, { img: INS_IMG[i] })).join("\n      ")}
     </div>
     <p style="margin-top:28px"><a class="bk-link" href="${p}${URL.articles}">All articles</a></p>`).replace('class="bk-section"', 'class="bk-section" style="padding-top:0"');
 
@@ -2410,6 +2420,7 @@ function simplePage(url, page, body, credits) {
   write(page.key, url, head(p, page) + hero(p, page) + `\n<main id="main">\n` + (page.leadBelow ? introBelow(p, page) : "") + body(p) + (page.faqs && page.faqs.length ? faqs(page) : "") + closing(p, page) + `</main>\n\n` + footer(p, credits));
 }
 
+const IND_KEY = { "aerospace-defence": "aero", automotive: "auto", medtech: "medtech", "rail-metro": "rail", space: "space" };
 for (const P of INDUSTRY_PAGES) {
   const url = indUrl(P.slug);
   const page = {
@@ -2418,6 +2429,7 @@ for (const P of INDUSTRY_PAGES) {
     h1: P.h1, sub: P.sub, lead: P.lead, cta: [P.cta, "index.html#contact"], noPath: true, leadBelow: true,
     bg: [`assets/img/stock/${P.bg}`, 2400, 1600],
     faqs: P.faqs, closeH2: P.closeH2, closeBody: P.closeBody, closeButtons: [[P.cta, "index.html#contact"]],
+    closeImg: `wk-${IND_KEY[P.slug]}.jpg`,
   };
   page.schema = { "@context": "https://schema.org", "@graph": [
     { "@type": "FAQPage", mainEntity: P.faqs.map(([q, a]) => ({ "@type": "Question", name: q.replace(/\[|\]/g, ""), acceptedAnswer: { "@type": "Answer", text: a.replace(/\[|\]/g, "") } })) },

@@ -341,3 +341,9 @@ Copy is the Drive blog draft as written; the INCOSE Vision line is flagged to up
 
 ### Services overview: closing CTA (`Services / Call to action`)
 Centred heading, line and two buttons over a full-width photo (`services-close.jpg`) with a 72% navy overlay. Both buttons open the same Elementor Popup with the enquiry form (name, work email, phone, company, topic, message). Each button pre-selects the topic: "A general discussion" or "Readiness Assessment" (in Elementor, use a hidden field or a URL parameter per button).
+
+### Industry pages: case study, insights, closing (all five industries)
+- **Methods and standards:** heading full width, centred, on one line from 1200 px (font 26 to 34 px so the longest heading fits); chips centred under it.
+- **Featured case study:** photo fills the right column (`ind-*.jpg`); "[Key result]" sits on the photo until real numbers exist. A primary "Read full case study" button plus the "See all case studies" link. Automotive links to its case study page; the others link to the case studies index until their pages exist. If stats exist, they sit in a row under the copy.
+- **Related insights:** blog cards with a 3:2 photo on top (`news-blog-1..3.jpg`), slight zoom on hover. In WordPress use the post featured image in the Loop Grid card.
+- **Closing call to action:** stacked and centred (heading, text, button) on a photo (`wk-*.jpg`) under a dark veil, the same build as the service pages.
