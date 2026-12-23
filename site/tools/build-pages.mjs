@@ -1658,7 +1658,10 @@ const INDUSTRY_PAGES = [
     closeBody: "From mission requirements to system architecture and integration, explore how BlueKei's Systems Engineering expertise can support your engineering objectives.",
   },
   {
-    slug: "rail-metro", name: "Rail and Metro", hideH1: true, chImgs: ["ch-rail-1.jpg", "ch-rail-2.jpg", "ch-rail-3.jpg", "ch-rail-4.jpg", "ch-rail-5.jpg"],
+    slug: "rail-metro", name: "Rail and Metro", hideH1: true,
+    clientsLine: "Who we've worked with", clientLogoPh: true,
+    clients: ["[Client logo 1]", "[Client logo 2]", "[Client logo 3]", "[Client logo 4]", "[Client logo 5]"],
+    clientsNote: "[Add rail and metro client logos (SVG or PNG, with permission). Logos show in greyscale and turn to colour on hover.]", chImgs: ["ch-rail-1.jpg", "ch-rail-2.jpg", "ch-rail-3.jpg", "ch-rail-4.jpg", "ch-rail-5.jpg"],
     metaTitle: "Rail and Metro Systems Engineering | BlueKei",
     metaDescription: "Systems Engineering and MBSE for rail and metro programmes. RAMS and safety traceability, interface control across suppliers, and lifecycle-long requirements.",
     h1: "Rail and <b>Metro</b>",
@@ -1666,7 +1669,6 @@ const INDUSTRY_PAGES = [
     lead: "Rail systems must be proven safe before they carry a single passenger, and they stay in service for decades. We help rail and metro teams build the system architecture, safety traceability and interface control that RAMS assessments expect.",
     cta: "Book a discussion",
     bg: "ind-hero-rail-metro.jpg",
-    clients: null,
     ctxH2: "A railway is more than <b>the sum of its components.</b>",
     ctx: "Rail and metro systems depend on multiple engineering disciplines and technologies working together. Rolling stock, signalling, control systems, communications, power supply and infrastructure have to operate as part of an integrated system.",
     chH2: "Where rail and metro engineering teams need <b>greater coordination.</b>",
@@ -1887,7 +1889,7 @@ function industryBody(p, P) {
     <div class="bk-clients bk-clients--run">
       <p class="bk-clients__line">${P.clientsLine}</p>
       <div class="bk-clients__strip">
-        <ul class="bk-clients__list" style="--n:${P.clients.length}">${(() => { const reps = Math.max(2, Math.ceil(8 / P.clients.length) * 2); return Array.from({ length: reps }, (_, r) => P.clients.map((c) => `<li${r ? ' aria-hidden="true"' : ""}>${t(c)}</li>`).join("")).join(""); })()}</ul>
+        <ul class="bk-clients__list" style="--n:${P.clients.length}">${(() => { const reps = Math.max(2, Math.ceil(8 / P.clients.length) * 2); return Array.from({ length: reps }, (_, r) => P.clients.map((c) => P.clientLogoPh ? `<li class="bk-logo-ph"${r ? ' aria-hidden="true"' : ""}><span>${t(c)}</span></li>` : `<li${r ? ' aria-hidden="true"' : ""}>${t(c)}</li>`).join("")).join(""); })()}</ul>
       </div>
     </div>
     ${P.clientsNote ? `<p class="bk-note bk-clients__note">${t(P.clientsNote)}</p>` : ""}
