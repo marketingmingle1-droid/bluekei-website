@@ -1550,3 +1550,7 @@ html.bk-home { scroll-padding-top: 88px; }
   .bk-home .hs-hero:not(.hs-hero--page) { height: 700px; }
   .bk-home .hs-hero--page { height: 700px; min-height: 0; }
 }
+/* Homepage hero: centre-aligned text and buttons */
+.bk-home .hs-hero:not(.hs-hero--page) .hs-hero__text { margin-inline: auto; text-align: center; display: flex; flex-direction: column; align-items: center; }
+.bk-home .hs-hero:not(.hs-hero--page) .hs-hero__sub { margin-inline: auto; }
+.bk-home .hs-hero:not(.hs-hero--page) .hs-hero__actions { justify-content: center; }
