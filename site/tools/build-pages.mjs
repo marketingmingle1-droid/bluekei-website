@@ -613,6 +613,7 @@ function expandAcronyms(html) {
 }
 
 function write(key, url, html) {
+  html = html.replace(/\.((?:<\/(?:b|span|em)>)*)<\/h([12])>/g, "$1</h$2>"); /* no full stop at the end of headings */
   html = expandAcronyms(animateHeadings(html));
   const out = url;
   mkdirSync(dirname(out), { recursive: true });
@@ -1979,11 +1980,11 @@ const hyperkube = {
   crumbs: [["Home", "index.html"], ["HyperKube"]],
   label: "A BlueKei product · Patent pending",
   h1: "HyperKube™: turn customer documents into <b>structured, traceable requirements</b>",
-  lead: "HyperKube is an AI-first Systems Engineering platform. It reads RFQs and statements of requirements, drafts standards-aligned stakeholder requirements, and keeps them traceable through the whole product lifecycle. AI does the groundwork. Your engineers review and decide.",
+  lead: "HyperKube is a Systems Engineering platform that uses AI to speed up the slow parts. It reads RFQs and statements of requirements, drafts standards-aligned stakeholder requirements, and keeps them traceable through the whole product lifecycle. AI does the groundwork. Your engineers review and decide.",
   cta: ["Request a demo", "#demo"],
   cta2: ["Visit hyperkube.systems", "https://hyperkube.systems"],
   faqs: [
-    ["What is HyperKube?", "An AI-first Systems Engineering platform from BlueKei Solutions. It turns customer documents such as RFQs and SORs into structured, standards-aligned requirements and keeps them traceable across the product lifecycle."],
+    ["What is HyperKube?", "A Systems Engineering platform from BlueKei Solutions that uses AI to speed up requirements work. It turns customer documents such as RFQs and SORs into structured, standards-aligned requirements and keeps them traceable across the product lifecycle."],
     ["Does HyperKube replace systems engineers?", "No. It is human-in-the-loop. AI does the time-consuming analysis, and engineers review, decide and approve every requirement."],
     ["Which tools does HyperKube work with?", "It integrates with requirements management tools such as DOORS, with PLM tools and with SysML modelling tools. [Confirm the full list.]"],
   ],
