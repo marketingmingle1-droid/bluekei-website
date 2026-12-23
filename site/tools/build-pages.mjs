@@ -16,7 +16,6 @@ const URL = {
   implementation: "services/implementation/index.html",
   training: "services/training/index.html",
   about: "about/index.html",
-  aboutV2: "about-v2/index.html",
   hyperkube: "hyperkube/index.html",
   careers: "careers/index.html",
   cases: "case-studies/index.html",
@@ -159,7 +158,7 @@ function footerBlock(p, credits, creditHtml) {
       <nav class="bk-footer__col" aria-label="Services"><strong>Services</strong><a href="${p}${URL.consulting}">Consulting</a><a href="${p}${URL.implementation}">Implementation</a><a href="${p}${URL.training}">Training</a><a href="${p}${URL.calendar}">Course dates</a></nav>
       <nav class="bk-footer__col" aria-label="Industries"><strong>Industries</strong>${ind}</nav>
       <nav class="bk-footer__col" aria-label="Resources"><strong>Resources</strong><a href="${p}${URL.cases}">Case studies</a><a href="${p}${URL.articles}">Articles</a><a href="${p}${URL.news}">News and Events</a><a href="${p}${URL.action}">BlueKei in Action</a></nav>
-      <nav class="bk-footer__col" aria-label="Company"><strong>Company</strong><a href="${p}${URL.about}">About us</a><a href="${p}${URL.aboutV2}">About us (new design)</a><a href="${p}${URL.careers}">Careers</a><a href="${p}index.html#contact">Contact</a></nav>
+      <nav class="bk-footer__col" aria-label="Company"><strong>Company</strong><a href="${p}${URL.about}">About us</a><a href="${p}${URL.careers}">Careers</a><a href="${p}index.html#contact">Contact</a></nav>
       <nav class="bk-footer__col" aria-label="Product"><strong>Product</strong><a href="${p}${URL.hyperkube}">HyperKube™</a><strong style="margin-top:12px">Follow</strong><a href="#">LinkedIn</a></nav>
     </div>
     <div class="bk-footer__base">
@@ -1384,11 +1383,6 @@ write("training", URL.training, servicePage(training, URL.training, coursesSecti
   overview.schema = schema(overview, URL.services);
   write("overview", URL.services, head(p, overview) + hero(p, overview) + `\n<main id="main">\n` + introBelow(p, overview) + overviewBody(p) + faqs(overview) + closing(p, overview) + `</main>\n\n` + footer(p, overview.credits));
 }
-{
-  const p = "../";
-  about.schema = aboutSchema();
-  write("about", URL.about, head(p, about) + hero(p, about) + `\n<main id="main">\n` + aboutBody(p) + closing(p, about) + `</main>\n\n` + footer(p, about.credits));
-}
 
 /* Unsplash credits for the stand-in photos on these pages (filled when photos are chosen) */
 const INDUSTRY_CREDITS = {"aerospace-defence": [["filipgrobgaard", "Filip Rankovic Grobgaard"], ["thisisengineering", "ThisisEngineering"], ["litoondev", "litoon dev"], ["christoshiet", "Christopher De los ríos"], ["kasparseglitis", "Kaspars Eglitis"]], "automotive": [["mgrhotelmaangement", "MGR P"], ["lennykuhne", "Lenny Kuhne"], ["bastroloog", "Bas Peperzak"], ["bharat05", "Bharat Vishawakarma"], ["nampoh", "Maxim Hopman"], ["testeurdecbd", "Testeur de CBD"], ["encatapd", "EnCata PD"], ["rohitdzn", "Rohit Choudhari"], ["vishnumaiea", "Vishnu Mohanan"], ["nailil", "Lilian Do Khac"], ["anielsison", "Nathaniel Sison"], ["viktortheo", "Viktor Theo"], ["luxunderscore", "Luca Hooijer"]], "space": [["jeswinthomas", "Jeswin Thomas"], ["nasa", "NASA"], ["nextiva", "Devin Pickell"], ["hubblespacetelescope", "NASA Hubble Space Telescope"], ["kaleidico", "Kaleidico"], ["paymo", "Paymo"], ["spacex", "SpaceX"]], "rail-metro": [["s1winner", "Viacheslav Bublyk"], ["zoshuacolah", "Zoshua Colah"], ["javad_esmaeili", "Javad Esmaeili"], ["nico_ruge", "Nico Ruge"], ["rgaleriacom", "Ricardo Gomez Angel"], ["bhataku", "Rushikesh Patil"]], "medtech": [["thisisengineering", "ThisisEngineering"], ["nmelchorh", "Natanael Melchor"], ["blogcious", "Irwan"], ["silverkblack", "Vitaly Gariev"], ["bhupathi_", "Bhupathi Srinu"], ["mscholte", "Marcel Scholte"]]};
@@ -2462,7 +2456,7 @@ const AV_QUOTES = [
   ["The team is not only well versed with SE methods and processes but also understand contextualising it in the given business environment. The beauty of it is no dependency on any specific tool. I enjoyed interacting with the team and recommend BlueKei team for Systems Engineering competency.", "Siddhesh Naik", "Assistant Vice President, NewSpace", "NS"],
 ];
 const aboutV2 = {
-  key: "about-v2", el: "About v2", nav: "About",
+  key: "about", el: "About", nav: "About",
   metaTitle: "About BlueKei Solutions | Systems Engineering, Pune",
   metaDescription: "BlueKei Solutions is an independent Systems Engineering and MBSE consultancy in Pune and Bengaluru. See who we are, who we work with and how we work.",
   crumbs: [["Home", "index.html"], ["About"]],
@@ -2478,7 +2472,7 @@ function aboutV2Body(p) {
     ["build", "Implementation", "Apply Systems Engineering and MBSE on a live programme, with our engineers beside yours.", URL.implementation],
     ["learn", "Training", "Build skills that stay in the team, from foundations to tool-specific MBSE.", URL.training],
   ].map(([ic, h, b, href]) => `<a class="bk-av-feat__card" href="${p}${href}"><span class="bk-av-feat__ic">${avIc(ic)}</span><span><strong>${h}</strong><small>${b}</small></span></a>`).join("\n      ");
-  const featSec = `<section class="bk-av-feat" data-el="About v2 / Highlights" aria-label="What we do">
+  const featSec = `<section class="bk-av-feat" data-el="About / Highlights" aria-label="What we do">
   <div class="bk-wrap">
     <div class="bk-av-feat__row">
       ${feat}
@@ -2498,7 +2492,7 @@ function aboutV2Body(p) {
 
   const clients = ["Tata Motors", "Tata Advanced Systems", "Saint-Gobain", "Bosch", "ADA", "Radiometer", "Garrett Motion"];
   const q0 = AV_QUOTES[0];
-  const clientSec = sec("About v2 / Clients", "avc-h", "", `<div class="bk-av-cl">
+  const clientSec = sec("About / Clients", "avc-h", "", `<div class="bk-av-cl">
       <div class="bk-av-cl__main">
         <p class="bk-av-kick">Our clients</p>
         <h2 class="bk-h2" id="avc-h">Trusted by engineering teams <b>across India and abroad</b></h2>
@@ -2518,7 +2512,7 @@ function aboutV2Body(p) {
     </div>`);
 
   const stats = [["flag", "2020", "Founded in Pune"], ["users", "70+", "Clients served"], ["gear", "40+", "Implementations"], ["clock", "6.5K+", "Hours trained"]];
-  const aboutSec = sec("About v2 / About us", "ava-h", "", `<div class="bk-av-ab">
+  const aboutSec = sec("About / About us", "ava-h", "", `<div class="bk-av-ab">
       <div class="bk-av-ab__tile">
         <img src="${p}assets/img/stock/tl-2020.jpg" alt="" width="1400" height="933" loading="lazy">
         <dl class="bk-av-stats">
@@ -2548,7 +2542,7 @@ function aboutV2Body(p) {
         <p>${b}</p>
         <a class="bk-av-pill" href="${p}${href}">Learn more<span class="bk-sr"> about ${h}</span> ${arrow}</a>
       </article>`).join("\n      ");
-  const svcSec = `<section class="bk-section bk-av-svc" data-el="About v2 / Services" aria-labelledby="avs-h">
+  const svcSec = `<section class="bk-section bk-av-svc" data-el="About / Services" aria-labelledby="avs-h">
   <div class="bk-wrap">
     <div class="bk-av-head">
       <p class="bk-av-kick">Services</p>
@@ -2562,7 +2556,7 @@ function aboutV2Body(p) {
 </section>
 `;
 
-  const offSec = `<section class="bk-av-off" data-el="About v2 / Offices" aria-labelledby="avo-h">
+  const offSec = `<section class="bk-av-off" data-el="About / Offices" aria-labelledby="avo-h">
   <div class="bk-av-off__band">
     <img src="${p}assets/img/stock/tl-2022.jpg" alt="" width="1400" height="933" loading="lazy">
     <div class="bk-wrap">
@@ -2601,7 +2595,7 @@ function aboutV2Body(p) {
 `;
 
   const revStats = [["70+", "Clients served"], ["40+", "Implementations"], ["6.5K+", "Hours trained"], ["5", "Industries"]];
-  const revSec = sec("About v2 / Client voices", "avr-h", "", `<div class="bk-av-rev__head">
+  const revSec = sec("About / Client voices", "avr-h", "", `<div class="bk-av-rev__head">
       <div>
         <p class="bk-av-kick">Client voices</p>
         <h2 class="bk-h2" id="avr-h">What engineering leaders say <b>about working with us</b></h2>
@@ -2616,7 +2610,7 @@ function aboutV2Body(p) {
       </figure>`).join("\n      ")}
     </div>`);
 
-  const ctaSec = `<section class="bk-av-cta" data-el="About v2 / Call to action" aria-labelledby="avcta-h">
+  const ctaSec = `<section class="bk-av-cta" data-el="About / Call to action" aria-labelledby="avcta-h">
   <div class="bk-wrap">
     <div class="bk-av-cta__band">
       <div class="bk-av-cta__pics bk-av-cta__pics--l"><img src="${p}assets/img/stock/close-consulting.jpg" alt="" width="2400" height="1200" loading="lazy"><img src="${p}assets/img/stock/tl-2021.jpg" alt="" width="1400" height="933" loading="lazy"></div>
@@ -2632,7 +2626,7 @@ function aboutV2Body(p) {
 `;
 
   const arts = ARTICLES.filter((a) => a[1] !== "Industry Perspectives").slice(0, 3);
-  const artSec = sec("About v2 / Articles", "avart-h", "", `<div class="bk-av-art__head">
+  const artSec = sec("About / Articles", "avart-h", "", `<div class="bk-av-art__head">
       <div>
         <p class="bk-av-kick">From our engineers</p>
         <h2 class="bk-h2" id="avart-h">Your guide to <b>Systems Engineering and MBSE</b></h2>
@@ -2652,7 +2646,7 @@ function aboutV2Body(p) {
     ["Digital Engineering", "Connecting engineering processes, models, data and technologies.", "vee-4.jpg"],
     ["Digital Thread", "Maintaining connected engineering information and traceability across the lifecycle.", "vee-7.jpg"],
   ];
-  const expSec = sec("About v2 / Our expertise", "avx-h", "", `${headRow("Our expertise", "Connecting engineering methods, <b>models and information.</b>", "avx-h", "")}
+  const expSec = sec("About / Our expertise", "avx-h", "", `${headRow("Our expertise", "Connecting engineering methods, <b>models and information.</b>", "avx-h", "")}
     <div class="bk-focus bk-focus--img bk-focus--pop bk-focus--4" data-focus-pop>
       ${EXP.map(([a, b, img], i) => `<div class="bk-focus__card"><span class="bk-focus__img"><img src="${p}assets/img/stock/${img}" alt="" width="800" height="500" loading="lazy" decoding="async"></span><span class="bk-focus__num">${String(i + 1).padStart(2, "0")}</span><h3 class="bk-focus__h">${a}</h3><p>${b}</p><button type="button" class="bk-focus__more" hidden>Read more<span class="bk-sr">: ${esc(a)}</span><i aria-hidden="true"></i></button></div>`).join("\n      ")}
     </div>
@@ -2665,7 +2659,8 @@ function aboutV2Body(p) {
 {
   const seen = new Set(), cr = [];
   for (const list of [about.credits, consulting.credits, implementation.credits, training.credits, INDUSTRY_CREDITS.automotive]) for (const c of list || []) if (!seen.has(c[0])) { seen.add(c[0]); cr.push(c); }
-  simplePage(URL.aboutV2, aboutV2, aboutV2Body, cr);
+  aboutV2.schema = aboutSchema();
+  simplePage(URL.about, aboutV2, aboutV2Body, cr);
 }
 
 /* ======================================================================
@@ -3019,7 +3014,7 @@ for (const [file, p, home, current] of [["index.html", "", true, ""], ["news/ind
   html = html.replace(/<nav aria-label="Industries"><strong>Industries<\/strong>[\s\S]*?<\/nav>/, `<nav aria-label="Industries"><strong>Industries</strong>${IND.map(([slug, n]) => `<a href="${r(indUrl(slug))}">${n}</a>`).join("")}</nav>`);
   html = html.replace(/<nav aria-label="Product"><strong>Product<\/strong>[\s\S]*?<\/nav>/, `<nav aria-label="Product"><strong>Product</strong><a href="${r(URL.hyperkube)}">HyperKube™</a></nav>`);
   html = html.replace(/<nav aria-label="Resources"><strong>Resources<\/strong>[\s\S]*?<\/nav>/, `<nav aria-label="Resources"><strong>Resources</strong><a href="${r(URL.cases)}">Case studies</a><a href="${r(URL.articles)}">Articles</a><a href="${r(URL.news)}">News and Events</a><a href="${r(URL.action)}">BlueKei in Action</a></nav>`);
-  html = html.replace(/<nav aria-label="Company"><strong>Company<\/strong>[\s\S]*?<\/nav>/, `<nav aria-label="Company"><strong>Company</strong><a href="${r(URL.about)}">About us</a><a href="${r(URL.aboutV2)}">About us (new design)</a><a href="${r(URL.careers)}">Careers</a><a href="${home ? "#contact" : p + "index.html#contact"}">Contact</a></nav>`);
+  html = html.replace(/<nav aria-label="Company"><strong>Company<\/strong>[\s\S]*?<\/nav>/, `<nav aria-label="Company"><strong>Company</strong><a href="${r(URL.about)}">About us</a><a href="${r(URL.careers)}">Careers</a><a href="${home ? "#contact" : p + "index.html#contact"}">Contact</a></nav>`);
   html = html.replace(/href="[^"]*">Explore HyperKube /, `href="${r(URL.hyperkube)}">Explore HyperKube `);
   for (const [slug, n] of IND) html = html.replace(new RegExp(`href="[^"]*">Explore ${n}</a>`), `href="${r(indUrl(slug))}">Explore ${n}</a>`);
   // Same footer as the inner pages; keep this page's own photo credit line
