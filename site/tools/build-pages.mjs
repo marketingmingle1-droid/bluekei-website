@@ -1617,7 +1617,7 @@ const INDUSTRY_PAGES = [
     metaDescription: "Systems Engineering and MBSE for space and NewSpace teams. Tailored processes, Capella models and mission traceability for small teams on tight schedules.",
     h1: "<b>Space</b>",
     sub: "Complex space missions demand clear engineering decisions from the start.",
-    lead: "Space missions need full Systems Engineering rigour, but NewSpace teams don't have the time or headcount for a heavyweight process. We tailor the process to your team and use MBSE to keep mission requirements, interfaces and verification aligned across partners.",
+    lead: ["Space missions need full Systems Engineering rigour, but NewSpace teams can't carry a heavyweight process.", "We tailor it to your team and use MBSE to keep requirements, interfaces and verification aligned across partners."],
     cta: "Book a discussion",
     bg: "ind-hero-space.jpg",
     clientsLine: "Space work presented with",

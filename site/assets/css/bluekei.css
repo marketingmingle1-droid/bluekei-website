@@ -2936,3 +2936,9 @@ main p.bk-ins-all { max-width: none; margin-inline: 0; }
 .bk-ix-v.is-auto .bk-ix-v__node[aria-pressed="true"] i::after { content: ""; position: absolute; inset: -7px; border-radius: 50%; border: 2px solid var(--bk-accent); border-right-color: transparent; border-bottom-color: transparent; animation: bk-ix-spin 3000ms linear both; }
 @keyframes bk-ix-spin { from { transform: rotate(0); opacity: .9; } to { transform: rotate(360deg); opacity: .9; } }
 @media (prefers-reduced-motion: reduce) { .bk-ix-v__panel--img.is-swap .bk-ix-v__img img, .bk-ix-v.is-auto .bk-ix-v__node i::after { animation: none; } }
+/* Intros stay at two lines on laptops and tablets too */
+@media (min-width: 900px) {
+  .bk-intro .bk-hero__lead { max-width: none !important; font-size: 16px; line-height: 1.6; text-wrap: balance; }
+  .bk-intro .bk-hero__lead .bk-line { display: inline !important; }
+}
+@media (min-width: 1200px) { .bk-intro .bk-hero__lead { font-size: clamp(16px, 1.2vw, 18px); } }
