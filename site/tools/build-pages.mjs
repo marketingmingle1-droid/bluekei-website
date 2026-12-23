@@ -1700,7 +1700,7 @@ const INDUSTRY_PAGES = [
     closeBody: "From requirements and system architecture to interfaces and integration, explore how BlueKei's Systems Engineering expertise can support your engineering objectives.",
   },
   {
-    slug: "medtech", name: "MedTech", chImgs: ["ch-medtech-1.jpg", "ch-medtech-2.jpg", "ch-medtech-3.jpg", "ch-medtech-4.jpg"],
+    slug: "medtech", name: "MedTech", chPop: true, chImgs: ["ch-medtech-1.jpg", "ch-medtech-2.jpg", "ch-medtech-3.jpg", "ch-medtech-4.jpg"],
     metaTitle: "Medical Device Systems Engineering | BlueKei",
     metaDescription: "Systems Engineering and MBSE for medical device teams. Requirements and risk traceability that design controls and regulatory submissions depend on.",
     h1: "<b>MedTech</b>",
