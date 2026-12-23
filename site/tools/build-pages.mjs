@@ -159,8 +159,8 @@ function footerBlock(p, credits, creditHtml) {
       </div>
       <nav class="bk-footer__col" aria-label="Services"><strong>Services</strong><a href="${p}${URL.consulting}">Consulting</a><a href="${p}${URL.implementation}">Implementation</a><a href="${p}${URL.training}">Training</a><a href="${p}${URL.calendar}">Course dates</a></nav>
       <nav class="bk-footer__col" aria-label="Industries"><strong>Industries</strong>${ind}</nav>
-      <nav class="bk-footer__col" aria-label="Resources"><strong>Resources</strong><a href="${p}${URL.cases}">Case studies</a><a href="${p}${URL.articles}">Articles</a><a href="${p}${URL.news}">News and Events</a><a href="${p}${URL.action}">BlueKei in Action</a></nav>
-      <nav class="bk-footer__col" aria-label="Company"><strong>Company</strong><a href="${p}${URL.about}">About us</a><a href="${p}${URL.careers}">Careers</a><a href="${p}index.html#contact">Contact</a></nav>
+      <nav class="bk-footer__col" aria-label="Resources"><strong>Resources</strong><a href="${p}${URL.cases}">Case studies</a><a href="${p}${URL.casesV2}">Case studies (new design)</a><a href="${p}${URL.articles}">Articles</a><a href="${p}${URL.news}">News and Events</a><a href="${p}${URL.action}">BlueKei in Action</a></nav>
+      <nav class="bk-footer__col" aria-label="Company"><strong>Company</strong><a href="${p}${URL.about}">About us</a><a href="${p}${URL.aboutV2}">About us (new design)</a><a href="${p}${URL.careers}">Careers</a><a href="${p}index.html#contact">Contact</a></nav>
       <nav class="bk-footer__col" aria-label="Product"><strong>Product</strong><a href="${p}${URL.hyperkube}">HyperKube™</a><strong style="margin-top:12px">Follow</strong><a href="#">LinkedIn</a></nav>
     </div>
     <div class="bk-footer__base">
@@ -3031,8 +3031,8 @@ for (const [file, p, home, current] of [["index.html", "", true, ""], ["news/ind
   const r = (u) => (home ? u : p + u);
   html = html.replace(/<nav aria-label="Industries"><strong>Industries<\/strong>[\s\S]*?<\/nav>/, `<nav aria-label="Industries"><strong>Industries</strong>${IND.map(([slug, n]) => `<a href="${r(indUrl(slug))}">${n}</a>`).join("")}</nav>`);
   html = html.replace(/<nav aria-label="Product"><strong>Product<\/strong>[\s\S]*?<\/nav>/, `<nav aria-label="Product"><strong>Product</strong><a href="${r(URL.hyperkube)}">HyperKube™</a></nav>`);
-  html = html.replace(/<nav aria-label="Resources"><strong>Resources<\/strong>[\s\S]*?<\/nav>/, `<nav aria-label="Resources"><strong>Resources</strong><a href="${r(URL.cases)}">Case studies</a><a href="${r(URL.articles)}">Articles</a><a href="${r(URL.news)}">News and Events</a><a href="${r(URL.action)}">BlueKei in Action</a></nav>`);
-  html = html.replace(/<nav aria-label="Company"><strong>Company<\/strong>[\s\S]*?<\/nav>/, `<nav aria-label="Company"><strong>Company</strong><a href="${r(URL.about)}">About us</a><a href="${r(URL.careers)}">Careers</a><a href="${home ? "#contact" : p + "index.html#contact"}">Contact</a></nav>`);
+  html = html.replace(/<nav aria-label="Resources"><strong>Resources<\/strong>[\s\S]*?<\/nav>/, `<nav aria-label="Resources"><strong>Resources</strong><a href="${r(URL.cases)}">Case studies</a><a href="${r(URL.casesV2)}">Case studies (new design)</a><a href="${r(URL.articles)}">Articles</a><a href="${r(URL.news)}">News and Events</a><a href="${r(URL.action)}">BlueKei in Action</a></nav>`);
+  html = html.replace(/<nav aria-label="Company"><strong>Company<\/strong>[\s\S]*?<\/nav>/, `<nav aria-label="Company"><strong>Company</strong><a href="${r(URL.about)}">About us</a><a href="${r(URL.aboutV2)}">About us (new design)</a><a href="${r(URL.careers)}">Careers</a><a href="${home ? "#contact" : p + "index.html#contact"}">Contact</a></nav>`);
   html = html.replace(/href="[^"]*">Explore HyperKube /, `href="${r(URL.hyperkube)}">Explore HyperKube `);
   for (const [slug, n] of IND) html = html.replace(new RegExp(`href="[^"]*">Explore ${n}</a>`), `href="${r(indUrl(slug))}">Explore ${n}</a>`);
   // Same footer as the inner pages; keep this page's own photo credit line
