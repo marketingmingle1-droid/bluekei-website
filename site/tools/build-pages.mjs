@@ -1388,7 +1388,7 @@ write("training", URL.training, servicePage(training, URL.training, coursesSecti
 }
 
 /* Unsplash credits for the stand-in photos on these pages (filled when photos are chosen) */
-const INDUSTRY_CREDITS = {"aerospace-defence": [["filipgrobgaard", "Filip Rankovic Grobgaard"], ["thisisengineering", "ThisisEngineering"], ["litoondev", "litoon dev"], ["christoshiet", "Christopher De los ríos"], ["kasparseglitis", "Kaspars Eglitis"]], "automotive": [["mgrhotelmaangement", "MGR P"], ["lennykuhne", "Lenny Kuhne"], ["bastroloog", "Bas Peperzak"], ["bharat05", "Bharat Vishawakarma"], ["nampoh", "Maxim Hopman"], ["testeurdecbd", "Testeur de CBD"], ["encatapd", "EnCata PD"], ["rohitdzn", "Rohit Choudhari"], ["vishnumaiea", "Vishnu Mohanan"], ["nailil", "Lilian Do Khac"], ["anielsison", "Nathaniel Sison"], ["viktortheo", "Viktor Theo"], ["luxunderscore", "Luca Hooijer"]], "space": [["jeswinthomas", "Jeswin Thomas"], ["hubblespacetelescope", "NASA Hubble Space Telescope"], ["kaleidico", "Kaleidico"], ["paymo", "Paymo"], ["spacex", "SpaceX"]], "rail-metro": [["s1winner", "Viacheslav Bublyk"], ["zoshuacolah", "Zoshua Colah"], ["javad_esmaeili", "Javad Esmaeili"], ["nico_ruge", "Nico Ruge"], ["rgaleriacom", "Ricardo Gomez Angel"], ["bhataku", "Rushikesh Patil"]], "medtech": [["thisisengineering", "ThisisEngineering"], ["nmelchorh", "Natanael Melchor"], ["blogcious", "Irwan"], ["silverkblack", "Vitaly Gariev"], ["bhupathi_", "Bhupathi Srinu"], ["mscholte", "Marcel Scholte"]]};
+const INDUSTRY_CREDITS = {"aerospace-defence": [["filipgrobgaard", "Filip Rankovic Grobgaard"], ["thisisengineering", "ThisisEngineering"], ["litoondev", "litoon dev"], ["christoshiet", "Christopher De los ríos"], ["kasparseglitis", "Kaspars Eglitis"]], "automotive": [["mgrhotelmaangement", "MGR P"], ["lennykuhne", "Lenny Kuhne"], ["bastroloog", "Bas Peperzak"], ["bharat05", "Bharat Vishawakarma"], ["nampoh", "Maxim Hopman"], ["testeurdecbd", "Testeur de CBD"], ["encatapd", "EnCata PD"], ["rohitdzn", "Rohit Choudhari"], ["vishnumaiea", "Vishnu Mohanan"], ["nailil", "Lilian Do Khac"], ["anielsison", "Nathaniel Sison"], ["viktortheo", "Viktor Theo"], ["luxunderscore", "Luca Hooijer"]], "space": [["jeswinthomas", "Jeswin Thomas"], ["nasa", "NASA"], ["nextiva", "Devin Pickell"], ["hubblespacetelescope", "NASA Hubble Space Telescope"], ["kaleidico", "Kaleidico"], ["paymo", "Paymo"], ["spacex", "SpaceX"]], "rail-metro": [["s1winner", "Viacheslav Bublyk"], ["zoshuacolah", "Zoshua Colah"], ["javad_esmaeili", "Javad Esmaeili"], ["nico_ruge", "Nico Ruge"], ["rgaleriacom", "Ricardo Gomez Angel"], ["bhataku", "Rushikesh Patil"]], "medtech": [["thisisengineering", "ThisisEngineering"], ["nmelchorh", "Natanael Melchor"], ["blogcious", "Irwan"], ["silverkblack", "Vitaly Gariev"], ["bhupathi_", "Bhupathi Srinu"], ["mscholte", "Marcel Scholte"]]};
 const CAREERS_CREDITS = [["garakta", "Gatot Adri"]];
 
 /* ======================================================================
@@ -1639,6 +1639,7 @@ const INDUSTRY_PAGES = [
       ["Build the capabilities required for complex system development.", "MBSE with Capella.", "Systems Engineering Fundamentals.", "Requirements Engineering Masterclass."]),
     stdH2: "A structured approach to <b>mission and system development.</b>",
     standards: ["ECSS system engineering standards", "NASA Systems Engineering Handbook practices", "ISO/IEC/IEEE 15288"],
+    talkImgs: [["talk-space-1.jpg", "A satellite above the Earth's cloud cover"], ["talk-space-2.jpg", "The Earth seen from space"], ["talk-space-3.jpg", "A laptop open on a meeting table, ready for a webinar"]],
     talks: [
       ["Capella Days 2023", "Capella for Modelling CubeSat: Tailored SE Process for Leveraging MBSE"],
       ["Capella Days 2024", "Joint talk with Pixxel [title to confirm]"],
@@ -1943,7 +1944,7 @@ function industryBody(p, P) {
     </div>`);
 
   const talks = P.talks ? sec(`${el} / Talks`, "talks-h", "", `${headRow("", "Our space work, <b>on stage.</b>", "talks-h", "")}
-    <ol class="bk-talks">${P.talks.map(([y, x]) => `<li><span>${y}</span><p>${t(x)}</p></li>`).join("")}</ol>`).replace('class="bk-section"', 'class="bk-section" style="padding-top:0"') : "";
+    <ol class="bk-talks${P.talkImgs ? " bk-talks--img" : ""}">${P.talks.map(([y, x], i) => `<li>${P.talkImgs ? `<span class="bk-talks__img"><img src="${p}assets/img/stock/${P.talkImgs[i][0]}" alt="${esc(P.talkImgs[i][1])}" width="800" height="500" loading="lazy" decoding="async"></span>` : ""}<span class="bk-talks__when">${y}</span><p>${t(x)}</p></li>`).join("")}</ol>`).replace('class="bk-section"', 'class="bk-section" style="padding-top:0"') : "";
 
   const cs = sec(`${el} / Featured case study`, "case-h", "", `${headRow("", P.caseH2, "case-h", "")}
     <article class="bk-feature">

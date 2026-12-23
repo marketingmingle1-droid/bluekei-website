@@ -2942,3 +2942,18 @@ main p.bk-ins-all { max-width: none; margin-inline: 0; }
   .bk-intro .bk-hero__lead .bk-line { display: inline !important; }
 }
 @media (min-width: 1200px) { .bk-intro .bk-hero__lead { font-size: clamp(16px, 1.2vw, 18px); } }
+/* Talks as three photo cards in one row */
+.bk-talks--img { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; border-top: 0; }
+.bk-talks--img li { display: flex; flex-direction: column; gap: 10px; padding: 0 0 24px; border: 0; border-radius: 20px; overflow: hidden; background: #FFFFFF;
+  box-shadow: 0 24px 48px -28px rgba(15,42,78,.45), 0 2px 6px rgba(15,42,78,.06); transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease; }
+.bk-talks--img li > :not(.bk-talks__img) { margin-inline: 24px; }
+.bk-talks__img { display: block; aspect-ratio: 16 / 10; overflow: hidden; margin-bottom: 8px; }
+.bk-talks__img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+@media (hover: hover) and (pointer: fine) {
+  .bk-talks--img li:hover { transform: translateY(-6px); box-shadow: 0 34px 60px -28px rgba(15,42,78,.5), 0 2px 6px rgba(15,42,78,.06); }
+  .bk-talks--img li:hover .bk-talks__img img { transform: scale(1.05); }
+}
+@media (max-width: 900px) { .bk-talks--img { grid-template-columns: 1fr; max-width: 520px; margin-inline: auto; } }
+@media (prefers-reduced-motion: reduce) { .bk-talks--img li, .bk-talks__img img { transition: none; } }
+/* Featured case study card: soft shadow */
+.bk-feature { box-shadow: 0 30px 60px -30px rgba(15,42,78,.45), 0 2px 6px rgba(15,42,78,.06); }
