@@ -2978,3 +2978,6 @@ main p.bk-ins-all { max-width: none; margin-inline: 0; }
 .bk-focus__dbody p { margin: 0; font-size: 17px; line-height: 1.65; color: var(--bk-body); }
 .bk-focus--pop.is-pop .bk-focus__img::after { background: linear-gradient(180deg, rgba(10,25,48,.05) 0%, rgba(10,25,48,.35) 35%, rgba(10,25,48,.82) 62%, rgba(10,25,48,.95) 100%); }
 .bk-focus__dbody { padding-top: 24px; }
+/* Hero with the page title hidden (Rail and Metro): the tagline becomes the headline */
+.bk-h1.bk-sr + .bk-hero__sub { font-size: clamp(30px, 4vw, 56px); line-height: 1.12; font-weight: 600; letter-spacing: -0.01em; max-width: 20ch; margin-inline: auto; text-wrap: balance; }
+@media (min-width: 768px) { .bk-h1.bk-sr + .bk-hero__sub { max-width: 28ch; } }

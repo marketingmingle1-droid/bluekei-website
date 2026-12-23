@@ -265,7 +265,7 @@ ${page.bg ? `<img class="bk-hero__bgimg" src="${p}${page.bg[0]}" alt="" width="$
     <div class="bk-hero__copy bk-enter">
       <ol class="bk-crumbs" aria-label="Breadcrumb">${crumbs}</ol>
       ${page.label ? `<p class="bk-hero__label">${page.label}</p>
-      ` : ""}<h1 class="bk-h1${page.animateH1 ? " bk-h1--words" : ""}">${page.animateH1 ? splitWords(page.h1) : page.h1}</h1>${page.sub ? `\n      <p class="bk-hero__sub">${t(page.sub)}</p>` : ""}
+      ` : ""}<h1 class="bk-h1${page.animateH1 ? " bk-h1--words" : ""}${page.hideH1 ? " bk-sr" : ""}">${page.animateH1 ? splitWords(page.h1) : page.h1}</h1>${page.sub ? `\n      <p class="bk-hero__sub">${t(page.sub)}</p>` : ""}
 ${svcChips(p, page)}${page.leadBelow ? "" : leadBlock(p, page)}      ${second}
     </div>
     ${page.visual ? page.visual : page.noPath ? "" : page.photo ? `<div class="bk-enter-visual bk-hero__photo"><div class="bk-photo"><img src="${p}${page.photo[0]}" alt="${esc(page.photo[1])}" width="${page.photo[2]}" height="${page.photo[3]}" fetchpriority="high"></div></div>` : `<div class="bk-enter-visual bk-stack" style="max-width:none">
@@ -1658,11 +1658,11 @@ const INDUSTRY_PAGES = [
     closeBody: "From mission requirements to system architecture and integration, explore how BlueKei's Systems Engineering expertise can support your engineering objectives.",
   },
   {
-    slug: "rail-metro", name: "Rail and Metro", chImgs: ["ch-rail-1.jpg", "ch-rail-2.jpg", "ch-rail-3.jpg", "ch-rail-4.jpg", "ch-rail-5.jpg"],
+    slug: "rail-metro", name: "Rail and Metro", hideH1: true, chImgs: ["ch-rail-1.jpg", "ch-rail-2.jpg", "ch-rail-3.jpg", "ch-rail-4.jpg", "ch-rail-5.jpg"],
     metaTitle: "Rail and Metro Systems Engineering | BlueKei",
     metaDescription: "Systems Engineering and MBSE for rail and metro programmes. RAMS and safety traceability, interface control across suppliers, and lifecycle-long requirements.",
     h1: "Rail and <b>Metro</b>",
-    sub: "Connected rail systems need connected engineering.",
+    sub: "Connected rail systems need connected engineering",
     lead: "Rail systems must be proven safe before they carry a single passenger, and they stay in service for decades. We help rail and metro teams build the system architecture, safety traceability and interface control that RAMS assessments expect.",
     cta: "Book a discussion",
     bg: "ind-hero-rail-metro.jpg",
@@ -2442,7 +2442,7 @@ for (const P of INDUSTRY_PAGES) {
   const page = {
     key: P.slug, el: P.name, nav: "Industries", metaTitle: P.metaTitle, metaDescription: P.metaDescription,
     crumbs: [["Home", "index.html"], ["Industries", "index.html#industries"], [P.name]],
-    h1: P.h1, sub: P.sub, lead: P.lead, cta: [P.cta, "index.html#contact"], noPath: true, leadBelow: true,
+    h1: P.h1, hideH1: P.hideH1, sub: P.sub, lead: P.lead, cta: [P.cta, "index.html#contact"], noPath: true, leadBelow: true,
     bg: [`assets/img/stock/${P.bg}`, 2400, 1600],
     faqs: P.faqs, closeH2: P.closeH2, closeBody: P.closeBody, closeButtons: [[P.cta, "index.html#contact"]],
     closeImg: `wk-${IND_KEY[P.slug]}.jpg`,
