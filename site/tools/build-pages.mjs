@@ -1658,7 +1658,7 @@ const INDUSTRY_PAGES = [
     closeBody: "From mission requirements to system architecture and integration, explore how BlueKei's Systems Engineering expertise can support your engineering objectives.",
   },
   {
-    slug: "rail-metro", name: "Rail and Metro", hideH1: true,
+    slug: "rail-metro", name: "Rail and Metro", hideH1: true, chPop: true, chRun: true,
     clientsLine: "Who we've worked with", clientLogoPh: true,
     clients: ["[Client logo 1]", "[Client logo 2]", "[Client logo 3]", "[Client logo 4]", "[Client logo 5]"],
     clientsNote: "[Add rail and metro client logos (SVG or PNG, with permission). Logos show in greyscale and turn to colour on hover.]", chImgs: ["ch-rail-1.jpg", "ch-rail-2.jpg", "ch-rail-3.jpg", "ch-rail-4.jpg", "ch-rail-5.jpg"],
@@ -1927,10 +1927,10 @@ function industryBody(p, P) {
       ${P.quotes.map(([q, b]) => `<figure class="bk-qcard"><blockquote>“${t(q)}”</blockquote><figcaption>${t(b)}</figcaption></figure>`).join("\n      ")}
     </div>`}`).replace('class="bk-section"', 'class="bk-section" style="padding-top:0"')
     : sec(`${el} / Challenges`, "ch-h", "", `${headRow("", P.chH2, "ch-h", "")}
-    <div class="bk-focus bk-focus--2${P.challenges.length === 5 ? " bk-focus--odd" : ""}${P.chImgs ? " bk-focus--img" : ""}${P.chPop ? " bk-focus--pop" : ""}"${P.chPop ? " data-focus-pop" : ""}>
-      ${P.challenges.map(([a, b], i) => P.chPop
-        ? `<div class="bk-focus__card"><span class="bk-focus__img"><img src="${p}assets/img/stock/${P.chImgs[i]}" alt="" width="800" height="500" loading="lazy" decoding="async"></span><span class="bk-focus__num">${pad(i)}</span><h3 class="bk-focus__h">${t(a)}</h3><p>${t(b)}</p><button type="button" class="bk-focus__more" hidden>Read more<span class="bk-sr">: ${esc(a)}</span><i aria-hidden="true"></i></button></div>`
-        : `<div class="bk-focus__card">${P.chImgs ? `<span class="bk-focus__img"><img src="${p}assets/img/stock/${P.chImgs[i]}" alt="" width="800" height="500" loading="lazy" decoding="async"></span>` : ""}<span class="bk-focus__num">${pad(i)}</span><strong>${t(a)}</strong><p>${t(b)}</p></div>`).join("\n      ")}
+    <div class="bk-focus ${P.chRun ? "bk-focus--run" : "bk-focus--2"}${P.challenges.length === 5 && !P.chRun ? " bk-focus--odd" : ""}${P.chImgs ? " bk-focus--img" : ""}${P.chPop ? " bk-focus--pop" : ""}"${P.chPop ? " data-focus-pop" : ""}>
+      ${P.chRun ? `<div class="bk-focus__track">` : ""}${(P.chRun ? [0, 1] : [0]).map((rep) => P.challenges.map(([a, b], i) => P.chPop
+        ? `<div class="bk-focus__card"${rep ? ' aria-hidden="true"' : ""}><span class="bk-focus__img"><img src="${p}assets/img/stock/${P.chImgs[i]}" alt="" width="800" height="500" loading="lazy" decoding="async"></span><span class="bk-focus__num">${pad(i)}</span><h3 class="bk-focus__h">${t(a)}</h3><p>${t(b)}</p><button type="button" class="bk-focus__more"${rep ? ' tabindex="-1"' : ""} hidden>Read more<span class="bk-sr">: ${esc(a)}</span><i aria-hidden="true"></i></button></div>`
+        : `<div class="bk-focus__card">${P.chImgs ? `<span class="bk-focus__img"><img src="${p}assets/img/stock/${P.chImgs[i]}" alt="" width="800" height="500" loading="lazy" decoding="async"></span>` : ""}<span class="bk-focus__num">${pad(i)}</span><strong>${t(a)}</strong><p>${t(b)}</p></div>`).join("\n      ")).join("\n      ")}${P.chRun ? `</div>` : ""}
     </div>${P.chPop ? `
     <dialog class="bk-dialog bk-focus__dlg" id="dlg-focus" aria-labelledby="dlg-focus-h">
       <div class="bk-dialog__head"><h3 id="dlg-focus-h">Challenge</h3><button type="button" class="bk-dialog__close" aria-label="Close">${closeIcon}</button></div>
