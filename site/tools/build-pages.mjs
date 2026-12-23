@@ -2116,7 +2116,6 @@ function careersBody(p) {
     ["Independent by design", "We resell no vendor tools, so the method and the tool are chosen for the problem, not for a sales target. You build real skill in Capella, IBM Rhapsody and Sparx Enterprise Architect."],
     ["Many disciplines, one way of thinking", "Our team comes from mechanical, electrical and aeronautical engineering. Systems Engineering is what connects them."],
   ];
-  const facts = ["Pune and Bengaluru", "Systems Engineering, MBSE and Digital Engineering", "Hands-on with Capella, Rhapsody and Sparx EA"];
   const talks = ["INCOSE International Symposium: Hawaii (2023) and Dublin (2024)", "AOSEC 2023: co-presentations with our customers", "Capella Days 2023: a session on modelling a CubeSat", "INCOSE India and Thailand webinar (2023)", "PLMSS 2023", "Aero India 2023 (exhibitor) and SIAT 2024 Expo", "INCOSE Singapore SE Day 2024: Bronze Sponsor"];
   const growth = [
     ["Structured training", "SE and MBSE courses built by our own trainers, about 65% hands-on. [Confirm access for employees.]"],
@@ -2140,8 +2139,7 @@ function careersBody(p) {
         <ul><li>${t("[Bullet]")}</li><li>${t("[Bullet]")}</li><li>${t("[Bullet]")}</li></ul>
       </article>`;
   const sel = (name, label, opts) => `<label class="bk-field bk-field--sm">${label}<select name="${name}" data-key="${name}"><option value="all">All</option>${opts.map((o) => `<option>${o}</option>`).join("")}</select></label>`;
-  return sec("Careers / Facts", "facts-h", "bk-intro", `<h2 class="bk-sr" id="facts-h">At a glance</h2><ul class="bk-facts">${facts.map((f) => `<li>${f}</li>`).join("")}</ul>`)
-  + sec("Careers / Why BlueKei", "why-h", "", `${headRow("", "What makes <b>BlueKei different</b>", "why-h", "Since 2020, BlueKei has helped engineering teams put Systems Engineering and MBSE to work on real products. Because we work across many clients and industries, you see how very different systems are built, and why they are built that way.")}
+  return sec("Careers / Why BlueKei", "why-h", "", `${headRow("", "What makes <b>BlueKei different</b>", "why-h", "Since 2020, BlueKei has helped engineering teams put Systems Engineering and MBSE to work on real products. Because we work across many clients and industries, you see how very different systems are built, and why they are built that way.")}
     <div class="bk-focus bk-focus--2">
       ${why.map(([a, b], i) => `<div class="bk-focus__card"><span class="bk-focus__num">${pad(i)}</span><strong>${a}</strong><p>${t(b)}</p></div>`).join("\n      ")}
     </div>
