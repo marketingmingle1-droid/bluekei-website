@@ -2234,6 +2234,7 @@ const casesPage = {
   h1: "Case <b>studies</b>",
   lead: "Real programmes, real results. See how engineering teams adopted Systems Engineering and MBSE with BlueKei, and what changed for them.",
   cta: ["Book a discussion", "index.html#contact"], noPath: true,
+  bg: ["assets/img/stock/cases-hero.jpg", 2400, 1600],
   closeH2: "Facing a <b>similar challenge?</b>", closeBody: "",
   closeButtons: [["Book a discussion", "index.html#contact"]],
 };
@@ -2457,7 +2458,7 @@ for (const P of INDUSTRY_PAGES) {
 }
 simplePage(URL.hyperkube, { ...hyperkube, noPath: false, visual: HK_VISUAL }, hyperkubeBody);
 simplePage(URL.careers, careers, careersBody, CAREERS_CREDITS);
-simplePage(URL.cases, casesPage, casesBody);
+simplePage(URL.cases, casesPage, casesBody, [["sxoxm", "Sven Mieke"]]);
 simplePage(URL.articles, articlesPage, articlesBody);
 simplePage(URL.calendar, calendarPage, calendarBody);
 simplePage(URL.action, actionPage, actionBody);

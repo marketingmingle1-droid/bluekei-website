@@ -2995,3 +2995,5 @@ main p.bk-ins-all { max-width: none; margin-inline: 0; }
   .bk-focus__track { animation: none; }
   .bk-focus--run .bk-focus__card[aria-hidden="true"] { display: none; }
 }
+[data-el="Case studies / Hero"] .bk-h1 { max-width: none !important; }
+[data-el="Case studies / Hero"] .bk-h1 b { display: inline !important; }
