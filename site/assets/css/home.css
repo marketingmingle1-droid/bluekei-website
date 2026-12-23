@@ -1545,3 +1545,8 @@ html.bk-home { scroll-padding-top: 88px; }
 .bk-home .hs-tq__fig p, .bk-home .hs-tq__fig p b { letter-spacing: 0 !important; }
 /* Copy: no "Hover for details" hint where hover exists; touch screens keep "Tap for details" */
 @media (hover: hover) and (pointer: fine) { .bk-home .hs-flip__hint { display: none; } }
+/* Hero height 700px on desktop and tablet (phones keep content height) */
+@media (min-width: 1024px) {
+  .bk-home .hs-hero:not(.hs-hero--page) { height: 700px; }
+  .bk-home .hs-hero--page { height: 700px; min-height: 0; }
+}

@@ -2872,3 +2872,17 @@ main p.bk-ins-all { max-width: none; margin-inline: 0; }
   [data-el="MedTech / Context"] .bk-duo__head .bk-h2 { white-space: nowrap; font-size: min(2vw, 28.5px) !important; max-width: none !important; }
   [data-el="MedTech / Context"] .bk-duo__head .bk-h2 b { display: inline !important; }
 }
+/* Hero height 700px on desktop and tablet (phones keep content height) */
+@media (min-width: 1024px) {
+  .bk-hero { height: 700px; min-height: 0 !important; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; padding-top: 112px !important; padding-bottom: 48px !important; }
+  .bk-hero > .bk-wrap { width: 100%; }
+}
+@media (min-width: 1024px) {
+  /* About: copy and photo side by side so the hero fits 700px */
+  [data-el="About / Hero"] .bk-hero__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: center; }
+  [data-el="About / Hero"] .bk-hero__photo .bk-photo { aspect-ratio: auto; height: 460px; }
+  [data-el="About / Hero"] .bk-h1 { font-size: clamp(34px, 3.4vw, 50px); }
+  /* HyperKube: keep copy and preview side by side down to 1024 */
+  .bk-hero__grid:has(.bk-hkv) { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 40px; }
+  .bk-hero__grid:has(.bk-hkv) .bk-h1 { font-size: clamp(32px, 3.3vw, 48px); }
+}
