@@ -1449,7 +1449,10 @@ const helpCol = (p, [label, name, tag, list, url, link], i) => `<article class="
         </div>
       </article>`;
 
+/* Stand-in card images for article cards without their own (reused site stock photos) */
+const ACARD_IMG = ["news-blog-1.jpg", "news-blog-2.jpg", "news-blog-3.jpg", "ind-aero.jpg", "ind-auto-ee.jpg", "ind-space.jpg", "ind-medtech.jpg", "ind-rail.jpg", "ch-space-2.jpg", "ch-rail-4.jpg", "ch-medtech-4.jpg", "area-i1.jpg", "area-i2.jpg", "ind-auto-oem.jpg", "ch-space-1.jpg", "ch-rail-2.jpg", "ch-medtech-2.jpg", "get-i1.jpg", "get-i2.jpg", "area-c1.jpg", "ready.jpg"];
 function articleCard(p, [title, topic, ind, type], i, opts = {}) {
+  if (!opts.img) opts = { ...opts, img: ACARD_IMG[(ARTICLES.findIndex((a) => a[0] === title) + 21) % ACARD_IMG.length] };
   const tagStr = [type === "Article" ? topic : type, ind].filter(Boolean).join(" · ");
   return `<article class="bk-acard" data-topic="${esc(topic)}" data-industry="${esc(ind || "none")}" data-type="${esc(type)}">${opts.img ? `
         <span class="bk-acard__img"><img src="${p}assets/img/stock/${opts.img}" alt="" width="800" height="533" loading="lazy" decoding="async"></span>` : ""}
@@ -2266,7 +2269,7 @@ function articlesBody(p) {
       <a class="bk-btn" href="${p}articles/systems-engineering-vs-mbse/index.html">Read the article ${arrow}</a>
     </article>
     ${filters([["topic", "Topic", topics.map((x) => [x, x])], ["industry", "Industry", IND.map(([, n]) => [n, n])], ["type", "Type", [["Article", "Article"], ["Paper", "Paper"], ["Talk", "Talk"], ["Guide", "Guide"]]]], "Filter articles")}
-    <div class="bk-acards" data-items>
+    <div class="bk-acards bk-acards--img" data-items>
       ${rest.map((a, i) => articleCard(p, a, i)).join("\n      ")}
     </div>
     <p class="bk-empty" data-empty hidden>Nothing here yet for this filter. Try another topic, or follow BlueKei on LinkedIn to see new articles first.</p>
@@ -2684,7 +2687,7 @@ ${header(p, "Resources")}
   </div>
 </section>
 ` + sec("Article / Related articles", "rel-h", "bk-section--paper", `${headRow("", "Related <b>articles</b>", "rel-h", "")}
-    <div class="bk-acards">
+    <div class="bk-acards bk-acards--img">
       ${related.map((a, i) => articleCard(p, a, i)).join("\n      ")}
     </div>`)
   + closing(p, { el: "Article", closeH2: "Ready to take <b>the next step?</b>", closeBody: "If your team is evaluating whether to move toward MBSE, or wants to strengthen its systems engineering processes, start with a conversation.", closeButtons: [["Book a discussion", "index.html#contact"]] })

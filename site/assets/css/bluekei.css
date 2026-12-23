@@ -2886,3 +2886,24 @@ main p.bk-ins-all { max-width: none; margin-inline: 0; }
   .bk-hero__grid:has(.bk-hkv) { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 40px; }
   .bk-hero__grid:has(.bk-hkv) .bk-h1 { font-size: clamp(32px, 3.3vw, 48px); }
 }
+
+/* Article cards: same style as the News and Events cards (dark card, photo top, white pill button) */
+.bk-acards--img { gap: 32px; }
+.bk-acards--img .bk-acard { padding: 0 0 20px; gap: 14px; min-height: 480px; border: 0; border-radius: 34px; overflow: hidden; background: #14304F; color: #FFFFFF;
+  box-shadow: 0 30px 60px -28px rgba(8,27,58,.55), 0 2px 6px rgba(8,27,58,.08); transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease; }
+.bk-acards--img .bk-acard > :not(.bk-acard__img) { margin-inline: 20px; position: relative; }
+.bk-acards--img .bk-acard__img { position: relative; aspect-ratio: auto; height: 260px; margin: 0 0 -48px; }
+.bk-acards--img .bk-acard__img::after { content: ""; position: absolute; inset: 35% 0 -1px; background: linear-gradient(180deg, transparent 0%, rgba(20,48,79,.7) 55%, #14304F 100%); }
+.bk-acards--img .bk-acard__tag { align-self: flex-start; padding: 6px 11px; border-radius: 999px; background: rgba(0,0,0,.45); color: #FFFFFF; font-size: 13px; font-weight: 600; }
+.bk-acards--img .bk-acard__title { color: #FFFFFF; font-size: 21px; line-height: 1.2; }
+.bk-acards--img .bk-acard__meta { color: rgba(255,255,255,.72); font-size: 14px; }
+.bk-acards--img .bk-acard .bk-todo { color: inherit; }
+.bk-acards--img .bk-acard__link { margin-top: auto; align-self: stretch; display: block; text-align: center; padding: 14px 20px; border-radius: 999px; background: #FFFFFF; color: #0B1B33; font-weight: 600; font-size: 15px; text-decoration: none; transition: background-color .2s ease; }
+.bk-acards--img .bk-acard__link::after { border-radius: 34px; }
+.bk-acards--img .bk-acard__link:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) {
+  .bk-acards--img .bk-acard:hover { transform: translateY(-6px); border-color: transparent; box-shadow: 0 40px 70px -28px rgba(8,27,58,.6), 0 2px 6px rgba(8,27,58,.08); }
+  .bk-acards--img .bk-acard:hover .bk-acard__img img { transform: scale(1.05); }
+  .bk-acards--img .bk-acard:hover .bk-acard__link { background: #E8EEF8; }
+}
+@media (max-width: 640px) { .bk-acards--img .bk-acard { border-radius: 28px; } }
