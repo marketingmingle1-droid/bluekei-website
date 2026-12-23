@@ -1388,7 +1388,7 @@ write("training", URL.training, servicePage(training, URL.training, coursesSecti
 }
 
 /* Unsplash credits for the stand-in photos on these pages (filled when photos are chosen) */
-const INDUSTRY_CREDITS = {"aerospace-defence": [["filipgrobgaard", "Filip Rankovic Grobgaard"], ["thisisengineering", "ThisisEngineering"], ["litoondev", "litoon dev"], ["christoshiet", "Christopher De los ríos"], ["kasparseglitis", "Kaspars Eglitis"]], "automotive": [["mgrhotelmaangement", "MGR P"], ["lennykuhne", "Lenny Kuhne"], ["bastroloog", "Bas Peperzak"], ["bharat05", "Bharat Vishawakarma"], ["nampoh", "Maxim Hopman"]], "space": [["jeswinthomas", "Jeswin Thomas"], ["hubblespacetelescope", "NASA Hubble Space Telescope"], ["kaleidico", "Kaleidico"], ["paymo", "Paymo"], ["spacex", "SpaceX"]], "rail-metro": [["s1winner", "Viacheslav Bublyk"], ["zoshuacolah", "Zoshua Colah"], ["javad_esmaeili", "Javad Esmaeili"], ["nico_ruge", "Nico Ruge"], ["rgaleriacom", "Ricardo Gomez Angel"], ["bhataku", "Rushikesh Patil"]], "medtech": [["thisisengineering", "ThisisEngineering"], ["nmelchorh", "Natanael Melchor"], ["blogcious", "Irwan"], ["silverkblack", "Vitaly Gariev"], ["bhupathi_", "Bhupathi Srinu"]]};
+const INDUSTRY_CREDITS = {"aerospace-defence": [["filipgrobgaard", "Filip Rankovic Grobgaard"], ["thisisengineering", "ThisisEngineering"], ["litoondev", "litoon dev"], ["christoshiet", "Christopher De los ríos"], ["kasparseglitis", "Kaspars Eglitis"]], "automotive": [["mgrhotelmaangement", "MGR P"], ["lennykuhne", "Lenny Kuhne"], ["bastroloog", "Bas Peperzak"], ["bharat05", "Bharat Vishawakarma"], ["nampoh", "Maxim Hopman"]], "space": [["jeswinthomas", "Jeswin Thomas"], ["hubblespacetelescope", "NASA Hubble Space Telescope"], ["kaleidico", "Kaleidico"], ["paymo", "Paymo"], ["spacex", "SpaceX"]], "rail-metro": [["s1winner", "Viacheslav Bublyk"], ["zoshuacolah", "Zoshua Colah"], ["javad_esmaeili", "Javad Esmaeili"], ["nico_ruge", "Nico Ruge"], ["rgaleriacom", "Ricardo Gomez Angel"], ["bhataku", "Rushikesh Patil"]], "medtech": [["thisisengineering", "ThisisEngineering"], ["nmelchorh", "Natanael Melchor"], ["blogcious", "Irwan"], ["silverkblack", "Vitaly Gariev"], ["bhupathi_", "Bhupathi Srinu"], ["mscholte", "Marcel Scholte"]]};
 const CAREERS_CREDITS = [["garakta", "Gatot Adri"]];
 
 /* ======================================================================
@@ -1698,7 +1698,7 @@ const INDUSTRY_PAGES = [
     metaDescription: "Systems Engineering and MBSE for medical device teams. Requirements and risk traceability that design controls and regulatory submissions depend on.",
     h1: "<b>MedTech</b>",
     sub: "Connecting requirements, risk and engineering decisions in medical technology.",
-    lead: "Medical devices now combine hardware, software and connectivity, and regulators expect every requirement and risk to be traced. We help MedTech teams build the requirements and risk traceability that design controls and regulatory submissions depend on.",
+    lead: ["Medical devices now combine hardware, software and connectivity, and regulators expect every requirement and risk to be traced.", "We help MedTech teams build that traceability for design controls and regulatory submissions."],
     cta: "Book a discussion",
     bg: "ind-hero-medtech.jpg",
     clientsLine: "Trusted by MedTech teams at",

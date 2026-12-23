@@ -2866,3 +2866,9 @@ main p.bk-ins-all { max-width: none; margin-inline: 0; }
 .bk-ix-v__node[aria-pressed="true"] i { box-shadow: none; }
 .bk-flow__dot { box-shadow: 0 12px 24px -14px rgba(15,42,78,.45); }
 .bk-cx__tabs button { color: #5B687D; }
+/* MedTech context heading: one line on wide screens */
+@media (min-width: 1280px) {
+  [data-el="MedTech / Context"] .bk-duo__head { max-width: none; align-items: center; text-align: center; }
+  [data-el="MedTech / Context"] .bk-duo__head .bk-h2 { white-space: nowrap; font-size: min(2vw, 28.5px) !important; max-width: none !important; }
+  [data-el="MedTech / Context"] .bk-duo__head .bk-h2 b { display: inline !important; }
+}
