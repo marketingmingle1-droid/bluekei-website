@@ -1527,7 +1527,7 @@ const INDUSTRY_PAGES = [
     metaDescription: "MBSE and Systems Engineering for automotive OEMs and Tier-1 suppliers. Connect MBSE with ASPICE and functional safety, and manage variants without rework.",
     h1: "<b>Automotive</b>",
     sub: "Engineering increasingly complex vehicles requires a connected systems approach.",
-    lead: "Your OEM wants MBSE, your next ASPICE assessment is coming, and every product has a dozen variants. We help OEMs and Tier-1 suppliers build one traceable practice that meets all three, without audits driving rework.",
+    lead: ["Your customer wants MBSE, your next ASPICE assessment is coming, and every product has a dozen variants.", "We help carmakers and Tier-1 suppliers build one traceable practice that meets all three."],
     cta: "Book a discussion",
     bg: "ind-hero-automotive.jpg",
     clientsLine: "Trusted by automotive teams at",
@@ -1585,7 +1585,7 @@ const INDUSTRY_PAGES = [
       ],
       vee: {
         h2: "Where we help, <b>from requirement to road.</b>",
-        lead: "Vehicle programmes follow a V: define and design down the left, integrate and test up the right. Pick a stage to see what we do there.",
+        lead: "Vehicle programmes run from stakeholder requirements through design, build, integration and validation. Pick a stage to see what we do there.",
         /* [stage, side, what BlueKei does, tags] */
         stages: [
           ["Stakeholder requirements", "Define", "Turn OEM documents and RFQs into clear stakeholder requirements, with nothing lost between the customer and your engineers. HyperKube can draft these from the source documents.", ["ASPICE SYS.1", "Consulting", "HyperKube"]],
@@ -1765,20 +1765,6 @@ function ixThread(el, P, X) {
   return sec(`${el} / Context`, "ctx-h", "", `<div class="bk-head">
       <div class="bk-head__title"><h2 class="bk-h2" id="ctx-h">${P.ctxH2}</h2></div>
       <p class="bk-lead">${t(P.ctx)}</p>
-    </div>
-    <div class="bk-ix-th bk-ix-rv" data-ix-thread data-state="a">
-      <div class="bk-ix-th__switch" role="group" aria-label="Compare">
-        <button type="button" aria-pressed="true" data-v="a">${T.a[0]}</button>
-        <button type="button" aria-pressed="false" data-v="b">${T.b[0]}</button>
-      </div>
-      <div class="bk-ix-th__stage" aria-hidden="true">
-        <svg class="bk-ix-th__broken" viewBox="0 0 100 100" preserveAspectRatio="none">${broken}</svg>
-        <svg class="bk-ix-th__lines" viewBox="0 0 100 100" preserveAspectRatio="none">${lines}</svg>
-        <span class="bk-ix-th__hub">${T.hub}</span>
-        ${chips}
-      </div>
-      <p class="bk-ix-th__cap" data-cap-a>${t(T.a[1])}</p>
-      <p class="bk-ix-th__cap" data-cap-b hidden>${t(T.b[1])}</p>
     </div>`).replace('class="bk-section"', 'class="bk-section bk-ix-ctx"');
 }
 
@@ -1836,7 +1822,7 @@ function ixVee(p, el, X) {
         ${panels}
       </div>
     </div>
-    <p class="bk-ix-v__legend"><span class="is-pair">Each dashed line links a test stage back to the stage it checks.</span></p>`).replace('class="bk-section"', 'class="bk-section" style="padding-top:0"');
+`).replace('class="bk-section"', 'class="bk-section" style="padding-top:0"');
 }
 
 function ixStandards(el, P, X) {

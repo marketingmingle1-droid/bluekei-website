@@ -2907,3 +2907,17 @@ main p.bk-ins-all { max-width: none; margin-inline: 0; }
   .bk-acards--img .bk-acard:hover .bk-acard__link { background: #E8EEF8; }
 }
 @media (max-width: 640px) { .bk-acards--img .bk-acard { border-radius: 28px; } }
+/* Automotive lifecycle: a straight left-to-right timeline instead of a V (phones keep the vertical list) */
+@media (min-width: 768px) {
+  .bk-ix-v { grid-template-columns: 1fr; gap: 40px; }
+  .bk-ix-v__stage { aspect-ratio: auto; max-width: none; }
+  .bk-ix-v__svg { display: none; }
+  .bk-ix-v__nodes { position: relative; display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 8px; }
+  .bk-ix-v__nodes::before { content: ""; position: absolute; left: calc(100% / 18); right: calc(100% / 18); top: 20px; height: 2px; background: var(--bk-primary);
+    transform: scaleX(0); transform-origin: left; transition: transform 1400ms var(--bk-ease-in-out) 200ms; }
+  .bk-ix-v.is-in .bk-ix-v__nodes::before { transform: scaleX(1); }
+  .bk-ix-v__node, .bk-ix-v__node.is-left, .bk-ix-v__node.is-right, .bk-ix-v__node.is-base { position: relative; left: auto; top: auto; translate: none; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+  .bk-ix-v__node span { max-width: 12ch; font-size: 14px; }
+  .bk-ix-v__panels { min-height: 0; max-width: 760px; width: 100%; margin: 0 auto; }
+}
+@media (prefers-reduced-motion: reduce) { .bk-ix-v__nodes::before { transform: none; transition: none; } }
