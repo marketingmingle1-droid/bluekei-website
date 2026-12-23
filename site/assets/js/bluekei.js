@@ -834,16 +834,28 @@
     /* Lifecycle V: draw on view, pick a stage */
     document.querySelectorAll("[data-ix-vee]").forEach(function (box) {
       var nodes = box.querySelectorAll(".bk-ix-v__node"), panels = box.querySelectorAll(".bk-ix-v__panel");
-      if (reduce) box.classList.add("is-in"); else onView(box, function () { box.classList.add("is-in"); }, 0.35);
-      nodes.forEach(function (n) {
-        n.addEventListener("click", function () {
-          nodes.forEach(function (m) { m.setAttribute("aria-pressed", m === n ? "true" : "false"); });
-          panels.forEach(function (p) {
-            var on = p.dataset.k === n.dataset.k;
-            p.hidden = !on;
-            if (on && !reduce) { p.classList.remove("is-swap"); void p.offsetWidth; p.classList.add("is-swap"); }
-          });
+      /* Auto-advance every 3 seconds once in view; stops for good when someone picks a stage, pauses on hover or focus */
+      var timer = null, k = 0, stopped = reduce, paused = false;
+      function tick() { if (stopped || paused) return; k = (k + 1) % nodes.length; show(nodes[k]); }
+      function start() { if (stopped || timer) return; box.classList.add("is-auto"); timer = setInterval(tick, 3000); }
+      function stop() { stopped = true; clearInterval(timer); timer = null; box.classList.remove("is-auto"); }
+      if (reduce) box.classList.add("is-in"); else onView(box, function () { box.classList.add("is-in"); start(); }, 0.35);
+      box.addEventListener("pointerenter", function () { paused = true; box.classList.remove("is-auto"); });
+      box.addEventListener("pointerleave", function () { paused = false; if (timer) box.classList.add("is-auto"); });
+      box.addEventListener("focusin", function () { paused = true; box.classList.remove("is-auto"); });
+      box.addEventListener("focusout", function () { paused = false; if (timer) box.classList.add("is-auto"); });
+      function show(n) {
+        nodes.forEach(function (m) { m.setAttribute("aria-pressed", m === n ? "true" : "false"); });
+        panels.forEach(function (p) {
+          var on = p.dataset.k === n.dataset.k;
+          p.hidden = !on;
+          if (on && !reduce) { p.classList.remove("is-swap"); void p.offsetWidth; p.classList.add("is-swap"); }
         });
+        /* restart the progress ring */
+        if (box.classList.contains("is-auto")) { box.classList.remove("is-auto"); void box.offsetWidth; box.classList.add("is-auto"); }
+      }
+      nodes.forEach(function (n, i) {
+        n.addEventListener("click", function (e) { if (e.isTrusted) stop(); k = i; show(n); });
       });
     });
   })();

@@ -1388,7 +1388,7 @@ write("training", URL.training, servicePage(training, URL.training, coursesSecti
 }
 
 /* Unsplash credits for the stand-in photos on these pages (filled when photos are chosen) */
-const INDUSTRY_CREDITS = {"aerospace-defence": [["filipgrobgaard", "Filip Rankovic Grobgaard"], ["thisisengineering", "ThisisEngineering"], ["litoondev", "litoon dev"], ["christoshiet", "Christopher De los ríos"], ["kasparseglitis", "Kaspars Eglitis"]], "automotive": [["mgrhotelmaangement", "MGR P"], ["lennykuhne", "Lenny Kuhne"], ["bastroloog", "Bas Peperzak"], ["bharat05", "Bharat Vishawakarma"], ["nampoh", "Maxim Hopman"]], "space": [["jeswinthomas", "Jeswin Thomas"], ["hubblespacetelescope", "NASA Hubble Space Telescope"], ["kaleidico", "Kaleidico"], ["paymo", "Paymo"], ["spacex", "SpaceX"]], "rail-metro": [["s1winner", "Viacheslav Bublyk"], ["zoshuacolah", "Zoshua Colah"], ["javad_esmaeili", "Javad Esmaeili"], ["nico_ruge", "Nico Ruge"], ["rgaleriacom", "Ricardo Gomez Angel"], ["bhataku", "Rushikesh Patil"]], "medtech": [["thisisengineering", "ThisisEngineering"], ["nmelchorh", "Natanael Melchor"], ["blogcious", "Irwan"], ["silverkblack", "Vitaly Gariev"], ["bhupathi_", "Bhupathi Srinu"], ["mscholte", "Marcel Scholte"]]};
+const INDUSTRY_CREDITS = {"aerospace-defence": [["filipgrobgaard", "Filip Rankovic Grobgaard"], ["thisisengineering", "ThisisEngineering"], ["litoondev", "litoon dev"], ["christoshiet", "Christopher De los ríos"], ["kasparseglitis", "Kaspars Eglitis"]], "automotive": [["mgrhotelmaangement", "MGR P"], ["lennykuhne", "Lenny Kuhne"], ["bastroloog", "Bas Peperzak"], ["bharat05", "Bharat Vishawakarma"], ["nampoh", "Maxim Hopman"], ["testeurdecbd", "Testeur de CBD"], ["encatapd", "EnCata PD"], ["rohitdzn", "Rohit Choudhari"], ["vishnumaiea", "Vishnu Mohanan"], ["nailil", "Lilian Do Khac"], ["anielsison", "Nathaniel Sison"], ["viktortheo", "Viktor Theo"], ["luxunderscore", "Luca Hooijer"]], "space": [["jeswinthomas", "Jeswin Thomas"], ["hubblespacetelescope", "NASA Hubble Space Telescope"], ["kaleidico", "Kaleidico"], ["paymo", "Paymo"], ["spacex", "SpaceX"]], "rail-metro": [["s1winner", "Viacheslav Bublyk"], ["zoshuacolah", "Zoshua Colah"], ["javad_esmaeili", "Javad Esmaeili"], ["nico_ruge", "Nico Ruge"], ["rgaleriacom", "Ricardo Gomez Angel"], ["bhataku", "Rushikesh Patil"]], "medtech": [["thisisengineering", "ThisisEngineering"], ["nmelchorh", "Natanael Melchor"], ["blogcious", "Irwan"], ["silverkblack", "Vitaly Gariev"], ["bhupathi_", "Bhupathi Srinu"], ["mscholte", "Marcel Scholte"]]};
 const CAREERS_CREDITS = [["garakta", "Gatot Adri"]];
 
 /* ======================================================================
@@ -1586,6 +1586,7 @@ const INDUSTRY_PAGES = [
       vee: {
         h2: "Where we help, <b>from requirement to road.</b>",
         lead: "Vehicle programmes run from stakeholder requirements through design, build, integration and validation. Pick a stage to see what we do there.",
+        imgs: [["vee-1.jpg", "A printed requirements specification sheet"], ["vee-2.jpg", "Metal parts resting on engineering drawings"], ["vee-3.jpg", "Top view of a see-through car body showing its layout"], ["vee-4.jpg", "Close-up of a circuit board"], ["vee-5.jpg", "Robot arms assembling a car body on a production line"], ["vee-6.jpg", "Tweezers placing a microchip on a test board"], ["vee-7.jpg", "Bundles of coloured vehicle wiring"], ["vee-8.jpg", "A lit car instrument cluster"], ["vee-9.jpg", "A curved test track with crash barriers"]],
         /* [stage, side, what BlueKei does, tags] */
         stages: [
           ["Stakeholder requirements", "Define", "Turn OEM documents and RFQs into clear stakeholder requirements, with nothing lost between the customer and your engineers. HyperKube can draft these from the source documents.", ["ASPICE SYS.1", "Consulting", "HyperKube"]],
@@ -1794,17 +1795,30 @@ function ixExplorer(p, el, P, X) {
     </div>`);
 }
 
+/* Line icons for the lifecycle stages (lucide-style, 24px grid) */
+const VEE_ICONS = [
+  '<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M12 11h4M12 16h4M8 11h.01M8 16h.01"/>',
+  '<path d="m3 17 2 2 4-4M3 7l2 2 4-4M13 6h8M13 12h8M13 18h8"/>',
+  '<rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3M12 12V8"/>',
+  '<rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/>',
+  '<path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2ZM17 18h1M12 18h1M7 18h1"/>',
+  '<path d="M9 2v6l-5 10a2 2 0 0 0 1.8 3h12.4a2 2 0 0 0 1.8-3L15 8V2M8.5 2h7M7 16h10"/>',
+  '<path d="M19.4 7.3a2.4 2.4 0 1 0-3.6-3.2 2.4 2.4 0 0 0-3.4 3.4L9 11a2.4 2.4 0 1 0-1.6 4 2.4 2.4 0 1 0 4 1.6l3.4-3.4a2.4 2.4 0 1 0 3.4-3.4 2.4 2.4 0 0 0 1.2-2.5Z"/>',
+  '<path d="M20 13c0 5-3.5 7.5-7.7 9a1 1 0 0 1-.7 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.5 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1ZM9 12l2 2 4-4"/>',
+  '<path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/>',
+];
 function ixVee(p, el, X) {
   const V = X.vee;
   /* positions in % of the stage: 4 down the left arm, 1 at the base, 4 up the right arm */
   const pos = [[20, 10], [27.5, 32], [35, 54], [42.5, 76], [50, 92], [57.5, 76], [65, 54], [72.5, 32], [80, 10]];
   const sx = (x) => +(x * 1.6).toFixed(1), sy = (y) => +(y * 0.9).toFixed(1);
-  const nodes = V.stages.map(([name], i) => `<button type="button" class="bk-ix-v__node${i < 4 ? " is-left" : i > 4 ? " is-right" : " is-base"}" style="--x:${pos[i][0]}%;--y:${pos[i][1]}%;--i:${i}" aria-pressed="${i ? "false" : "true"}" data-k="${i}"><i aria-hidden="true">${i + 1}</i><span>${name}</span></button>`).join("\n          ");
-  const panels = V.stages.map(([name, side, text, tags], i) => `<div class="bk-ix-v__panel" data-k="${i}"${i ? " hidden" : ""}>
-          <p class="bk-ix-v__side">${side}</p>
+  const nodes = V.stages.map(([name], i) => `<button type="button" class="bk-ix-v__node${i < 4 ? " is-left" : i > 4 ? " is-right" : " is-base"}" style="--x:${pos[i][0]}%;--y:${pos[i][1]}%;--i:${i}" aria-pressed="${i ? "false" : "true"}" data-k="${i}"><i aria-hidden="true"><svg viewBox="0 0 24 24">${VEE_ICONS[i]}</svg></i><span>${name}</span></button>`).join("\n          ");
+  const panels = V.stages.map(([name, side, text, tags], i) => `<div class="bk-ix-v__panel${V.imgs ? " bk-ix-v__panel--img" : ""}" data-k="${i}"${i ? " hidden" : ""}>${V.imgs ? `
+          <figure class="bk-ix-v__img"><img src="${p}assets/img/stock/${V.imgs[i][0]}" alt="${esc(V.imgs[i][1])}" width="800" height="500" loading="lazy" decoding="async"></figure>` : ""}
+          <div class="bk-ix-v__txt"><p class="bk-ix-v__side">${side}</p>
           <h3>${name}</h3>
           <p>${t(text)}</p>
-          ${tags.length ? `<ul class="bk-ix-v__tags">${tags.map((x) => `<li>${t(x)}</li>`).join("")}</ul>` : ""}
+          ${tags.length ? `<ul class="bk-ix-v__tags">${tags.map((x) => `<li>${t(x)}</li>`).join("")}</ul>` : ""}</div>
         </div>`).join("\n        ");
   const pairs = [[0, 8], [1, 7], [2, 6], [3, 5]].map(([a, b]) => `<line x1="${sx(pos[a][0])}" y1="${sy(pos[a][1])}" x2="${sx(pos[b][0])}" y2="${sy(pos[b][1])}"/>`).join("");
   return sec(`${el} / Lifecycle`, "v-h", "", `${headRow("", V.h2, "v-h", V.lead)}
