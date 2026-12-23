@@ -17,7 +17,6 @@ const URL = {
   training: "services/training/index.html",
   about: "about/index.html",
   aboutV2: "about-v2/index.html",
-  casesV2: "case-studies-v2/index.html",
   hyperkube: "hyperkube/index.html",
   careers: "careers/index.html",
   cases: "case-studies/index.html",
@@ -159,7 +158,7 @@ function footerBlock(p, credits, creditHtml) {
       </div>
       <nav class="bk-footer__col" aria-label="Services"><strong>Services</strong><a href="${p}${URL.consulting}">Consulting</a><a href="${p}${URL.implementation}">Implementation</a><a href="${p}${URL.training}">Training</a><a href="${p}${URL.calendar}">Course dates</a></nav>
       <nav class="bk-footer__col" aria-label="Industries"><strong>Industries</strong>${ind}</nav>
-      <nav class="bk-footer__col" aria-label="Resources"><strong>Resources</strong><a href="${p}${URL.cases}">Case studies</a><a href="${p}${URL.casesV2}">Case studies (new design)</a><a href="${p}${URL.articles}">Articles</a><a href="${p}${URL.news}">News and Events</a><a href="${p}${URL.action}">BlueKei in Action</a></nav>
+      <nav class="bk-footer__col" aria-label="Resources"><strong>Resources</strong><a href="${p}${URL.cases}">Case studies</a><a href="${p}${URL.articles}">Articles</a><a href="${p}${URL.news}">News and Events</a><a href="${p}${URL.action}">BlueKei in Action</a></nav>
       <nav class="bk-footer__col" aria-label="Company"><strong>Company</strong><a href="${p}${URL.about}">About us</a><a href="${p}${URL.aboutV2}">About us (new design)</a><a href="${p}${URL.careers}">Careers</a><a href="${p}index.html#contact">Contact</a></nav>
       <nav class="bk-footer__col" aria-label="Product"><strong>Product</strong><a href="${p}${URL.hyperkube}">HyperKube™</a><strong style="margin-top:12px">Follow</strong><a href="#">LinkedIn</a></nav>
     </div>
@@ -1331,6 +1330,7 @@ function aboutBody(p) {
   const ind = sec("About / Industries", "ind-h", "", `${headRow("Industries we work across", "Engineering expertise across <b>complex industries.</b>", "ind-h", "")}
     <div class="bk-chiplinks bk-chiplinks--lg">${IND.map(([slug, n]) => `<a href="${p}${indUrl(slug)}">${n}</a>`).join("")}</div>`).replace('class="bk-section"', 'class="bk-section" style="padding-top:0"');
 
+  aboutBody.parts = { who, why, guides, journey, team, more, what, expertise, ind };
   return who + why + guides + journey + team + more + what + expertise + ind;
 }
 
@@ -2227,35 +2227,6 @@ function careersBody(p) {
 }
 
 /* ---------------- Resources: Case studies ---------------- */
-const casesPage = {
-  key: "cases", el: "Case studies", nav: "Resources",
-  metaTitle: "MBSE and Systems Engineering Case Studies | BlueKei",
-  metaDescription: "How aerospace, defence, automotive and other engineering teams adopted Systems Engineering and MBSE with BlueKei, and the results they measured.",
-  crumbs: [["Home", "index.html"], ["Resources", URL.articles], ["Case studies"]],
-  h1: "Case <b>studies</b>",
-  lead: "Real programmes, real results. See how engineering teams adopted Systems Engineering and MBSE with BlueKei, and what changed for them.",
-  cta: ["Book a discussion", "index.html#contact"], noPath: true,
-  bg: ["assets/img/stock/cases-hero.jpg", 2400, 1600],
-  closeH2: "Facing a <b>similar challenge?</b>", closeBody: "",
-  closeButtons: [["Book a discussion", "index.html#contact"]],
-};
-function casesBody(p) {
-  const cards = CASES.map(([h, ind, svc, num, numL, client], ci) => `<article class="bk-ccard" data-industry="${esc(ind)}" data-service="${esc(svc)}">
-        <span class="bk-ccard__tags">${t(ind)} · ${svc}</span>
-        <h2 class="bk-ccard__title">${t(h)}</h2>
-        <p class="bk-ccard__num">${t(num)}<small>${t(numL)}</small></p>
-        <p class="bk-ccard__client">${t(client)}</p>
-        ${ci === 0 ? `<a class="bk-link bk-ccard__link" href="${p}case-studies/mbse-ee-product-development/index.html">Read the story<span class="bk-sr">: ${esc(h)}</span></a>` : `<span class="bk-link">Read the story</span>`}
-      </article>`).join("\n      ");
-  return sec("Case studies / List", "cs-h", "bk-section--paper", `<h2 class="bk-sr" id="cs-h">All case studies</h2>
-    ${filters([["industry", "Industry", IND.map(([, n]) => [n, n])], ["service", "Service", [["Consulting", "Consulting"], ["Implementation", "Implementation"], ["Training", "Training"]]]], "Filter case studies")}
-    <div class="bk-ccards" data-items>
-      ${cards}
-    </div>
-    <p class="bk-empty" data-empty hidden>No case studies for this filter yet. <a href="${p}${URL.articles}">Read related articles</a>, or <a href="${p}index.html#contact">book a discussion</a> to hear about our work in this area.</p>
-    <p class="bk-note" style="margin-top:28px">${t("[Proposed first case studies from the case study deck and the BlueKei questionnaire. Each needs the client name or description, one measurable result and approval to publish. Every case study page follows the same layout: result headline, at a glance, challenge, why it mattered, what we did, results, client quote, diagram, related pages.]")}</p>`);
-}
-
 /* ---------------- Resources: Articles ---------------- */
 const articlesPage = {
   key: "articles", el: "Articles", nav: "Resources",
@@ -2459,7 +2430,6 @@ for (const P of INDUSTRY_PAGES) {
 }
 simplePage(URL.hyperkube, { ...hyperkube, noPath: false, visual: HK_VISUAL }, hyperkubeBody);
 simplePage(URL.careers, careers, careersBody, CAREERS_CREDITS);
-simplePage(URL.cases, casesPage, casesBody, [["sxoxm", "Sven Mieke"]]);
 simplePage(URL.articles, articlesPage, articlesBody);
 simplePage(URL.calendar, calendarPage, calendarBody);
 simplePage(URL.action, actionPage, actionBody);
@@ -2498,7 +2468,7 @@ const aboutV2 = {
   crumbs: [["Home", "index.html"], ["About"]],
   h1: "Better systems begin with <b>better systems thinking</b>",
   lead: "An independent Systems Engineering and MBSE consultancy in Pune and Bengaluru, working with engineering teams since 2020.",
-  cta: ["Book a discussion", "index.html#contact"], cta2: ["Meet the team", URL.about + "#team"],
+  cta: ["Book a discussion", "index.html#contact"], cta2: ["Meet the team", "#team"],
   noPath: true, bg: ["assets/img/stock/about-hero.jpg", 1600, 1067], heroClass: "bk-hero--av", noClose: true,
   faqs: [],
 };
@@ -2564,7 +2534,7 @@ function aboutV2Body(p) {
           <img src="${p}assets/img/stock/tl-2022.jpg" alt="Robot arms on a factory line" width="1400" height="933" loading="lazy">
           <img src="${p}assets/img/stock/tl-2024.jpg" alt="Earth seen from orbit beside a satellite" width="1400" height="933" loading="lazy">
         </div>
-        <a class="bk-btn" href="${p}${URL.about}#team">Meet the team ${arrow}</a>
+        <a class="bk-btn" href="#team">Meet the team ${arrow}</a>
       </div>
     </div>`).replace('class="bk-section"', 'class="bk-section" style="padding-top:0"');
 
@@ -2673,7 +2643,24 @@ function aboutV2Body(p) {
       ${arts.map((a, i) => articleCard(p, a, i, { img: INS_IMG[i] })).join("\n      ")}
     </div>`).replace('class="bk-section"', 'class="bk-section" style="padding-top:0"');
 
-  return featSec + clientSec + aboutSec + svcSec + offSec + revSec + ctaSec + artSec;
+  /* Sections kept from the current About page */
+  aboutBody(p);
+  const O = aboutBody.parts;
+  const EXP = [
+    ["Systems Engineering", "A structured approach to managing system complexity across the engineering lifecycle.", "ch-space-1.jpg"],
+    ["MBSE", "Model-based methods to connect requirements, architecture, design and verification.", "vee-3.jpg"],
+    ["Digital Engineering", "Connecting engineering processes, models, data and technologies.", "vee-4.jpg"],
+    ["Digital Thread", "Maintaining connected engineering information and traceability across the lifecycle.", "vee-7.jpg"],
+  ];
+  const expSec = sec("About v2 / Our expertise", "avx-h", "", `${headRow("Our expertise", "Connecting engineering methods, <b>models and information.</b>", "avx-h", "")}
+    <div class="bk-focus bk-focus--img bk-focus--pop bk-focus--4" data-focus-pop>
+      ${EXP.map(([a, b, img], i) => `<div class="bk-focus__card"><span class="bk-focus__img"><img src="${p}assets/img/stock/${img}" alt="" width="800" height="500" loading="lazy" decoding="async"></span><span class="bk-focus__num">${String(i + 1).padStart(2, "0")}</span><h3 class="bk-focus__h">${a}</h3><p>${b}</p><button type="button" class="bk-focus__more" hidden>Read more<span class="bk-sr">: ${esc(a)}</span><i aria-hidden="true"></i></button></div>`).join("\n      ")}
+    </div>
+    <dialog class="bk-dialog bk-focus__dlg" id="dlg-focus" aria-labelledby="dlg-focus-h">
+      <div class="bk-dialog__head"><h3 id="dlg-focus-h">Expertise</h3><button type="button" class="bk-dialog__close" aria-label="Close">${closeIcon}</button></div>
+      <div class="bk-focus__dbody"><img src="" alt="" width="800" height="500" data-focus-dimg><p data-focus-dtext></p></div>
+    </dialog>`).replace('class="bk-section"', 'class="bk-section" style="padding-top:0"');
+  return featSec + clientSec + aboutSec + O.why + O.guides + O.journey + svcSec + expSec + O.team + O.more + offSec + revSec + ctaSec + artSec;
 }
 {
   const seen = new Set(), cr = [];
@@ -2682,7 +2669,7 @@ function aboutV2Body(p) {
 }
 
 /* ======================================================================
-   Case studies, version 2 (layout study for comparison with case-studies/).
+   Case studies (case-studies/index.html).
    Photo hero, a search panel over its edge with industry tiles,
    photo cards, and a featured story split card.
    ====================================================================== */
@@ -2695,7 +2682,7 @@ const CV_IND_IC = {
   MedTech: '<path d="M3 12h4l2-5 4 10 2-5h6"/>',
 };
 const casesV2 = {
-  key: "cases-v2", el: "Case studies v2", nav: "Resources",
+  key: "cases", el: "Case studies", nav: "Resources",
   metaTitle: "MBSE and Systems Engineering Case Studies | BlueKei",
   metaDescription: "How aerospace, defence, automotive and other engineering teams adopted Systems Engineering and MBSE with BlueKei, and the results they measured.",
   crumbs: [["Home", "index.html"], ["Resources", URL.articles], ["Case studies"]],
@@ -2711,7 +2698,7 @@ function casesV2Body(p) {
   const counts = {};
   CASES.forEach((c) => { counts[c[1]] = (counts[c[1]] || 0) + 1; });
   const tiles = IND.map(([, n]) => `<button type="button" class="bk-cv-tile" data-v="${esc(n)}" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true">${CV_IND_IC[n] || ""}</svg><span><small>${counts[n] ? `${counts[n]} ${counts[n] > 1 ? "stories" : "story"}` : "Coming soon"}</small>${n}</span></button>`).join("\n          ");
-  const find = `<section class="bk-cv-find" id="find" data-el="Case studies v2 / Find" aria-label="Find a case study">
+  const find = `<section class="bk-cv-find" id="find" data-el="Case studies / Find" aria-label="Find a case study">
   <div class="bk-wrap">
     <div class="bk-cv-find__panel" data-cv-find>
       <form class="bk-cv-find__bar" role="search" onsubmit="return false">
@@ -2737,7 +2724,7 @@ function casesV2Body(p) {
           ${ci === 0 ? `<a class="bk-av-pill bk-cv-card__go" href="${p}case-studies/mbse-ee-product-development/index.html">Read the story<span class="bk-sr">: ${esc(h)}</span> ${arrow}</a>` : `<span class="bk-av-pill bk-cv-card__go is-soon">Story coming soon</span>`}
         </div>
       </article>`).join("\n      ");
-  const list = sec("Case studies v2 / Stories", "cvl-h", "", `<div class="bk-av-art__head">
+  const list = sec("Case studies / Stories", "cvl-h", "", `<div class="bk-av-art__head">
       <div>
         <p class="bk-av-kick">Case studies</p>
         <h2 class="bk-h2" id="cvl-h">Stories from <b>live programmes</b></h2>
@@ -2750,7 +2737,7 @@ function casesV2Body(p) {
     <p class="bk-empty" data-cv-empty hidden>No case studies match yet. <a href="${p}${URL.articles}">Read related articles</a>, or <a href="${p}index.html#contact">book a discussion</a> to hear about our work in this area.</p>
     <p class="bk-note" style="margin-top:28px">${t("[Each story needs the client name or description, one measurable result and approval to publish.]")}</p>`).replace('class="bk-section"', 'class="bk-section" style="padding-top:72px"');
   const F = CASES[0];
-  const feat = sec("Case studies v2 / Featured story", "cvf-h", "", `<article class="bk-cv-feat">
+  const feat = sec("Case studies / Featured story", "cvf-h", "", `<article class="bk-cv-feat">
       <figure class="bk-cv-feat__img"><img src="${p}assets/img/stock/ind-hero-automotive.jpg" alt="A vehicle parts factory floor full of machines" width="2400" height="1600" loading="lazy"><figcaption><b>${F[3]}</b><span>${t(F[4])}</span></figcaption></figure>
       <div class="bk-cv-feat__copy">
         <p class="bk-av-kick">Featured story · ${F[1]}</p>
@@ -2770,7 +2757,7 @@ function casesV2Body(p) {
   const seen = new Set(), cr = [["sxoxm", "Sven Mieke"]];
   seen.add("sxoxm");
   for (const k of Object.keys(INDUSTRY_CREDITS)) for (const c of INDUSTRY_CREDITS[k]) if (!seen.has(c[0])) { seen.add(c[0]); cr.push(c); }
-  simplePage(URL.casesV2, casesV2, casesV2Body, cr);
+  simplePage(URL.cases, casesV2, casesV2Body, cr);
 }
 
 /* ======================================================================
@@ -3031,7 +3018,7 @@ for (const [file, p, home, current] of [["index.html", "", true, ""], ["news/ind
   const r = (u) => (home ? u : p + u);
   html = html.replace(/<nav aria-label="Industries"><strong>Industries<\/strong>[\s\S]*?<\/nav>/, `<nav aria-label="Industries"><strong>Industries</strong>${IND.map(([slug, n]) => `<a href="${r(indUrl(slug))}">${n}</a>`).join("")}</nav>`);
   html = html.replace(/<nav aria-label="Product"><strong>Product<\/strong>[\s\S]*?<\/nav>/, `<nav aria-label="Product"><strong>Product</strong><a href="${r(URL.hyperkube)}">HyperKube™</a></nav>`);
-  html = html.replace(/<nav aria-label="Resources"><strong>Resources<\/strong>[\s\S]*?<\/nav>/, `<nav aria-label="Resources"><strong>Resources</strong><a href="${r(URL.cases)}">Case studies</a><a href="${r(URL.casesV2)}">Case studies (new design)</a><a href="${r(URL.articles)}">Articles</a><a href="${r(URL.news)}">News and Events</a><a href="${r(URL.action)}">BlueKei in Action</a></nav>`);
+  html = html.replace(/<nav aria-label="Resources"><strong>Resources<\/strong>[\s\S]*?<\/nav>/, `<nav aria-label="Resources"><strong>Resources</strong><a href="${r(URL.cases)}">Case studies</a><a href="${r(URL.articles)}">Articles</a><a href="${r(URL.news)}">News and Events</a><a href="${r(URL.action)}">BlueKei in Action</a></nav>`);
   html = html.replace(/<nav aria-label="Company"><strong>Company<\/strong>[\s\S]*?<\/nav>/, `<nav aria-label="Company"><strong>Company</strong><a href="${r(URL.about)}">About us</a><a href="${r(URL.aboutV2)}">About us (new design)</a><a href="${r(URL.careers)}">Careers</a><a href="${home ? "#contact" : p + "index.html#contact"}">Contact</a></nav>`);
   html = html.replace(/href="[^"]*">Explore HyperKube /, `href="${r(URL.hyperkube)}">Explore HyperKube `);
   for (const [slug, n] of IND) html = html.replace(new RegExp(`href="[^"]*">Explore ${n}</a>`), `href="${r(indUrl(slug))}">Explore ${n}</a>`);
