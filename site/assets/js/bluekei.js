@@ -765,6 +765,30 @@
     dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
     dlg.addEventListener("close", function () { if (dlg._opener) dlg._opener.focus(); });
   });
+  /* Challenge cards with a pop-up: the card shows image and heading, Read more opens the text */
+  document.querySelectorAll("[data-focus-pop]").forEach(function (box) {
+    var dlg = document.getElementById("dlg-focus");
+    if (!dlg || !dlg.showModal) return;
+    var dh = dlg.querySelector("#dlg-focus-h"), dimg = dlg.querySelector("[data-focus-dimg]"), dtext = dlg.querySelector("[data-focus-dtext]");
+    box.classList.add("is-pop");
+    box.querySelectorAll(".bk-focus__card").forEach(function (card) {
+      var btn = card.querySelector(".bk-focus__more");
+      btn.hidden = false;
+      function open() {
+        var im = card.querySelector("img");
+        dh.textContent = card.querySelector(".bk-focus__h").textContent;
+        dimg.src = im.currentSrc || im.src;
+        dtext.textContent = card.querySelector("p").textContent;
+        dlg._opener = btn;
+        dlg.showModal();
+      }
+      btn.addEventListener("click", function (e) { e.stopPropagation(); open(); });
+      card.addEventListener("click", open);
+    });
+    dlg.querySelector(".bk-dialog__close").addEventListener("click", function () { dlg.close(); });
+    dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener("close", function () { if (dlg._opener) dlg._opener.focus(); });
+  });
   /* Industry widgets: reveal on scroll, count-up numbers, digital thread toggle,
      tabbed explorers (challenges, standards), lifecycle V. */
   (function () {

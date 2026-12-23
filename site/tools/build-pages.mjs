@@ -1612,7 +1612,7 @@ const INDUSTRY_PAGES = [
     closeBody: "Whether you are responding to an OEM's Systems Engineering requirements, introducing MBSE or improving traceability across product development, speak with BlueKei about your engineering challenges.",
   },
   {
-    slug: "space", name: "Space", chImgs: ["ch-space-1.jpg", "ch-space-2.jpg", "ch-space-3.jpg", "ch-space-4.jpg"],
+    slug: "space", name: "Space", chPop: true, chImgs: ["ch-space-1.jpg", "ch-space-2.jpg", "ch-space-3.jpg", "ch-space-4.jpg"],
     metaTitle: "Space Systems Engineering and MBSE | BlueKei",
     metaDescription: "Systems Engineering and MBSE for space and NewSpace teams. Tailored processes, Capella models and mission traceability for small teams on tight schedules.",
     h1: "<b>Space</b>",
@@ -1925,9 +1925,15 @@ function industryBody(p, P) {
       ${P.quotes.map(([q, b]) => `<figure class="bk-qcard"><blockquote>“${t(q)}”</blockquote><figcaption>${t(b)}</figcaption></figure>`).join("\n      ")}
     </div>`}`).replace('class="bk-section"', 'class="bk-section" style="padding-top:0"')
     : sec(`${el} / Challenges`, "ch-h", "", `${headRow("", P.chH2, "ch-h", "")}
-    <div class="bk-focus bk-focus--2${P.challenges.length === 5 ? " bk-focus--odd" : ""}${P.chImgs ? " bk-focus--img" : ""}">
-      ${P.challenges.map(([a, b], i) => `<div class="bk-focus__card">${P.chImgs ? `<span class="bk-focus__img"><img src="${p}assets/img/stock/${P.chImgs[i]}" alt="" width="800" height="500" loading="lazy" decoding="async"></span>` : ""}<span class="bk-focus__num">${pad(i)}</span><strong>${t(a)}</strong><p>${t(b)}</p></div>`).join("\n      ")}
-    </div>`).replace('class="bk-section"', 'class="bk-section" style="padding-top:0"');
+    <div class="bk-focus bk-focus--2${P.challenges.length === 5 ? " bk-focus--odd" : ""}${P.chImgs ? " bk-focus--img" : ""}${P.chPop ? " bk-focus--pop" : ""}"${P.chPop ? " data-focus-pop" : ""}>
+      ${P.challenges.map(([a, b], i) => P.chPop
+        ? `<div class="bk-focus__card"><span class="bk-focus__img"><img src="${p}assets/img/stock/${P.chImgs[i]}" alt="" width="800" height="500" loading="lazy" decoding="async"></span><span class="bk-focus__num">${pad(i)}</span><h3 class="bk-focus__h">${t(a)}</h3><p>${t(b)}</p><button type="button" class="bk-focus__more" hidden>Read more<span class="bk-sr">: ${esc(a)}</span><i aria-hidden="true"></i></button></div>`
+        : `<div class="bk-focus__card">${P.chImgs ? `<span class="bk-focus__img"><img src="${p}assets/img/stock/${P.chImgs[i]}" alt="" width="800" height="500" loading="lazy" decoding="async"></span>` : ""}<span class="bk-focus__num">${pad(i)}</span><strong>${t(a)}</strong><p>${t(b)}</p></div>`).join("\n      ")}
+    </div>${P.chPop ? `
+    <dialog class="bk-dialog bk-focus__dlg" id="dlg-focus" aria-labelledby="dlg-focus-h">
+      <div class="bk-dialog__head"><h3 id="dlg-focus-h">Challenge</h3><button type="button" class="bk-dialog__close" aria-label="Close">${closeIcon}</button></div>
+      <div class="bk-focus__dbody"><img src="" alt="" width="800" height="500" data-focus-dimg><p data-focus-dtext></p></div>
+    </dialog>` : ""}`).replace('class="bk-section"', 'class="bk-section" style="padding-top:0"');
 
   const help = sec(`${el} / How BlueKei helps`, "help-h", "bk-section--deep", `${headRow("", P.helpH2, "help-h", P.helpLead)}
     <div class="bk-help">

@@ -2957,3 +2957,24 @@ main p.bk-ins-all { max-width: none; margin-inline: 0; }
 @media (prefers-reduced-motion: reduce) { .bk-talks--img li, .bk-talks__img img { transition: none; } }
 /* Featured case study card: soft shadow */
 .bk-feature { box-shadow: 0 30px 60px -30px rgba(15,42,78,.45), 0 2px 6px rgba(15,42,78,.06); }
+/* Challenge cards with a pop-up (Space): big image, heading on the photo, text opens in a dialog */
+.bk-focus--pop.is-pop .bk-focus__card { position: relative; padding: 0; cursor: pointer; min-height: 400px; justify-content: flex-end; gap: 0; background: #0F2A4E; border: 0; }
+.bk-focus--pop.is-pop .bk-focus__img { position: absolute; inset: 0; aspect-ratio: auto; margin: 0; }
+.bk-focus--pop.is-pop .bk-focus__img::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,25,48,0) 30%, rgba(10,25,48,.55) 60%, rgba(10,25,48,.92) 100%); }
+.bk-focus--pop.is-pop .bk-focus__card > :not(.bk-focus__img) { position: relative; margin-inline: 32px; }
+.bk-focus--pop.is-pop .bk-focus__num { color: #8FB0FF; margin-bottom: 10px; }
+.bk-focus--pop.is-pop .bk-focus__h { margin: 0 0 16px; color: #FFFFFF; font-size: clamp(22px, 1.9vw, 27px); line-height: 1.22; font-weight: 600; max-width: 22ch; }
+.bk-focus--pop.is-pop .bk-focus__card > p { display: none; }
+.bk-focus__more { align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; margin-bottom: 30px; padding: 10px 18px; border: 0; border-radius: 999px; background: #FFFFFF; color: #0F2A4E; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; transition: background-color .2s ease, transform .2s ease; }
+.bk-focus__more i { position: relative; width: 12px; height: 12px; }
+.bk-focus__more i::before, .bk-focus__more i::after { content: ""; position: absolute; left: 0; top: 5px; width: 12px; height: 2px; background: currentColor; border-radius: 1px; }
+.bk-focus__more i::after { transform: rotate(90deg); }
+.bk-focus__more:focus-visible { outline: 3px solid #FF1F44; outline-offset: 3px; }
+.bk-focus--pop:not(.is-pop) .bk-focus__h { font-size: 19px; line-height: 1.3; margin: 0; }
+@media (hover: hover) and (pointer: fine) { .bk-focus--pop.is-pop .bk-focus__card:hover .bk-focus__more { background: #C3D0E6; } }
+@media (max-width: 767px) { .bk-focus--pop.is-pop .bk-focus__card { min-height: 340px; } .bk-focus--pop.is-pop .bk-focus__card > :not(.bk-focus__img) { margin-inline: 22px; } }
+.bk-focus__dbody { padding: 0 28px 28px; }
+.bk-focus__dbody img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; display: block; margin-bottom: 20px; }
+.bk-focus__dbody p { margin: 0; font-size: 17px; line-height: 1.65; color: var(--bk-body); }
+.bk-focus--pop.is-pop .bk-focus__img::after { background: linear-gradient(180deg, rgba(10,25,48,.05) 0%, rgba(10,25,48,.35) 35%, rgba(10,25,48,.82) 62%, rgba(10,25,48,.95) 100%); }
+.bk-focus__dbody { padding-top: 24px; }
