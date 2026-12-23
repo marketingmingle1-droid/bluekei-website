@@ -765,6 +765,24 @@
     dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
     dlg.addEventListener("close", function () { if (dlg._opener) dlg._opener.focus(); });
   });
+  /* About v2: video card opens a YouTube player in a dialog; the iframe loads only on open and is removed on close */
+  document.querySelectorAll("[data-av-video]").forEach(function (btn) {
+    var dlg = document.getElementById("dlg-av-video");
+    if (!dlg || !dlg.showModal) return;
+    var box = dlg.querySelector("[data-av-frame]");
+    btn.addEventListener("click", function () {
+      var f = document.createElement("iframe");
+      f.src = "https://www.youtube-nocookie.com/embed/" + btn.dataset.avVideo + "?autoplay=1&rel=0";
+      f.title = dlg.querySelector("h3").textContent;
+      f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      f.allowFullscreen = true;
+      box.replaceChildren(f);
+      dlg.showModal();
+    });
+    dlg.querySelector(".bk-dialog__close").addEventListener("click", function () { dlg.close(); });
+    dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener("close", function () { box.replaceChildren(); btn.focus(); });
+  });
   /* Challenge cards with a pop-up: the card shows image and heading, Read more opens the text */
   document.querySelectorAll("[data-focus-pop]").forEach(function (box) {
     var dlg = document.getElementById("dlg-focus");

@@ -16,6 +16,7 @@ const URL = {
   implementation: "services/implementation/index.html",
   training: "services/training/index.html",
   about: "about/index.html",
+  aboutV2: "about-v2/index.html",
   hyperkube: "hyperkube/index.html",
   careers: "careers/index.html",
   cases: "case-studies/index.html",
@@ -259,7 +260,7 @@ function hero(p, page) {
     `<li class="${k === page.key ? "is-here" : ""}"><span class="bk-path__node" aria-hidden="true"></span><a href="${p}${href}"><strong>${name}</strong><span>${line}</span></a></li>`
   ).join("\n          ");
   const second = page.secondary ? `<a class="bk-hero__second" href="${page.secondary[1].startsWith("#") ? page.secondary[1] : p + page.secondary[1]}">${t(page.secondary[2])} <span class="bk-link">${t(page.secondary[0])}</span></a>` : "";
-  return `<section class="bk-hero bk-hero--page${page.bg ? " bk-hero--bg" : ""}" data-el="${page.el} / Hero" aria-label="Introduction">
+  return `<section class="bk-hero bk-hero--page${page.bg ? " bk-hero--bg" : ""}${page.heroClass ? " " + page.heroClass : ""}" data-el="${page.el} / Hero" aria-label="Introduction">
 ${page.bg ? `<img class="bk-hero__bgimg" src="${p}${page.bg[0]}" alt="" width="${page.bg[1]}" height="${page.bg[2]}" fetchpriority="high">\n` : ""}${header(p, page.nav || "Services")}
   <div class="bk-wrap bk-hero__grid">
     <div class="bk-hero__copy bk-enter">
@@ -516,6 +517,7 @@ function faqs(page) {
 }
 
 function closing(p, page) {
+  if (page.noClose) return "";
   if (page.closePopup) return closingPopup(p, page);
   const btns = page.closeButtons.map(([l, h], i) =>
     `<a class="bk-btn${i ? " bk-btn--ghost" : ""}" href="${/^(#|https?:)/.test(h) ? h : p + h}">${l}${i ? "" : " " + arrow}</a>`).join("");
@@ -2461,6 +2463,222 @@ simplePage(URL.articles, articlesPage, articlesBody);
 simplePage(URL.calendar, calendarPage, calendarBody);
 simplePage(URL.action, actionPage, actionBody);
 simplePage(URL.readiness, readinessPage, readinessBody);
+
+/* ======================================================================
+   About, version 2 (layout study for comparison with about/index.html).
+   Layered cards, a stats photo tile, services cards with header bars,
+   an offices band, client quotes, a CTA band and recent articles.
+   ====================================================================== */
+const AV_SVG = {
+  consult: '<path d="M4 5h16v10H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
+  build: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><path d="M10 6.5h4a2.5 2.5 0 0 1 2.5 2.5v5"/>',
+  learn: '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c2 2 10 2 12 0v-5M22 9v6"/>',
+  flag: '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
+  users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M17.5 14.6c2.2.4 3.6 2.1 4 4.4"/>',
+  gear: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  pin: '<path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+  mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+  phone: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
+  play: '<path d="M8 5v14l11-7z"/>',
+  quote: '<path d="M9 7H5v6h4v4H5M19 7h-4v6h4v4h-4" />',
+};
+const avIc = (k) => `<svg viewBox="0 0 24 24" aria-hidden="true">${AV_SVG[k]}</svg>`;
+const AV_QUOTES = [
+  ["TML is set on a multi-year transformation journey of concepting, developing, testing and configuring products digitally by adopting a Model Based Systems Engineering approach. BlueKei has been instrumental in proving the concept by executing real time projects, and establishing processes to empower our employees such that these can be adopted across the organisation.", "Fernando Rodriguez", "VP, Passenger Vehicle BU Engineering, Tata Motors", "TM"],
+  ["In order to bring about first-time right designs of UAVs and scalability across other defence-oriented applications, we thought of considering structured Model Based Systems Engineering approach. We engaged BlueKei Solutions for the SE and MBSE interventions. The competent team at BlueKei derived a suitable MBSE adoption plan along with TASL leaders.", "Ajay Gupta", "Vice President, Tata Advanced Systems Ltd", "TA"],
+  ["BlueKei has been instrumental in implementing system engineering processes in new product development and digital transformation of our production processes. They helped to build a simple and easy-to-use dashboard to enable the traceability of the products. The practices are now being extended to a few other product lines.", "Rathish Arumugam", "Tech Lead, Active Glazing, Glass R&D, Saint-Gobain Research India", "SG"],
+  ["The team is not only well versed with SE methods and processes but also understand contextualising it in the given business environment. The beauty of it is no dependency on any specific tool. I enjoyed interacting with the team and recommend BlueKei team for Systems Engineering competency.", "Siddhesh Naik", "Assistant Vice President, NewSpace", "NS"],
+];
+const aboutV2 = {
+  key: "about-v2", el: "About v2", nav: "About",
+  metaTitle: "About BlueKei Solutions | Systems Engineering, Pune",
+  metaDescription: "BlueKei Solutions is an independent Systems Engineering and MBSE consultancy in Pune and Bengaluru. See who we are, who we work with and how we work.",
+  crumbs: [["Home", "index.html"], ["About"]],
+  h1: "Better systems begin with <b>better systems thinking</b>",
+  lead: "An independent Systems Engineering and MBSE consultancy in Pune and Bengaluru, working with engineering teams since 2020.",
+  cta: ["Book a discussion", "index.html#contact"], cta2: ["Meet the team", URL.about + "#team"],
+  noPath: true, bg: ["assets/img/stock/about-hero.jpg", 1600, 1067], heroClass: "bk-hero--av", noClose: true,
+  faqs: [],
+};
+function aboutV2Body(p) {
+  const feat = [
+    ["consult", "Consulting", "Assess your engineering practice and set a roadmap that fits your programmes.", URL.consulting],
+    ["build", "Implementation", "Apply Systems Engineering and MBSE on a live programme, with our engineers beside yours.", URL.implementation],
+    ["learn", "Training", "Build skills that stay in the team, from foundations to tool-specific MBSE.", URL.training],
+  ].map(([ic, h, b, href]) => `<a class="bk-av-feat__card" href="${p}${href}"><span class="bk-av-feat__ic">${avIc(ic)}</span><span><strong>${h}</strong><small>${b}</small></span></a>`).join("\n      ");
+  const featSec = `<section class="bk-av-feat" data-el="About v2 / Highlights" aria-label="What we do">
+  <div class="bk-wrap">
+    <div class="bk-av-feat__row">
+      ${feat}
+      <button type="button" class="bk-av-feat__card bk-av-feat__card--hi" data-av-video="bX4tkipQpuc" aria-haspopup="dialog">
+        <span class="bk-av-feat__media"><img src="${p}assets/img/stock/tl-2023.jpg" alt="" width="1400" height="933" loading="lazy"><i>${avIc("play")}</i></span>
+        <span><strong>Watch: Stueti Gupta on BlueKei</strong><small>A short video from our Business Director. <span class="bk-todo">[Video title or topic]</span></small></span>
+      </button>
+    </div>
+  </div>
+  <dialog class="bk-dialog bk-av-vdlg" id="dlg-av-video" aria-labelledby="dlg-av-video-h">
+    <div class="bk-dialog__head"><h3 id="dlg-av-video-h">Stueti Gupta on BlueKei</h3><button type="button" class="bk-dialog__close" aria-label="Close">${closeIcon}</button></div>
+    <div class="bk-av-vdlg__frame" data-av-frame></div>
+    <p class="bk-av-vdlg__alt"><a href="https://youtu.be/bX4tkipQpuc" target="_blank" rel="noopener">Watch on YouTube</a></p>
+  </dialog>
+</section>
+`;
+
+  const clients = ["Tata Motors", "Tata Advanced Systems", "Saint-Gobain", "Bosch", "ADA", "Radiometer", "Garrett Motion"];
+  const q0 = AV_QUOTES[0];
+  const clientSec = sec("About v2 / Clients", "avc-h", "", `<div class="bk-av-cl">
+      <div class="bk-av-cl__main">
+        <p class="bk-av-kick">Our clients</p>
+        <h2 class="bk-h2" id="avc-h">Trusted by engineering teams <b>across India and abroad</b></h2>
+        <p class="bk-av-p">We work with carmakers, defence and aerospace firms, MedTech companies and NewSpace start-ups, on live programmes rather than slide decks.</p>
+        <ul class="bk-av-logos">
+          ${clients.map((c) => `<li><span class="bk-av-logo">${esc(c)}</span></li>`).join("\n          ")}
+          <li class="bk-av-logos__more"><b>70+</b><span>clients served</span></li>
+        </ul>
+        <p class="bk-note">${t("[Swap the names for client logo files, with permission.]")}</p>
+      </div>
+      <figure class="bk-av-qcard">
+        <img src="${p}assets/img/stock/ind-hero-automotive.jpg" alt="" width="2400" height="1600" loading="lazy">
+        <span class="bk-av-qcard__tag">Tata Motors</span>
+        <blockquote>“BlueKei has been instrumental in proving the concept by executing real time projects.”</blockquote>
+        <figcaption><b>${q0[1]}</b><span>${esc(q0[2])}</span></figcaption>
+      </figure>
+    </div>`);
+
+  const stats = [["flag", "2020", "Founded in Pune"], ["users", "70+", "Clients served"], ["gear", "40+", "Implementations"], ["clock", "6.5K+", "Hours trained"]];
+  const aboutSec = sec("About v2 / About us", "ava-h", "", `<div class="bk-av-ab">
+      <div class="bk-av-ab__tile">
+        <img src="${p}assets/img/stock/tl-2020.jpg" alt="" width="1400" height="933" loading="lazy">
+        <dl class="bk-av-stats">
+          ${stats.map(([ic, n, l], i) => `<div class="bk-av-stat${i === 1 || i === 2 ? " bk-av-stat--hi" : ""}"><dt><span>${avIc(ic)}</span>${n}</dt><dd>${l}</dd></div>`).join("\n          ")}
+        </dl>
+      </div>
+      <div class="bk-av-ab__panel">
+        <p class="bk-av-kick">About us</p>
+        <h2 class="bk-h2" id="ava-h">Systems Engineering expertise, <b>practical application</b></h2>
+        <p class="bk-av-p">Engineering teams deal with more complex products every year, but their practices, tools and skills do not always keep pace. BlueKei closes that gap. We bring Systems Engineering methods, tool expertise and hands-on implementation together, so teams build more connected and structured ways of working.</p>
+        <p class="bk-av-p">We resell no vendor tools, so our advice fits your programme, not a licence target.</p>
+        <div class="bk-av-ab__pics">
+          <img src="${p}assets/img/stock/tl-2022.jpg" alt="Robot arms on a factory line" width="1400" height="933" loading="lazy">
+          <img src="${p}assets/img/stock/tl-2024.jpg" alt="Earth seen from orbit beside a satellite" width="1400" height="933" loading="lazy">
+        </div>
+        <a class="bk-btn" href="${p}${URL.about}#team">Meet the team ${arrow}</a>
+      </div>
+    </div>`).replace('class="bk-section"', 'class="bk-section" style="padding-top:0"');
+
+  const svc = [
+    ["consult", "Consulting", "svc-consulting.jpg", "Assess engineering practices, find the gaps and set a practical roadmap for improvement.", URL.consulting],
+    ["build", "Implementation", "svc-implementation.jpg", "Apply Systems Engineering methods, models and processes to real engineering programmes.", URL.implementation],
+    ["learn", "Training", "svc-training.jpg", "Build practical knowledge and lasting internal capability through structured training.", URL.training],
+  ].map(([ic, h, img, b, href]) => `<article class="bk-av-svc__card">
+        <h3 class="bk-av-svc__bar">${avIc(ic)}${h}</h3>
+        <img src="${p}assets/img/stock/${img}" alt="" width="1600" height="1067" loading="lazy">
+        <p>${b}</p>
+        <a class="bk-av-pill" href="${p}${href}">Learn more<span class="bk-sr"> about ${h}</span> ${arrow}</a>
+      </article>`).join("\n      ");
+  const svcSec = `<section class="bk-section bk-av-svc" data-el="About v2 / Services" aria-labelledby="avs-h">
+  <div class="bk-wrap">
+    <div class="bk-av-head">
+      <p class="bk-av-kick">Services</p>
+      <h2 class="bk-h2" id="avs-h">Three ways to strengthen <b>engineering capability</b></h2>
+      <p class="bk-av-p">Start with the one you need now. Most clients begin with consulting and move to implementation and training as the practice grows.</p>
+    </div>
+    <div class="bk-av-svc__grid">
+      ${svc}
+    </div>
+  </div>
+</section>
+`;
+
+  const offSec = `<section class="bk-av-off" data-el="About v2 / Offices" aria-labelledby="avo-h">
+  <div class="bk-av-off__band">
+    <img src="${p}assets/img/stock/tl-2022.jpg" alt="" width="1400" height="933" loading="lazy">
+    <div class="bk-wrap">
+      <p class="bk-av-kick bk-av-kick--light">Where we are</p>
+      <h2 class="bk-h2" id="avo-h">Two offices, <b>teams across India</b></h2>
+    </div>
+  </div>
+  <div class="bk-wrap">
+    <div class="bk-av-off__grid">
+      <div class="bk-av-off__card">
+        <h3>BlueKei Solutions</h3>
+        <ul>
+          <li>${avIc("pin")}<span><b>Pune</b>City Vista, Kharadi <span class="bk-todo">[Full address]</span></span></li>
+          <li>${avIc("pin")}<span><b>Bengaluru</b>Golden Square, Hebbal <span class="bk-todo">[Full address]</span></span></li>
+          <li>${avIc("phone")}<span><span class="bk-todo">[Phone]</span></span></li>
+          <li>${avIc("mail")}<span><span class="bk-todo">[Email]</span></span></li>
+        </ul>
+        <a class="bk-btn" href="${p}index.html#contact">Contact us ${arrow}</a>
+        <p class="bk-av-off__num"><b>5</b><span>industries served: aerospace and defence, automotive, space, rail and metro, MedTech</span></p>
+      </div>
+      <figure class="bk-av-map" aria-label="Map of the Pune and Bengaluru offices">
+        <svg viewBox="0 0 600 420" aria-hidden="true">
+          <rect width="600" height="420" fill="#EEF3FB"/>
+          <g fill="none" stroke="#D3DDEE" stroke-width="10" stroke-linecap="round"><path d="M-10 90 C140 120 260 60 610 110"/><path d="M-10 300 C160 250 320 340 610 280"/><path d="M120 -10 C150 140 90 260 140 430"/><path d="M430 -10 C400 120 470 270 420 430"/></g>
+          <g fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"><path d="M-10 90 C140 120 260 60 610 110"/><path d="M-10 300 C160 250 320 340 610 280"/><path d="M120 -10 C150 140 90 260 140 430"/><path d="M430 -10 C400 120 470 270 420 430"/></g>
+          <g stroke="#C3D0E6" stroke-width="1.5" fill="none"><path d="M0 200 H600"/><path d="M290 0 V420"/><path d="M0 40 L600 380" opacity=".6"/></g>
+          <path d="M190 110 C240 150 330 230 400 300" stroke="#2B67FF" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round" fill="none"/>
+        </svg>
+        <span class="bk-av-map__pin" style="--x:31%;--y:26%"><i>${avIc("pin")}</i><b>Pune</b><small>Kharadi</small></span>
+        <span class="bk-av-map__pin" style="--x:67%;--y:71%"><i>${avIc("pin")}</i><b>Bengaluru</b><small>Hebbal</small></span>
+        <figcaption class="bk-note">${t("[In WordPress, replace with a Google Maps embed of both offices.]")}</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+`;
+
+  const revStats = [["70+", "Clients served"], ["40+", "Implementations"], ["6.5K+", "Hours trained"], ["5", "Industries"]];
+  const revSec = sec("About v2 / Client voices", "avr-h", "", `<div class="bk-av-rev__head">
+      <div>
+        <p class="bk-av-kick">Client voices</p>
+        <h2 class="bk-h2" id="avr-h">What engineering leaders say <b>about working with us</b></h2>
+      </div>
+      <dl class="bk-av-rev__stats">${revStats.map(([n, l]) => `<div><dt>${n}</dt><dd>${l}</dd></div>`).join("")}</dl>
+    </div>
+    <div class="bk-av-rev__grid">
+      ${AV_QUOTES.map(([q, n, r, ini]) => `<figure class="bk-av-rev__card">
+        <span class="bk-av-rev__q">${avIc("quote")}</span>
+        <blockquote>${esc(q)}</blockquote>
+        <figcaption><span class="bk-av-rev__ini" aria-hidden="true">${ini}</span><span><b>${n}</b><small>${esc(r)}</small></span></figcaption>
+      </figure>`).join("\n      ")}
+    </div>`);
+
+  const ctaSec = `<section class="bk-av-cta" data-el="About v2 / Call to action" aria-labelledby="avcta-h">
+  <div class="bk-wrap">
+    <div class="bk-av-cta__band">
+      <div class="bk-av-cta__pics bk-av-cta__pics--l"><img src="${p}assets/img/stock/close-consulting.jpg" alt="" width="2400" height="1200" loading="lazy"><img src="${p}assets/img/stock/tl-2021.jpg" alt="" width="1400" height="933" loading="lazy"></div>
+      <div class="bk-av-cta__copy">
+        <h2 class="bk-h2" id="avcta-h">Start your Systems Engineering journey</h2>
+        <p>Tell us about your programme. We'll suggest a practical first step, whether that's an assessment, a pilot or training.</p>
+        <a class="bk-av-pill bk-av-pill--light" href="${p}index.html#contact">Book a discussion ${arrow}</a>
+      </div>
+      <div class="bk-av-cta__pics bk-av-cta__pics--r"><img src="${p}assets/img/stock/close-training.jpg" alt="" width="2400" height="1200" loading="lazy"><img src="${p}assets/img/stock/tl-2024.jpg" alt="" width="1400" height="933" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+`;
+
+  const arts = ARTICLES.filter((a) => a[1] !== "Industry Perspectives").slice(0, 3);
+  const artSec = sec("About v2 / Articles", "avart-h", "", `<div class="bk-av-art__head">
+      <div>
+        <p class="bk-av-kick">From our engineers</p>
+        <h2 class="bk-h2" id="avart-h">Your guide to <b>Systems Engineering and MBSE</b></h2>
+      </div>
+      <a class="bk-btn bk-btn--line" href="${p}${URL.articles}">See all articles ${arrow}</a>
+    </div>
+    <div class="bk-acards bk-acards--img">
+      ${arts.map((a, i) => articleCard(p, a, i, { img: INS_IMG[i] })).join("\n      ")}
+    </div>`).replace('class="bk-section"', 'class="bk-section" style="padding-top:0"');
+
+  return featSec + clientSec + aboutSec + svcSec + offSec + revSec + ctaSec + artSec;
+}
+{
+  const seen = new Set(), cr = [];
+  for (const list of [about.credits, consulting.credits, implementation.credits, training.credits, INDUSTRY_CREDITS.automotive]) for (const c of list || []) if (!seen.has(c[0])) { seen.add(c[0]); cr.push(c); }
+  simplePage(URL.aboutV2, aboutV2, aboutV2Body, cr);
+}
 
 /* ======================================================================
    Case study and article page templates (one filled example of each)
