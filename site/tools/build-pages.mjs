@@ -17,6 +17,7 @@ const URL = {
   training: "services/training/index.html",
   about: "about/index.html",
   aboutV2: "about-v2/index.html",
+  casesV2: "case-studies-v2/index.html",
   hyperkube: "hyperkube/index.html",
   careers: "careers/index.html",
   cases: "case-studies/index.html",
@@ -2678,6 +2679,98 @@ function aboutV2Body(p) {
   const seen = new Set(), cr = [];
   for (const list of [about.credits, consulting.credits, implementation.credits, training.credits, INDUSTRY_CREDITS.automotive]) for (const c of list || []) if (!seen.has(c[0])) { seen.add(c[0]); cr.push(c); }
   simplePage(URL.aboutV2, aboutV2, aboutV2Body, cr);
+}
+
+/* ======================================================================
+   Case studies, version 2 (layout study for comparison with case-studies/).
+   Photo hero, a search panel over its edge with industry tiles,
+   photo cards, and a featured story split card.
+   ====================================================================== */
+const CV_IMG = ["ind-auto-ee.jpg", "vee-2.jpg", "ind-aero.jpg", "ind-hero-aerospace-defence.jpg", "ind-auto-oem.jpg"];
+const CV_IND_IC = {
+  "Aerospace and Defence": '<path d="M10.5 3.5L12 2l1.5 1.5v6l7 4v2l-7-2v4l2 1.5V21L12 20l-3.5 1v-1.5l2-1.5v-4l-7 2v-2l7-4z"/>',
+  Automotive: '<path d="M5 16h14M3.5 16V12l2-5h13l2 5v4M7 16v2.5M17 16v2.5"/><circle cx="7.5" cy="13" r="1"/><circle cx="16.5" cy="13" r="1"/>',
+  Space: '<path d="M12 2c3 2.5 4.5 6 4.5 10.5L12 17l-4.5-4.5C7.5 8 9 4.5 12 2z"/><circle cx="12" cy="9" r="1.8"/><path d="M7.5 12.5L5 16l3 .5M16.5 12.5L19 16l-3 .5M10 19l2 3 2-3"/>',
+  "Rail and Metro": '<rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M9 21l-2-4M15 21l2-4M8.5 14h.01M15.5 14h.01"/>',
+  MedTech: '<path d="M3 12h4l2-5 4 10 2-5h6"/>',
+};
+const casesV2 = {
+  key: "cases-v2", el: "Case studies v2", nav: "Resources",
+  metaTitle: "MBSE and Systems Engineering Case Studies | BlueKei",
+  metaDescription: "How aerospace, defence, automotive and other engineering teams adopted Systems Engineering and MBSE with BlueKei, and the results they measured.",
+  crumbs: [["Home", "index.html"], ["Resources", URL.articles], ["Case studies"]],
+  h1: "Real programmes, <b>real results</b>",
+  lead: "See how engineering teams adopted Systems Engineering and MBSE with BlueKei, and what changed for them.",
+  cta: ["Find a case study", "#find"], noPath: true,
+  bg: ["assets/img/stock/cases-hero.jpg", 2400, 1600], heroClass: "bk-hero--cv",
+  closeH2: "Facing a <b>similar challenge?</b>", closeBody: "",
+  closeButtons: [["Book a discussion", "index.html#contact"]],
+};
+function casesV2Body(p) {
+  const search = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>';
+  const counts = {};
+  CASES.forEach((c) => { counts[c[1]] = (counts[c[1]] || 0) + 1; });
+  const tiles = IND.map(([, n]) => `<button type="button" class="bk-cv-tile" data-v="${esc(n)}" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true">${CV_IND_IC[n] || ""}</svg><span><small>${counts[n] ? `${counts[n]} ${counts[n] > 1 ? "stories" : "story"}` : "Coming soon"}</small>${n}</span></button>`).join("\n          ");
+  const find = `<section class="bk-cv-find" id="find" data-el="Case studies v2 / Find" aria-label="Find a case study">
+  <div class="bk-wrap">
+    <div class="bk-cv-find__panel" data-cv-find>
+      <form class="bk-cv-find__bar" role="search" onsubmit="return false">
+        <label class="bk-sr" for="cv-q">Search case studies</label>
+        <span class="bk-cv-find__ic">${search}</span>
+        <input id="cv-q" type="search" placeholder="Search by topic or result, e.g. traceability" autocomplete="off" data-cv-q>
+        <button type="submit" class="bk-av-pill">Search</button>
+      </form>
+      <div class="bk-cv-find__tiles" role="group" aria-label="Filter by industry">
+          <button type="button" class="bk-cv-tile" data-v="all" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span><small>${CASES.length} stories</small>All industries</span></button>
+          ${tiles}
+      </div>
+    </div>
+  </div>
+</section>
+`;
+  const cards = CASES.map(([h, ind, svc, num, numL, client], ci) => `<article class="bk-cv-card" data-industry="${esc(ind)}" data-text="${esc((h + " " + ind + " " + svc + " " + numL + " " + client).toLowerCase())}">
+        <div class="bk-cv-card__img"><img src="${p}assets/img/stock/${CV_IMG[ci % CV_IMG.length]}" alt="" width="1600" height="1067" loading="lazy"><span class="bk-cv-card__svc">${svc}</span></div>
+        <div class="bk-cv-card__body">
+          <p class="bk-cv-card__ind">${t(ind)}</p>
+          <h3>${t(h)}</h3>
+          <p class="bk-cv-card__num"><b>${t(num)}</b><span>${t(numL)}</span></p>
+          ${ci === 0 ? `<a class="bk-av-pill bk-cv-card__go" href="${p}case-studies/mbse-ee-product-development/index.html">Read the story<span class="bk-sr">: ${esc(h)}</span> ${arrow}</a>` : `<span class="bk-av-pill bk-cv-card__go is-soon">Story coming soon</span>`}
+        </div>
+      </article>`).join("\n      ");
+  const list = sec("Case studies v2 / Stories", "cvl-h", "", `<div class="bk-av-art__head">
+      <div>
+        <p class="bk-av-kick">Case studies</p>
+        <h2 class="bk-h2" id="cvl-h">Stories from <b>live programmes</b></h2>
+      </div>
+      <p class="bk-cv-count" aria-live="polite" data-cv-count>Showing all ${CASES.length} stories</p>
+    </div>
+    <div class="bk-cv-grid" data-cv-items>
+      ${cards}
+    </div>
+    <p class="bk-empty" data-cv-empty hidden>No case studies match yet. <a href="${p}${URL.articles}">Read related articles</a>, or <a href="${p}index.html#contact">book a discussion</a> to hear about our work in this area.</p>
+    <p class="bk-note" style="margin-top:28px">${t("[Each story needs the client name or description, one measurable result and approval to publish.]")}</p>`).replace('class="bk-section"', 'class="bk-section" style="padding-top:72px"');
+  const F = CASES[0];
+  const feat = sec("Case studies v2 / Featured story", "cvf-h", "", `<article class="bk-cv-feat">
+      <figure class="bk-cv-feat__img"><img src="${p}assets/img/stock/ind-hero-automotive.jpg" alt="A vehicle parts factory floor full of machines" width="2400" height="1600" loading="lazy"><figcaption><b>${F[3]}</b><span>${t(F[4])}</span></figcaption></figure>
+      <div class="bk-cv-feat__copy">
+        <p class="bk-av-kick">Featured story · ${F[1]}</p>
+        <h2 class="bk-h2" id="cvf-h">MBSE for <b>E/E product development</b></h2>
+        <p class="bk-av-p">An automotive team ran requirements, architecture, design and verification in separate tools, with links kept by hand. We set up MBSE and connected 15 engineering tools into one traceable thread, so a change in one place shows its impact everywhere else.</p>
+        <dl class="bk-cv-feat__facts">
+          <div><dt>Service</dt><dd>${F[2]}</dd></div>
+          <div><dt>Industry</dt><dd>${F[1]}</dd></div>
+          <div><dt>Client</dt><dd>${t("[Confirm client and industry.]")}</dd></div>
+        </dl>
+        <a class="bk-btn" href="${p}case-studies/mbse-ee-product-development/index.html">Read the full story ${arrow}</a>
+      </div>
+    </article>`).replace('class="bk-section"', 'class="bk-section" style="padding-top:0"');
+  return find + list + feat;
+}
+{
+  const seen = new Set(), cr = [["sxoxm", "Sven Mieke"]];
+  seen.add("sxoxm");
+  for (const k of Object.keys(INDUSTRY_CREDITS)) for (const c of INDUSTRY_CREDITS[k]) if (!seen.has(c[0])) { seen.add(c[0]); cr.push(c); }
+  simplePage(URL.casesV2, casesV2, casesV2Body, cr);
 }
 
 /* ======================================================================

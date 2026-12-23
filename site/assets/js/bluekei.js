@@ -765,6 +765,38 @@
     dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
     dlg.addEventListener("close", function () { if (dlg._opener) dlg._opener.focus(); });
   });
+  /* Case studies v2: search box plus industry tiles filter the story cards */
+  document.querySelectorAll("[data-cv-find]").forEach(function (panel) {
+    var list = document.querySelector("[data-cv-items]");
+    if (!list) return;
+    var items = Array.prototype.slice.call(list.children);
+    var empty = document.querySelector("[data-cv-empty]"), count = document.querySelector("[data-cv-count]");
+    var q = panel.querySelector("[data-cv-q]"), tiles = panel.querySelectorAll(".bk-cv-tile"), ind = "all";
+    function apply() {
+      var words = q.value.toLowerCase().trim().split(/\s+/).filter(Boolean), shown = 0;
+      items.forEach(function (it) {
+        var txt = it.getAttribute("data-text") || "";
+        var ok = (ind === "all" || it.getAttribute("data-industry") === ind) && words.every(function (w) { return txt.indexOf(w) > -1; });
+        it.hidden = !ok;
+        if (ok) shown++;
+      });
+      if (empty) empty.hidden = shown > 0;
+      if (count) count.textContent = shown === items.length ? "Showing all " + shown + " stories" : "Showing " + shown + " of " + items.length + " stories";
+    }
+    tiles.forEach(function (b) {
+      b.addEventListener("click", function () {
+        ind = b.getAttribute("data-v");
+        tiles.forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+        apply();
+      });
+    });
+    q.addEventListener("input", apply);
+    panel.querySelector("form").addEventListener("submit", function (e) {
+      e.preventDefault(); apply();
+      var first = items.filter(function (it) { return !it.hidden; })[0];
+      (first || empty).scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
+    });
+  });
   /* About v2: video card opens a YouTube player in a dialog; the iframe loads only on open and is removed on close */
   document.querySelectorAll("[data-av-video]").forEach(function (btn) {
     var dlg = document.getElementById("dlg-av-video");
