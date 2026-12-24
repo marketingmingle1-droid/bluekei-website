@@ -3529,15 +3529,6 @@ a.bk-capcard:focus-visible { outline: 3px solid #FF1F44; outline-offset: 3px; }
 .bk-yr__ms small { display: block; font-size: 12.5px; color: #5B687D; }
 .bk-yr__ic { flex: none; width: 32px; height: 32px; border-radius: 50%; background: #EAF0FA; color: #1F55E0; display: grid; place-items: center; }
 .bk-yr__ic svg { width: 16px; height: 16px; }
-/* Team person card */
-.bk-tm { display: flex; flex-direction: column; background: #fff; border: 1px solid #DCE4F1; border-radius: 18px; overflow: hidden; }
-.bk-tm__ph { margin: 0; position: relative; aspect-ratio: 4 / 4.2; overflow: hidden; background: #EAF0FA; }
-.bk-tm__ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.bk-tm__body { padding: 18px 20px 22px; display: flex; flex-direction: column; gap: 4px; }
-.bk-tm__group { margin: 0; font-size: 12.5px; font-weight: 600; color: #1F55E0; }
-.bk-tm__name { margin: 0; font-size: 18px; font-weight: 600; color: #0F2A4E; line-height: 1.3; }
-.bk-tm__role { margin: 0; font-size: 14px; color: #5B687D; }
-.bk-tm__line { margin: 6px 0 0; font-size: 14.5px; line-height: 1.55; color: #33405A; }
 /* About: links band in place of the removed sections */
 .bk-av-go { padding-top: 24px; padding-bottom: 24px; }
 .bk-av-go__h { text-align: center; margin: 0 0 20px; color: #0F2A4E; }

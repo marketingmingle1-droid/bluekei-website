@@ -1249,20 +1249,15 @@ function aboutBody(p) {
 </section>
 `;
 
-  const people = [...P.leaders.map((x) => [...x, "Leadership"]), ...P.principals.map((x) => [...x, "Principal consultant"]), ...P.advisors.map((x) => [...x, "Advisor"])];
-  const personCards = people.map(([name, role, line, group], k) => `<article class="bk-tm">
-          <figure class="bk-tm__ph"><img src="${p}${teamPhoto(k + 1)}" alt="" width="900" height="1125" loading="lazy" decoding="async">${standin}</figure>
-          <div class="bk-tm__body">
-            <p class="bk-tm__group">${group}</p>
-            <h3 class="bk-tm__name">${esc(name)}</h3>
-            <p class="bk-tm__role">${esc(role)}</p>
-            <p class="bk-tm__line">${t(line)}</p>
-          </div>
-        </article>`);
   const team = `<section class="bk-section" id="team" data-el="About / Our team" aria-labelledby="team-h">
   <div class="bk-wrap">
     ${headRow("Our team", "The engineers <b>behind the work.</b>", "team-h", "Meet the people bringing Systems Engineering knowledge and practical experience to BlueKei's work.")}
-    ${swipeRow("BlueKei team", personCards, "bk-sw--team")}
+    <h3 class="bk-team__label">Leadership</h3>
+    ${spotlight(p, P.leaders)}
+    <h3 class="bk-team__label">Principal consultants</h3>
+    ${expanders(p, P.principals, 4, "Principal consultants")}
+    <h3 class="bk-team__label">Advisors</h3>
+    ${expanders(p, P.advisors, 9, "Advisors")}
     <div class="bk-team__wider">
       <p>${t("Wider team: engineers from mechanical, electrical and electronics, mechatronics, avionics and aerospace backgrounds. [Number of engineers.]")}</p>
       <a class="bk-btn bk-btn--line" href="${p}${URL.careers}">See careers ${arrow}</a>
