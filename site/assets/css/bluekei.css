@@ -3503,3 +3503,65 @@ a.bk-capcard:focus-visible { outline: 3px solid #FF1F44; outline-offset: 3px; }
 .bk-cap-eng .bk-service--featured { background: #2B67FF; border-color: #2B67FF; color: #fff; }
 .bk-cap-eng .bk-service--featured .bk-h3, .bk-cap-eng .bk-service--featured .bk-link, .bk-cap-eng .bk-service--featured .bk-service__num { color: #fff; }
 .bk-cap-eng .bk-service__text { color: #33405A; } .bk-cap-eng .bk-service--featured .bk-service__text { color: #fff; }
+
+/* ---------- Swipe rows (About: journey and team) ---------- */
+.bk-sw { position: relative; }
+.bk-sw__track { list-style: none; margin: 0; padding: 4px 2px 20px; display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 2px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.bk-sw__track::-webkit-scrollbar { display: none; }
+.bk-sw__item { flex: 0 0 calc((100% - 60px) / 4); scroll-snap-align: start; display: flex; }
+.bk-sw--years .bk-sw__item { flex-basis: calc((100% - 40px) / 3); }
+.bk-sw__item > * { width: 100%; }
+.bk-sw__nav { display: flex; justify-content: center; gap: 12px; margin-top: 12px; }
+.bk-sw__btn:disabled { opacity: .35; cursor: default; }
+.bk-sw.is-static .bk-sw__nav { display: none; }
+@media (max-width: 1100px) { .bk-sw__item, .bk-sw--years .bk-sw__item { flex-basis: calc((100% - 20px) / 2.3); } }
+@media (max-width: 640px) { .bk-sw__item, .bk-sw--years .bk-sw__item { flex-basis: 82%; } .bk-sw__track { gap: 14px; } }
+/* Journey year card */
+.bk-yr { display: flex; flex-direction: column; background: #fff; border: 1px solid #DCE4F1; border-radius: 18px; overflow: hidden; }
+.bk-yr__ph { margin: 0; position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #0F2A4E; }
+.bk-yr__ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.bk-yr__year { position: absolute; left: 16px; bottom: 12px; font-size: 34px; font-weight: 700; color: #fff; line-height: 1; text-shadow: 0 2px 14px rgba(8,27,58,.6); }
+.bk-yr__body { padding: 20px 22px 24px; display: flex; flex-direction: column; gap: 6px; }
+.bk-yr__tag { margin: 0; font-size: 13px; font-weight: 600; color: #1F55E0; }
+.bk-yr__title { margin: 0 0 8px; font-size: 19px; font-weight: 600; color: #0F2A4E; line-height: 1.3; }
+.bk-yr__ms { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.bk-yr__ms li { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; line-height: 1.5; color: #33405A; }
+.bk-yr__ms small { display: block; font-size: 12.5px; color: #5B687D; }
+.bk-yr__ic { flex: none; width: 32px; height: 32px; border-radius: 50%; background: #EAF0FA; color: #1F55E0; display: grid; place-items: center; }
+.bk-yr__ic svg { width: 16px; height: 16px; }
+/* Team person card */
+.bk-tm { display: flex; flex-direction: column; background: #fff; border: 1px solid #DCE4F1; border-radius: 18px; overflow: hidden; }
+.bk-tm__ph { margin: 0; position: relative; aspect-ratio: 4 / 4.2; overflow: hidden; background: #EAF0FA; }
+.bk-tm__ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.bk-tm__body { padding: 18px 20px 22px; display: flex; flex-direction: column; gap: 4px; }
+.bk-tm__group { margin: 0; font-size: 12.5px; font-weight: 600; color: #1F55E0; }
+.bk-tm__name { margin: 0; font-size: 18px; font-weight: 600; color: #0F2A4E; line-height: 1.3; }
+.bk-tm__role { margin: 0; font-size: 14px; color: #5B687D; }
+.bk-tm__line { margin: 6px 0 0; font-size: 14.5px; line-height: 1.55; color: #33405A; }
+/* About: links band in place of the removed sections */
+.bk-av-go { padding-top: 24px; padding-bottom: 24px; }
+.bk-av-go__h { text-align: center; margin: 0 0 20px; color: #0F2A4E; }
+.bk-av-go__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.bk-av-go__link { display: flex; flex-direction: column; gap: 6px; height: 100%; padding: 20px 22px; border-radius: 14px; background: #EEF3FB; text-decoration: none; transition: background-color .2s, box-shadow .2s; }
+.bk-av-go__link b { font-size: 16.5px; font-weight: 600; color: #1F55E0; }
+.bk-av-go__link span { font-size: 14px; color: #5B687D; line-height: 1.5; }
+.bk-av-go__link:hover { background: #fff; box-shadow: 0 0 0 1px #8FB0FF, 0 16px 32px -22px rgba(15,42,78,.45); }
+.bk-av-go__link:focus-visible { outline: 3px solid #FF1F44; outline-offset: 3px; }
+.bk-av-go__link .bk-arrow { display: inline-block; transition: transform .2s; }
+.bk-av-go__link:hover .bk-arrow { transform: translateX(3px); }
+@media (max-width: 1100px) { .bk-av-go__list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .bk-av-go__list { grid-template-columns: minmax(0, 1fr); gap: 10px; } .bk-av-go__link { padding: 16px 18px; } }
+/* About on phones: card grids become one swipe row */
+@media (max-width: 640px) {
+  .bk-av-aw__grid, .bk-av-x__grid, [data-el="About / What guides our work"] .bk-focus {
+    display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 14px; padding: 2px 2px 16px; scrollbar-width: none;
+  }
+  .bk-av-aw__grid::-webkit-scrollbar, .bk-av-x__grid::-webkit-scrollbar, [data-el="About / What guides our work"] .bk-focus::-webkit-scrollbar { display: none; }
+  .bk-av-aw__grid > li, .bk-av-x__grid > li, [data-el="About / What guides our work"] .bk-focus > * { flex: 0 0 82%; scroll-snap-align: start; }
+}
+
+.bk-sw--years .bk-sw__track { align-items: stretch; }
+.bk-sw__btn { background: #fff; color: #0F2A4E; border: 1px solid #C3D0E6; }
+.bk-sw__btn:hover:not(:disabled) { background: #0F2A4E; color: #fff; border-color: #0F2A4E; }
+.bk-sw__btn:focus-visible { outline: 3px solid #FF1F44; outline-offset: 2px; }
+.bk-sw__track:focus-visible, .bk-av-aw__grid:focus-visible, .bk-focus--5:focus-visible { outline: 3px solid #FF1F44; outline-offset: 4px; border-radius: 12px; }

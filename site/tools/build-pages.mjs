@@ -1180,6 +1180,22 @@ function expanders(p, people, first, label) {
       </div>`;
 }
 
+/* Swipe row: one sideways-scrolling row of cards with prev/next arrows (bluekei.js "swipe rows").
+   Without JS it is still a plain scroll row. */
+const SW_L = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
+const SW_R = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
+function swipeRow(label, items, cls = "") {
+  return `<div class="bk-sw${cls ? " " + cls : ""}" data-sw>
+      <ul class="bk-sw__track" aria-label="${label}" tabindex="0">
+        ${items.map((x) => `<li class="bk-sw__item">${x}</li>`).join("\n        ")}
+      </ul>
+      <div class="bk-sw__nav">
+        <button class="bk-indx__arrow bk-sw__btn" type="button" data-dir="-1" aria-label="Previous">${SW_L}</button>
+        <button class="bk-indx__arrow bk-sw__btn" type="button" data-dir="1" aria-label="Next">${SW_R}</button>
+      </div>
+    </div>`;
+}
+
 function aboutBody(p) {
   const P = about;
   const who = sec("About / Who we are", "who-h", "", `<div class="bk-duo">
@@ -1211,57 +1227,42 @@ function aboutBody(p) {
     ["Stay independent of tools", "We resell no vendor tools, so our advice fits your programme, not a licence target."],
   ].map(([a, b], i) => `<div class="bk-focus__card"><span class="bk-focus__num">${String(i + 1).padStart(2, "0")}</span><strong>${a}</strong><p>${b}</p></div>`).join("\n      ");
   const guides = sec("About / What guides our work", "guide-h", "", `${headRow("What guides our work", "A systems-level perspective. <b>A practical approach to engineering.</b>", "guide-h", "")}
-    <div class="bk-focus bk-focus--5">
+    <div class="bk-focus bk-focus--5" role="group" aria-label="What guides our work" tabindex="0">
       ${guide}
     </div>`);
 
-  /* Arc timeline: the ring turns so the chosen year sits at the top (bluekei.js). */
-  const T = P.timeline, at = P.timelineStart;
-  const pts = T.map(([y, tag], k) => `<button class="bk-arc__pt${k === at ? " is-on" : ""}" type="button" style="--k:${k}" data-k="${k}"${k === at ? ' aria-current="true"' : ""}><i aria-hidden="true"></i><span class="bk-arc__lbl"><b>${y}</b><small>${t(tag)}</small></span></button>`).join("\n          ");
-  const panels = T.map(([y, tag, title, items], k) => `<div class="bk-arc__panel" data-k="${k}"${k === at ? "" : " hidden"}>
-          <h3>${t(title)}</h3>
-          <ul class="bk-arc__ms${items.length > 2 ? " bk-arc__ms--2" : ""}">${items.map(([ic, m, x]) => `<li><span class="bk-arc__ic">${icon(ic)}</span><span class="bk-arc__mt">${m ? `<small>${t(m)}</small>` : ""}${t(x)}</span></li>`).join("")}</ul>
-        </div>`).join("\n        ");
-  const slot = (k, cls) => { const [y, , , , alt] = T[k]; return `<figure class="bk-arc__ph bk-arc__ph--${cls}"><img src="${p}assets/img/stock/tl-${y}.jpg" alt="${cls === "now" ? esc(alt) : ""}" loading="lazy" width="1400" height="933"></figure>`; };
-  const journey = `<section class="bk-section bk-section--arc" id="journey" data-el="About / Our journey" aria-labelledby="journey-h">
+  /* Journey: one card per year in a swipe row (photo, year, milestones). */
+  const T = P.timeline;
+  const yearCards = T.map(([y, tag, title, items, alt]) => `<article class="bk-yr">
+          <figure class="bk-yr__ph"><img src="${p}assets/img/stock/tl-${y}.jpg" alt="${esc(alt)}" width="1400" height="933" loading="lazy" decoding="async"><span class="bk-yr__year">${y}</span></figure>
+          <div class="bk-yr__body">
+            <p class="bk-yr__tag">${t(tag)}</p>
+            <h3 class="bk-yr__title">${t(title)}</h3>
+            <ul class="bk-yr__ms">${items.map(([ic, m, x]) => `<li><span class="bk-yr__ic">${icon(ic)}</span><span>${m ? `<small>${t(m)}</small>` : ""}${t(x)}</span></li>`).join("")}</ul>
+          </div>
+        </article>`);
+  const journey = `<section class="bk-section" id="journey" data-el="About / Our journey" aria-labelledby="journey-h">
   <div class="bk-wrap">
-    <div class="bk-arc__head">
-      <h2 class="bk-h2" id="journey-h">Since 2020, <b>one programme at a time.</b></h2>
-      <p class="bk-lead">Explore the milestones, developments and defining moments that have shaped BlueKei.</p>
-    </div>
-    <div class="bk-arc" style="--i:${at}" data-autoplay="5000" data-years='${JSON.stringify(T.map((x) => x[0]))}' data-alts='${esc(JSON.stringify(T.map((x) => x[4])))}'>
-      <div class="bk-arc__stage">
-        <p class="bk-arc__now" aria-live="polite"><b>${T[at][0]}</b><small>${t(T[at][1])}</small></p>
-        <div class="bk-arc__ring" role="group" aria-label="Choose a year">
-          ${pts}
-        </div>
-        <span class="bk-arc__tick" aria-hidden="true"></span>
-        ${panels}
-      </div>
-      <div class="bk-arc__photos">
-        ${slot(at - 1, "prev")}
-        ${slot(at, "now")}
-        ${slot(at + 1, "next")}
-      </div>
-      <div class="bk-arc__ctrl">
-        <button class="bk-indx__arrow bk-arc__arrow" type="button" data-dir="-1" aria-label="Earlier year"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
-        <button class="bk-indx__arrow bk-arc__arrow bk-arc__play" type="button" aria-label="Pause timeline" aria-pressed="false"><svg class="bk-arc__ico-pause" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="2.2" fill="none"/></svg><svg class="bk-arc__ico-play" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg><svg class="bk-arc__ring-prog" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20.5"/></svg></button>
-        <button class="bk-indx__arrow bk-arc__arrow" type="button" data-dir="1" aria-label="Later year"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
-      </div>
-    </div>
+    ${headRow("", "Since 2020, <b>one programme at a time.</b>", "journey-h", "Explore the milestones, developments and defining moments that have shaped BlueKei.")}
+    ${swipeRow("BlueKei timeline, 2020 onwards", yearCards, "bk-sw--years")}
   </div>
 </section>
 `;
 
+  const people = [...P.leaders.map((x) => [...x, "Leadership"]), ...P.principals.map((x) => [...x, "Principal consultant"]), ...P.advisors.map((x) => [...x, "Advisor"])];
+  const personCards = people.map(([name, role, line, group], k) => `<article class="bk-tm">
+          <figure class="bk-tm__ph"><img src="${p}${teamPhoto(k + 1)}" alt="" width="900" height="1125" loading="lazy" decoding="async">${standin}</figure>
+          <div class="bk-tm__body">
+            <p class="bk-tm__group">${group}</p>
+            <h3 class="bk-tm__name">${esc(name)}</h3>
+            <p class="bk-tm__role">${esc(role)}</p>
+            <p class="bk-tm__line">${t(line)}</p>
+          </div>
+        </article>`);
   const team = `<section class="bk-section" id="team" data-el="About / Our team" aria-labelledby="team-h">
   <div class="bk-wrap">
     ${headRow("Our team", "The engineers <b>behind the work.</b>", "team-h", "Meet the people bringing Systems Engineering knowledge and practical experience to BlueKei's work.")}
-    <h3 class="bk-team__label">Leadership</h3>
-    ${spotlight(p, P.leaders)}
-    <h3 class="bk-team__label">Principal consultants</h3>
-    ${expanders(p, P.principals, 4, "Principal consultants")}
-    <h3 class="bk-team__label">Advisors</h3>
-    ${expanders(p, P.advisors, 9, "Advisors")}
+    ${swipeRow("BlueKei team", personCards, "bk-sw--team")}
     <div class="bk-team__wider">
       <p>${t("Wider team: engineers from mechanical, electrical and electronics, mechatronics, avionics and aerospace backgrounds. [Number of engineers.]")}</p>
       <a class="bk-btn bk-btn--line" href="${p}${URL.careers}">See careers ${arrow}</a>
@@ -3023,10 +3024,26 @@ function aboutV2Body(p) {
         </div>
       </li>`).join("\n      ");
   const awSec = sec("About / Awards and media", "avaw-h", "bk-av-aw", `${headRow("", "Awards and <b>media mentions</b>", "avaw-h", "Recognition from the programmes we work on, and coverage from the events we take part in.")}
-    <ul class="bk-av-aw__grid">
+    <ul class="bk-av-aw__grid" aria-label="Awards and media" tabindex="0">
       ${AWARDS}
     </ul>`);
-  return featSec + clientSec + awSec + aboutSec + xSec + O.guides + O.journey + svcSec + expSec + O.team + offSec + revSec + ctaSec + artSec;
+  /* Links band: short paths to the pages that used to be repeated here (services, capabilities, client stories, articles). */
+  const goLinks = [
+    ["View our services", URL.services, "Consulting, implementation and training"],
+    ["Explore our capabilities", URL.capSE, "Systems Engineering, MBSE, Digital Thread, Digital Engineering"],
+    ["Read client stories", URL.cases, "Case studies from our programmes"],
+    ["Read our articles", URL.articles, "Notes on Systems Engineering and MBSE"],
+  ].map(([l, u, d]) => `<li><a class="bk-av-go__link" href="${p}${u}"><b>${l} ${arrow}</b><span>${d}</span></a></li>`).join("\n      ");
+  const goSec = `<section class="bk-section bk-av-go" data-el="About / More from BlueKei" aria-labelledby="avgo-h">
+  <div class="bk-wrap">
+    <h2 class="bk-h3 bk-av-go__h" id="avgo-h">More from BlueKei</h2>
+    <ul class="bk-av-go__list">
+      ${goLinks}
+    </ul>
+  </div>
+</section>
+`;
+  return featSec + clientSec + awSec + aboutSec + xSec + O.guides + O.journey + O.team + offSec + goSec + ctaSec;
 }
 {
   const seen = new Set(), cr = [];
