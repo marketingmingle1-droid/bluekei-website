@@ -24,6 +24,10 @@ const URL = {
   calendar: "services/training/calendar/index.html",
   action: "in-action/index.html",
   readiness: "services/readiness-assessment/index.html",
+  capSE: "services/systems-engineering/index.html",
+  capMBSE: "services/mbse/index.html",
+  capDE: "services/digital-engineering/index.html",
+  capDT: "services/digital-thread/index.html",
 };
 /* Industry pages: [slug, name used in links, name in headings] */
 const IND = [
@@ -76,6 +80,12 @@ function navData(p, home) {
       ["Implementation", h(URL.implementation), "Move from strategy to practical application."],
       ["Training &amp; Capability Development", h(URL.training), "Build engineering capabilities that last."],
       ["Course dates", h(URL.calendar), "Public courses, online and in person."],
+    ]],
+    ["Capabilities", h(URL.capSE), [
+      ["Systems Engineering", h(URL.capSE), "The foundation for complex systems."],
+      ["MBSE", h(URL.capMBSE), "Connected system models in place of documents."],
+      ["Digital Thread", h(URL.capDT), "Traceability across tools and the lifecycle."],
+      ["Digital Engineering", h(URL.capDE), "Models, data and teams, connected."],
     ]],
     ["Industries", h("index.html#industries"), IND.map(([slug, n]) => [n, h(indUrl(slug))])],
     ["HyperKube", h(URL.hyperkube)],
@@ -1010,13 +1020,15 @@ function overviewBody(p) {
     '<rect x="3" y="3" width="7" height="6" rx="1.5"/><rect x="14" y="3" width="7" height="6" rx="1.5"/><rect x="8.5" y="15" width="7" height="6" rx="1.5"/><path d="M6.5 9v2.5h11V9M12 11.5V15"/>',
     '<path d="M12 3 3 7.5 12 12l9-4.5L12 3Z"/><path d="m3 12 9 4.5 9-4.5"/><path d="m3 16.5 9 4.5 9-4.5"/>',
     '<circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="12" cy="18" r="2"/><path d="M6.8 7.2C9 10 15 3 17.2 6.6M17.8 7.7c-1.6 3.5-5 5-5.6 8.4M6 7.9c.8 4 3.6 6 4.4 8.6"/>',
+    '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/>',
   ];
-  // Capability pages are not built yet: the "Explore" lines become links once they exist.
+  const CAP_HREF = [URL.capMBSE, URL.capDE, URL.capDT, URL.capSE];
   const caps = [
     ["Model-Based Systems Engineering (MBSE)", "Apply model-based methodologies to represent, analyse and manage complex systems, connecting requirements, architecture and design through system models.", "Explore MBSE"],
     ["Digital Engineering", "Bring engineering processes, digital models, data and technologies together to support connected engineering activities across the product lifecycle.", "Explore Digital Engineering"],
     ["Digital Thread", "Establish continuity and traceability of engineering information across disciplines, tools, teams and product lifecycle stages.", "Explore Digital Thread"],
-  ].map(([a, b, l], i) => `<div class="bk-focus__card bk-capcard"><span class="bk-capcard__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${CAP_ICONS[i]}</svg></span><strong>${a}</strong><p>${b}</p><span class="bk-cap-link">${l} ${arrow}</span></div>`).join("");
+    ["Systems Engineering", "Structured methods, processes and lifecycle thinking for engineering complex systems: the foundation the other three build on.", "Explore Systems Engineering"],
+  ].map(([a, b, l], i) => `<a class="bk-focus__card bk-capcard" href="${p}${CAP_HREF[i]}"><span class="bk-capcard__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${CAP_ICONS[i]}</svg></span><strong>${a}</strong><p>${b}</p><span class="bk-cap-link">${l} ${arrow}</span></a>`).join("");
 
   return sec("Services / Which service", "which-h", "bk-sel-sec", `${headRow("Which service do I need?", "Start with <b>where you are.</b>", "which-h", "Pick the situation that sounds most like yours.")}
     <div class="bk-sel" data-sel>
@@ -1032,8 +1044,8 @@ function overviewBody(p) {
     <div class="bk-scards">
       ${cards}
     </div>`)
-  + sec("Services / Capabilities", "caps-h", "bk-caps-sec", `${headRow("Capabilities behind the services", "Capabilities behind <b>every service</b>", "caps-h", "Every service draws on three capabilities. Each has its own page with more detail.")}
-    <div class="bk-focus">${caps}</div>`)
+  + sec("Services / Capabilities", "caps-h", "bk-caps-sec", `${headRow("Capabilities behind the services", "Capabilities behind <b>every service</b>", "caps-h", "Every service draws on four capabilities. Each has its own page with more detail.")}
+    <div class="bk-focus bk-focus--4">${caps}</div>`)
   + sec("Services / Path", "path-h", "bk-path-sec", `<div class="bk-duo">
       <div class="bk-duo__head"><h2 class="bk-h2" id="path-h">How we <b>work</b></h2></div>
       <div>
@@ -1369,7 +1381,301 @@ function servicePage(page, url, extra = "") {
     + proof(page) + related(p, page) + faqs(page) + closing(p, page) + `</main>\n\n` + footer(p, page.credits);
 }
 
+
+/* ================= Capability pages =================
+   MBSE, Digital Engineering and Digital Thread copy is from "BlueKei_Capability pages" (Google Doc).
+   Systems Engineering is a draft written from text already on the site: it needs BlueKei's review. */
+const CAP_PAGES = [
+  ["se", "Systems Engineering", URL.capSE, "The foundation"],
+  ["mbse", "Model-Based Systems Engineering (MBSE)", URL.capMBSE, "The method"],
+  ["dt", "Digital Thread and Interoperability", URL.capDT, "The link"],
+  ["de", "Digital Engineering", URL.capDE, "The result"],
+];
+GET_IMG.mbse = ["cap-mbse-1.jpg", "cap-mbse-2.jpg", "cap-mbse-3.jpg", "cap-mbse-4.jpg"];
+GET_IMG.de = ["cap-de-1.jpg", "cap-de-2.jpg", "cap-de-3.jpg", "cap-de-4.jpg"];
+GET_IMG.dt = ["cap-dt-1.jpg", "cap-dt-2.jpg", "cap-dt-3.jpg", "cap-dt-4.jpg"];
+GET_IMG.se = ["cap-se-1.jpg", "cap-se-2.jpg", "cap-se-3.jpg", "cap-se-4.jpg"];
+const CAP_BASE = { bodyClass: "bk-bg-white", noPath: true, leadBelow: true, nav: "Capabilities", cta: ["Book a discussion", "index.html#contact"] };
+const capEngage = (c, i, t3) => [
+  ["Consulting", c, URL.consulting, "Explore Consulting"],
+  ["Implementation", i, URL.implementation, "Explore Implementation"],
+  ["Training", t3, URL.training, "Explore Training"],
+];
+
+const capMBSE = { ...CAP_BASE, key: "mbse", el: "MBSE", tag: "MBSE", closeImg: "close-implementation.jpg",
+  bg: ["assets/img/stock/cap-mbse-hero.jpg", 2400, 1600], credits: [["kumpan_electric", "Kumpan Electric"], ["thisisengineering", "ThisisEngineering"], ["followtherabbit", "Evgeniy Surzhan"]],
+  serviceName: "MBSE consulting",
+  metaTitle: "MBSE Consulting: Model-Based Systems Engineering | BlueKei",
+  metaDescription: "MBSE consulting from practitioners. What model-based systems engineering is, how to adopt it without slowing programmes, and how BlueKei helps. Tool-neutral.",
+  crumbs: [["Home", "index.html"], ["Services", URL.services], ["MBSE"]],
+  h1: "Model-Based Systems Engineering <b>(MBSE)</b>",
+  sub: "Make system complexity visible, connected and manageable.",
+  lead: "MBSE replaces scattered documents with connected system models that link requirements, architecture, design and verification. BlueKei helps engineering teams adopt MBSE in a way that fits their programmes, their process and the tools they already own.",
+  cta2: ["Explore MBSE implementation", URL.implementation],
+  whatH2: "A model-based way to understand and <b>build complex systems</b>",
+  whatQ: "What is MBSE?",
+  answer: "Model-based systems engineering (MBSE) is the practice of using connected system models, rather than separate documents, as the main record of a system's requirements, structure, behaviour and verification.",
+  body: "In a document-based process, system information is spread across specifications, spreadsheets and slides. Keeping them consistent gets harder as the system grows. An MBSE model holds that information in one connected place:",
+  list: ["Stakeholder needs and system requirements", "System architecture and decomposition", "Functions, behaviours and interactions", "Interfaces and dependencies", "Verification and validation links"],
+  diff: ["MBSE and Systems Engineering: what's the difference?", "Systems Engineering is the discipline: making sure the right system is engineered, from needs to verification. MBSE is one way to practise it, using models as the main engineering artefacts. You can do Systems Engineering without MBSE, but MBSE without Systems Engineering is just drawing diagrams."],
+  getsH2: "Better visibility. Stronger traceability. <b>Better decisions.</b>",
+  gets: [
+    ["Connected information", "Requirements, architecture, functions, interfaces and tests are linked, not copied between documents."],
+    ["Visible impact of change", "Trace a change through the model to see which requirements, components and tests it affects, before it reaches integration."],
+    ["Evidence for reviews and audits", "Traceability is kept as you work, not rebuilt before each assessment."],
+    ["One view for every discipline", "Mechanical, electrical, software and test teams work from the same system picture."],
+  ],
+  runsH2: "Method first, then models, <b>then tools</b>",
+  runsLead: "Most stalled MBSE efforts started with a tool. We start with how your team engineers, and build from there.",
+  steps: [
+    ["Method and process", "An MBSE approach that fits your engineering process, programme demands and standards, with clear modelling guidelines so every team models the same way."],
+    ["Models that answer real questions", "We model what the programme needs to decide, such as architecture options, interfaces or requirement impact, rather than modelling everything."],
+    ["Tool-neutral by design", "We work in SysML and Capella, using the tools you already own, such as [Cameo, Capella, IBM Rhapsody or Sparx Enterprise Architect, to confirm]. We resell none of them."],
+    ["Skills that stay", "Training and coaching on your own models, so the practice keeps running after we step back."],
+  ],
+  engageH2: "One capability, <b>three ways to work with us</b>",
+  engage: capEngage("Decide how MBSE should work in your organisation, with a gap analysis and adoption roadmap.", "Apply MBSE on a live programme, starting with a pilot on one subsystem.", "Hands-on MBSE with SysML or Capella, for engineers and leaders."),
+  proofH2: "MBSE <b>in practice</b>",
+  proofs: [
+    ["Case study", "MBSE for E/E Product Development", "Traceability across 15 tools, 25+ MBSE artefacts and 70+ new requirements. [Confirm client and permission.]", URL.cases],
+    ["Case study", "Tata Advanced Systems", "MBSE adoption on a land combat vehicle programme. [To write up.]", URL.cases],
+    ["Paper", "INCOSE MBSE Summit 2025", "Uniting ASPICE Rigor with MBPLE for Variant Management.", ""],
+    ["Article", "Exploring Model-Based Systems Engineering (MBSE) and Its Applications", "", URL.articles],
+  ],
+  faqs: [
+    ["What is MBSE?", "Model-based systems engineering uses connected system models, instead of separate documents, as the main record of a system's requirements, architecture, behaviour and verification."],
+    ["How do we start with MBSE without slowing our programme?", "Start small. Pick one subsystem, agree a modelling method, and run the model alongside your current process. Scale only once it has proved its value. A Readiness Assessment is a good first step if you're not sure where you stand."],
+    ["Do we need to buy a new tool to adopt MBSE?", "Not always. Many teams already own a tool that can support MBSE. Choose the method first, then check whether your current tools support it. We resell no tools, so we have no reason to push one."],
+  ],
+  closeH2: "Make MBSE work in your <b>engineering environment</b>",
+  closeBody: "Whether you're evaluating MBSE, restarting a stalled model or scaling across programmes, tell us where you are. A senior systems engineer will reply within [1 working day].",
+  closeButtons: [["Book a discussion", "index.html#contact"], ["Book a Readiness Assessment", URL.readiness]],
+};
+
+const capDE = { ...CAP_BASE, key: "de", el: "Digital Engineering", tag: "Digital Engineering", closeImg: "close-consulting.jpg",
+  bg: ["assets/img/stock/cap-de-hero.jpg", 2400, 1600], credits: [["encatapd", "EnCata PD"], ["thisisengineering", "ThisisEngineering"]],
+  serviceName: "Digital engineering for systems engineering",
+  metaTitle: "Digital Engineering for Complex Products | BlueKei",
+  metaDescription: "Digital engineering for complex products, built on Systems Engineering. Connect models, data, tools and teams across the lifecycle, one practical step at a time.",
+  crumbs: [["Home", "index.html"], ["Services", URL.services], ["Digital Engineering"]],
+  h1: "Digital <b>Engineering</b>",
+  sub: "Connected models, data and teams, built on sound Systems Engineering.",
+  lead: "Digital engineering brings your engineering models, data, tools and people together across the product lifecycle. Most programmes fail when they start with technology. We start with the engineering, so the digital part has something solid to connect.",
+  cta2: ["Book a Readiness Assessment", URL.readiness],
+  whatH2: "Where Systems Engineering, models and <b>data come together</b>",
+  whatQ: "What is digital engineering?",
+  answer: "Digital engineering is an integrated way of developing products in which connected digital models and data, rather than documents, carry engineering information across disciplines and through the whole lifecycle.",
+  tableH: "How it fits with the other terms",
+  table: [
+    ["Systems Engineering", "Makes sure the right system is engineered.", "The foundation", URL.capSE],
+    ["MBSE", "Uses models as the main engineering record.", "The method", URL.capMBSE],
+    ["Digital Thread", "Keeps engineering information connected across tools, teams and lifecycle stages.", "The link", URL.capDT],
+    ["Digital Engineering", "Brings all of these together with data, technology, governance and ways of working.", "The result", ""],
+  ],
+  getsH2: "What changes when <b>engineering goes digital</b>",
+  gets: [
+    ["One source of truth", "Teams work from agreed, authoritative models and data instead of competing copies."],
+    ["Decisions made earlier", "Virtual analysis and simulation catch design issues before hardware is built."],
+    ["Reuse across programmes", "Models, libraries and templates carry from one product to the next."],
+    ["Less manual effort", "Information flows between tools instead of being re-typed and re-checked."],
+  ],
+  runsH2: "Engineering first, <b>technology second</b>",
+  runsLead: "",
+  steps: [
+    ["Start from Systems Engineering", "Digital engineering only works on a sound process. If requirements and architecture aren't managed well, connecting more tools spreads the problem faster."],
+    ["Define the source of truth", "Decide which model or tool owns which information, and how it flows to the rest."],
+    ["Connect step by step", "Link the tools that matter most to your programme first, and prove value before expanding."],
+    ["Build skills and governance", "Train teams and set clear ownership, so the practice outlasts the project that started it."],
+  ],
+  engageH2: "One capability, <b>three ways to work with us</b>",
+  engage: capEngage("A digital engineering gap analysis and roadmap, grounded in your current process.", "Connect models, data and tools on a live programme.", "Systems Engineering and MBSE skills that digital engineering depends on."),
+  proofH2: "Digital engineering <b>in practice</b>",
+  proofs: [
+    ["Case study", "MBSE for E/E Product Development", "A digital engineering architecture and process roadmap were defined. [Confirm client and permission.]", URL.cases],
+    ["Case study", "Demonstrating Digital Thread", "Co-simulation across tools for trade studies. [Confirm client and permission.]", URL.cases],
+    ["Case study", "Tata Motors", "MBSE and Digital Thread. [To write up.]", URL.cases],
+  ],
+  faqs: [
+    ["What is digital engineering?", "An integrated way of developing products in which connected digital models and data, rather than documents, carry engineering information across disciplines and through the whole lifecycle."],
+    ["Is digital engineering the same as digital transformation?", "No. Digital transformation usually means business processes and IT. Digital engineering is about how products are engineered: requirements, models, analysis and verification. It depends on sound Systems Engineering, not only on new software."],
+    ["Where should we start?", "With your engineering process, not a tool. A Readiness Assessment shows where your process, data and skills stand, and which step will pay off first."],
+  ],
+  closeH2: "Build digital engineering <b>on solid ground</b>",
+  closeBody: "Tell us where your engineering data lives today and where you want it to be. A senior systems engineer will reply within [1 working day].",
+  closeButtons: [["Book a discussion", "index.html#contact"], ["Book a Readiness Assessment", URL.readiness]],
+};
+
+const capDT = { ...CAP_BASE, key: "dt", el: "Digital Thread", tag: "Digital Thread", closeImg: "close-implementation.jpg",
+  bg: ["assets/img/stock/cap-dt-hero.jpg", 2400, 1600], credits: [["scottrodgerson", "Scott Rodgerson"], ["jouwdan", "Jordan Harrison"], ["lightsabercollection", "Lightsaber Collection"], ["kirill2020", "Kirill Sh"], ["ekiam14", "U. Storsberg"]],
+  serviceName: "Digital thread for MBSE",
+  metaTitle: "Digital Thread and Tool Interoperability | BlueKei",
+  metaDescription: "Digital thread for MBSE and engineering tools. Keep requirements, models, PLM and test data traceable across tools, teams and the product lifecycle.",
+  crumbs: [["Home", "index.html"], ["Services", URL.services], ["Digital Thread"]],
+  h1: "Digital Thread and <b>Interoperability</b>",
+  sub: "Keep every requirement linked to its design, its tests and its history.",
+  lead: "Most engineering teams use many tools: requirements, modelling, PLM, simulation, test. A digital thread connects them, so information flows between tools and every change can be traced. We help teams build that thread around the tools they already have.",
+  cta2: ["Explore implementation", URL.implementation],
+  whatH2: "A connected trail of <b>engineering information</b>",
+  whatQ: "What is a digital thread?",
+  answer: "A digital thread is the connected flow of engineering information, from requirements through models, design, manufacturing and test, that lets any decision or change be traced across tools, teams and lifecycle stages.",
+  body: "Interoperability is what makes the thread possible: tools exchanging and linking data, rather than people copying it between them. Without it, each tool holds its own version of the truth, and traceability is rebuilt by hand.",
+  thread: ["Requirements", "System model", "Design", "Manufacturing", "Test"],
+  diff: ["Digital thread and MBSE", "MBSE keeps information connected inside the system model. The digital thread is broader: it connects the model to requirements tools, PLM, simulation and test, across the whole lifecycle."],
+  getsH2: "What a connected thread <b>gives you</b>",
+  gets: [
+    ["Traceability without rework", "Requirements stay linked to design, tests and baselines as they change."],
+    ["Change impact you can see", "Follow a change across tools to see what it affects, before it causes rework."],
+    ["Faster reviews and audits", "Evidence is already connected, not gathered from five tools the week before."],
+    ["Lifecycle support", "Decisions stay traceable through manufacturing, service and upgrades, for systems that last decades."],
+  ],
+  runsH2: "Connect what matters, <b>in the tools you have</b>",
+  runsLead: "",
+  steps: [
+    ["Map the information flow", "Which tools hold which information today, who uses it, and where the breaks are."],
+    ["Agree the sources of truth", "Decide which tool owns each type of information, instead of forcing everything into one platform."],
+    ["Connect step by step", "Link the most valuable pairs first, such as requirements to models or models to test, using standard interfaces or custom plug-ins where needed. [Confirm the standards used, for example OSLC or ReqIF.]"],
+    ["Keep it working", "Set up the traceability rules, reviews and ownership that keep the thread intact as the programme changes."],
+  ],
+  hyperkube: "For teams whose thread starts with customer documents, HyperKube turns RFQs and specifications into structured, traceable requirements.",
+  engageH2: "One capability, <b>three ways to work with us</b>",
+  engage: capEngage("A digital thread strategy, mapping your tools and information flow.", "Connect requirements, models, PLM and test tools on a live programme.", "Traceability and requirements skills for engineers and tool owners."),
+  proofH2: "Digital thread <b>in practice</b>",
+  proofs: [
+    ["Case study", "MBSE for E/E Product Development", "Traceability across 15 ALM, PLM, architecture, design and V&amp;V tools, with custom plug-ins and a digital thread covering 3 use cases. [Confirm client and permission.]", URL.cases],
+    ["Case study", "Traceability from Product Development through Manufacturing", "For systems supported for 20 to 30 years. [Confirm client and permission.]", URL.cases],
+    ["Case study", "Tata Motors", "MBSE and Digital Thread. [To write up.]", URL.cases],
+  ],
+  faqs: [
+    ["What is a digital thread?", "The connected flow of engineering information, from requirements through models, design, manufacturing and test, that lets any decision or change be traced across tools and lifecycle stages."],
+    ["Do we need to replace our tools to build a digital thread?", "No. A digital thread connects the tools you have. We agree which tool owns which information and link them, adding custom connectors only where standard ones don't exist."],
+    ["How is a digital thread different from MBSE?", "MBSE connects information inside the system model. The digital thread connects that model to everything around it: requirements tools, PLM, simulation and test, across the lifecycle."],
+  ],
+  closeH2: "Connect your engineering tools <b>around one thread</b>",
+  closeBody: "Tell us which tools your teams use and where traceability breaks today. A senior systems engineer will reply within [1 working day].",
+  closeButtons: [["Book a discussion", "index.html#contact"], ["Book a Readiness Assessment", URL.readiness]],
+};
+
+const capSE = { ...CAP_BASE, key: "se", el: "Systems Engineering", tag: "Systems Engineering", closeImg: "close-training.jpg",
+  bg: ["assets/img/stock/cap-se-hero.jpg", 2400, 1600], credits: [["wocintechchat", "Christina @ wocintechchat.com M"], ["hermeus", "Hermeus"], ["thisisengineering", "ThisisEngineering"], ["kasparseglitis", "Kaspars Eglitis"]],
+  serviceName: "Systems Engineering consulting",
+  metaTitle: "Systems Engineering for Complex Products | BlueKei",
+  metaDescription: "Systems Engineering from practitioners. Requirements, architecture, interfaces and verification managed as one process, fitted to your programmes and standards.",
+  crumbs: [["Home", "index.html"], ["Services", URL.services], ["Systems Engineering"]],
+  h1: "Systems <b>Engineering</b>",
+  sub: "The foundation for engineering complex systems.",
+  lead: "Systems Engineering makes sure the right system is engineered, from stakeholder needs to verification. BlueKei helps engineering teams put structured methods, processes and lifecycle thinking in place, in a way that fits their programmes and standards.",
+  draftNote: "[Draft page written from text already on the site. Needs BlueKei's review before launch.]",
+  cta2: ["Book a Readiness Assessment", URL.readiness],
+  whatH2: "A structured way to engineer <b>the right system</b>",
+  whatQ: "What is Systems Engineering?",
+  answer: "Systems Engineering is the discipline that makes sure the right system is engineered: it manages a system's needs, requirements, architecture, interfaces and verification as one connected process across the lifecycle.",
+  body: "As products get more complex, more teams, suppliers and disciplines have to work on the same system. Systems Engineering gives them a shared way of working:",
+  list: ["Stakeholder needs and system requirements", "Architecture, decomposition and interfaces", "Integration, verification and validation", "Trade-offs, risks and technical decisions", "Lifecycle processes and change control"],
+  diff: ["Systems Engineering and MBSE", "Systems Engineering is the discipline. MBSE is one way to practise it, using models as the main engineering artefacts. You can do Systems Engineering without MBSE, but MBSE without Systems Engineering is just drawing diagrams."],
+  getsH2: "What sound Systems Engineering <b>gives a programme</b>",
+  gets: [
+    ["Requirements you can trust", "Needs are captured, agreed and traced, so teams build what the customer asked for."],
+    ["Interfaces under control", "Every interface has an owner and a definition, so integration holds fewer surprises."],
+    ["Fewer late changes", "Issues are found in architecture and design reviews, not at integration or test."],
+    ["A process that holds up to audit", "Practices that meet standards such as ISO/IEC/IEEE 15288 or ASPICE, and customer reviews."],
+  ],
+  runsH2: "Fit the process <b>to your programmes</b>",
+  runsLead: "There is no single Systems Engineering process that suits every organisation. We start from how your teams work today.",
+  steps: [
+    ["Understand your context", "Your products, programmes, customers and standards, and how engineering is done today."],
+    ["Find the gaps", "Where requirements, architecture, interfaces or verification break down, and which gaps cost the most."],
+    ["Define the approach", "Process, roles, methods and templates that fit your teams and the tools you already own."],
+    ["Apply and build skills", "Put the approach to work on a live programme, with training so your teams keep it running."],
+  ],
+  engageH2: "One capability, <b>three ways to work with us</b>",
+  engage: capEngage("A Systems Engineering strategy and roadmap, based on an assessment of your current practice.", "Apply Systems Engineering methods and processes on a live programme.", "Systems Engineering training for engineers, managers and leaders."),
+  proofH2: "Systems Engineering <b>in practice</b>",
+  proofs: [
+    ["Case study", "[Case study to choose]", "[Pick a Systems Engineering case study, for example the Radiometer capability work. To confirm with BlueKei.]", URL.cases],
+    ["Talk", "INCOSE IS 2023 and 2024", "[Confirm the talk or paper titles.]", ""],
+    ["Conference", "AOSEC 2023", "Asia Oceania Systems Engineering Conference, hosted by INCOSE India Chapter.", ""],
+  ],
+  faqs: [
+    ["What is Systems Engineering?", "The discipline that makes sure the right system is engineered. It manages needs, requirements, architecture, interfaces and verification as one connected process across the lifecycle."],
+    ["Do we need MBSE to do Systems Engineering?", "No. Many teams start with a sound document-based process and move to models later. MBSE helps most once the Systems Engineering basics are in place."],
+    ["Which standards do you work to?", "The ones your programme follows, such as ISO/IEC/IEEE 15288 or ASPICE. [Confirm the full list with BlueKei.]"],
+  ],
+  closeH2: "Put Systems Engineering <b>to work on your programme</b>",
+  closeBody: "Tell us about your products and where engineering breaks down today. A senior systems engineer will reply within [1 working day].",
+  closeButtons: [["Book a discussion", "index.html#contact"], ["Book a Readiness Assessment", URL.readiness]],
+};
+
+/* Capability rail under the hero: the four capabilities in order, this page marked */
+function capRail(p, page) {
+  const li = CAP_PAGES.map(([k, n, u, role]) => `<li><a href="${p}${u}"${k === page.key ? ' aria-current="page"' : ""}><small>${role}</small><b>${{ se: "Systems Engineering", mbse: "MBSE", dt: "Digital Thread", de: "Digital Engineering" }[k]}</b></a></li>`).join("");
+  return `<nav class="bk-cap-rail" aria-label="Capabilities"><ol>${li}</ol></nav>`;
+}
+
+function capWhat(p, page) {
+  const list = page.list ? `<ul class="bk-cap-what__list">${page.list.map((x) => `<li>${chev}<span>${t(x)}</span></li>`).join("")}</ul>` : "";
+  const thread = page.thread ? `<ol class="bk-cap-thread" aria-label="The thread">${page.thread.map((x) => `<li><span>${x}</span></li>`).join("")}</ol>` : "";
+  const table = page.table ? `<h3 class="bk-cap-what__th">${page.tableH}</h3>
+      <table class="bk-cap-table">
+        <thead><tr><th scope="col">Term</th><th scope="col">What it does</th><th scope="col">Role</th></tr></thead>
+        <tbody>${page.table.map(([a, b, c, u]) => `<tr${u ? "" : ' class="is-here"'}><th scope="row">${u ? `<a href="${p}${u}">${a}</a>` : a}</th><td>${b}</td><td>${c}</td></tr>`).join("")}</tbody>
+      </table>` : "";
+  const diff = page.diff ? `<aside class="bk-cap-diff"><h3>${page.diff[0]}</h3><p>${t(page.diff[1])}</p></aside>` : "";
+  return sec(`${page.el} / What it is`, "what-h", "bk-cap-what-sec", `<div class="bk-cap-what">
+      <div class="bk-cap-what__head">
+        <h2 class="bk-h2" id="what-h">${page.whatH2}</h2>
+        <div class="bk-cap-answer">
+          <p class="bk-cap-answer__q">${page.whatQ}</p>
+          <p class="bk-cap-answer__a">${t(page.answer)}</p>
+        </div>
+      </div>
+      <div class="bk-cap-what__body">
+        ${page.body ? `<p class="bk-p">${t(page.body)}</p>` : ""}
+        ${list}${thread}${table}
+        ${diff}
+      </div>
+    </div>`);
+}
+
+function capEngageSec(p, page) {
+  const NUM = ["01", "02", "03"];
+  const cards = page.engage.map(([h, b, u, l], i) => `<a class="bk-service${i === 1 ? " bk-service--featured" : ""}" href="${p}${u}">
+        <span class="bk-service__num">${NUM[i]}</span>
+        <strong class="bk-h3">${h}</strong>
+        <span class="bk-service__text">${t(b)}</span>
+        <span class="bk-link">${l}</span>
+      </a>`).join("\n      ");
+  const hk = page.hyperkube ? `<p class="bk-cap-hk"><b>HyperKube.</b> ${t(page.hyperkube)} <a href="${p}${URL.hyperkube}">Learn about HyperKube ${arrow}</a></p>` : "";
+  return sec(`${page.el} / Services`, "eng-h", "bk-cap-eng", `${headRow("", page.engageH2, "eng-h", "")}
+    <div class="bk-cards3">
+      ${cards}
+    </div>${hk}`);
+}
+
+function capProof(p, page) {
+  const cards = page.proofs.map(([kind, h, b, u]) => {
+    const inner = `<span class="bk-cap-proof__chip">${kind}</span><strong class="bk-cap-proof__title">${t(h)}</strong>${b ? `<span class="bk-cap-proof__text">${t(b)}</span>` : ""}${u ? `<span class="bk-link">Read more</span>` : ""}`;
+    return `<li>${u ? `<a class="bk-cap-proof__card" href="${p}${u}">${inner}</a>` : `<div class="bk-cap-proof__card">${inner}</div>`}</li>`;
+  }).join("\n      ");
+  return sec(`${page.el} / Proof`, "proof-h", "", `${headRow("", page.proofH2, "proof-h", "")}
+    <!-- In WordPress, pull these by the "${page.tag}" capability tag (Loop Grid with a taxonomy query). -->
+    <ul class="bk-cap-proof" style="--n:${page.proofs.length}">
+      ${cards}
+    </ul>`);
+}
+
+function capabilityPage(page, url) {
+  const p = "../".repeat(url.split("/").length - 1);
+  page.schema = schema(page, url);
+  const intro = introBelow(p, page).replace("  </div>\n</section>", `${page.draftNote ? `      <p class="bk-note" style="margin-top:16px">${t(page.draftNote)}</p>\n` : ""}      ${capRail(p, page)}\n  </div>\n</section>`);
+  return head(p, page) + hero(p, page) + `\n<main id="main">\n` + intro + capWhat(p, page) + gets(page) + runs(page)
+    + capEngageSec(p, page) + capProof(p, page) + faqs(page) + closing(p, page) + `</main>\n\n` + footer(p, page.credits);
+}
+
 write("consulting", URL.consulting, servicePage(consulting, URL.consulting));
+write("capSE", URL.capSE, capabilityPage(capSE, URL.capSE));
+write("capMBSE", URL.capMBSE, capabilityPage(capMBSE, URL.capMBSE));
+write("capDE", URL.capDE, capabilityPage(capDE, URL.capDE));
+write("capDT", URL.capDT, capabilityPage(capDT, URL.capDT));
 write("implementation", URL.implementation, servicePage(implementation, URL.implementation));
 write("training", URL.training, servicePage(training, URL.training, coursesSection() + formatsSection()));
 {
