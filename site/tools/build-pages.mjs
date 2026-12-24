@@ -2693,9 +2693,9 @@ function aboutV2Body(p) {
     return `<li>${to.startsWith("#") ? `<a class="bk-av-x__card" href="${to}">${inner}</a>` : `<button type="button" class="bk-av-x__card" data-dialog="${to}">${inner}</button>`}</li>`;
   }).join("\n      ");
   const dialogs = (O.more.match(/<dialog[\s\S]*<\/dialog>/) || [""])[0];
-  const xSec = `<section class="bk-section bk-av-x" data-el="About / Explore" aria-labelledby="avx-h">
+  const xSec = `<section class="bk-section bk-av-x" data-el="About / Explore" aria-labelledby="avexp-h">
   <div class="bk-wrap">
-    <h2 class="bk-sr" id="avx-h">Explore BlueKei</h2>
+    <h2 class="bk-sr" id="avexp-h">More about BlueKei</h2>
     <ul class="bk-av-x__grid">
       ${xCards}
     </ul>
