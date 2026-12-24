@@ -3264,3 +3264,20 @@ main p.bk-ins-all { max-width: none; margin-inline: 0; }
 .bk-focus--4.is-pop .bk-focus__card { min-height: 380px; }
 @media (max-width: 1100px) { .bk-focus--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 640px) { .bk-focus--4 { grid-template-columns: 1fr; } .bk-focus--4.is-pop .bk-focus__card { min-height: 300px; } }
+/* About hero title: one centred line on wide screens */
+.bk-hero--av .bk-h1 { max-width: none; margin-inline: auto; text-align: center; }
+.bk-hero--av .bk-h1 b { display: inline; }
+@media (min-width: 1024px) { .bk-hero--av .bk-h1 { white-space: nowrap; font-size: clamp(36px, 3.6vw, 56px); } }
+.bk-hero--av .bk-hero__copy { max-width: none; width: 100%; }
+.bk-hero--av .bk-hero__lead { max-width: none; }
+@media (min-width: 1280px) { .bk-hero--av .bk-hero__lead { white-space: nowrap; font-size: 17px; } }
+.bk-hero--av .bk-hero__grid { grid-template-columns: minmax(0, 1fr) !important; }
+@media (min-width: 1024px) { .bk-hero--av .bk-h1 { font-size: clamp(34px, 3.3vw, 52px) !important; } }
+.bk-hero--av .bk-h1 { max-width: none !important; width: auto; }
+/* About: highlight cards under the hero, centred */
+.bk-av-feat__card { text-align: center; align-items: center; }
+.bk-av-feat__card > span:first-child, .bk-av-feat__card svg { margin-inline: auto; }
+@media (min-width: 1280px) { .bk-hero--av .bk-hero__lead { font-size: clamp(15px, 1.15vw, 18px); } }
+/* About clients: quote card on the left, client tiles on the right */
+@media (min-width: 1101px) { .bk-av-cl { grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr); } .bk-av-cl .bk-av-qcard { order: -1; } }
+@media (min-width: 1280px) { .bk-hero--av .bk-hero__lead { font-size: clamp(15px, 1.15vw, 16.5px); } }

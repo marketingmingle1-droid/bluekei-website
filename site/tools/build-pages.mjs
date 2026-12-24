@@ -85,13 +85,7 @@ function navData(p, home) {
       ["News and Events", h(URL.news)],
       ["BlueKei in Action", h(URL.action)],
     ]],
-    ["About", h(URL.about), [
-      ["About BlueKei", h(URL.about)],
-      ["Our journey", h(URL.about + "#journey")],
-      ["Our team", h(URL.about + "#team")],
-      ["Recognition and partners", h(URL.about + "#recognition")],
-      ["Contact", h("index.html#contact")],
-    ]],
+    ["About", h(URL.about)],
     ["Careers", h(URL.careers)],
   ];
 }
