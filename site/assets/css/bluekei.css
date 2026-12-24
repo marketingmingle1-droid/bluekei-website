@@ -3374,3 +3374,17 @@ main p.bk-ins-all { max-width: none; margin-inline: 0; }
 }
 @media (max-width: 640px) { .bk-av-duo:not(.bk-av-duo--why) { padding-top: 64px; } .bk-av-duo--why { padding-bottom: 64px; } .bk-av-duo__card { padding: 32px 22px; } .bk-av-duo__ph { min-height: 160px; } }
 .bk-av-duo__panel .bk-h2 { max-width: 32ch; }
+/* Why we exist card: overlaps the panel above and the photos' bottom edge, lifted like a pop-up */
+.bk-av-duo__panel { padding-bottom: 150px; }
+.bk-av-duo__row { margin-bottom: 56px; }
+.bk-av-duo__card { margin: -110px 12px -56px; border: 0; border-radius: 20px; box-shadow: 0 2px 6px rgba(15,42,78,.08), 0 48px 90px -30px rgba(15,42,78,.55), 0 0 0 1px rgba(15,42,78,.06); }
+.bk-av-duo__ph { align-self: end; height: 420px; }
+@media (max-width: 900px) {
+  .bk-av-duo__panel { padding-bottom: 110px; }
+  .bk-av-duo__row { margin-bottom: 0; }
+  .bk-av-duo__card { margin: -72px 16px -48px; border-radius: 20px; box-shadow: 0 40px 70px -30px rgba(15,42,78,.55), 0 0 0 1px rgba(15,42,78,.06); }
+  .bk-av-duo__ph { height: auto; align-self: stretch; padding-top: 0; }
+  .bk-av-duo__ph:first-of-type { border-radius: 0 0 0 24px; } 
+  .bk-av-duo__row > .bk-av-duo__ph { grid-row: 2; min-height: 240px; }
+}
+.bk-av-duo__card .bk-btn { margin-top: 6px; } .bk-av-duo__card { justify-content: center; }
