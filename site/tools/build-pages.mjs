@@ -2472,19 +2472,14 @@ function aboutV2Body(p) {
         <p class="bk-av-feat__lbl">How we work with you</p>
         <ol>${SVC_CHIPS.map(([k, name, href], i) => `<li><a href="${p}${href}"${i === 0 ? ' class="is-first"' : ""}><img src="${p}assets/img/stock/svc-${k}.jpg" alt="" width="56" height="56" loading="lazy" decoding="async"><span><b>${name}</b><small>${i === 0 ? "Start here" : `Step ${i + 1}`}</small></span></a></li>`).join('<li class="bk-av-feat__sep" aria-hidden="true">→</li>')}</ol>
       </nav>`;
-  const featSec = `<section class="bk-av-feat bk-av-intro" data-el="About / Highlights" aria-label="What we do">
+  const featSec = `<section class="bk-av-feat" data-el="About / Highlights" aria-label="What we do">
   <div class="bk-wrap">
-    <p class="bk-av-intro__text">${t("Through consulting, implementation and capability development, we help engineering teams put Systems Engineering, MBSE and Digital Engineering into practice.")}</p>
-    ${feat}
-    <div class="bk-av-intro__row">
-      <figure class="bk-av-intro__ph"><img src="${p}assets/img/stock/tl-2025.jpg" alt="Two people shaking hands over signed documents" width="1400" height="933" loading="lazy"></figure>
-      <button type="button" class="bk-av-intro__card" data-av-video="bX4tkipQpuc" aria-haspopup="dialog">
-        <strong>Watch: Stueti Gupta on BlueKei</strong>
-        <small>A short video from our Business Director. <span class="bk-todo">[Video title or topic]</span></small>
+    <div class="bk-av-feat__row">
+      ${feat}
+      <button type="button" class="bk-av-feat__card bk-av-feat__card--hi" data-av-video="bX4tkipQpuc" aria-haspopup="dialog">
         <span class="bk-av-feat__media"><img src="${p}assets/img/stock/tl-2023.jpg" alt="" width="1400" height="933" loading="lazy"><i>${avIc("play")}</i></span>
-        <span class="bk-av-intro__go">Play video</span>
+        <span><strong>Watch: Stueti Gupta on BlueKei</strong><small>A short video from our Business Director. <span class="bk-todo">[Video title or topic]</span></small></span>
       </button>
-      <figure class="bk-av-intro__ph"><img src="${p}assets/img/stock/tl-2026.jpg" alt="An engineer pointing at a product roadmap on a whiteboard" width="1400" height="933" loading="lazy"></figure>
     </div>
   </div>
   <dialog class="bk-dialog bk-av-vdlg" id="dlg-av-video" aria-labelledby="dlg-av-video-h">
