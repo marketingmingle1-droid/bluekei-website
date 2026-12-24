@@ -2461,11 +2461,10 @@ const aboutV2 = {
   faqs: [],
 };
 function aboutV2Body(p) {
-  const feat = [
-    ["consult", "Consulting", "Assess your engineering practice and set a roadmap that fits your programmes.", URL.consulting],
-    ["build", "Implementation", "Apply Systems Engineering and MBSE on a live programme, with our engineers beside yours.", URL.implementation],
-    ["learn", "Training", "Build skills that stay in the team, from foundations to tool-specific MBSE.", URL.training],
-  ].map(([ic, h, b, href]) => `<a class="bk-av-feat__card" href="${p}${href}"><span class="bk-av-feat__ic">${avIc(ic)}</span><span><strong>${h}</strong><small>${b}</small></span></a>`).join("\n      ");
+  const feat = `<nav class="bk-av-feat__steps" aria-label="Our services">
+        <p class="bk-av-feat__lbl">How we work with you</p>
+        <ol>${SVC_CHIPS.map(([k, name, href], i) => `<li><a href="${p}${href}"${i === 0 ? ' class="is-first"' : ""}><img src="${p}assets/img/stock/svc-${k}.jpg" alt="" width="56" height="56" loading="lazy" decoding="async"><span><b>${name}</b><small>${i === 0 ? "Start here" : `Step ${i + 1}`}</small></span></a></li>`).join('<li class="bk-av-feat__sep" aria-hidden="true">→</li>')}</ol>
+      </nav>`;
   const featSec = `<section class="bk-av-feat" data-el="About / Highlights" aria-label="What we do">
   <div class="bk-wrap">
     <div class="bk-av-feat__row">
