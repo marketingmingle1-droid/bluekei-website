@@ -2524,24 +2524,38 @@ function aboutV2Body(p) {
     </div>`);
 
   const stats = [["flag", "2020", "Founded in Pune"], ["users", "70+", "Clients served"], ["gear", "40+", "Implementations"], ["clock", "6.5K+", "Hours trained"]];
-  const aboutSec = sec("About / About us", "ava-h", "", `<div class="bk-av-ab">
-      <div class="bk-av-ab__tile">
-        <img src="${p}assets/img/stock/tl-2020.jpg" alt="" width="1400" height="933" loading="lazy">
-        <dl class="bk-av-stats">
-          ${stats.map(([ic, n, l], i) => `<div class="bk-av-stat${i === 1 || i === 2 ? " bk-av-stat--hi" : ""}"><dt><span>${avIc(ic)}</span>${n}</dt><dd>${l}</dd></div>`).join("\n          ")}
-        </dl>
-      </div>
-      <div class="bk-av-ab__panel">
-        <h2 class="bk-h2" id="ava-h">Systems Engineering expertise, <b>practical application</b></h2>
-        <p class="bk-av-p">Engineering teams deal with more complex products every year, but their practices, tools and skills do not always keep pace. BlueKei closes that gap. We bring Systems Engineering methods, tool expertise and hands-on implementation together, so teams build more connected and structured ways of working.</p>
-        <p class="bk-av-p">We resell no vendor tools, so our advice fits your programme, not a licence target.</p>
-        <div class="bk-av-ab__pics">
-          <img src="${p}assets/img/stock/tl-2022.jpg" alt="Robot arms on a factory line" width="1400" height="933" loading="lazy">
-          <img src="${p}assets/img/stock/tl-2024.jpg" alt="Earth seen from orbit beside a satellite" width="1400" height="933" loading="lazy">
-        </div>
+  /* About us and Why we exist: one framed block. A pale panel with centred text and four icon stats,
+     then photo | vision and mission card | photo. */
+  const aboutSec = `<section class="bk-av-duo" data-el="About / About us" aria-labelledby="ava-h">
+  <div class="bk-wrap">
+    <div class="bk-av-duo__panel">
+      <h2 class="bk-h2" id="ava-h">Systems Engineering expertise, <b>practical application</b></h2>
+      <p class="bk-av-duo__text">${t("Engineering teams deal with more complex products every year, but their practices, tools and skills do not always keep pace. BlueKei closes that gap. We bring Systems Engineering methods, tool expertise and hands-on implementation together, so teams build more connected and structured ways of working.")}</p>
+      <p class="bk-av-duo__text bk-av-duo__text--sm">We resell no vendor tools, so our advice fits your programme, not a licence target.</p>
+      <dl class="bk-av-duo__stats">
+        ${stats.map(([ic, n, l]) => `<div><dt><span>${avIc(ic)}</span>${n}</dt><dd>${l}</dd></div>`).join("\n        ")}
+      </dl>
+    </div>
+  </div>
+</section>
+<section class="bk-av-duo bk-av-duo--why" data-el="About / Why we exist" aria-labelledby="avw-h">
+  <div class="bk-wrap">
+    <div class="bk-av-duo__row">
+      <figure class="bk-av-duo__ph"><img src="${p}assets/img/stock/tl-2022.jpg" alt="Robot arms on a factory line" width="1400" height="933" loading="lazy"></figure>
+      <div class="bk-av-duo__card">
+        <h2 class="bk-h3" id="avw-h">Why we exist</h2>
+        <p class="bk-av-duo__lbl">Vision</p>
+        <p>Make Systems Engineering the normal way complex products are built.</p>
+        <p class="bk-av-duo__lbl">Mission</p>
+        <p>Help engineering teams adopt Systems Engineering and MBSE on live programmes, through consulting, implementation support and training, so they control cost, schedule and rework.</p>
+        <p class="bk-note">${t("[Proposed wording. Both lines need BlueKei's approval.]")}</p>
         <a class="bk-btn" href="#team">Meet the team ${arrow}</a>
       </div>
-    </div>`).replace('class="bk-section"', 'class="bk-section" style="padding-top:0"');
+      <figure class="bk-av-duo__ph"><img src="${p}assets/img/stock/tl-2024.jpg" alt="Earth seen from orbit beside a satellite" width="1400" height="933" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+`;
 
   const svc = [
     ["consult", "Consulting", "svc-consulting.jpg", "Assess engineering practices, find the gaps and set a practical roadmap for improvement.", URL.consulting],
@@ -2661,7 +2675,7 @@ function aboutV2Body(p) {
       <div class="bk-dialog__head"><h3 id="dlg-focus-h">Expertise</h3><button type="button" class="bk-dialog__close" aria-label="Close">${closeIcon}</button></div>
       <div class="bk-focus__dbody"><img src="" alt="" width="800" height="500" data-focus-dimg><p data-focus-dtext></p></div>
     </dialog>`).replace('class="bk-section"', 'class="bk-section" style="padding-top:0"');
-  return featSec + clientSec + aboutSec + O.why + O.guides + O.journey + svcSec + expSec + O.team + O.more + offSec + revSec + ctaSec + artSec;
+  return featSec + clientSec + aboutSec + O.guides + O.journey + svcSec + expSec + O.team + O.more + offSec + revSec + ctaSec + artSec;
 }
 {
   const seen = new Set(), cr = [];
