@@ -2675,7 +2675,35 @@ function aboutV2Body(p) {
       <div class="bk-dialog__head"><h3 id="dlg-focus-h">Expertise</h3><button type="button" class="bk-dialog__close" aria-label="Close">${closeIcon}</button></div>
       <div class="bk-focus__dbody"><img src="" alt="" width="800" height="500" data-focus-dimg><p data-focus-dtext></p></div>
     </dialog>`).replace('class="bk-section"', 'class="bk-section" style="padding-top:0"');
-  return featSec + clientSec + aboutSec + O.guides + O.journey + svcSec + expSec + O.team + O.more + offSec + revSec + ctaSec + artSec;
+  /* Explore grid: four cards that take the visitor to the journey, the team, and the recognition and partners pop-ups.
+     The two dialogs are reused from the old Recognition and partners section. */
+  const XI = {
+    journey: '<circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h6a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6"/>',
+    team: '<circle cx="9" cy="8" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.2A4.5 4.5 0 0 1 21 18.5"/>',
+    rec: '<circle cx="12" cy="9" r="5"/><path d="m8.8 13 -1.3 7 4.5-2.5 4.5 2.5-1.3-7"/>',
+    part: '<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>',
+  };
+  const xCards = [
+    ["journey", "Our Journey", "Explore the milestones, developments and defining moments that have shaped BlueKei.", "Explore our timeline", "#journey"],
+    ["team", "Our Team", "Meet the people bringing Systems Engineering knowledge and practical experience to BlueKei's work.", "Meet the team", "#team"],
+    ["rec", "Recognition", "Discover professional affiliations, certifications, awards, conference contributions and industry recognition.", "View recognition", "dlg-recognition"],
+    ["part", "Our Partners", "Explore the technology providers, training bodies and engineering firms we work alongside.", "Explore our partners", "dlg-partners"],
+  ].map(([k, h, b, l, to]) => {
+    const inner = `<span class="bk-av-x__ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${XI[k]}</svg></span><strong class="bk-av-x__title">${h}</strong><span class="bk-av-x__text">${b}</span><span class="bk-av-x__go">${l} ${arrow}</span>`;
+    return `<li>${to.startsWith("#") ? `<a class="bk-av-x__card" href="${to}">${inner}</a>` : `<button type="button" class="bk-av-x__card" data-dialog="${to}">${inner}</button>`}</li>`;
+  }).join("\n      ");
+  const dialogs = (O.more.match(/<dialog[\s\S]*<\/dialog>/) || [""])[0];
+  const xSec = `<section class="bk-section bk-av-x" data-el="About / Explore" aria-labelledby="avx-h">
+  <div class="bk-wrap">
+    <h2 class="bk-sr" id="avx-h">Explore BlueKei</h2>
+    <ul class="bk-av-x__grid">
+      ${xCards}
+    </ul>
+  </div>
+  ${dialogs}
+</section>
+`;
+  return featSec + clientSec + aboutSec + xSec + O.guides + O.journey + svcSec + expSec + O.team + offSec + revSec + ctaSec + artSec;
 }
 {
   const seen = new Set(), cr = [];
