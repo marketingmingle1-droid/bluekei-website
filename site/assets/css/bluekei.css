@@ -3322,3 +3322,20 @@ main p.bk-ins-all { max-width: none; margin-inline: 0; }
 .bk-av-qslide__dots button[aria-current]::before { width: 22px; background: #1F55E0; }
 @media (min-width: 1101px) { .bk-av-cl .bk-av-qslide { order: -1; } }
 @media (prefers-reduced-motion: reduce) { .bk-av-qslide__track { scroll-behavior: auto; } .bk-av-qslide__dots button::before { transition: none; } }
+/* About clients: names scroll slowly in one line; the 70+ tile stays put */
+.bk-av-marq { display: flex; align-items: stretch; gap: 14px; margin: 28px 0 12px; }
+.bk-av-marq__view { flex: 1; min-width: 0; overflow: hidden; border-radius: 14px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.bk-av-marq__view:focus-visible { outline: 3px solid #FF1F44; outline-offset: 3px; }
+.bk-av-marq__track { display: flex; width: max-content; animation: bk-av-marq 40s linear infinite; }
+.bk-av-marq__view:hover .bk-av-marq__track, .bk-av-marq__view:focus .bk-av-marq__track { animation-play-state: paused; }
+.bk-av-marq .bk-av-logos { display: flex; gap: 14px; margin: 0; padding-right: 14px; grid-template-columns: none; }
+.bk-av-marq .bk-av-logos li { flex: none; min-width: 168px; padding: 10px 22px; }
+.bk-av-marq .bk-av-logos__more { flex: none; display: grid; place-items: center; align-content: center; margin: 0; min-width: 120px; padding: 10px; border-radius: 14px; text-align: center; }
+@keyframes bk-av-marq { to { transform: translateX(-50%); } }
+@media (max-width: 640px) { .bk-av-marq { flex-direction: column; } .bk-av-marq .bk-av-logos li { min-width: 140px; } }
+@media (prefers-reduced-motion: reduce) {
+  .bk-av-marq__track { animation: none; }
+  .bk-av-marq__view { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+  .bk-av-marq__track .bk-av-logos[aria-hidden] { display: none; }
+}
+.bk-av-cl__main { min-width: 0; } .bk-av-marq { min-width: 0; max-width: 100%; } @media (max-width: 640px) { .bk-av-marq__view { width: 100%; flex: none; } }

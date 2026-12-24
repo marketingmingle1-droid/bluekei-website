@@ -2497,10 +2497,14 @@ function aboutV2Body(p) {
         <p class="bk-av-kick">Our clients</p>
         <h2 class="bk-h2" id="avc-h">Trusted by engineering teams <b>across India and abroad</b></h2>
         <p class="bk-av-p">We work with carmakers, defence and aerospace firms, MedTech companies and NewSpace start-ups, on live programmes rather than slide decks.</p>
-        <ul class="bk-av-logos">
-          ${clients.map((c) => `<li><span class="bk-av-logo">${esc(c)}</span></li>`).join("\n          ")}
-          <li class="bk-av-logos__more"><b>70+</b><span>clients served</span></li>
-        </ul>
+        <div class="bk-av-marq">
+          <div class="bk-av-marq__view" tabindex="0" aria-label="Client names, scrolling">
+            <div class="bk-av-marq__track">
+              ${[0, 1].map((rep) => `<ul class="bk-av-logos"${rep ? ' aria-hidden="true"' : ""}>${clients.map((c) => `<li><span class="bk-av-logo">${esc(c)}</span></li>`).join("")}</ul>`).join("\n              ")}
+            </div>
+          </div>
+          <p class="bk-av-logos__more"><b>70+</b><span>clients served</span></p>
+        </div>
         <p class="bk-note">${t("[Swap the names for client logo files, with permission.]")}</p>
       </div>
       <div class="bk-av-qslide" data-av-qslide role="region" aria-roledescription="carousel" aria-label="What our clients say">
