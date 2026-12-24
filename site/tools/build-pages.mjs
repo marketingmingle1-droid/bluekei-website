@@ -2494,7 +2494,6 @@ function aboutV2Body(p) {
   const q0 = AV_QUOTES[0];
   const clientSec = sec("About / Clients", "avc-h", "", `<div class="bk-av-cl">
       <div class="bk-av-cl__main">
-        <p class="bk-av-kick">Our clients</p>
         <h2 class="bk-h2" id="avc-h">Trusted by engineering teams <b>across India and abroad</b></h2>
         <p class="bk-av-p">We work with carmakers, defence and aerospace firms, MedTech companies and NewSpace start-ups, on live programmes rather than slide decks.</p>
         <div class="bk-av-marq">
@@ -2533,7 +2532,6 @@ function aboutV2Body(p) {
         </dl>
       </div>
       <div class="bk-av-ab__panel">
-        <p class="bk-av-kick">About us</p>
         <h2 class="bk-h2" id="ava-h">Systems Engineering expertise, <b>practical application</b></h2>
         <p class="bk-av-p">Engineering teams deal with more complex products every year, but their practices, tools and skills do not always keep pace. BlueKei closes that gap. We bring Systems Engineering methods, tool expertise and hands-on implementation together, so teams build more connected and structured ways of working.</p>
         <p class="bk-av-p">We resell no vendor tools, so our advice fits your programme, not a licence target.</p>
@@ -2558,7 +2556,6 @@ function aboutV2Body(p) {
   const svcSec = `<section class="bk-section bk-av-svc" data-el="About / Services" aria-labelledby="avs-h">
   <div class="bk-wrap">
     <div class="bk-av-head">
-      <p class="bk-av-kick">Services</p>
       <h2 class="bk-h2" id="avs-h">Three ways to strengthen <b>engineering capability</b></h2>
       <p class="bk-av-p">Start with the one you need now. Most clients begin with consulting and move to implementation and training as the practice grows.</p>
     </div>
@@ -2573,7 +2570,6 @@ function aboutV2Body(p) {
   <div class="bk-av-off__band">
     <img src="${p}assets/img/stock/tl-2022.jpg" alt="" width="1400" height="933" loading="lazy">
     <div class="bk-wrap">
-      <p class="bk-av-kick bk-av-kick--light">Where we are</p>
       <h2 class="bk-h2" id="avo-h">Two offices, <b>teams across India</b></h2>
     </div>
   </div>
@@ -2610,7 +2606,6 @@ function aboutV2Body(p) {
   const revStats = [["70+", "Clients served"], ["40+", "Implementations"], ["6.5K+", "Hours trained"], ["5", "Industries"]];
   const revSec = sec("About / Client voices", "avr-h", "", `<div class="bk-av-rev__head">
       <div>
-        <p class="bk-av-kick">Client voices</p>
         <h2 class="bk-h2" id="avr-h">What engineering leaders say <b>about working with us</b></h2>
       </div>
       <dl class="bk-av-rev__stats">${revStats.map(([n, l]) => `<div><dt>${n}</dt><dd>${l}</dd></div>`).join("")}</dl>
@@ -2641,7 +2636,6 @@ function aboutV2Body(p) {
   const arts = ARTICLES.filter((a) => a[1] !== "Industry Perspectives").slice(0, 3);
   const artSec = sec("About / Articles", "avart-h", "", `<div class="bk-av-art__head">
       <div>
-        <p class="bk-av-kick">From our engineers</p>
         <h2 class="bk-h2" id="avart-h">Your guide to <b>Systems Engineering and MBSE</b></h2>
       </div>
       <a class="bk-btn bk-btn--line" href="${p}${URL.articles}">See all articles ${arrow}</a>
