@@ -2449,6 +2449,13 @@ const AV_QUOTES = [
   ["BlueKei has been instrumental in implementing system engineering processes in new product development and digital transformation of our production processes. They helped to build a simple and easy-to-use dashboard to enable the traceability of the products. The practices are now being extended to a few other product lines.", "Rathish Arumugam", "Tech Lead, Active Glazing, Glass R&D, Saint-Gobain Research India", "SG"],
   ["The team is not only well versed with SE methods and processes but also understand contextualising it in the given business environment. The beauty of it is no dependency on any specific tool. I enjoyed interacting with the team and recommend BlueKei team for Systems Engineering competency.", "Siddhesh Naik", "Assistant Vice President, NewSpace", "NS"],
 ];
+/* Short lines taken word for word from each client's full quote above */
+const AV_QSHORT = [
+  ["ind-hero-automotive.jpg", "Tata Motors", "BlueKei has been instrumental in proving the concept by executing real time projects."],
+  ["ind-aero.jpg", "Tata Advanced Systems", "The competent team at BlueKei derived a suitable MBSE adoption plan along with TASL leaders."],
+  ["ch-medtech-1.jpg", "Saint-Gobain", "They helped to build a simple and easy-to-use dashboard to enable the traceability of the products."],
+  ["ind-space.jpg", "NewSpace", "I enjoyed interacting with the team and recommend BlueKei team for Systems Engineering competency."],
+];
 const aboutV2 = {
   key: "about", el: "About", nav: "About",
   metaTitle: "About BlueKei Solutions | Systems Engineering, Pune",
@@ -2496,12 +2503,21 @@ function aboutV2Body(p) {
         </ul>
         <p class="bk-note">${t("[Swap the names for client logo files, with permission.]")}</p>
       </div>
-      <figure class="bk-av-qcard">
-        <img src="${p}assets/img/stock/ind-hero-automotive.jpg" alt="" width="2400" height="1600" loading="lazy">
-        <span class="bk-av-qcard__tag">Tata Motors</span>
-        <blockquote>“BlueKei has been instrumental in proving the concept by executing real time projects.”</blockquote>
-        <figcaption><b>${q0[1]}</b><span>${esc(q0[2])}</span></figcaption>
-      </figure>
+      <div class="bk-av-qslide" data-av-qslide role="region" aria-roledescription="carousel" aria-label="What our clients say">
+        <div class="bk-av-qslide__track" tabindex="0">
+          ${AV_QSHORT.map(([img, tag, q], i) => `<figure class="bk-av-qcard" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${AV_QSHORT.length}">
+            <img src="${p}assets/img/stock/${img}" alt="" width="1600" height="1067" loading="lazy">
+            <span class="bk-av-qcard__tag">${tag}</span>
+            <blockquote>“${q}”</blockquote>
+            <figcaption><b>${AV_QUOTES[i][1]}</b><span>${esc(AV_QUOTES[i][2])}</span></figcaption>
+          </figure>`).join("\n          ")}
+        </div>
+        <div class="bk-av-qslide__ctrl">
+          <button type="button" class="bk-av-qslide__btn" data-dir="-1" aria-label="Previous quote"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <span class="bk-av-qslide__dots">${AV_QSHORT.map((_, i) => `<button type="button" aria-label="Quote ${i + 1}"${i ? "" : ' aria-current="true"'}></button>`).join("")}</span>
+          <button type="button" class="bk-av-qslide__btn" data-dir="1" aria-label="Next quote"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+      </div>
     </div>`);
 
   const stats = [["flag", "2020", "Founded in Pune"], ["users", "70+", "Clients served"], ["gear", "40+", "Implementations"], ["clock", "6.5K+", "Hours trained"]];

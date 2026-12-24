@@ -3304,3 +3304,21 @@ main p.bk-ins-all { max-width: none; margin-inline: 0; }
   .bk-av-feat__sep { transform: rotate(90deg); align-self: center; line-height: 1; }
 }
 @media (prefers-reduced-motion: reduce) { .bk-av-feat__steps a { transition: none; } }
+.bk-av-feat__lbl { width: 100%; max-width: none; text-align: center; margin-inline: auto; }
+/* About clients: four swipeable quote cards */
+.bk-av-qslide { position: relative; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.bk-av-qslide__track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; border-radius: 24px; flex: 1; }
+.bk-av-qslide__track::-webkit-scrollbar { display: none; }
+.bk-av-qslide__track:focus-visible { outline: 3px solid #FF1F44; outline-offset: 3px; }
+.bk-av-qslide .bk-av-qcard { flex: 0 0 100%; scroll-snap-align: start; box-shadow: none; }
+.bk-av-qslide__ctrl { display: flex; align-items: center; justify-content: center; gap: 14px; }
+.bk-av-qslide__btn { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 1px solid #C3D0E6; background: #FFFFFF; color: #0F2A4E; cursor: pointer; transition: background-color .2s ease, border-color .2s ease; }
+.bk-av-qslide__btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.bk-av-qslide__btn:hover { background: #EAF0FA; border-color: #8FB0FF; }
+.bk-av-qslide__btn:focus-visible, .bk-av-qslide__dots button:focus-visible { outline: 3px solid #FF1F44; outline-offset: 2px; }
+.bk-av-qslide__dots { display: flex; gap: 4px; }
+.bk-av-qslide__dots button { width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; }
+.bk-av-qslide__dots button::before { content: ""; width: 8px; height: 8px; border-radius: 999px; background: #C3D0E6; transition: width .25s ease, background-color .25s ease; }
+.bk-av-qslide__dots button[aria-current]::before { width: 22px; background: #1F55E0; }
+@media (min-width: 1101px) { .bk-av-cl .bk-av-qslide { order: -1; } }
+@media (prefers-reduced-motion: reduce) { .bk-av-qslide__track { scroll-behavior: auto; } .bk-av-qslide__dots button::before { transition: none; } }

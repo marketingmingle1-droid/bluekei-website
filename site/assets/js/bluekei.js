@@ -765,6 +765,18 @@
     dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
     dlg.addEventListener("close", function () { if (dlg._opener) dlg._opener.focus(); });
   });
+  /* About: swipeable client quote cards. Arrows and dots move one card; the dot follows the swipe. */
+  document.querySelectorAll("[data-av-qslide]").forEach(function (box) {
+    var track = box.querySelector(".bk-av-qslide__track"), cards = track.children;
+    var dots = box.querySelectorAll(".bk-av-qslide__dots button");
+    function cur() { return Math.round(track.scrollLeft / track.clientWidth); }
+    function go(i) { i = (i + cards.length) % cards.length; track.scrollTo({ left: i * track.clientWidth }); }
+    function mark() { var k = cur(); dots.forEach(function (d, j) { if (j === k) d.setAttribute("aria-current", "true"); else d.removeAttribute("aria-current"); }); }
+    box.querySelectorAll(".bk-av-qslide__btn").forEach(function (b) { b.addEventListener("click", function () { go(cur() + +b.getAttribute("data-dir")); }); });
+    dots.forEach(function (d, j) { d.addEventListener("click", function () { go(j); }); });
+    track.addEventListener("keydown", function (e) { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); go(cur() + (e.key === "ArrowRight" ? 1 : -1)); } });
+    var tm; track.addEventListener("scroll", function () { clearTimeout(tm); tm = setTimeout(mark, 60); });
+  });
   /* Case studies v2: search box plus industry tiles filter the story cards */
   document.querySelectorAll("[data-cv-find]").forEach(function (panel) {
     var list = document.querySelector("[data-cv-items]");
