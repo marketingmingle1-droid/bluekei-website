@@ -3404,3 +3404,24 @@ main p.bk-ins-all { max-width: none; margin-inline: 0; }
 @media (max-width: 1100px) { .bk-av-x__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .bk-av-x__grid { grid-template-columns: minmax(0, 1fr); } }
 @media (prefers-reduced-motion: reduce) { .bk-av-x__card, .bk-av-x__go .bk-arrow { transition: none; } .bk-av-x__card:hover { transform: none; } }
+/* Why we exist: one photo across the whole row, the card sits on top of it */
+.bk-av-duo__row > .bk-av-duo__ph--wide { grid-column: 1 / -1; grid-row: 1; border-radius: 0 0 24px 24px; align-self: end; }
+.bk-av-duo__row > .bk-av-duo__card { grid-column: 2; grid-row: 1; position: relative; z-index: 1; }
+@media (max-width: 900px) {
+  .bk-av-duo__row > .bk-av-duo__ph--wide { grid-row: 2; border-radius: 0 0 24px 24px; }
+  .bk-av-duo__row > .bk-av-duo__card { grid-column: 1 / -1; }
+}
+/* About: Awards and media */
+.bk-av-aw__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.bk-av-aw__card { display: flex; flex-direction: column; background: #fff; border: 1px solid #DCE4F1; border-radius: 16px; overflow: hidden; }
+.bk-av-aw__ph { margin: 0; aspect-ratio: 4 / 3; overflow: hidden; background: #EAF0FA; }
+.bk-av-aw__ph img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s ease; }
+.bk-av-aw__card:hover .bk-av-aw__ph img { transform: scale(1.04); }
+.bk-av-aw__body { padding: 20px 22px 24px; display: flex; flex-direction: column; gap: 8px; }
+.bk-av-aw__meta { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 13px; color: #5B687D; }
+.bk-av-aw__chip { padding: 3px 10px; border-radius: 999px; background: #EAF0FA; color: #1F55E0; font-weight: 600; }
+.bk-av-aw__title { margin: 0; font-size: 18px; line-height: 1.3; font-weight: 600; color: #0F2A4E; }
+.bk-av-aw__text { margin: 0; font-size: 15px; line-height: 1.6; color: #33405A; }
+@media (max-width: 1100px) { .bk-av-aw__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .bk-av-aw__grid { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .bk-av-aw__ph img { transition: none; } .bk-av-aw__card:hover .bk-av-aw__ph img { transform: none; } }

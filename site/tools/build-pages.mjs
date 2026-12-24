@@ -2541,7 +2541,7 @@ function aboutV2Body(p) {
 <section class="bk-av-duo bk-av-duo--why" data-el="About / Why we exist" aria-labelledby="avw-h">
   <div class="bk-wrap">
     <div class="bk-av-duo__row">
-      <figure class="bk-av-duo__ph"><img src="${p}assets/img/stock/tl-2022.jpg" alt="Robot arms on a factory line" width="1400" height="933" loading="lazy"></figure>
+      <figure class="bk-av-duo__ph bk-av-duo__ph--wide"><img src="${p}assets/img/stock/tl-2024.jpg" alt="Earth seen from orbit beside a satellite" width="1400" height="933" loading="lazy"></figure>
       <div class="bk-av-duo__card">
         <h2 class="bk-h3" id="avw-h">Why we exist</h2>
         <p class="bk-av-duo__lbl">Vision</p>
@@ -2551,7 +2551,6 @@ function aboutV2Body(p) {
         <p class="bk-note">${t("[Proposed wording. Both lines need BlueKei's approval.]")}</p>
         <a class="bk-btn" href="#team">Meet the team ${arrow}</a>
       </div>
-      <figure class="bk-av-duo__ph"><img src="${p}assets/img/stock/tl-2024.jpg" alt="Earth seen from orbit beside a satellite" width="1400" height="933" loading="lazy"></figure>
     </div>
   </div>
 </section>
@@ -2703,7 +2702,25 @@ function aboutV2Body(p) {
   ${dialogs}
 </section>
 `;
-  return featSec + clientSec + aboutSec + xSec + O.guides + O.journey + svcSec + expSec + O.team + offSec + revSec + ctaSec + artSec;
+  /* Awards and media: photos from BlueKei's Drive folders. Text sticks to what the photos show; [brackets] need BlueKei to confirm. */
+  const AWARDS = [
+    ["award-isr.jpg", "BlueKei team receiving a trophy on stage under a Recognition of Contribution slide", "Award", "Apr 2026", "Recognition of Contribution, Project ISR", "From Team ISR, Centre for Airborne Systems (CABS), DRDO, for the execution and successful completion of Project ISR."],
+    ["award-2026-plaque.jpg", "A BlueKei director receiving a plaque on stage", "Award", "Apr 2026", "[Award name]", "[Plaque presented on stage. Event and award name to confirm.]"],
+    ["award-aosec-2023.jpg", "Certificate presented on the AOSEC 2023 stage during the technical sessions", "Conference", "Oct 2023", "AOSEC 2023", "Asia Oceania Systems Engineering Conference, hosted by INCOSE India Chapter. [Confirm what the certificate was for.]"],
+    ["media-aero-india-2025.jpg", "Printed page titled Shaping the Future of Aerospace Engineering about BlueKei", "Media", "Feb 2025", "Geopolitics Show Daily, Aero India 2025", "Day 3 issue, 12 February 2025: a page on BlueKei's Systems Engineering and MBSE work and HyperKube."],
+  ].map(([img, alt, kind, date, h, b]) => `<li class="bk-av-aw__card">
+        <figure class="bk-av-aw__ph"><img src="${p}assets/img/awards/${img}" alt="${esc(alt)}" width="1000" height="750" loading="lazy" decoding="async"></figure>
+        <div class="bk-av-aw__body">
+          <p class="bk-av-aw__meta"><span class="bk-av-aw__chip">${kind}</span><span>${date}</span></p>
+          <h3 class="bk-av-aw__title">${t(h)}</h3>
+          <p class="bk-av-aw__text">${t(b)}</p>
+        </div>
+      </li>`).join("\n      ");
+  const awSec = sec("About / Awards and media", "avaw-h", "bk-av-aw", `${headRow("", "Awards and <b>media mentions</b>", "avaw-h", "Recognition from the programmes we work on, and coverage from the events we take part in.")}
+    <ul class="bk-av-aw__grid">
+      ${AWARDS}
+    </ul>`);
+  return featSec + clientSec + awSec + aboutSec + xSec + O.guides + O.journey + svcSec + expSec + O.team + offSec + revSec + ctaSec + artSec;
 }
 {
   const seen = new Set(), cr = [];
