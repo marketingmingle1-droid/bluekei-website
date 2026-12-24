@@ -2505,7 +2505,7 @@ function aboutV2Body(p) {
       </div>
       <div class="bk-av-qslide" data-av-qslide role="region" aria-roledescription="carousel" aria-label="What our clients say">
         <div class="bk-av-qslide__track" tabindex="0">
-          ${AV_QSHORT.map(([img, tag, q], i) => `<figure class="bk-av-qcard" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${AV_QSHORT.length}">
+          ${AV_QSHORT.map(([img, tag, q], i) => `<figure class="bk-av-qcard" aria-label="${i + 1} of ${AV_QSHORT.length}">
             <img src="${p}assets/img/stock/${img}" alt="" width="1600" height="1067" loading="lazy">
             <span class="bk-av-qcard__tag">${tag}</span>
             <blockquote>“${q}”</blockquote>
